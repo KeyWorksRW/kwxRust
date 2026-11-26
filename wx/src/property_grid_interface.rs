@@ -50,6 +50,7 @@ use crate::colour::Colour;
 use crate::date_time::DateTime;
 use crate::pg_editor::PGEditor;
 use crate::pg_property::PGProperty;
+use crate::pgv_iterator::PGVIterator;
 use crate::property_category::PropertyCategory;
 use crate::property_grid_page_state::PropertyGridPageState;
 use crate::support::WxStr;
@@ -602,6 +603,36 @@ impl PropertyGridInterface {
         let true_choice_wx = WxStr::new(true_choice.as_ref());
         let false_choice_wx = WxStr::new(false_choice.as_ref());
         unsafe { sys::wxPropertyGridInterface_SetBoolChoices(true_choice_wx.as_ptr(), false_choice_wx.as_ptr()) }
+    }
+
+    pub fn get_property_by_name_sub(&self, name: impl AsRef<str>, subname: impl AsRef<str>) -> Option<PGProperty> {
+        let name_wx = WxStr::new(name.as_ref());
+        let subname_wx = WxStr::new(subname.as_ref());
+        let ptr = unsafe { sys::wxPropertyGridInterface_GetPropertyByNameSub(self.as_ptr(), name_wx.as_ptr(), subname_wx.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(PGProperty::from_raw(ptr))
+        }
+    }
+
+    pub fn get_property_by_name_a(&self, name: impl AsRef<str>) -> Option<PGProperty> {
+        let name_wx = WxStr::new(name.as_ref());
+        let ptr = unsafe { sys::wxPropertyGridInterface_GetPropertyByNameA(self.as_ptr(), name_wx.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(PGProperty::from_raw(ptr))
+        }
+    }
+
+    pub fn get_v_iterator(&self, flags: i32) -> Option<PGVIterator> {
+        let ptr = unsafe { sys::wxPropertyGridInterface_GetVIterator(self.as_ptr(), flags as c_int) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(PGVIterator::from_raw(ptr))
+        }
     }
 
 }

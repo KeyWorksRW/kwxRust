@@ -44,6 +44,7 @@ impl WxObject for Log {
 
 impl WxLog for Log {}
 
+use crate::array_string::ArrayString;
 use crate::support::WxStr;
 
 impl Log {
@@ -199,6 +200,51 @@ impl Log {
     pub fn is_level_enabled(level: i32, component: impl AsRef<str>) -> bool {
         let component_wx = WxStr::new(component.as_ref());
         unsafe { sys::wxLog_IsLevelEnabled(level as c_int, component_wx.as_ptr()) != 0 }
+    }
+
+    pub fn log_text(&self, msg: impl AsRef<str>) {
+        let msg_wx = WxStr::new(msg.as_ref());
+        unsafe { sys::wxLog_LogText(self.as_ptr(), msg_wx.as_ptr()) }
+    }
+
+    pub fn do_create_on_demand() {
+        unsafe { sys::wxLog_DoCreateOnDemand() }
+    }
+
+    pub fn clear_trace_masks() {
+        unsafe { sys::wxLog_ClearTraceMasks() }
+    }
+
+    pub fn get_trace_masks() -> Option<ArrayString> {
+        let ptr = unsafe { sys::wxLog_GetTraceMasks() };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(ArrayString::from_raw(ptr))
+        }
+    }
+
+    pub fn get_repetition_counting() -> bool {
+        unsafe { sys::wxLog_GetRepetitionCounting() != 0 }
+    }
+
+    pub fn set_repetition_counting(repet_counting: bool) {
+        unsafe { sys::wxLog_SetRepetitionCounting(repet_counting as c_int) }
+    }
+
+    pub fn time_stamp(str: impl AsRef<str>) {
+        let str_wx = WxStr::new(str.as_ref());
+        unsafe { sys::wxLog_TimeStamp(str_wx.as_ptr()) }
+    }
+
+    pub fn time_stamp_ms(str: impl AsRef<str>, msec: i64) {
+        let str_wx = WxStr::new(str.as_ref());
+        unsafe { sys::wxLog_TimeStampMS(str_wx.as_ptr(), msec) }
+    }
+
+    pub fn log_record(&self, level: i32, message: impl AsRef<str>, info: &impl WxLogRecordInfo) {
+        let message_wx = WxStr::new(message.as_ref());
+        unsafe { sys::wxLog_LogRecord(self.as_ptr(), level as c_int, message_wx.as_ptr(), info.as_ptr()) }
     }
 
     /// Alternative constructor wrapping `kwxLog_Create`; takes every

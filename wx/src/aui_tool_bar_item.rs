@@ -43,6 +43,7 @@ impl WxObject for AuiToolBarItem {
 }
 
 impl WxAuiToolBarItem for AuiToolBarItem {}
+use crate::bitmap_bundle::BitmapBundle;
 use crate::sizer_item::SizerItem;
 use crate::support::Size;
 use crate::support::WxStr;
@@ -256,6 +257,46 @@ impl AuiToolBarItem {
 
     pub fn get_alignment(&self) -> i32 {
         unsafe { sys::wxAuiToolBarItem_GetAlignment(self.as_ptr()) as i32 }
+    }
+
+    pub fn can_be_toggled(&self) -> bool {
+        unsafe { sys::wxAuiToolBarItem_CanBeToggled(self.as_ptr()) != 0 }
+    }
+
+    pub fn get_bitmap_bundle(&self) -> Option<BitmapBundle> {
+        let ptr = unsafe { sys::wxAuiToolBarItem_GetBitmapBundle(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(BitmapBundle::from_raw(ptr))
+        }
+    }
+
+    pub fn get_disabled_bitmap_bundle(&self) -> Option<BitmapBundle> {
+        let ptr = unsafe { sys::wxAuiToolBarItem_GetDisabledBitmapBundle(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(BitmapBundle::from_raw(ptr))
+        }
+    }
+
+    pub fn get_hover_bitmap_bundle(&self) -> Option<BitmapBundle> {
+        let ptr = unsafe { sys::wxAuiToolBarItem_GetHoverBitmapBundle(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(BitmapBundle::from_raw(ptr))
+        }
+    }
+
+    pub fn get_client_data(&self) -> Option<Object> {
+        let ptr = unsafe { sys::wxAuiToolBarItem_GetClientData(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Object::from_raw(ptr))
+        }
     }
 
 }

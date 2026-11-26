@@ -113,5 +113,9 @@ impl RichTextImage {
         unsafe { sys::wxRichTextImage_SetImageState(self.as_ptr(), state as c_int) }
     }
 
+    pub fn reset_image_cache(&self) {
+        unsafe { sys::wxRichTextImage_ResetImageCache(self.as_ptr()) }
+    }
+
 }
 

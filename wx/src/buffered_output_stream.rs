@@ -47,9 +47,20 @@ impl WxOutputStream for BufferedOutputStream {}
 impl WxStreamBase for BufferedOutputStream {}
 impl WxBufferedOutputStream for BufferedOutputStream {}
 
+use crate::stream_buffer::StreamBuffer;
+
 impl BufferedOutputStream {
     pub fn seek_o(&self, pos: i32, mode: i32) -> i32 {
         unsafe { sys::wxBufferedOutputStream_SeekO(self.as_ptr(), pos as c_int, mode as c_int) as i32 }
+    }
+
+    pub fn get_output_stream_buffer(&self) -> Option<StreamBuffer> {
+        let ptr = unsafe { sys::wxBufferedOutputStream_GetOutputStreamBuffer(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(StreamBuffer::from_raw(ptr))
+        }
     }
 
 }

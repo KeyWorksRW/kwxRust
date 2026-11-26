@@ -4,16 +4,16 @@
 
 use std::os::raw::*;
 
-use crate::window::Window;
+use crate::non_owned_window::NonOwnedWindow;
 use crate::sys;
 use crate::traits::*;
 
 #[derive(Copy, Clone)]
-pub struct PopupWindow(pub(crate) Window);
+pub struct PopupWindow(pub(crate) NonOwnedWindow);
 
 impl PopupWindow {
     pub(crate) const fn from_raw(ptr: *mut c_void) -> Self {
-        Self(Window::from_raw(ptr))
+        Self(NonOwnedWindow::from_raw(ptr))
     }
 
     /// Wraps a raw pointer without taking ownership of the native object.
@@ -29,9 +29,9 @@ impl PopupWindow {
 }
 
 impl std::ops::Deref for PopupWindow {
-    type Target = Window;
+    type Target = NonOwnedWindow;
 
-    fn deref(&self) -> &Window {
+    fn deref(&self) -> &NonOwnedWindow {
         &self.0
     }
 }
@@ -42,6 +42,7 @@ impl WxObject for PopupWindow {
     }
 }
 
+impl WxNonOwnedWindow for PopupWindow {}
 impl WxWindow for PopupWindow {}
 impl WxEvtHandler for PopupWindow {}
 impl WxPopupWindow for PopupWindow {}

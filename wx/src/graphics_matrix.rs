@@ -4,16 +4,16 @@
 
 use std::os::raw::*;
 
-use crate::object::Object;
+use crate::graphics_object::GraphicsObject;
 use crate::sys;
 use crate::traits::*;
 
 #[derive(Copy, Clone)]
-pub struct GraphicsMatrix(pub(crate) Object);
+pub struct GraphicsMatrix(pub(crate) GraphicsObject);
 
 impl GraphicsMatrix {
     pub(crate) const fn from_raw(ptr: *mut c_void) -> Self {
-        Self(Object::from_raw(ptr))
+        Self(GraphicsObject::from_raw(ptr))
     }
 
     /// Wraps a raw pointer without taking ownership of the native object.
@@ -29,9 +29,9 @@ impl GraphicsMatrix {
 }
 
 impl std::ops::Deref for GraphicsMatrix {
-    type Target = Object;
+    type Target = GraphicsObject;
 
-    fn deref(&self) -> &Object {
+    fn deref(&self) -> &GraphicsObject {
         &self.0
     }
 }
@@ -42,7 +42,9 @@ impl WxObject for GraphicsMatrix {
     }
 }
 
+impl WxGraphicsObject for GraphicsMatrix {}
 impl WxGraphicsMatrix for GraphicsMatrix {}
+
 impl GraphicsMatrix {
     pub fn concat(&self, matrix: &impl WxGraphicsMatrix) {
         unsafe { sys::wxGraphicsMatrix_Concat(self.as_ptr(), matrix.as_ptr()) }

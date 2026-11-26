@@ -83,5 +83,14 @@ impl Cursor {
         Self::from_raw(ptr)
     }
 
+    pub fn get_hot_spot(&self) -> Option<crate::point::Point> {
+        let ptr = unsafe { sys::wxCursor_GetHotSpot(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(crate::point::Point::from_raw(ptr))
+        }
+    }
+
 }
 

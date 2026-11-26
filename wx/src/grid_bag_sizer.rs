@@ -4,16 +4,16 @@
 
 use std::os::raw::*;
 
-use crate::grid_sizer::GridSizer;
+use crate::flex_grid_sizer::FlexGridSizer;
 use crate::sys;
 use crate::traits::*;
 
 #[derive(Copy, Clone)]
-pub struct GridBagSizer(pub(crate) GridSizer);
+pub struct GridBagSizer(pub(crate) FlexGridSizer);
 
 impl GridBagSizer {
     pub(crate) const fn from_raw(ptr: *mut c_void) -> Self {
-        Self(GridSizer::from_raw(ptr))
+        Self(FlexGridSizer::from_raw(ptr))
     }
 
     /// Wraps a raw pointer without taking ownership of the native object.
@@ -29,9 +29,9 @@ impl GridBagSizer {
 }
 
 impl std::ops::Deref for GridBagSizer {
-    type Target = GridSizer;
+    type Target = FlexGridSizer;
 
-    fn deref(&self) -> &GridSizer {
+    fn deref(&self) -> &FlexGridSizer {
         &self.0
     }
 }
@@ -42,6 +42,7 @@ impl WxObject for GridBagSizer {
     }
 }
 
+impl WxFlexGridSizer for GridBagSizer {}
 impl WxGridSizer for GridBagSizer {}
 impl WxSizer for GridBagSizer {}
 impl WxGridBagSizer for GridBagSizer {}

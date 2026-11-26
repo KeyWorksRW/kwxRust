@@ -43,6 +43,8 @@ impl WxObject for CommandLinkButton {
 }
 
 impl WxButton for CommandLinkButton {}
+impl WxAnyButton for CommandLinkButton {}
+impl WxAnyButtonBase for CommandLinkButton {}
 impl WxControl for CommandLinkButton {}
 impl WxWindow for CommandLinkButton {}
 impl WxEvtHandler for CommandLinkButton {}

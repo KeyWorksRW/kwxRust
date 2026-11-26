@@ -47,10 +47,45 @@ impl WxDocument for Document {}
 
 use crate::command_processor::CommandProcessor;
 use crate::support::WxStr;
+use crate::support::take_cstring;
 use crate::support::take_string;
 use crate::view::View;
 
 impl Document {
+    pub fn activate(&self) {
+        unsafe { sys::wxDocument_Activate(self.as_ptr()) }
+    }
+
+    pub fn get_document_name(&self) -> String {
+        take_cstring(unsafe { sys::wxDocument_GetDocumentName(self.as_ptr()) })
+    }
+
+    pub fn get_document_saved(&self) -> bool {
+        unsafe { sys::wxDocument_GetDocumentSaved(self.as_ptr()) != 0 }
+    }
+
+    pub fn get_title(&self) -> String {
+        take_cstring(unsafe { sys::wxDocument_GetTitle(self.as_ptr()) })
+    }
+
+    pub fn is_child_document(&self) -> bool {
+        unsafe { sys::wxDocument_IsChildDocument(self.as_ptr()) != 0 }
+    }
+
+    pub fn set_document_name(&self, name: impl AsRef<str>) {
+        let name_wx = WxStr::new(name.as_ref());
+        unsafe { sys::wxDocument_SetDocumentName(self.as_ptr(), name_wx.as_ptr()) }
+    }
+
+    pub fn set_document_saved(&self, saved: bool) {
+        unsafe { sys::wxDocument_SetDocumentSaved(self.as_ptr(), saved as c_int) }
+    }
+
+    pub fn set_title(&self, title: impl AsRef<str>) {
+        let title_wx = WxStr::new(title.as_ref());
+        unsafe { sys::wxDocument_SetTitle(self.as_ptr(), title_wx.as_ptr()) }
+    }
+
     pub fn delete_contents(&self) -> bool {
         unsafe { sys::wxDocument_DeleteContents(self.as_ptr()) != 0 }
     }
@@ -186,6 +221,14 @@ impl Document {
         unsafe { sys::wxDocument_SetOnOpenDocumentResult(self.as_ptr(), result as c_int) }
     }
 
+    pub fn set_on_load_object_with_data(&self, p_function: *mut c_void, data: *mut c_void) {
+        unsafe { sys::wxDocument_SetOnLoadObjectWithData(self.as_ptr(), p_function, data) }
+    }
+
+    pub fn set_on_save_object_with_data(&self, p_function: *mut c_void, data: *mut c_void) {
+        unsafe { sys::wxDocument_SetOnSaveObjectWithData(self.as_ptr(), p_function, data) }
+    }
+
     pub fn on_create_base(&self, path: impl AsRef<str>, flags: i32) -> bool {
         let path_wx = WxStr::new(path.as_ref());
         unsafe { sys::wxDocument_OnCreateBase(self.as_ptr(), path_wx.as_ptr(), flags as c_long) != 0 }
@@ -208,6 +251,28 @@ impl Document {
         let ptr = unsafe { sys::wxDocument_CreateWithParent(p_object, parent.as_ptr()) };
         assert!(!ptr.is_null(), "wxDocument_CreateWithParent returned null");
         Self::from_raw(ptr)
+    }
+
+    pub fn on_create(&self, path: impl AsRef<str>, flags: i32) -> bool {
+        let path_wx = WxStr::new(path.as_ref());
+        unsafe { sys::wxDocument_OnCreate(self.as_ptr(), path_wx.as_ptr(), flags as c_long) != 0 }
+    }
+
+    pub fn on_open_document(&self, filename: impl AsRef<str>) -> bool {
+        let filename_wx = WxStr::new(filename.as_ref());
+        unsafe { sys::wxDocument_OnOpenDocument(self.as_ptr(), filename_wx.as_ptr()) != 0 }
+    }
+
+    pub fn modify(&self, modified: bool) {
+        unsafe { sys::wxDocument_Modify(self.as_ptr(), modified as c_int) }
+    }
+
+    pub fn load_object(&self, stream: *mut c_void) -> *mut c_void {
+        unsafe { sys::wxDocument_LoadObject(self.as_ptr(), stream) }
+    }
+
+    pub fn save_object(&self, stream: *mut c_void) -> *mut c_void {
+        unsafe { sys::wxDocument_SaveObject(self.as_ptr(), stream) }
     }
 
     pub fn new(p_object: *mut c_void) -> Self {

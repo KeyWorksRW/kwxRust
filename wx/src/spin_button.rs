@@ -50,6 +50,26 @@ impl WxSpinButton for SpinButton {}
 use crate::support::Rect;
 
 impl SpinButton {
+    pub fn get_range(&self, min_val: *mut i32, max_val: *mut i32) {
+        unsafe { sys::wxSpinButton_GetRange(self.as_ptr(), min_val as *mut c_int, max_val as *mut c_int) }
+    }
+
+    pub fn is_vertical(&self) -> bool {
+        unsafe { sys::wxSpinButton_IsVertical(self.as_ptr()) != 0 }
+    }
+
+    pub fn get_increment(&self) -> i32 {
+        unsafe { sys::wxSpinButton_GetIncrement(self.as_ptr()) as i32 }
+    }
+
+    pub fn set_min(&self, min_val: i32) {
+        unsafe { sys::wxSpinButton_SetMin(self.as_ptr(), min_val as c_int) }
+    }
+
+    pub fn set_max(&self, max_val: i32) {
+        unsafe { sys::wxSpinButton_SetMax(self.as_ptr(), max_val as c_int) }
+    }
+
     pub fn new(parent: &impl WxWindow) -> Self {
         let ptr = unsafe { sys::wxSpinButton_Create(parent.as_ptr(), -1, Rect::default().x as c_int, Rect::default().y as c_int, Rect::default().width as c_int, Rect::default().height as c_int, 0) };
         assert!(!ptr.is_null(), "wxSpinButton_Create returned null");

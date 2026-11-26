@@ -116,6 +116,34 @@ impl Locale {
         take_string(unsafe { sys::wxLocale_GetLanguageCanonicalName(language as c_int) })
     }
 
+    pub fn create_default() -> Self {
+        let ptr = unsafe { sys::wxLocale_CreateDefault() };
+        assert!(!ptr.is_null(), "wxLocale_CreateDefault returned null");
+        Self::from_raw(ptr)
+    }
+
+    pub fn create_from_name(name: impl AsRef<str>, short_name: impl AsRef<str>, locale: impl AsRef<str>, load_default: bool) -> Self {
+        let name_wx = WxStr::new(name.as_ref());
+        let short_name_wx = WxStr::new(short_name.as_ref());
+        let locale_wx = WxStr::new(locale.as_ref());
+        let ptr = unsafe { sys::wxLocale_CreateFromName(name_wx.as_ptr(), short_name_wx.as_ptr(), locale_wx.as_ptr(), load_default as c_int) };
+        assert!(!ptr.is_null(), "wxLocale_CreateFromName returned null");
+        Self::from_raw(ptr)
+    }
+
+    pub fn find_language_info(locale: impl AsRef<str>) -> *mut c_void {
+        let locale_wx = WxStr::new(locale.as_ref());
+        unsafe { sys::wxLocale_FindLanguageInfo(locale_wx.as_ptr()) }
+    }
+
+    pub fn get_language_info(language: i32) -> *mut c_void {
+        unsafe { sys::wxLocale_GetLanguageInfo(language as c_int) }
+    }
+
+    pub fn destroy_languages_db() {
+        unsafe { sys::wxLocale_DestroyLanguagesDB() }
+    }
+
     pub fn add_catalog(&self, sz_domain: impl AsRef<str>, msg_id_language: i32) -> i32 {
         let sz_domain_wx = WxStr::new(sz_domain.as_ref());
         unsafe { sys::wxLocale_AddCatalog(self.as_ptr(), sz_domain_wx.as_ptr(), msg_id_language as c_int) as i32 }

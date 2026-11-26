@@ -45,10 +45,12 @@ impl WxObject for RichTextFormattingDialog {
 impl WxPropertySheetDialog for RichTextFormattingDialog {}
 impl WxDialog for RichTextFormattingDialog {}
 impl WxTopLevelWindow for RichTextFormattingDialog {}
+impl WxNonOwnedWindow for RichTextFormattingDialog {}
 impl WxWindow for RichTextFormattingDialog {}
 impl WxEvtHandler for RichTextFormattingDialog {}
 impl WxRichTextFormattingDialog for RichTextFormattingDialog {}
 
+use crate::image_list::ImageList;
 use crate::rich_text_object::RichTextObject;
 use crate::rich_text_style_definition::RichTextStyleDefinition;
 use crate::rich_text_style_sheet::RichTextStyleSheet;
@@ -158,6 +160,59 @@ impl RichTextFormattingDialog {
 
     pub fn transfer_data_from_window(&self) -> bool {
         unsafe { sys::wxRichTextFormattingDialog_TransferDataFromWindow(self.as_ptr()) != 0 }
+    }
+
+    pub fn add_page_id(&self, id: i32) {
+        unsafe { sys::wxRichTextFormattingDialog_AddPageId(self.as_ptr(), id as c_int) }
+    }
+
+    pub fn get_colour_data(ref_: &impl WxColourData) {
+        unsafe { sys::wxRichTextFormattingDialog_GetColourData(ref_.as_ptr()) }
+    }
+
+    pub fn get_image_count(&self) -> i32 {
+        unsafe { sys::wxRichTextFormattingDialog_GetImageCount(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_image_list(&self) -> Option<ImageList> {
+        let ptr = unsafe { sys::wxRichTextFormattingDialog_GetImageList(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(ImageList::from_raw(ptr))
+        }
+    }
+
+    pub fn get_last_page() -> i32 {
+        unsafe { sys::wxRichTextFormattingDialog_GetLastPage() as i32 }
+    }
+
+    pub fn get_restore_last_page() -> i32 {
+        unsafe { sys::wxRichTextFormattingDialog_GetRestoreLastPage() as i32 }
+    }
+
+    pub fn has_images(&self) -> bool {
+        unsafe { sys::wxRichTextFormattingDialog_HasImages(self.as_ptr()) != 0 }
+    }
+
+    pub fn set_last_page(last_page: i32) {
+        unsafe { sys::wxRichTextFormattingDialog_SetLastPage(last_page as c_int) }
+    }
+
+    pub fn set_restore_last_page(restore: bool) {
+        unsafe { sys::wxRichTextFormattingDialog_SetRestoreLastPage(restore as c_int) }
+    }
+
+    pub fn set_show_tool_tips(show: bool) {
+        unsafe { sys::wxRichTextFormattingDialog_SetShowToolTips(show as c_int) }
+    }
+
+    pub fn show_tool_tips() -> bool {
+        unsafe { sys::wxRichTextFormattingDialog_ShowToolTips() != 0 }
+    }
+
+    pub fn take_ownership(&self) {
+        unsafe { sys::wxRichTextFormattingDialog_TakeOwnership(self.as_ptr()) }
     }
 
 }

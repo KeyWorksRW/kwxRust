@@ -43,6 +43,7 @@ impl WxObject for TextOutputStream {
 }
 
 impl WxTextOutputStream for TextOutputStream {}
+use crate::output_stream::OutputStream;
 use crate::support::WxStr;
 
 impl TextOutputStream {
@@ -68,6 +69,27 @@ impl TextOutputStream {
     pub fn write_string(&self, txt: impl AsRef<str>) {
         let txt_wx = WxStr::new(txt.as_ref());
         unsafe { sys::wxTextOutputStream_WriteString(self.as_ptr(), txt_wx.as_ptr()) }
+    }
+
+    pub fn flush(&self) {
+        unsafe { sys::wxTextOutputStream_Flush(self.as_ptr()) }
+    }
+
+    pub fn get_mode(&self) -> i32 {
+        unsafe { sys::wxTextOutputStream_GetMode(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_output_stream(&self) -> Option<OutputStream> {
+        let ptr = unsafe { sys::wxTextOutputStream_GetOutputStream(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(OutputStream::from_raw(ptr))
+        }
+    }
+
+    pub fn write_double(&self, value: f64) {
+        unsafe { sys::wxTextOutputStream_WriteDouble(self.as_ptr(), value as c_double) }
     }
 
 }

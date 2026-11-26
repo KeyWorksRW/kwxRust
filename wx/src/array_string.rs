@@ -61,6 +61,24 @@ impl ArrayString {
         Self::from_raw(ptr)
     }
 
+    pub fn create_from_strings(count: i32, strings: *mut c_void) -> Self {
+        let ptr = unsafe { sys::wxArrayString_CreateFromStrings(count as c_int, strings) };
+        assert!(!ptr.is_null(), "wxArrayString_CreateFromStrings returned null");
+        Self::from_raw(ptr)
+    }
+
+    pub fn create_from_array(arg: i32) -> Self {
+        let ptr = unsafe { sys::wxArrayString_CreateFromArray(arg as c_int) };
+        assert!(!ptr.is_null(), "wxArrayString_CreateFromArray returned null");
+        Self::from_raw(ptr)
+    }
+
+    pub fn create_count(count: i32) -> Self {
+        let ptr = unsafe { sys::wxArrayString_CreateCount(count as c_int) };
+        assert!(!ptr.is_null(), "wxArrayString_CreateCount returned null");
+        Self::from_raw(ptr)
+    }
+
     pub fn add(&self, str: impl AsRef<str>) {
         let str_wx = WxStr::new(str.as_ref());
         unsafe { sys::wxArrayString_Add(self.as_ptr(), str_wx.as_ptr()) }
@@ -101,6 +119,28 @@ impl ArrayString {
 
     pub fn clear(&self) {
         unsafe { sys::wxArrayString_Clear(self.as_ptr()) }
+    }
+
+    pub fn empty(&self) {
+        unsafe { sys::wxArrayString_Empty(self.as_ptr()) }
+    }
+
+    pub fn shrink(&self) {
+        unsafe { sys::wxArrayString_Shrink(self.as_ptr()) }
+    }
+
+    pub fn index(&self, item: impl AsRef<str>, case_sensitive: bool, from_end: bool) -> i32 {
+        let item_wx = WxStr::new(item.as_ref());
+        unsafe { sys::wxArrayString_Index(self.as_ptr(), item_wx.as_ptr(), case_sensitive as c_int, from_end as c_int) as i32 }
+    }
+
+    pub fn last(&self) -> String {
+        take_string(unsafe { sys::wxArrayString_Last(self.as_ptr()) })
+    }
+
+    pub fn remove(&self, item: impl AsRef<str>) {
+        let item_wx = WxStr::new(item.as_ref());
+        unsafe { sys::wxArrayString_Remove(self.as_ptr(), item_wx.as_ptr()) }
     }
 
     /// Deletes the native object.  Call this only when this handle owns it, i.e.

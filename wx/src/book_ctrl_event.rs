@@ -68,5 +68,13 @@ impl BookCtrlEvent {
         unsafe { sys::wxBookCtrlEvent_GetOldSelection(self.as_ptr()) as i32 }
     }
 
+    pub fn set_old_selection(&self, n_old_sel: i32) {
+        unsafe { sys::wxBookCtrlEvent_SetOldSelection(self.as_ptr(), n_old_sel as c_int) }
+    }
+
+    pub fn set_selection(&self, n_sel: i32) {
+        unsafe { sys::wxBookCtrlEvent_SetSelection(self.as_ptr(), n_sel as c_int) }
+    }
+
 }
 

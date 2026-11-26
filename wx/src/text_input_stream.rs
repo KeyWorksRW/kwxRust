@@ -43,7 +43,9 @@ impl WxObject for TextInputStream {
 }
 
 impl WxTextInputStream for TextInputStream {}
+use crate::input_stream::InputStream;
 use crate::support::WxStr;
+use crate::support::take_cstring;
 use crate::support::take_string;
 
 impl TextInputStream {
@@ -70,6 +72,64 @@ impl TextInputStream {
 
     pub fn read_line(&self) -> String {
         take_string(unsafe { sys::wxTextInputStream_ReadLine(self.as_ptr()) })
+    }
+
+    pub fn get_input_stream(&self) -> Option<InputStream> {
+        let ptr = unsafe { sys::wxTextInputStream_GetInputStream(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(InputStream::from_raw(ptr))
+        }
+    }
+
+    pub fn get_string_separators(&self) -> String {
+        take_cstring(unsafe { sys::wxTextInputStream_GetStringSeparators(self.as_ptr()) })
+    }
+
+    pub fn set_string_separators(&self, separators: impl AsRef<str>) {
+        let separators_wx = WxStr::new(separators.as_ref());
+        unsafe { sys::wxTextInputStream_SetStringSeparators(self.as_ptr(), separators_wx.as_ptr()) }
+    }
+
+    pub fn read16(&self, base: i32) -> i32 {
+        unsafe { sys::wxTextInputStream_Read16(self.as_ptr(), base as c_int) as i32 }
+    }
+
+    pub fn read16s(&self, base: i32) -> i32 {
+        unsafe { sys::wxTextInputStream_Read16S(self.as_ptr(), base as c_int) as i32 }
+    }
+
+    pub fn read32(&self, base: i32) -> i32 {
+        unsafe { sys::wxTextInputStream_Read32(self.as_ptr(), base as c_int) as i32 }
+    }
+
+    pub fn read32s(&self, base: i32) -> i32 {
+        unsafe { sys::wxTextInputStream_Read32S(self.as_ptr(), base as c_int) as i32 }
+    }
+
+    pub fn read64(&self, base: i32) -> i64 {
+        unsafe { sys::wxTextInputStream_Read64(self.as_ptr(), base as c_int) as i64 }
+    }
+
+    pub fn read64s(&self, base: i32) -> i64 {
+        unsafe { sys::wxTextInputStream_Read64S(self.as_ptr(), base as c_int) as i64 }
+    }
+
+    pub fn read8(&self, base: i32) -> u8 {
+        unsafe { sys::wxTextInputStream_Read8(self.as_ptr(), base as c_int) as u8 }
+    }
+
+    pub fn read8s(&self, base: i32) -> i32 {
+        unsafe { sys::wxTextInputStream_Read8S(self.as_ptr(), base as c_int) as i32 }
+    }
+
+    pub fn read_double(&self) -> f64 {
+        unsafe { sys::wxTextInputStream_ReadDouble(self.as_ptr()) as f64 }
+    }
+
+    pub fn read_word(&self) -> String {
+        take_cstring(unsafe { sys::wxTextInputStream_ReadWord(self.as_ptr()) })
     }
 
 }

@@ -103,6 +103,57 @@ impl Menu {
         unsafe { sys::wxMenu_LockAccels(locked as c_int) }
     }
 
+    pub fn find_accel(&self, id: i32) -> i32 {
+        unsafe { sys::wxMenu_FindAccel(self.as_ptr(), id as c_int) as i32 }
+    }
+
+    pub fn get_accel_count(&self) -> i32 {
+        unsafe { sys::wxMenu_GetAccelCount(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_client_object(&self) -> Option<ClientData> {
+        let ptr = unsafe { sys::wxMenu_GetClientObject(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(ClientData::from_raw(ptr))
+        }
+    }
+
+    pub fn get_h_menu(&self) -> *mut c_void {
+        unsafe { sys::wxMenu_GetHMenu(self.as_ptr()) }
+    }
+
+    pub fn get_max_accel_width(&self) -> i32 {
+        unsafe { sys::wxMenu_GetMaxAccelWidth(self.as_ptr()) as i32 }
+    }
+
+    pub fn has_accels(&self) -> bool {
+        unsafe { sys::wxMenu_HasAccels(self.as_ptr()) != 0 }
+    }
+
+    pub fn is_unlinked(&self) -> bool {
+        unsafe { sys::wxMenu_IsUnlinked(self.as_ptr()) != 0 }
+    }
+
+    pub fn reset_max_accel_width(&self) {
+        unsafe { sys::wxMenu_ResetMaxAccelWidth(self.as_ptr()) }
+    }
+
+    pub fn send_event(&self, itemid: i32, checked: i32) -> bool {
+        unsafe { sys::wxMenu_SendEvent(self.as_ptr(), itemid as c_int, checked as c_int) != 0 }
+    }
+
+    pub fn new(title: impl AsRef<str>, style: i32) -> Option<Menu> {
+        let title_wx = WxStr::new(title.as_ref());
+        let ptr = unsafe { sys::wxMenu_New(title_wx.as_ptr(), style as c_int) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Menu::from_raw(ptr))
+        }
+    }
+
     pub fn append(&self, id: i32, text: impl AsRef<str>, help: impl AsRef<str>, is_checkable: bool) {
         let text_wx = WxStr::new(text.as_ref());
         let help_wx = WxStr::new(help.as_ref());
@@ -139,14 +190,9 @@ impl Menu {
         unsafe { sys::wxMenu_Check(self.as_ptr(), id as c_int, check as c_int) }
     }
 
-    pub fn new(title: impl AsRef<str>) -> Self {
-        let title_wx = WxStr::new(title.as_ref());
-        let ptr = unsafe { sys::wxMenu_Create(title_wx.as_ptr(), 0) };
-        assert!(!ptr.is_null(), "wxMenu_Create returned null");
-        Self::from_raw(ptr)
-    }
-
-    pub fn new_full(title: impl AsRef<str>, style: i32) -> Self {
+    /// Alternative constructor wrapping `wxMenu_Create`; takes every
+    /// declared parameter.  `new`/`new_full` wrap the wxWidgets-own constructor.
+    pub fn new_with_state(title: impl AsRef<str>, style: i32) -> Self {
         let title_wx = WxStr::new(title.as_ref());
         let ptr = unsafe { sys::wxMenu_Create(title_wx.as_ptr(), style as c_long) };
         assert!(!ptr.is_null(), "wxMenu_Create returned null");

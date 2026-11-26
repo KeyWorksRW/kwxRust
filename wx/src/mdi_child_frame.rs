@@ -44,6 +44,7 @@ impl WxObject for MDIChildFrame {
 
 impl WxFrame for MDIChildFrame {}
 impl WxTopLevelWindow for MDIChildFrame {}
+impl WxNonOwnedWindow for MDIChildFrame {}
 impl WxWindow for MDIChildFrame {}
 impl WxEvtHandler for MDIChildFrame {}
 impl WxMDIChildFrame for MDIChildFrame {}
@@ -73,6 +74,15 @@ impl MDIChildFrame {
 
     pub fn get_mdi_parent(&self) -> Option<MDIParentFrame> {
         let ptr = unsafe { sys::wxMDIChildFrame_GetMDIParent(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(MDIParentFrame::from_raw(ptr))
+        }
+    }
+
+    pub fn get_mdi_parent_frame(&self) -> Option<MDIParentFrame> {
+        let ptr = unsafe { sys::wxMDIChildFrame_GetMDIParentFrame(self.as_ptr()) };
         if ptr.is_null() {
             None
         } else {

@@ -216,5 +216,17 @@ impl DataViewTreeCtrl {
         unsafe { sys::wxDataViewTreeCtrl_SetImages(self.as_ptr(), images.as_ptr()) }
     }
 
+    pub fn get_image_count(&self) -> i32 {
+        unsafe { sys::wxDataViewTreeCtrl_GetImageCount(self.as_ptr()) as i32 }
+    }
+
+    pub fn has_images(&self) -> bool {
+        unsafe { sys::wxDataViewTreeCtrl_HasImages(self.as_ptr()) != 0 }
+    }
+
+    pub fn take_ownership(&self) {
+        unsafe { sys::wxDataViewTreeCtrl_TakeOwnership(self.as_ptr()) }
+    }
+
 }
 

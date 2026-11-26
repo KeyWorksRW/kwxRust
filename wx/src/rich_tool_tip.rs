@@ -82,6 +82,10 @@ impl RichToolTip {
         unsafe { sys::wxRichToolTip_SetIconBitmap(self.as_ptr(), icon.as_ptr()) }
     }
 
+    pub fn set_icon_bundle(&self, icon: &impl WxBitmapBundle) {
+        unsafe { sys::wxRichToolTip_SetIconBundle(self.as_ptr(), icon.as_ptr()) }
+    }
+
     pub fn set_timeout(&self, milliseconds: u32, show_delay: u32) {
         unsafe { sys::wxRichToolTip_SetTimeout(self.as_ptr(), milliseconds as c_uint, show_delay as c_uint) }
     }

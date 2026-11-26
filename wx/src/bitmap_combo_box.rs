@@ -49,6 +49,7 @@ impl WxWindow for BitmapComboBox {}
 impl WxEvtHandler for BitmapComboBox {}
 impl WxBitmapComboBox for BitmapComboBox {}
 
+use crate::array_string::ArrayString;
 use crate::bitmap::Bitmap;
 use crate::client_data::ClientData;
 use crate::support::Rect;
@@ -339,6 +340,15 @@ impl BitmapComboBox {
 
     pub fn has_client_untyped_data(&self) -> bool {
         unsafe { sys::wxItemContainer_HasClientUntypedData(self.as_ptr()) != 0 }
+    }
+
+    pub fn get_strings(&self) -> Option<ArrayString> {
+        let ptr = unsafe { sys::wxItemContainer_GetStrings(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(ArrayString::from_raw(ptr))
+        }
     }
 
     pub fn get_count(&self) -> u32 {

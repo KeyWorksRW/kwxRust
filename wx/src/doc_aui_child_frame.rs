@@ -45,6 +45,7 @@ impl WxObject for DocAuiChildFrame {
 impl WxAuiMDIChildFrame for DocAuiChildFrame {}
 impl WxFrame for DocAuiChildFrame {}
 impl WxTopLevelWindow for DocAuiChildFrame {}
+impl WxNonOwnedWindow for DocAuiChildFrame {}
 impl WxWindow for DocAuiChildFrame {}
 impl WxEvtHandler for DocAuiChildFrame {}
 impl WxDocAuiChildFrame for DocAuiChildFrame {}

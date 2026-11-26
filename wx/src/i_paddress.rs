@@ -4,16 +4,16 @@
 
 use std::os::raw::*;
 
-use crate::object::Object;
+use crate::sock_address::SockAddress;
 use crate::sys;
 use crate::traits::*;
 
 #[derive(Copy, Clone)]
-pub struct IPaddress(pub(crate) Object);
+pub struct IPaddress(pub(crate) SockAddress);
 
 impl IPaddress {
     pub(crate) const fn from_raw(ptr: *mut c_void) -> Self {
-        Self(Object::from_raw(ptr))
+        Self(SockAddress::from_raw(ptr))
     }
 
     /// Wraps a raw pointer without taking ownership of the native object.
@@ -29,9 +29,9 @@ impl IPaddress {
 }
 
 impl std::ops::Deref for IPaddress {
-    type Target = Object;
+    type Target = SockAddress;
 
-    fn deref(&self) -> &Object {
+    fn deref(&self) -> &SockAddress {
         &self.0
     }
 }
@@ -42,7 +42,9 @@ impl WxObject for IPaddress {
     }
 }
 
+impl WxSockAddress for IPaddress {}
 impl WxIPaddress for IPaddress {}
+
 use crate::support::WxStr;
 use crate::support::take_string;
 

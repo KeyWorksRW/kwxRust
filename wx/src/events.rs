@@ -198,6 +198,11 @@ pub fn EVT_BACKSTAGE_ITEM_CLICKED() -> i32 {
 }
 
 #[inline]
+pub fn EVT_BOOKCTRL_PAGE_CHANGED() -> i32 {
+    unsafe { sys::exp_wxEVT_BOOKCTRL_PAGE_CHANGED() as i32 }
+}
+
+#[inline]
 pub fn EVT_BUTTON() -> i32 {
     unsafe { sys::exp_wxEVT_BUTTON() as i32 }
 }
@@ -340,6 +345,16 @@ pub fn EVT_COMBOBOX_CLOSEUP() -> i32 {
 #[inline]
 pub fn EVT_COMBOBOX_DROPDOWN() -> i32 {
     unsafe { sys::exp_wxEVT_COMBOBOX_DROPDOWN() as i32 }
+}
+
+#[inline]
+pub fn EVT_COMMAND_MENU_SELECTED() -> i32 {
+    unsafe { sys::exp_wxEVT_COMMAND_MENU_SELECTED() as i32 }
+}
+
+#[inline]
+pub fn EVT_COMMAND_WIDGETS_PAGE_CHANGED() -> i32 {
+    unsafe { sys::exp_wxEVT_COMMAND_WIDGETS_PAGE_CHANGED() as i32 }
 }
 
 #[inline]
@@ -1583,6 +1598,21 @@ pub fn EVT_STC_MARGINCLICK() -> i32 {
 }
 
 #[inline]
+pub fn EVT_STYLUS_DOWN() -> i32 {
+    unsafe { sys::exp_wxEVT_STYLUS_DOWN() as i32 }
+}
+
+#[inline]
+pub fn EVT_STYLUS_UP() -> i32 {
+    unsafe { sys::exp_wxEVT_STYLUS_UP() as i32 }
+}
+
+#[inline]
+pub fn EVT_STYLUS_UPDATE() -> i32 {
+    unsafe { sys::exp_wxEVT_STYLUS_UPDATE() as i32 }
+}
+
+#[inline]
 pub fn EVT_SYS_COLOUR_CHANGED() -> i32 {
     unsafe { sys::exp_wxEVT_SYS_COLOUR_CHANGED() as i32 }
 }
@@ -2087,6 +2117,7 @@ mod drift {
         assert!(EVT_AUX2_UP() >= 10000, "EVT_AUX2_UP is not a wx event type");
         assert!(EVT_BACKSTAGE_CLICKED() >= 10000, "EVT_BACKSTAGE_CLICKED is not a wx event type");
         assert!(EVT_BACKSTAGE_ITEM_CLICKED() >= 10000, "EVT_BACKSTAGE_ITEM_CLICKED is not a wx event type");
+        assert!(EVT_BOOKCTRL_PAGE_CHANGED() >= 10000, "EVT_BOOKCTRL_PAGE_CHANGED is not a wx event type");
         assert!(EVT_BUTTON() >= 10000, "EVT_BUTTON is not a wx event type");
         assert!(EVT_CALCULATE_LAYOUT() >= 10000, "EVT_CALCULATE_LAYOUT is not a wx event type");
         assert!(EVT_CALENDAR_DAY_CHANGED() >= 10000, "EVT_CALENDAR_DAY_CHANGED is not a wx event type");
@@ -2116,6 +2147,8 @@ mod drift {
         assert!(EVT_COMBOBOX() >= 10000, "EVT_COMBOBOX is not a wx event type");
         assert!(EVT_COMBOBOX_CLOSEUP() >= 10000, "EVT_COMBOBOX_CLOSEUP is not a wx event type");
         assert!(EVT_COMBOBOX_DROPDOWN() >= 10000, "EVT_COMBOBOX_DROPDOWN is not a wx event type");
+        assert!(EVT_COMMAND_MENU_SELECTED() >= 10000, "EVT_COMMAND_MENU_SELECTED is not a wx event type");
+        assert!(EVT_COMMAND_WIDGETS_PAGE_CHANGED() >= 10000, "EVT_COMMAND_WIDGETS_PAGE_CHANGED is not a wx event type");
         assert!(EVT_CONTEXT_MENU() >= 10000, "EVT_CONTEXT_MENU is not a wx event type");
         assert!(EVT_CREATE() >= 10000, "EVT_CREATE is not a wx event type");
         assert!(EVT_DATAVIEW_COLUMN_HEADER_CLICK() >= 10000, "EVT_DATAVIEW_COLUMN_HEADER_CLICK is not a wx event type");
@@ -2364,6 +2397,9 @@ mod drift {
         assert!(EVT_STC_CHANGE() >= 10000, "EVT_STC_CHANGE is not a wx event type");
         assert!(EVT_STC_CHARADDED() >= 10000, "EVT_STC_CHARADDED is not a wx event type");
         assert!(EVT_STC_MARGINCLICK() >= 10000, "EVT_STC_MARGINCLICK is not a wx event type");
+        assert!(EVT_STYLUS_DOWN() >= 10000, "EVT_STYLUS_DOWN is not a wx event type");
+        assert!(EVT_STYLUS_UP() >= 10000, "EVT_STYLUS_UP is not a wx event type");
+        assert!(EVT_STYLUS_UPDATE() >= 10000, "EVT_STYLUS_UPDATE is not a wx event type");
         assert!(EVT_SYS_COLOUR_CHANGED() >= 10000, "EVT_SYS_COLOUR_CHANGED is not a wx event type");
         assert!(EVT_SYS_METRIC_CHANGED() >= 10000, "EVT_SYS_METRIC_CHANGED is not a wx event type");
         assert!(EVT_TASKBAR_BALLOON_CLICK() >= 10000, "EVT_TASKBAR_BALLOON_CLICK is not a wx event type");

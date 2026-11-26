@@ -124,5 +124,13 @@ impl FontData {
         unsafe { sys::wxFontData_SetShowHelp(self.as_ptr(), flag as c_int) }
     }
 
+    pub fn get_restrict_selection(&self) -> bool {
+        unsafe { sys::wxFontData_GetRestrictSelection(self.as_ptr()) != 0 }
+    }
+
+    pub fn restrict_selection(&self, flags: i32) {
+        unsafe { sys::wxFontData_RestrictSelection(self.as_ptr(), flags as c_int) }
+    }
+
 }
 

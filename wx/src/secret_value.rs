@@ -91,5 +91,9 @@ impl SecretValue {
         take_string(unsafe { sys::wxSecretValue_GetAsString(self.as_ptr()) })
     }
 
+    pub fn wipe(size: usize, data: *mut c_void) {
+        unsafe { sys::wxSecretValue_Wipe(size, data) }
+    }
+
 }
 

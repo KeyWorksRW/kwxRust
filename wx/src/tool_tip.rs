@@ -95,5 +95,13 @@ impl ToolTip {
         unsafe { sys::wxToolTip_SetTip(self.as_ptr(), tip_wx.as_ptr()) }
     }
 
+    pub fn set_dark_or_light_mode() {
+        unsafe { sys::wxToolTip_SetDarkOrLightMode() }
+    }
+
+    pub fn update_visibility() {
+        unsafe { sys::wxToolTip_UpdateVisibility() }
+    }
+
 }
 

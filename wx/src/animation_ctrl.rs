@@ -47,9 +47,31 @@ impl WxWindow for AnimationCtrl {}
 impl WxEvtHandler for AnimationCtrl {}
 impl WxAnimationCtrl for AnimationCtrl {}
 
+use crate::bitmap::Bitmap;
 use crate::support::WxStr;
 
 impl AnimationCtrl {
+    pub fn is_using_window_background_colour(&self) -> bool {
+        unsafe { sys::wxAnimationCtrl_IsUsingWindowBackgroundColour(self.as_ptr()) != 0 }
+    }
+
+    pub fn set_use_window_background_colour(&self, use_win_background: bool) {
+        unsafe { sys::wxAnimationCtrl_SetUseWindowBackgroundColour(self.as_ptr(), use_win_background as c_int) }
+    }
+
+    pub fn play_ex(&self, looped: bool) -> bool {
+        unsafe { sys::wxAnimationCtrl_PlayEx(self.as_ptr(), looped as c_int) != 0 }
+    }
+
+    pub fn get_backing_store(&self) -> Option<Bitmap> {
+        let ptr = unsafe { sys::wxAnimationCtrl_GetBackingStore(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Bitmap::from_raw(ptr))
+        }
+    }
+
     pub fn new(parent: &impl WxWindow, x: i32, y: i32, width: i32, height: i32) -> Self {
         let ptr = unsafe { sys::wxAnimationCtrl_Create(parent.as_ptr(), -1, x as c_int, y as c_int, width as c_int, height as c_int, 0) };
         assert!(!ptr.is_null(), "wxAnimationCtrl_Create returned null");
@@ -115,6 +137,10 @@ impl AnimationCtrl {
 
     pub fn set_animation_bundle(&self, bundle: &impl WxAnimationBundle) {
         unsafe { sys::wxAnimationCtrl_SetAnimationBundle(self.as_ptr(), bundle.as_ptr()) }
+    }
+
+    pub fn set_inactive_bitmap_bundle(&self, bmp: &impl WxBitmapBundle) {
+        unsafe { sys::wxAnimationCtrlBase_SetInactiveBitmap(self.as_ptr(), bmp.as_ptr()) }
     }
 
 }

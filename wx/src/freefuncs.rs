@@ -752,11 +752,10 @@ pub fn wxUnusedVar(value: *mut c_void) {
 }
 
 #[inline]
-pub fn wxGetSingleChoiceIndex(message: impl AsRef<str>, caption: impl AsRef<str>, choices: impl AsRef<str>, count: i32, parent: &impl WxWindow) -> i32 {
+pub fn wxGetSingleChoiceIndex(message: impl AsRef<str>, caption: impl AsRef<str>, count: i32, choices: *mut c_void, parent: &impl WxWindow) -> i32 {
     let message_wx = WxStr::new(message.as_ref());
     let caption_wx = WxStr::new(caption.as_ref());
-    let choices_wx = WxStr::new(choices.as_ref());
-    unsafe { sys::wxGetSingleChoiceIndex(message_wx.as_ptr(), caption_wx.as_ptr(), choices_wx.as_ptr(), count as c_int, parent.as_ptr()) as i32 }
+    unsafe { sys::wxGetSingleChoiceIndex(message_wx.as_ptr(), caption_wx.as_ptr(), count as c_int, choices, parent.as_ptr()) as i32 }
 }
 
 #[inline]
@@ -996,6 +995,28 @@ pub fn wxGetSingleChoiceDataEx(message: impl AsRef<str>, caption: impl AsRef<str
 pub fn wxGetTranslation(str: impl AsRef<str>) -> String {
     let str_wx = WxStr::new(str.as_ref());
     take_string(unsafe { sys::wxGetTranslation(str_wx.as_ptr()) })
+}
+
+#[inline]
+pub fn wxGetTranslationInContext(str: impl AsRef<str>, domain: impl AsRef<str>, context: impl AsRef<str>) -> String {
+    let str_wx = WxStr::new(str.as_ref());
+    let domain_wx = WxStr::new(domain.as_ref());
+    let context_wx = WxStr::new(context.as_ref());
+    take_string(unsafe { sys::wxGetTranslationInContext(str_wx.as_ptr(), domain_wx.as_ptr(), context_wx.as_ptr()) })
+}
+
+#[inline]
+pub fn wxGetTranslationPlural(str1: impl AsRef<str>, str2: impl AsRef<str>, n: i32, domain: impl AsRef<str>, context: impl AsRef<str>) -> String {
+    let str1_wx = WxStr::new(str1.as_ref());
+    let str2_wx = WxStr::new(str2.as_ref());
+    let domain_wx = WxStr::new(domain.as_ref());
+    let context_wx = WxStr::new(context.as_ref());
+    take_string(unsafe { sys::wxGetTranslationPlural(str1_wx.as_ptr(), str2_wx.as_ptr(), n as c_int, domain_wx.as_ptr(), context_wx.as_ptr()) })
+}
+
+#[inline]
+pub fn kwxGetCLocaleName() -> String {
+    take_cstring(unsafe { sys::kwxGetCLocaleName() })
 }
 
 #[inline]
@@ -1571,6 +1592,16 @@ pub fn kwxConsoleCheckBuildOptions(component_name: impl AsRef<str>) -> bool {
 }
 
 #[inline]
+pub fn kwxPanelScrollWindowBase(p_object: &impl WxPanel) {
+    unsafe { sys::kwxPanelScrollWindowBase(p_object.as_ptr()) }
+}
+
+#[inline]
+pub fn kwxScrolledWindowScrollWindowBase(p_object: &impl WxScrolledWindow) {
+    unsafe { sys::kwxScrolledWindowScrollWindowBase(p_object.as_ptr()) }
+}
+
+#[inline]
 pub fn kwxDialogOnTransferDataFromWindowBase(p_object: &impl WxDialog) -> bool {
     unsafe { sys::kwxDialogOnTransferDataFromWindowBase(p_object.as_ptr()) != 0 }
 }
@@ -1610,6 +1641,91 @@ pub fn kwxMessageOutputReset() {
 #[inline]
 pub fn kwxLogUseStderr() {
     unsafe { sys::kwxLogUseStderr() }
+}
+
+#[inline]
+pub fn expSetAssertMode(mode: i32) {
+    unsafe { sys::expSetAssertMode(mode as c_int) }
+}
+
+#[inline]
+pub fn expTakeAssertReport() -> String {
+    take_cstring(unsafe { sys::expTakeAssertReport() })
+}
+
+#[inline]
+pub fn expTriggerAssertForTest() {
+    unsafe { sys::expTriggerAssertForTest() }
+}
+
+#[inline]
+pub fn kwxLogRedirectToTextCtrl(text: &impl WxTextCtrl) -> *mut c_void {
+    unsafe { sys::kwxLogRedirectToTextCtrl(text.as_ptr()) }
+}
+
+#[inline]
+pub fn kwxLogRestoreActiveTarget(previous: *mut c_void) {
+    unsafe { sys::kwxLogRestoreActiveTarget(previous) }
+}
+
+#[inline]
+pub fn wxLogError(msg: impl AsRef<str>) {
+    let msg_wx = WxStr::new(msg.as_ref());
+    unsafe { sys::wxLogError(msg_wx.as_ptr()) }
+}
+
+#[inline]
+pub fn wxLogWarning(msg: impl AsRef<str>) {
+    let msg_wx = WxStr::new(msg.as_ref());
+    unsafe { sys::wxLogWarning(msg_wx.as_ptr()) }
+}
+
+#[inline]
+pub fn wxLogMessage(msg: impl AsRef<str>) {
+    let msg_wx = WxStr::new(msg.as_ref());
+    unsafe { sys::wxLogMessage(msg_wx.as_ptr()) }
+}
+
+#[inline]
+pub fn wxLogInfo(msg: impl AsRef<str>) {
+    let msg_wx = WxStr::new(msg.as_ref());
+    unsafe { sys::wxLogInfo(msg_wx.as_ptr()) }
+}
+
+#[inline]
+pub fn wxLogVerbose(msg: impl AsRef<str>) {
+    let msg_wx = WxStr::new(msg.as_ref());
+    unsafe { sys::wxLogVerbose(msg_wx.as_ptr()) }
+}
+
+#[inline]
+pub fn wxLogSysError(msg: impl AsRef<str>) {
+    let msg_wx = WxStr::new(msg.as_ref());
+    unsafe { sys::wxLogSysError(msg_wx.as_ptr()) }
+}
+
+#[inline]
+pub fn wxLogSysErrorCode(error_code: u64, msg: impl AsRef<str>) {
+    let msg_wx = WxStr::new(msg.as_ref());
+    unsafe { sys::wxLogSysErrorCode(error_code as c_ulong, msg_wx.as_ptr()) }
+}
+
+#[inline]
+pub fn wxLogStatus(msg: impl AsRef<str>) {
+    let msg_wx = WxStr::new(msg.as_ref());
+    unsafe { sys::wxLogStatus(msg_wx.as_ptr()) }
+}
+
+#[inline]
+pub fn wxLogStatusFrame(frame: &impl WxFrame, msg: impl AsRef<str>) {
+    let msg_wx = WxStr::new(msg.as_ref());
+    unsafe { sys::wxLogStatusFrame(frame.as_ptr(), msg_wx.as_ptr()) }
+}
+
+#[inline]
+pub fn wxLogFatalError(msg: impl AsRef<str>) {
+    let msg_wx = WxStr::new(msg.as_ref());
+    unsafe { sys::wxLogFatalError(msg_wx.as_ptr()) }
 }
 
 #[inline]

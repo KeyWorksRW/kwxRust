@@ -4,16 +4,16 @@
 
 use std::os::raw::*;
 
-use crate::object::Object;
+use crate::command_event::CommandEvent;
 use crate::sys;
 use crate::traits::*;
 
 #[derive(Copy, Clone)]
-pub struct StyledTextEvent(pub(crate) Object);
+pub struct StyledTextEvent(pub(crate) CommandEvent);
 
 impl StyledTextEvent {
     pub(crate) const fn from_raw(ptr: *mut c_void) -> Self {
-        Self(Object::from_raw(ptr))
+        Self(CommandEvent::from_raw(ptr))
     }
 
     /// Wraps a raw pointer without taking ownership of the native object.
@@ -29,9 +29,9 @@ impl StyledTextEvent {
 }
 
 impl std::ops::Deref for StyledTextEvent {
-    type Target = Object;
+    type Target = CommandEvent;
 
-    fn deref(&self) -> &Object {
+    fn deref(&self) -> &CommandEvent {
         &self.0
     }
 }
@@ -42,7 +42,10 @@ impl WxObject for StyledTextEvent {
     }
 }
 
+impl WxCommandEvent for StyledTextEvent {}
+impl WxEvent for StyledTextEvent {}
 impl WxStyledTextEvent for StyledTextEvent {}
+
 impl StyledTextEvent {
     pub fn clone(&self, p_object: *mut c_void) -> *mut c_void {
         unsafe { sys::wxStyledTextEvent_Clone(p_object) }
@@ -218,6 +221,46 @@ impl StyledTextEvent {
 
     pub fn set_y(&self, p_object: *mut c_void, val: i32) {
         unsafe { sys::wxStyledTextEvent_SetY(p_object, val as c_int) }
+    }
+
+    pub fn get_annotations_lines_added(&self) -> i32 {
+        unsafe { sys::wxStyledTextEvent_GetAnnotationsLinesAdded(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_drag_flags(&self) -> i32 {
+        unsafe { sys::wxStyledTextEvent_GetDragFlags(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_list_completion_method(&self) -> i32 {
+        unsafe { sys::wxStyledTextEvent_GetListCompletionMethod(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_token(&self) -> i32 {
+        unsafe { sys::wxStyledTextEvent_GetToken(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_updated(&self) -> i32 {
+        unsafe { sys::wxStyledTextEvent_GetUpdated(self.as_ptr()) as i32 }
+    }
+
+    pub fn set_annotation_lines_added(&self, val: i32) {
+        unsafe { sys::wxStyledTextEvent_SetAnnotationLinesAdded(self.as_ptr(), val as c_int) }
+    }
+
+    pub fn set_drag_flags(&self, flags: i32) {
+        unsafe { sys::wxStyledTextEvent_SetDragFlags(self.as_ptr(), flags as c_int) }
+    }
+
+    pub fn set_list_completion_method(&self, val: i32) {
+        unsafe { sys::wxStyledTextEvent_SetListCompletionMethod(self.as_ptr(), val as c_int) }
+    }
+
+    pub fn set_token(&self, val: i32) {
+        unsafe { sys::wxStyledTextEvent_SetToken(self.as_ptr(), val as c_int) }
+    }
+
+    pub fn set_updated(&self, val: i32) {
+        unsafe { sys::wxStyledTextEvent_SetUpdated(self.as_ptr(), val as c_int) }
     }
 
 }

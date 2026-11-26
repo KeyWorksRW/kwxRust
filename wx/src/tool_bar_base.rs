@@ -47,7 +47,9 @@ impl WxWindow for ToolBarBase {}
 impl WxEvtHandler for ToolBarBase {}
 impl WxToolBarBase for ToolBarBase {}
 
+use crate::object::Object;
 use crate::support::WxStr;
+use crate::support::take_string;
 use crate::tool_bar_tool_base::ToolBarToolBase;
 
 impl ToolBarBase {
@@ -190,6 +192,161 @@ impl ToolBarBase {
 
     pub fn toggle_tool(&self, toolid: i32, toggle: bool) {
         unsafe { sys::wxToolBarBase_ToggleTool(self.as_ptr(), toolid as c_int, toggle as c_int) }
+    }
+
+    pub fn find_by_id(&self, toolid: i32) -> Option<ToolBarToolBase> {
+        let ptr = unsafe { sys::wxToolBarBase_FindById(self.as_ptr(), toolid as c_int) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(ToolBarToolBase::from_raw(ptr))
+        }
+    }
+
+    pub fn get_tool_by_pos(&self, pos: i32) -> Option<ToolBarToolBase> {
+        let ptr = unsafe { sys::wxToolBarBase_GetToolByPos(self.as_ptr(), pos as c_int) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(ToolBarToolBase::from_raw(ptr))
+        }
+    }
+
+    pub fn get_direction(&self) -> i32 {
+        unsafe { sys::wxToolBarBase_GetDirection(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_margins(&self) -> Option<crate::size::Size> {
+        let ptr = unsafe { sys::wxToolBarBase_GetMargins(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(crate::size::Size::from_raw(ptr))
+        }
+    }
+
+    pub fn get_max_cols(&self) -> i32 {
+        unsafe { sys::wxToolBarBase_GetMaxCols(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_max_rows(&self) -> i32 {
+        unsafe { sys::wxToolBarBase_GetMaxRows(self.as_ptr()) as i32 }
+    }
+
+    pub fn set_max_rows_cols(&self, rows: i32, cols: i32) {
+        unsafe { sys::wxToolBarBase_SetMaxRowsCols(self.as_ptr(), rows as c_int, cols as c_int) }
+    }
+
+    pub fn clear_tools(&self) {
+        unsafe { sys::wxToolBarBase_ClearTools(self.as_ptr()) }
+    }
+
+    pub fn delete_tool_by_pos(&self, pos: usize) -> bool {
+        unsafe { sys::wxToolBarBase_DeleteToolByPos(self.as_ptr(), pos) != 0 }
+    }
+
+    pub fn find_control(&self, toolid: i32) -> Option<Control> {
+        let ptr = unsafe { sys::wxToolBarBase_FindControl(self.as_ptr(), toolid as c_int) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Control::from_raw(ptr))
+        }
+    }
+
+    pub fn get_tool_bitmap_size(&self) -> Option<crate::size::Size> {
+        let ptr = unsafe { sys::wxToolBarBase_GetToolBitmapSize(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(crate::size::Size::from_raw(ptr))
+        }
+    }
+
+    pub fn get_tool_client_data(&self, toolid: i32) -> Option<Object> {
+        let ptr = unsafe { sys::wxToolBarBase_GetToolClientData(self.as_ptr(), toolid as c_int) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Object::from_raw(ptr))
+        }
+    }
+
+    pub fn get_tool_long_help(&self, toolid: i32) -> String {
+        take_string(unsafe { sys::wxToolBarBase_GetToolLongHelp(self.as_ptr(), toolid as c_int) })
+    }
+
+    pub fn get_tool_margins(&self) -> Option<crate::size::Size> {
+        let ptr = unsafe { sys::wxToolBarBase_GetToolMargins(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(crate::size::Size::from_raw(ptr))
+        }
+    }
+
+    pub fn get_tool_pos(&self, id: i32) -> i32 {
+        unsafe { sys::wxToolBarBase_GetToolPos(self.as_ptr(), id as c_int) as i32 }
+    }
+
+    pub fn get_tool_separation(&self) -> i32 {
+        unsafe { sys::wxToolBarBase_GetToolSeparation(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_tool_short_help(&self, toolid: i32) -> String {
+        take_string(unsafe { sys::wxToolBarBase_GetToolShortHelp(self.as_ptr(), toolid as c_int) })
+    }
+
+    pub fn get_tool_size(&self) -> Option<crate::size::Size> {
+        let ptr = unsafe { sys::wxToolBarBase_GetToolSize(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(crate::size::Size::from_raw(ptr))
+        }
+    }
+
+    pub fn insert_separator(&self, pos: usize) -> Option<ToolBarToolBase> {
+        let ptr = unsafe { sys::wxToolBarBase_InsertSeparator(self.as_ptr(), pos) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(ToolBarToolBase::from_raw(ptr))
+        }
+    }
+
+    pub fn insert_stretchable_space(&self, pos: usize) -> Option<ToolBarToolBase> {
+        let ptr = unsafe { sys::wxToolBarBase_InsertStretchableSpace(self.as_ptr(), pos) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(ToolBarToolBase::from_raw(ptr))
+        }
+    }
+
+    pub fn on_left_click(&self, toolid: i32, toggle_down: bool) -> bool {
+        unsafe { sys::wxToolBarBase_OnLeftClick(self.as_ptr(), toolid as c_int, toggle_down as c_int) != 0 }
+    }
+
+    pub fn on_mouse_enter(&self, toolid: i32) {
+        unsafe { sys::wxToolBarBase_OnMouseEnter(self.as_ptr(), toolid as c_int) }
+    }
+
+    pub fn on_right_click(&self, toolid: i32, x: i32, y: i32) {
+        unsafe { sys::wxToolBarBase_OnRightClick(self.as_ptr(), toolid as c_int, x as c_long, y as c_long) }
+    }
+
+    pub fn set_toggle(&self, toolid: i32, toggle: bool) {
+        unsafe { sys::wxToolBarBase_SetToggle(self.as_ptr(), toolid as c_int, toggle as c_int) }
+    }
+
+    pub fn set_tool_long_help(&self, toolid: i32, help_string: impl AsRef<str>) {
+        let help_string_wx = WxStr::new(help_string.as_ref());
+        unsafe { sys::wxToolBarBase_SetToolLongHelp(self.as_ptr(), toolid as c_int, help_string_wx.as_ptr()) }
+    }
+
+    pub fn set_tool_packing(&self, packing: i32) {
+        unsafe { sys::wxToolBarBase_SetToolPacking(self.as_ptr(), packing as c_int) }
     }
 
 }

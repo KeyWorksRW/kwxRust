@@ -43,6 +43,9 @@ impl WxObject for GraphicsPenInfo {
 }
 
 impl WxGraphicsPenInfo for GraphicsPenInfo {}
+use crate::bitmap::Bitmap;
+use crate::colour::Colour;
+
 impl GraphicsPenInfo {
     pub fn new(colour: &impl WxColour, width: f64) -> Self {
         let ptr = unsafe { sys::wxGraphicsPenInfo_Create(colour.as_ptr(), width as c_double, 0) };
@@ -56,11 +59,41 @@ impl GraphicsPenInfo {
         Self::from_raw(ptr)
     }
 
+    pub fn create_default() -> Self {
+        let ptr = unsafe { sys::wxGraphicsPenInfo_CreateDefault() };
+        assert!(!ptr.is_null(), "wxGraphicsPenInfo_CreateDefault returned null");
+        Self::from_raw(ptr)
+    }
+
     /// Deletes the native object.  Call this only when this handle owns it, i.e.
     /// for a value returned by a factory and not handed to wxWidgets; a
     /// wx-owned window or child is destroyed by wx.
     pub fn delete(&self) {
         unsafe { sys::wxGraphicsPenInfo_Delete(self.as_ptr()) }
+    }
+
+    pub fn set_colour(&self, colour: &impl WxColour) {
+        unsafe { sys::wxGraphicsPenInfo_SetColour(self.as_ptr(), colour.as_ptr()) }
+    }
+
+    pub fn set_style(&self, style: i32) {
+        unsafe { sys::wxGraphicsPenInfo_SetStyle(self.as_ptr(), style as c_int) }
+    }
+
+    pub fn set_stipple(&self, stipple: &impl WxBitmap) {
+        unsafe { sys::wxGraphicsPenInfo_SetStipple(self.as_ptr(), stipple.as_ptr()) }
+    }
+
+    pub fn set_dashes(&self, nb_dashes: i32, dash: *mut c_void) {
+        unsafe { sys::wxGraphicsPenInfo_SetDashes(self.as_ptr(), nb_dashes as c_int, dash) }
+    }
+
+    pub fn set_join(&self, join: i32) {
+        unsafe { sys::wxGraphicsPenInfo_SetJoin(self.as_ptr(), join as c_int) }
+    }
+
+    pub fn set_cap(&self, cap: i32) {
+        unsafe { sys::wxGraphicsPenInfo_SetCap(self.as_ptr(), cap as c_int) }
     }
 
     pub fn set_width(&self, width: f64) {
@@ -81,6 +114,108 @@ impl GraphicsPenInfo {
 
     pub fn set_radial_gradient_stops(&self, start_x: f64, start_y: f64, end_x: f64, end_y: f64, radius: f64, stops: &impl WxGraphicsGradientStops) {
         unsafe { sys::wxGraphicsPenInfo_SetRadialGradientStops(self.as_ptr(), start_x as c_double, start_y as c_double, end_x as c_double, end_y as c_double, radius as c_double, stops.as_ptr()) }
+    }
+
+    pub fn join(&self, join: i32) {
+        unsafe { sys::wxGraphicsPenInfo_Join(self.as_ptr(), join as c_int) }
+    }
+
+    pub fn linear_gradient(&self, x_start: f64, y_start: f64, x_end: f64, y_end: f64, start_colour: &impl WxColour, end_colour: &impl WxColour) {
+        unsafe { sys::wxGraphicsPenInfo_LinearGradient(self.as_ptr(), x_start as c_double, y_start as c_double, x_end as c_double, y_end as c_double, start_colour.as_ptr(), end_colour.as_ptr()) }
+    }
+
+    pub fn linear_gradient_stops(&self, x_start: f64, y_start: f64, x_end: f64, y_end: f64, stops: &impl WxGraphicsGradientStops) {
+        unsafe { sys::wxGraphicsPenInfo_LinearGradientStops(self.as_ptr(), x_start as c_double, y_start as c_double, x_end as c_double, y_end as c_double, stops.as_ptr()) }
+    }
+
+    pub fn radial_gradient(&self, start_x: f64, start_y: f64, end_x: f64, end_y: f64, radius: f64, outer_colour: &impl WxColour, centre_colour: &impl WxColour) {
+        unsafe { sys::wxGraphicsPenInfo_RadialGradient(self.as_ptr(), start_x as c_double, start_y as c_double, end_x as c_double, end_y as c_double, radius as c_double, outer_colour.as_ptr(), centre_colour.as_ptr()) }
+    }
+
+    pub fn radial_gradient_stops(&self, start_x: f64, start_y: f64, end_x: f64, end_y: f64, radius: f64, stops: &impl WxGraphicsGradientStops) {
+        unsafe { sys::wxGraphicsPenInfo_RadialGradientStops(self.as_ptr(), start_x as c_double, start_y as c_double, end_x as c_double, end_y as c_double, radius as c_double, stops.as_ptr()) }
+    }
+
+    pub fn get_cap(&self) -> i32 {
+        unsafe { sys::wxGraphicsPenInfo_GetCap(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_colour(&self) -> Option<Colour> {
+        let ptr = unsafe { sys::wxGraphicsPenInfo_GetColour(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Colour::from_raw(ptr))
+        }
+    }
+
+    pub fn get_dash_count(&self) -> i32 {
+        unsafe { sys::wxGraphicsPenInfo_GetDashCount(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_gradient_type(&self) -> i32 {
+        unsafe { sys::wxGraphicsPenInfo_GetGradientType(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_join(&self) -> i32 {
+        unsafe { sys::wxGraphicsPenInfo_GetJoin(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_stipple(&self) -> Option<Bitmap> {
+        let ptr = unsafe { sys::wxGraphicsPenInfo_GetStipple(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Bitmap::from_raw(ptr))
+        }
+    }
+
+    pub fn get_style(&self) -> i32 {
+        unsafe { sys::wxGraphicsPenInfo_GetStyle(self.as_ptr()) as i32 }
+    }
+
+    pub fn is_transparent(&self) -> bool {
+        unsafe { sys::wxGraphicsPenInfo_IsTransparent(self.as_ptr()) != 0 }
+    }
+
+    pub fn get_width(&self) -> f64 {
+        unsafe { sys::wxGraphicsPenInfo_GetWidth(self.as_ptr()) as f64 }
+    }
+
+    pub fn get_x1(&self) -> f64 {
+        unsafe { sys::wxGraphicsPenInfo_GetX1(self.as_ptr()) as f64 }
+    }
+
+    pub fn get_y1(&self) -> f64 {
+        unsafe { sys::wxGraphicsPenInfo_GetY1(self.as_ptr()) as f64 }
+    }
+
+    pub fn get_x2(&self) -> f64 {
+        unsafe { sys::wxGraphicsPenInfo_GetX2(self.as_ptr()) as f64 }
+    }
+
+    pub fn get_y2(&self) -> f64 {
+        unsafe { sys::wxGraphicsPenInfo_GetY2(self.as_ptr()) as f64 }
+    }
+
+    pub fn get_start_x(&self) -> f64 {
+        unsafe { sys::wxGraphicsPenInfo_GetStartX(self.as_ptr()) as f64 }
+    }
+
+    pub fn get_start_y(&self) -> f64 {
+        unsafe { sys::wxGraphicsPenInfo_GetStartY(self.as_ptr()) as f64 }
+    }
+
+    pub fn get_end_x(&self) -> f64 {
+        unsafe { sys::wxGraphicsPenInfo_GetEndX(self.as_ptr()) as f64 }
+    }
+
+    pub fn get_end_y(&self) -> f64 {
+        unsafe { sys::wxGraphicsPenInfo_GetEndY(self.as_ptr()) as f64 }
+    }
+
+    pub fn get_radius(&self) -> f64 {
+        unsafe { sys::wxGraphicsPenInfo_GetRadius(self.as_ptr()) as f64 }
     }
 
 }

@@ -46,6 +46,10 @@ impl WxBusyInfoFlags for BusyInfoFlags {}
 use crate::support::WxStr;
 
 impl BusyInfoFlags {
+    pub fn parent(&self, parent: &impl WxWindow) {
+        unsafe { sys::wxBusyInfoFlags_Parent(self.as_ptr(), parent.as_ptr()) }
+    }
+
     pub fn new() -> Self {
         let ptr = unsafe { sys::wxBusyInfoFlags_Create() };
         assert!(!ptr.is_null(), "wxBusyInfoFlags_Create returned null");
@@ -93,6 +97,21 @@ impl BusyInfoFlags {
     /// wx-owned window or child is destroyed by wx.
     pub fn delete(&self) {
         unsafe { sys::wxBusyInfoFlags_Delete(self.as_ptr()) }
+    }
+
+    pub fn label(&self, label: impl AsRef<str>) {
+        let label_wx = WxStr::new(label.as_ref());
+        unsafe { sys::wxBusyInfoFlags_Label(self.as_ptr(), label_wx.as_ptr()) }
+    }
+
+    pub fn text(&self, text: impl AsRef<str>) {
+        let text_wx = WxStr::new(text.as_ref());
+        unsafe { sys::wxBusyInfoFlags_Text(self.as_ptr(), text_wx.as_ptr()) }
+    }
+
+    pub fn title(&self, title: impl AsRef<str>) {
+        let title_wx = WxStr::new(title.as_ref());
+        unsafe { sys::wxBusyInfoFlags_Title(self.as_ptr(), title_wx.as_ptr()) }
     }
 
 }

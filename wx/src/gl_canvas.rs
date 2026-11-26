@@ -48,6 +48,7 @@ impl WxWindow for GLCanvas {}
 impl WxEvtHandler for GLCanvas {}
 impl WxGLCanvas for GLCanvas {}
 
+use crate::gl_context_attrs::GLContextAttrs;
 use crate::support::WxStr;
 
 impl GLCanvas {
@@ -84,6 +85,33 @@ impl GLCanvas {
 
     pub fn swap_buffers(&self) -> bool {
         unsafe { sys::wxGLCanvas_SwapBuffers(self.as_ptr()) != 0 }
+    }
+
+    pub fn get_swap_interval(&self) -> i32 {
+        unsafe { sys::wxGLCanvas_GetSwapInterval(self.as_ptr()) as i32 }
+    }
+
+    pub fn set_swap_interval(&self, interval: i32) -> i32 {
+        unsafe { sys::wxGLCanvas_SetSwapInterval(self.as_ptr(), interval as c_int) as i32 }
+    }
+
+    pub fn get_glctx_attrs(&self) -> Option<GLContextAttrs> {
+        let ptr = unsafe { sys::wxGLCanvas_GetGLCTXAttrs(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(GLContextAttrs::from_raw(ptr))
+        }
+    }
+
+    pub fn get_hdc(&self) -> *mut c_void {
+        unsafe { sys::wxGLCanvas_GetHDC(self.as_ptr()) }
+    }
+
+    pub fn is_extension_in_list(list: impl AsRef<str>, extension: impl AsRef<str>) -> bool {
+        let list_c = std::ffi::CString::new(list.as_ref()).unwrap_or_else(|_| std::ffi::CString::new("").unwrap());
+        let extension_c = std::ffi::CString::new(extension.as_ref()).unwrap_or_else(|_| std::ffi::CString::new("").unwrap());
+        unsafe { sys::wxGLCanvas_IsExtensionInList(list_c.as_ptr(), extension_c.as_ptr()) != 0 }
     }
 
 }

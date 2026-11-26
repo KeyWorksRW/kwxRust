@@ -45,6 +45,7 @@ impl WxObject for WebViewHandler {
 impl WxWebViewHandler for WebViewHandler {}
 use crate::fs_file::FSFile;
 use crate::support::WxStr;
+use crate::support::take_cstring;
 use crate::support::take_string;
 
 impl WebViewHandler {
@@ -81,6 +82,24 @@ impl WebViewHandler {
 
     pub fn get_name(&self) -> String {
         take_string(unsafe { sys::wxWebViewHandler_GetName(self.as_ptr()) })
+    }
+
+    pub fn get_security_url(&self) -> String {
+        take_cstring(unsafe { sys::wxWebViewHandler_GetSecurityURL(self.as_ptr()) })
+    }
+
+    pub fn get_virtual_host(&self) -> String {
+        take_cstring(unsafe { sys::wxWebViewHandler_GetVirtualHost(self.as_ptr()) })
+    }
+
+    pub fn set_security_url(&self, url: impl AsRef<str>) {
+        let url_wx = WxStr::new(url.as_ref());
+        unsafe { sys::wxWebViewHandler_SetSecurityURL(self.as_ptr(), url_wx.as_ptr()) }
+    }
+
+    pub fn set_virtual_host(&self, host: impl AsRef<str>) {
+        let host_wx = WxStr::new(host.as_ref());
+        unsafe { sys::wxWebViewHandler_SetVirtualHost(self.as_ptr(), host_wx.as_ptr()) }
     }
 
 }

@@ -47,8 +47,28 @@ impl WxEvent for GridEditorCreatedEvent {}
 impl WxGridEditorCreatedEvent for GridEditorCreatedEvent {}
 
 use crate::control::Control;
+use crate::event::Event;
+use crate::window::Window;
 
 impl GridEditorCreatedEvent {
+    pub fn clone(&self) -> Option<Event> {
+        let ptr = unsafe { sys::wxGridEditorCreatedEvent_Clone(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Event::from_raw(ptr))
+        }
+    }
+
+    pub fn get_window(&self) -> Option<Window> {
+        let ptr = unsafe { sys::wxGridEditorCreatedEvent_GetWindow(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Window::from_raw(ptr))
+        }
+    }
+
     pub fn get_col(&self) -> i32 {
         unsafe { sys::wxGridEditorCreatedEvent_GetCol(self.as_ptr()) as i32 }
     }

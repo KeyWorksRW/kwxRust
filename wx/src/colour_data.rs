@@ -44,6 +44,9 @@ impl WxObject for ColourData {
 
 impl WxColourData for ColourData {}
 
+use crate::support::WxStr;
+use crate::support::take_cstring;
+
 impl ColourData {
     pub fn new() -> Self {
         let ptr = unsafe { sys::wxColourData_Create() };
@@ -90,6 +93,19 @@ impl ColourData {
 
     pub fn set_custom_colour(&self, index: i32, colour: &impl WxColour) {
         unsafe { sys::wxColourData_SetCustomColour(self.as_ptr(), index as c_int, colour.as_ptr()) }
+    }
+
+    pub fn from_string(&self, str: impl AsRef<str>) -> bool {
+        let str_wx = WxStr::new(str.as_ref());
+        unsafe { sys::wxColourData_FromString(self.as_ptr(), str_wx.as_ptr()) != 0 }
+    }
+
+    pub fn to_string(&self) -> String {
+        take_cstring(unsafe { sys::wxColourData_ToString(self.as_ptr()) })
+    }
+
+    pub fn get_choose_alpha(&self) -> bool {
+        unsafe { sys::wxColourData_GetChooseAlpha(self.as_ptr()) != 0 }
     }
 
 }

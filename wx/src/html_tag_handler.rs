@@ -44,6 +44,8 @@ impl WxObject for HtmlTagHandler {
 
 impl WxHtmlTagHandler for HtmlTagHandler {}
 
+use crate::support::WxStr;
+
 impl HtmlTagHandler {
     pub fn set_on_get_supported_tags(&self, p_function: *mut c_void) {
         unsafe { sys::wxHtmlTagHandler_SetOnGetSupportedTags(self.as_ptr(), p_function) }
@@ -70,6 +72,23 @@ impl HtmlTagHandler {
     /// wx-owned window or child is destroyed by wx.
     pub fn delete(&self) {
         unsafe { sys::kwxHtmlTagHandler_Delete(self.as_ptr()) }
+    }
+
+    pub fn set_supported_tags(&self, tags: impl AsRef<str>) {
+        let tags_wx = WxStr::new(tags.as_ref());
+        unsafe { sys::kwxHtmlTagHandler_SetSupportedTags(self.as_ptr(), tags_wx.as_ptr()) }
+    }
+
+    pub fn set_on_handle_tag_with_data(&self, p_function: *mut c_void, data: *mut c_void) {
+        unsafe { sys::kwxHtmlTagHandler_SetOnHandleTagWithData(self.as_ptr(), p_function, data) }
+    }
+
+    pub fn set_handle_tag_result(&self, result: i32) {
+        unsafe { sys::kwxHtmlTagHandler_SetHandleTagResult(self.as_ptr(), result as c_int) }
+    }
+
+    pub fn get_parser(&self) -> *mut c_void {
+        unsafe { sys::kwxHtmlTagHandler_GetParser(self.as_ptr()) }
     }
 
 }

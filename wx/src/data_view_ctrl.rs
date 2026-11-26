@@ -47,10 +47,12 @@ impl WxWindow for DataViewCtrl {}
 impl WxEvtHandler for DataViewCtrl {}
 impl WxDataViewCtrl for DataViewCtrl {}
 
+use crate::colour::Colour;
 use crate::data_view_column::DataViewColumn;
 use crate::data_view_model::DataViewModel;
 use crate::header_ctrl::HeaderCtrl;
 use crate::support::WxStr;
+use crate::window::Window;
 
 impl DataViewCtrl {
     pub fn set_header_attr(&self, attr: &impl WxItemAttr) -> bool {
@@ -105,6 +107,150 @@ impl DataViewCtrl {
 
     pub fn hit_test_column_position(&self, x: i32, y: i32, item: &impl WxDataViewItem) -> i32 {
         unsafe { sys::wxDataViewCtrl_HitTestColumnPosition(self.as_ptr(), x as c_int, y as c_int, item.as_ptr()) as i32 }
+    }
+
+    pub fn get_alternate_row_colour(&self) -> Option<Colour> {
+        let ptr = unsafe { sys::wxDataViewCtrl_GetAlternateRowColour(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Colour::from_raw(ptr))
+        }
+    }
+
+    pub fn get_best_column_width(&self, idx: i32) -> u32 {
+        unsafe { sys::wxDataViewCtrl_GetBestColumnWidth(self.as_ptr(), idx as c_int) as u32 }
+    }
+
+    pub fn get_column_at(&self, pos: u32) -> Option<DataViewColumn> {
+        let ptr = unsafe { sys::wxDataViewCtrl_GetColumnAt(self.as_ptr(), pos as c_uint) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(DataViewColumn::from_raw(ptr))
+        }
+    }
+
+    pub fn get_model_column_index(&self, model_column: u32) -> i32 {
+        unsafe { sys::wxDataViewCtrl_GetModelColumnIndex(self.as_ptr(), model_column as c_uint) as i32 }
+    }
+
+    pub fn on_column_change(&self, idx: u32) {
+        unsafe { sys::wxDataViewCtrl_OnColumnChange(self.as_ptr(), idx as c_uint) }
+    }
+
+    pub fn on_column_resized(&self) {
+        unsafe { sys::wxDataViewCtrl_OnColumnResized(self.as_ptr()) }
+    }
+
+    pub fn on_column_width_change(&self, idx: u32) {
+        unsafe { sys::wxDataViewCtrl_OnColumnWidthChange(self.as_ptr(), idx as c_uint) }
+    }
+
+    pub fn on_columns_count_changed(&self) {
+        unsafe { sys::wxDataViewCtrl_OnColumnsCountChanged(self.as_ptr()) }
+    }
+
+    pub fn get_default_border(&self) -> i32 {
+        unsafe { sys::wxDataViewCtrl_GetDefaultBorder(self.as_ptr()) as i32 }
+    }
+
+    pub fn calc_scrolled_position(&self, x: i32, y: i32, xx: *mut i32, yy: *mut i32) {
+        unsafe { sys::wxDataViewCtrl_CalcScrolledPosition(self.as_ptr(), x as c_int, y as c_int, xx as *mut c_int, yy as *mut c_int) }
+    }
+
+    pub fn calc_unscrolled_position(&self, x: i32, y: i32, xx: *mut i32, yy: *mut i32) {
+        unsafe { sys::wxDataViewCtrl_CalcUnscrolledPosition(self.as_ptr(), x as c_int, y as c_int, xx as *mut c_int, yy as *mut c_int) }
+    }
+
+    pub fn disable_auto_scroll_outside(&self) {
+        unsafe { sys::wxDataViewCtrl_DisableAutoScrollOutside(self.as_ptr()) }
+    }
+
+    pub fn disable_autoscroll_without_capture(&self) {
+        unsafe { sys::wxDataViewCtrl_DisableAutoscrollWithoutCapture(self.as_ptr()) }
+    }
+
+    pub fn disable_keyboard_scrolling(&self) {
+        unsafe { sys::wxDataViewCtrl_DisableKeyboardScrolling(self.as_ptr()) }
+    }
+
+    pub fn enable_autoscroll_without_capture(&self) {
+        unsafe { sys::wxDataViewCtrl_EnableAutoscrollWithoutCapture(self.as_ptr()) }
+    }
+
+    pub fn enable_scrolling(&self, x_scrolling: bool, y_scrolling: bool) {
+        unsafe { sys::wxDataViewCtrl_EnableScrolling(self.as_ptr(), x_scrolling as c_int, y_scrolling as c_int) }
+    }
+
+    pub fn get_scroll_pixels_per_unit(&self, pixels_per_unit_x: *mut i32, pixels_per_unit_y: *mut i32) {
+        unsafe { sys::wxDataViewCtrl_GetScrollPixelsPerUnit(self.as_ptr(), pixels_per_unit_x as *mut c_int, pixels_per_unit_y as *mut c_int) }
+    }
+
+    pub fn get_target_rect(&self) -> Option<crate::rect::Rect> {
+        let ptr = unsafe { sys::wxDataViewCtrl_GetTargetRect(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(crate::rect::Rect::from_raw(ptr))
+        }
+    }
+
+    pub fn get_target_window(&self) -> Option<Window> {
+        let ptr = unsafe { sys::wxDataViewCtrl_GetTargetWindow(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Window::from_raw(ptr))
+        }
+    }
+
+    pub fn is_auto_scrolling(&self) -> bool {
+        unsafe { sys::wxDataViewCtrl_IsAutoScrolling(self.as_ptr()) != 0 }
+    }
+
+    pub fn is_scrollbar_shown(&self, orient: i32) -> bool {
+        unsafe { sys::wxDataViewCtrl_IsScrollbarShown(self.as_ptr(), orient as c_int) != 0 }
+    }
+
+    pub fn set_scale(&self, xs: f64, ys: f64) {
+        unsafe { sys::wxDataViewCtrl_SetScale(self.as_ptr(), xs as c_double, ys as c_double) }
+    }
+
+    pub fn set_scroll_page_size(&self, orient: i32, page_size: i32) {
+        unsafe { sys::wxDataViewCtrl_SetScrollPageSize(self.as_ptr(), orient as c_int, page_size as c_int) }
+    }
+
+    pub fn set_scroll_rate(&self, xstep: i32, ystep: i32) {
+        unsafe { sys::wxDataViewCtrl_SetScrollRate(self.as_ptr(), xstep as c_int, ystep as c_int) }
+    }
+
+    pub fn set_scrollbars(&self, pixels_per_unit_x: i32, pixels_per_unit_y: i32, no_units_x: i32, no_units_y: i32, x_pos: i32, y_pos: i32, no_refresh: bool) {
+        unsafe { sys::wxDataViewCtrl_SetScrollbars(self.as_ptr(), pixels_per_unit_x as c_int, pixels_per_unit_y as c_int, no_units_x as c_int, no_units_y as c_int, x_pos as c_int, y_pos as c_int, no_refresh as c_int) }
+    }
+
+    pub fn stop_auto_scrolling(&self) {
+        unsafe { sys::wxDataViewCtrl_StopAutoScrolling(self.as_ptr()) }
+    }
+
+    pub fn adjust_scrollbars(&self) {
+        unsafe { sys::wxDataViewCtrl_AdjustScrollbars(self.as_ptr()) }
+    }
+
+    pub fn get_scale_x(&self) -> f64 {
+        unsafe { sys::wxDataViewCtrl_GetScaleX(self.as_ptr()) as f64 }
+    }
+
+    pub fn get_scale_y(&self) -> f64 {
+        unsafe { sys::wxDataViewCtrl_GetScaleY(self.as_ptr()) as f64 }
+    }
+
+    pub fn get_scroll_lines(&self, orient: i32) -> i32 {
+        unsafe { sys::wxDataViewCtrl_GetScrollLines(self.as_ptr(), orient as c_int) as i32 }
+    }
+
+    pub fn get_scroll_page_size(&self, orient: i32) -> i32 {
+        unsafe { sys::wxDataViewCtrl_GetScrollPageSize(self.as_ptr(), orient as c_int) as i32 }
     }
 
     pub fn new(parent: &impl WxWindow, x: i32, y: i32, width: i32, height: i32) -> Self {

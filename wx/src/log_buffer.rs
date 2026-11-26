@@ -68,6 +68,10 @@ impl LogBuffer {
         unsafe { sys::wxLogBuffer_Flush(self.as_ptr()) }
     }
 
+    pub fn clear(&self) {
+        unsafe { sys::wxLogBuffer_Clear(self.as_ptr()) }
+    }
+
     /// Deletes the native object.  Call this only when this handle owns it, i.e.
     /// for a value returned by a factory and not handed to wxWidgets; a
     /// wx-owned window or child is destroyed by wx.

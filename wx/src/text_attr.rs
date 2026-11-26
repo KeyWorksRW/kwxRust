@@ -44,7 +44,9 @@ impl WxObject for TextAttr {
 
 impl WxTextAttr for TextAttr {}
 use crate::array_int::ArrayInt;
+use crate::colour::Colour;
 use crate::support::WxStr;
+use crate::support::take_cstring;
 
 impl TextAttr {
     pub fn new(col_text: &impl WxColour, col_back: &impl WxColour, font: &impl WxFont) -> Self {
@@ -192,6 +194,326 @@ impl TextAttr {
         } else {
             Some(ArrayInt::from_raw(ptr))
         }
+    }
+
+    pub fn add_flag(&self, flag: i32) {
+        unsafe { sys::wxTextAttr_AddFlag(self.as_ptr(), flag as c_long) }
+    }
+
+    pub fn get_bullet_font(&self) -> String {
+        take_cstring(unsafe { sys::wxTextAttr_GetBulletFont(self.as_ptr()) })
+    }
+
+    pub fn get_bullet_name(&self) -> String {
+        take_cstring(unsafe { sys::wxTextAttr_GetBulletName(self.as_ptr()) })
+    }
+
+    pub fn get_bullet_number(&self) -> i32 {
+        unsafe { sys::wxTextAttr_GetBulletNumber(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_bullet_style(&self) -> i32 {
+        unsafe { sys::wxTextAttr_GetBulletStyle(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_bullet_text(&self) -> String {
+        take_cstring(unsafe { sys::wxTextAttr_GetBulletText(self.as_ptr()) })
+    }
+
+    pub fn get_character_style_name(&self) -> String {
+        take_cstring(unsafe { sys::wxTextAttr_GetCharacterStyleName(self.as_ptr()) })
+    }
+
+    pub fn get_flags(&self) -> i64 {
+        unsafe { sys::wxTextAttr_GetFlags(self.as_ptr()) as i64 }
+    }
+
+    pub fn get_font_encoding(&self) -> i32 {
+        unsafe { sys::wxTextAttr_GetFontEncoding(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_font_face_name(&self) -> String {
+        take_cstring(unsafe { sys::wxTextAttr_GetFontFaceName(self.as_ptr()) })
+    }
+
+    pub fn get_font_family(&self) -> i32 {
+        unsafe { sys::wxTextAttr_GetFontFamily(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_font_size(&self) -> i32 {
+        unsafe { sys::wxTextAttr_GetFontSize(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_font_strikethrough(&self) -> bool {
+        unsafe { sys::wxTextAttr_GetFontStrikethrough(self.as_ptr()) != 0 }
+    }
+
+    pub fn get_font_style(&self) -> i32 {
+        unsafe { sys::wxTextAttr_GetFontStyle(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_font_underlined(&self) -> bool {
+        unsafe { sys::wxTextAttr_GetFontUnderlined(self.as_ptr()) != 0 }
+    }
+
+    pub fn get_font_weight(&self) -> i32 {
+        unsafe { sys::wxTextAttr_GetFontWeight(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_left_sub_indent(&self) -> i64 {
+        unsafe { sys::wxTextAttr_GetLeftSubIndent(self.as_ptr()) as i64 }
+    }
+
+    pub fn get_line_spacing(&self) -> i32 {
+        unsafe { sys::wxTextAttr_GetLineSpacing(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_list_style_name(&self) -> String {
+        take_cstring(unsafe { sys::wxTextAttr_GetListStyleName(self.as_ptr()) })
+    }
+
+    pub fn get_outline_level(&self) -> i32 {
+        unsafe { sys::wxTextAttr_GetOutlineLevel(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_paragraph_spacing_before(&self) -> i32 {
+        unsafe { sys::wxTextAttr_GetParagraphSpacingBefore(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_paragraph_style_name(&self) -> String {
+        take_cstring(unsafe { sys::wxTextAttr_GetParagraphStyleName(self.as_ptr()) })
+    }
+
+    pub fn get_right_indent(&self) -> i64 {
+        unsafe { sys::wxTextAttr_GetRightIndent(self.as_ptr()) as i64 }
+    }
+
+    pub fn get_text_effect_flags(&self) -> i32 {
+        unsafe { sys::wxTextAttr_GetTextEffectFlags(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_text_effects(&self) -> i32 {
+        unsafe { sys::wxTextAttr_GetTextEffects(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_url(&self) -> String {
+        take_cstring(unsafe { sys::wxTextAttr_GetURL(self.as_ptr()) })
+    }
+
+    pub fn get_underline_colour(&self) -> Option<Colour> {
+        let ptr = unsafe { sys::wxTextAttr_GetUnderlineColour(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Colour::from_raw(ptr))
+        }
+    }
+
+    pub fn get_underline_type(&self) -> i32 {
+        unsafe { sys::wxTextAttr_GetUnderlineType(self.as_ptr()) as i32 }
+    }
+
+    pub fn has_bullet_name(&self) -> bool {
+        unsafe { sys::wxTextAttr_HasBulletName(self.as_ptr()) != 0 }
+    }
+
+    pub fn has_bullet_number(&self) -> bool {
+        unsafe { sys::wxTextAttr_HasBulletNumber(self.as_ptr()) != 0 }
+    }
+
+    pub fn has_bullet_style(&self) -> bool {
+        unsafe { sys::wxTextAttr_HasBulletStyle(self.as_ptr()) != 0 }
+    }
+
+    pub fn has_bullet_text(&self) -> bool {
+        unsafe { sys::wxTextAttr_HasBulletText(self.as_ptr()) != 0 }
+    }
+
+    pub fn has_character_style_name(&self) -> bool {
+        unsafe { sys::wxTextAttr_HasCharacterStyleName(self.as_ptr()) != 0 }
+    }
+
+    pub fn has_flag(&self, flag: i32) -> bool {
+        unsafe { sys::wxTextAttr_HasFlag(self.as_ptr(), flag as c_long) != 0 }
+    }
+
+    pub fn has_font_encoding(&self) -> bool {
+        unsafe { sys::wxTextAttr_HasFontEncoding(self.as_ptr()) != 0 }
+    }
+
+    pub fn has_font_face_name(&self) -> bool {
+        unsafe { sys::wxTextAttr_HasFontFaceName(self.as_ptr()) != 0 }
+    }
+
+    pub fn has_font_family(&self) -> bool {
+        unsafe { sys::wxTextAttr_HasFontFamily(self.as_ptr()) != 0 }
+    }
+
+    pub fn has_font_italic(&self) -> bool {
+        unsafe { sys::wxTextAttr_HasFontItalic(self.as_ptr()) != 0 }
+    }
+
+    pub fn has_font_point_size(&self) -> bool {
+        unsafe { sys::wxTextAttr_HasFontPointSize(self.as_ptr()) != 0 }
+    }
+
+    pub fn has_font_size(&self) -> bool {
+        unsafe { sys::wxTextAttr_HasFontSize(self.as_ptr()) != 0 }
+    }
+
+    pub fn has_font_strikethrough(&self) -> bool {
+        unsafe { sys::wxTextAttr_HasFontStrikethrough(self.as_ptr()) != 0 }
+    }
+
+    pub fn has_font_underlined(&self) -> bool {
+        unsafe { sys::wxTextAttr_HasFontUnderlined(self.as_ptr()) != 0 }
+    }
+
+    pub fn has_font_weight(&self) -> bool {
+        unsafe { sys::wxTextAttr_HasFontWeight(self.as_ptr()) != 0 }
+    }
+
+    pub fn has_line_spacing(&self) -> bool {
+        unsafe { sys::wxTextAttr_HasLineSpacing(self.as_ptr()) != 0 }
+    }
+
+    pub fn has_list_style_name(&self) -> bool {
+        unsafe { sys::wxTextAttr_HasListStyleName(self.as_ptr()) != 0 }
+    }
+
+    pub fn has_outline_level(&self) -> bool {
+        unsafe { sys::wxTextAttr_HasOutlineLevel(self.as_ptr()) != 0 }
+    }
+
+    pub fn has_page_break(&self) -> bool {
+        unsafe { sys::wxTextAttr_HasPageBreak(self.as_ptr()) != 0 }
+    }
+
+    pub fn has_paragraph_spacing_after(&self) -> bool {
+        unsafe { sys::wxTextAttr_HasParagraphSpacingAfter(self.as_ptr()) != 0 }
+    }
+
+    pub fn has_paragraph_spacing_before(&self) -> bool {
+        unsafe { sys::wxTextAttr_HasParagraphSpacingBefore(self.as_ptr()) != 0 }
+    }
+
+    pub fn has_paragraph_style_name(&self) -> bool {
+        unsafe { sys::wxTextAttr_HasParagraphStyleName(self.as_ptr()) != 0 }
+    }
+
+    pub fn has_right_indent(&self) -> bool {
+        unsafe { sys::wxTextAttr_HasRightIndent(self.as_ptr()) != 0 }
+    }
+
+    pub fn has_tabs(&self) -> bool {
+        unsafe { sys::wxTextAttr_HasTabs(self.as_ptr()) != 0 }
+    }
+
+    pub fn has_text_effect(&self, effect: i32) -> bool {
+        unsafe { sys::wxTextAttr_HasTextEffect(self.as_ptr(), effect as c_int) != 0 }
+    }
+
+    pub fn has_text_effects(&self) -> bool {
+        unsafe { sys::wxTextAttr_HasTextEffects(self.as_ptr()) != 0 }
+    }
+
+    pub fn has_url(&self) -> bool {
+        unsafe { sys::wxTextAttr_HasURL(self.as_ptr()) != 0 }
+    }
+
+    pub fn init(&self) {
+        unsafe { sys::wxTextAttr_Init(self.as_ptr()) }
+    }
+
+    pub fn is_character_style(&self) -> bool {
+        unsafe { sys::wxTextAttr_IsCharacterStyle(self.as_ptr()) != 0 }
+    }
+
+    pub fn is_paragraph_style(&self) -> bool {
+        unsafe { sys::wxTextAttr_IsParagraphStyle(self.as_ptr()) != 0 }
+    }
+
+    pub fn remove_flag(&self, flag: i32) {
+        unsafe { sys::wxTextAttr_RemoveFlag(self.as_ptr(), flag as c_long) }
+    }
+
+    pub fn set_bullet_font(&self, bullet_font: impl AsRef<str>) {
+        let bullet_font_wx = WxStr::new(bullet_font.as_ref());
+        unsafe { sys::wxTextAttr_SetBulletFont(self.as_ptr(), bullet_font_wx.as_ptr()) }
+    }
+
+    pub fn set_bullet_name(&self, name: impl AsRef<str>) {
+        let name_wx = WxStr::new(name.as_ref());
+        unsafe { sys::wxTextAttr_SetBulletName(self.as_ptr(), name_wx.as_ptr()) }
+    }
+
+    pub fn set_bullet_number(&self, number: i32) {
+        unsafe { sys::wxTextAttr_SetBulletNumber(self.as_ptr(), number as c_int) }
+    }
+
+    pub fn set_bullet_style(&self, style: i32) {
+        unsafe { sys::wxTextAttr_SetBulletStyle(self.as_ptr(), style as c_int) }
+    }
+
+    pub fn set_bullet_text(&self, text: impl AsRef<str>) {
+        let text_wx = WxStr::new(text.as_ref());
+        unsafe { sys::wxTextAttr_SetBulletText(self.as_ptr(), text_wx.as_ptr()) }
+    }
+
+    pub fn set_character_style_name(&self, name: impl AsRef<str>) {
+        let name_wx = WxStr::new(name.as_ref());
+        unsafe { sys::wxTextAttr_SetCharacterStyleName(self.as_ptr(), name_wx.as_ptr()) }
+    }
+
+    pub fn set_font_pixel_size(&self, pixel_size: i32) {
+        unsafe { sys::wxTextAttr_SetFontPixelSize(self.as_ptr(), pixel_size as c_int) }
+    }
+
+    pub fn set_font_point_size(&self, point_size: i32) {
+        unsafe { sys::wxTextAttr_SetFontPointSize(self.as_ptr(), point_size as c_int) }
+    }
+
+    pub fn set_font_strikethrough(&self, strikethrough: bool) {
+        unsafe { sys::wxTextAttr_SetFontStrikethrough(self.as_ptr(), strikethrough as c_int) }
+    }
+
+    pub fn set_list_style_name(&self, name: impl AsRef<str>) {
+        let name_wx = WxStr::new(name.as_ref());
+        unsafe { sys::wxTextAttr_SetListStyleName(self.as_ptr(), name_wx.as_ptr()) }
+    }
+
+    pub fn set_outline_level(&self, level: i32) {
+        unsafe { sys::wxTextAttr_SetOutlineLevel(self.as_ptr(), level as c_int) }
+    }
+
+    pub fn set_page_break(&self, page_break: bool) {
+        unsafe { sys::wxTextAttr_SetPageBreak(self.as_ptr(), page_break as c_int) }
+    }
+
+    pub fn set_paragraph_spacing_before(&self, spacing: i32) {
+        unsafe { sys::wxTextAttr_SetParagraphSpacingBefore(self.as_ptr(), spacing as c_int) }
+    }
+
+    pub fn set_paragraph_style_name(&self, name: impl AsRef<str>) {
+        let name_wx = WxStr::new(name.as_ref());
+        unsafe { sys::wxTextAttr_SetParagraphStyleName(self.as_ptr(), name_wx.as_ptr()) }
+    }
+
+    pub fn set_text_effect_flags(&self, effects: i32) {
+        unsafe { sys::wxTextAttr_SetTextEffectFlags(self.as_ptr(), effects as c_int) }
+    }
+
+    pub fn set_text_effects(&self, effects: i32) {
+        unsafe { sys::wxTextAttr_SetTextEffects(self.as_ptr(), effects as c_int) }
+    }
+
+    pub fn set_url(&self, url: impl AsRef<str>) {
+        let url_wx = WxStr::new(url.as_ref());
+        unsafe { sys::wxTextAttr_SetURL(self.as_ptr(), url_wx.as_ptr()) }
+    }
+
+    pub fn bitlists_eq_partial(value_a: i32, value_b: i32, flags: i32) -> bool {
+        unsafe { sys::wxTextAttr_BitlistsEqPartial(value_a as c_int, value_b as c_int, flags as c_int) != 0 }
     }
 
 }

@@ -43,6 +43,10 @@ impl WxObject for RendererNative {
 }
 
 impl WxRendererNative for RendererNative {}
+use crate::renderer_version::RendererVersion;
+use crate::support::Rect;
+use crate::support::WxStr;
+
 impl RendererNative {
     pub fn set_on_draw_header_button(&self, p_function: *mut c_void) {
         unsafe { sys::wxRendererNative_SetOnDrawHeaderButton(self.as_ptr(), p_function) }
@@ -50,6 +54,157 @@ impl RendererNative {
 
     pub fn set_on_get_version(&self, p_function: *mut c_void) {
         unsafe { sys::wxRendererNative_SetOnGetVersion(self.as_ptr(), p_function) }
+    }
+
+    pub fn draw_header_button(&self, win: &impl WxWindow, dc: &impl WxDC, rect: Rect, flags: i32, sort_arrow: i32, params: &impl WxHeaderButtonParams) -> i32 {
+        unsafe { sys::wxRendererNative_DrawHeaderButton(self.as_ptr(), win.as_ptr(), dc.as_ptr(), rect.x as c_int, rect.y as c_int, rect.width as c_int, rect.height as c_int, flags as c_int, sort_arrow as c_int, params.as_ptr()) as i32 }
+    }
+
+    pub fn get_header_button_height(&self, win: &impl WxWindow) -> i32 {
+        unsafe { sys::wxRendererNative_GetHeaderButtonHeight(self.as_ptr(), win.as_ptr()) as i32 }
+    }
+
+    pub fn draw_tree_item_button(&self, win: &impl WxWindow, dc: &impl WxDC, rect: Rect, flags: i32) {
+        unsafe { sys::wxRendererNative_DrawTreeItemButton(self.as_ptr(), win.as_ptr(), dc.as_ptr(), rect.x as c_int, rect.y as c_int, rect.width as c_int, rect.height as c_int, flags as c_int) }
+    }
+
+    pub fn draw_check_box(&self, win: &impl WxWindow, dc: &impl WxDC, rect: Rect, flags: i32) {
+        unsafe { sys::wxRendererNative_DrawCheckBox(self.as_ptr(), win.as_ptr(), dc.as_ptr(), rect.x as c_int, rect.y as c_int, rect.width as c_int, rect.height as c_int, flags as c_int) }
+    }
+
+    pub fn draw_check_mark(&self, win: &impl WxWindow, dc: &impl WxDC, rect: Rect, flags: i32) {
+        unsafe { sys::wxRendererNative_DrawCheckMark(self.as_ptr(), win.as_ptr(), dc.as_ptr(), rect.x as c_int, rect.y as c_int, rect.width as c_int, rect.height as c_int, flags as c_int) }
+    }
+
+    pub fn get_check_box_size(&self, win: &impl WxWindow, flags: i32) -> Option<crate::size::Size> {
+        let ptr = unsafe { sys::wxRendererNative_GetCheckBoxSize(self.as_ptr(), win.as_ptr(), flags as c_int) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(crate::size::Size::from_raw(ptr))
+        }
+    }
+
+    pub fn get_check_mark_size(&self, win: &impl WxWindow) -> Option<crate::size::Size> {
+        let ptr = unsafe { sys::wxRendererNative_GetCheckMarkSize(self.as_ptr(), win.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(crate::size::Size::from_raw(ptr))
+        }
+    }
+
+    pub fn get_expander_size(&self, win: &impl WxWindow) -> Option<crate::size::Size> {
+        let ptr = unsafe { sys::wxRendererNative_GetExpanderSize(self.as_ptr(), win.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(crate::size::Size::from_raw(ptr))
+        }
+    }
+
+    pub fn draw_collapse_button(&self, win: &impl WxWindow, dc: &impl WxDC, rect: Rect, flags: i32) {
+        unsafe { sys::wxRendererNative_DrawCollapseButton(self.as_ptr(), win.as_ptr(), dc.as_ptr(), rect.x as c_int, rect.y as c_int, rect.width as c_int, rect.height as c_int, flags as c_int) }
+    }
+
+    pub fn get_collapse_button_size(&self, win: &impl WxWindow, dc: &impl WxObject) -> Option<crate::size::Size> {
+        let ptr = unsafe { sys::wxRendererNative_GetCollapseButtonSize(self.as_ptr(), win.as_ptr(), dc.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(crate::size::Size::from_raw(ptr))
+        }
+    }
+
+    pub fn draw_item_selection_rect(&self, win: &impl WxWindow, dc: &impl WxDC, rect: Rect, flags: i32) {
+        unsafe { sys::wxRendererNative_DrawItemSelectionRect(self.as_ptr(), win.as_ptr(), dc.as_ptr(), rect.x as c_int, rect.y as c_int, rect.width as c_int, rect.height as c_int, flags as c_int) }
+    }
+
+    pub fn draw_choice(&self, win: &impl WxWindow, dc: &impl WxDC, rect: Rect, flags: i32) {
+        unsafe { sys::wxRendererNative_DrawChoice(self.as_ptr(), win.as_ptr(), dc.as_ptr(), rect.x as c_int, rect.y as c_int, rect.width as c_int, rect.height as c_int, flags as c_int) }
+    }
+
+    pub fn draw_text_ctrl(&self, win: &impl WxWindow, dc: &impl WxDC, rect: Rect, flags: i32) {
+        unsafe { sys::wxRendererNative_DrawTextCtrl(self.as_ptr(), win.as_ptr(), dc.as_ptr(), rect.x as c_int, rect.y as c_int, rect.width as c_int, rect.height as c_int, flags as c_int) }
+    }
+
+    pub fn draw_radio_bitmap(&self, win: &impl WxWindow, dc: &impl WxDC, rect: Rect, flags: i32) {
+        unsafe { sys::wxRendererNative_DrawRadioBitmap(self.as_ptr(), win.as_ptr(), dc.as_ptr(), rect.x as c_int, rect.y as c_int, rect.width as c_int, rect.height as c_int, flags as c_int) }
+    }
+
+    pub fn draw_title_bar_bitmap(&self, win: &impl WxWindow, dc: &impl WxDC, rect: Rect, button: i32, flags: i32) {
+        unsafe { sys::wxRendererNative_DrawTitleBarBitmap(self.as_ptr(), win.as_ptr(), dc.as_ptr(), rect.x as c_int, rect.y as c_int, rect.width as c_int, rect.height as c_int, button as c_int, flags as c_int) }
+    }
+
+    pub fn draw_gauge(&self, win: &impl WxWindow, dc: &impl WxDC, rect: Rect, value: i32, max_value: i32, flags: i32) {
+        unsafe { sys::wxRendererNative_DrawGauge(self.as_ptr(), win.as_ptr(), dc.as_ptr(), rect.x as c_int, rect.y as c_int, rect.width as c_int, rect.height as c_int, value as c_int, max_value as c_int, flags as c_int) }
+    }
+
+    pub fn draw_item_text(&self, win: &impl WxWindow, dc: &impl WxDC, text: impl AsRef<str>, rect: Rect, align: i32, flags: i32, ellipsize_mode: i32) {
+        let text_wx = WxStr::new(text.as_ref());
+        unsafe { sys::wxRendererNative_DrawItemText(self.as_ptr(), win.as_ptr(), dc.as_ptr(), text_wx.as_ptr(), rect.x as c_int, rect.y as c_int, rect.width as c_int, rect.height as c_int, align as c_int, flags as c_int, ellipsize_mode as c_int) }
+    }
+
+    pub fn get() -> Option<RendererNative> {
+        let ptr = unsafe { sys::wxRendererNative_Get() };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(RendererNative::from_raw(ptr))
+        }
+    }
+
+    pub fn get_generic() -> Option<RendererNative> {
+        let ptr = unsafe { sys::wxRendererNative_GetGeneric() };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(RendererNative::from_raw(ptr))
+        }
+    }
+
+    pub fn get_default() -> Option<RendererNative> {
+        let ptr = unsafe { sys::wxRendererNative_GetDefault() };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(RendererNative::from_raw(ptr))
+        }
+    }
+
+    pub fn load(name: impl AsRef<str>) -> Option<RendererNative> {
+        let name_wx = WxStr::new(name.as_ref());
+        let ptr = unsafe { sys::wxRendererNative_Load(name_wx.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(RendererNative::from_raw(ptr))
+        }
+    }
+
+    pub fn set(renderer: &impl WxRendererNative) -> Option<RendererNative> {
+        let ptr = unsafe { sys::wxRendererNative_Set(renderer.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(RendererNative::from_raw(ptr))
+        }
+    }
+
+    /// Deletes the native object.  Call this only when this handle owns it, i.e.
+    /// for a value returned by a factory and not handed to wxWidgets; a
+    /// wx-owned window or child is destroyed by wx.
+    pub fn delete(&self) {
+        unsafe { sys::wxRendererNative_Delete(self.as_ptr()) }
+    }
+
+    pub fn get_version(&self) -> Option<RendererVersion> {
+        let ptr = unsafe { sys::wxRendererNative_GetVersion(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(RendererVersion::from_raw(ptr))
+        }
     }
 
     pub fn new(p_object: *mut c_void) -> Self {
@@ -62,13 +217,6 @@ impl RendererNative {
         let ptr = unsafe { sys::kwxRendererNative_Create(p_object) };
         assert!(!ptr.is_null(), "kwxRendererNative_Create returned null");
         Self::from_raw(ptr)
-    }
-
-    /// Deletes the native object.  Call this only when this handle owns it, i.e.
-    /// for a value returned by a factory and not handed to wxWidgets; a
-    /// wx-owned window or child is destroyed by wx.
-    pub fn delete(&self) {
-        unsafe { sys::kwxRendererNative_Delete(self.as_ptr()) }
     }
 
 }

@@ -43,6 +43,7 @@ impl WxObject for AcceleratorTable {
 }
 
 impl WxAcceleratorTable for AcceleratorTable {}
+
 use crate::accelerator_entry::AcceleratorEntry;
 use crate::support::WxStr;
 
@@ -84,6 +85,10 @@ impl AcceleratorTable {
     /// wx-owned window or child is destroyed by wx.
     pub fn delete(&self) {
         unsafe { sys::wxAcceleratorTable_Delete(self.as_ptr()) }
+    }
+
+    pub fn ok(&self) -> bool {
+        unsafe { sys::wxAcceleratorTable_Ok(self.as_ptr()) != 0 }
     }
 
 }

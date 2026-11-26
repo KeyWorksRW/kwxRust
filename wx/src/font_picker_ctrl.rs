@@ -48,9 +48,42 @@ impl WxWindow for FontPickerCtrl {}
 impl WxEvtHandler for FontPickerCtrl {}
 impl WxFontPickerCtrl for FontPickerCtrl {}
 
+use crate::colour::Colour;
 use crate::font::Font;
+use crate::support::WxStr;
 
 impl FontPickerCtrl {
+    pub fn set_focus_ignoring_children(&self) {
+        unsafe { sys::wxFontPickerCtrl_SetFocusIgnoringChildren(self.as_ptr()) }
+    }
+
+    pub fn get_selected_colour(&self) -> Option<Colour> {
+        let ptr = unsafe { sys::wxFontPickerCtrl_GetSelectedColour(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Colour::from_raw(ptr))
+        }
+    }
+
+    pub fn get_min_point_size(&self) -> u32 {
+        unsafe { sys::wxFontPickerCtrl_GetMinPointSize(self.as_ptr()) as u32 }
+    }
+
+    pub fn set_min_point_size(&self, min: u32) {
+        unsafe { sys::wxFontPickerCtrl_SetMinPointSize(self.as_ptr(), min as c_uint) }
+    }
+
+    pub fn string2font(&self, font: impl AsRef<str>) -> Option<Font> {
+        let font_wx = WxStr::new(font.as_ref());
+        let ptr = unsafe { sys::wxFontPickerCtrl_String2Font(self.as_ptr(), font_wx.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Font::from_raw(ptr))
+        }
+    }
+
     pub fn new(parent: &impl WxWindow, initial: &impl WxFont, x: i32, y: i32, width: i32, height: i32) -> Self {
         let ptr = unsafe { sys::wxFontPickerCtrl_Create(parent.as_ptr(), -1, initial.as_ptr(), x as c_int, y as c_int, width as c_int, height as c_int, 0) };
         assert!(!ptr.is_null(), "wxFontPickerCtrl_Create returned null");

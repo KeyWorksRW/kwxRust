@@ -43,6 +43,7 @@ impl WxObject for ImageFileProperty {
 }
 
 impl WxFileProperty for ImageFileProperty {}
+impl WxEditorDialogProperty for ImageFileProperty {}
 impl WxPGProperty for ImageFileProperty {}
 impl WxImageFileProperty for ImageFileProperty {}
 

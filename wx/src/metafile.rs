@@ -98,5 +98,25 @@ impl Metafile {
         }
     }
 
+    pub fn is_null_wx(&self) -> bool {
+        unsafe { sys::wxMetafile_IsNull(self.as_ptr()) != 0 }
+    }
+
+    pub fn ok(&self) -> bool {
+        unsafe { sys::wxMetafile_Ok(self.as_ptr()) != 0 }
+    }
+
+    pub fn is_free(&self) -> bool {
+        unsafe { sys::wxMetafile_IsFree(self.as_ptr()) != 0 }
+    }
+
+    pub fn realize_resource(&self) -> bool {
+        unsafe { sys::wxMetafile_RealizeResource(self.as_ptr()) != 0 }
+    }
+
+    pub fn get_resource_handle(&self) -> *mut c_void {
+        unsafe { sys::wxMetafile_GetResourceHandle(self.as_ptr()) }
+    }
+
 }
 

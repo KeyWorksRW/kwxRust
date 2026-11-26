@@ -50,5 +50,9 @@ impl ActivateEvent {
         unsafe { sys::wxActivateEvent_GetActive(self.as_ptr()) != 0 }
     }
 
+    pub fn get_activation_reason(&self) -> i32 {
+        unsafe { sys::wxActivateEvent_GetActivationReason(self.as_ptr()) as i32 }
+    }
+
 }
 

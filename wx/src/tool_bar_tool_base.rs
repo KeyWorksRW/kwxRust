@@ -44,3 +44,157 @@ impl WxObject for ToolBarToolBase {
 
 impl WxToolBarToolBase for ToolBarToolBase {}
 
+use crate::bitmap_bundle::BitmapBundle;
+use crate::control::Control;
+use crate::menu::Menu;
+use crate::support::WxStr;
+use crate::support::take_cstring;
+use crate::tool_bar_base::ToolBarBase;
+
+impl ToolBarToolBase {
+    pub fn can_be_toggled(&self) -> bool {
+        unsafe { sys::wxToolBarToolBase_CanBeToggled(self.as_ptr()) != 0 }
+    }
+
+    pub fn detach(&self) {
+        unsafe { sys::wxToolBarToolBase_Detach(self.as_ptr()) }
+    }
+
+    pub fn enable(&self, enable: bool) -> bool {
+        unsafe { sys::wxToolBarToolBase_Enable(self.as_ptr(), enable as c_int) != 0 }
+    }
+
+    pub fn get_client_data(&self) -> *mut c_void {
+        unsafe { sys::wxToolBarToolBase_GetClientData(self.as_ptr()) }
+    }
+
+    pub fn get_control(&self) -> Option<Control> {
+        let ptr = unsafe { sys::wxToolBarToolBase_GetControl(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Control::from_raw(ptr))
+        }
+    }
+
+    pub fn get_disabled_bitmap_bundle(&self) -> Option<BitmapBundle> {
+        let ptr = unsafe { sys::wxToolBarToolBase_GetDisabledBitmapBundle(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(BitmapBundle::from_raw(ptr))
+        }
+    }
+
+    pub fn get_dropdown_menu(&self) -> Option<Menu> {
+        let ptr = unsafe { sys::wxToolBarToolBase_GetDropdownMenu(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Menu::from_raw(ptr))
+        }
+    }
+
+    pub fn get_id(&self) -> i32 {
+        unsafe { sys::wxToolBarToolBase_GetId(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_kind(&self) -> i32 {
+        unsafe { sys::wxToolBarToolBase_GetKind(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_label(&self) -> String {
+        take_cstring(unsafe { sys::wxToolBarToolBase_GetLabel(self.as_ptr()) })
+    }
+
+    pub fn get_long_help(&self) -> String {
+        take_cstring(unsafe { sys::wxToolBarToolBase_GetLongHelp(self.as_ptr()) })
+    }
+
+    pub fn get_normal_bitmap_bundle(&self) -> Option<BitmapBundle> {
+        let ptr = unsafe { sys::wxToolBarToolBase_GetNormalBitmapBundle(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(BitmapBundle::from_raw(ptr))
+        }
+    }
+
+    pub fn get_short_help(&self) -> String {
+        take_cstring(unsafe { sys::wxToolBarToolBase_GetShortHelp(self.as_ptr()) })
+    }
+
+    pub fn get_style(&self) -> i32 {
+        unsafe { sys::wxToolBarToolBase_GetStyle(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_tool_bar(&self) -> Option<ToolBarBase> {
+        let ptr = unsafe { sys::wxToolBarToolBase_GetToolBar(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(ToolBarBase::from_raw(ptr))
+        }
+    }
+
+    pub fn is_button(&self) -> bool {
+        unsafe { sys::wxToolBarToolBase_IsButton(self.as_ptr()) != 0 }
+    }
+
+    pub fn is_control(&self) -> bool {
+        unsafe { sys::wxToolBarToolBase_IsControl(self.as_ptr()) != 0 }
+    }
+
+    pub fn is_enabled(&self) -> bool {
+        unsafe { sys::wxToolBarToolBase_IsEnabled(self.as_ptr()) != 0 }
+    }
+
+    pub fn is_separator(&self) -> bool {
+        unsafe { sys::wxToolBarToolBase_IsSeparator(self.as_ptr()) != 0 }
+    }
+
+    pub fn is_stretchable(&self) -> bool {
+        unsafe { sys::wxToolBarToolBase_IsStretchable(self.as_ptr()) != 0 }
+    }
+
+    pub fn is_stretchable_space(&self) -> bool {
+        unsafe { sys::wxToolBarToolBase_IsStretchableSpace(self.as_ptr()) != 0 }
+    }
+
+    pub fn is_toggled(&self) -> bool {
+        unsafe { sys::wxToolBarToolBase_IsToggled(self.as_ptr()) != 0 }
+    }
+
+    pub fn make_stretchable(&self) {
+        unsafe { sys::wxToolBarToolBase_MakeStretchable(self.as_ptr()) }
+    }
+
+    pub fn set_label(&self, label: impl AsRef<str>) {
+        let label_wx = WxStr::new(label.as_ref());
+        unsafe { sys::wxToolBarToolBase_SetLabel(self.as_ptr(), label_wx.as_ptr()) }
+    }
+
+    pub fn set_long_help(&self, help: impl AsRef<str>) -> bool {
+        let help_wx = WxStr::new(help.as_ref());
+        unsafe { sys::wxToolBarToolBase_SetLongHelp(self.as_ptr(), help_wx.as_ptr()) != 0 }
+    }
+
+    pub fn set_short_help(&self, help: impl AsRef<str>) -> bool {
+        let help_wx = WxStr::new(help.as_ref());
+        unsafe { sys::wxToolBarToolBase_SetShortHelp(self.as_ptr(), help_wx.as_ptr()) != 0 }
+    }
+
+    pub fn set_toggle(&self, toggle: bool) -> bool {
+        unsafe { sys::wxToolBarToolBase_SetToggle(self.as_ptr(), toggle as c_int) != 0 }
+    }
+
+    pub fn toggle(&self) {
+        unsafe { sys::wxToolBarToolBase_Toggle(self.as_ptr()) }
+    }
+
+    pub fn toggle_on(&self, toggle: bool) -> bool {
+        unsafe { sys::wxToolBarToolBase_ToggleOn(self.as_ptr(), toggle as c_int) != 0 }
+    }
+
+}
+

@@ -100,5 +100,39 @@ impl Size {
         unsafe { sys::wxSize_SetWidth(self.as_ptr(), width as c_int) }
     }
 
+    pub fn create_default() -> Self {
+        let ptr = unsafe { sys::wxSize_CreateDefault() };
+        assert!(!ptr.is_null(), "wxSize_CreateDefault returned null");
+        Self::from_raw(ptr)
+    }
+
+    pub fn dec_by(&self, delta_x: i32, delta_y: i32) {
+        unsafe { sys::wxSize_DecBy(self.as_ptr(), delta_x as c_int, delta_y as c_int) }
+    }
+
+    pub fn dec_by_amount(&self, amount: i32) {
+        unsafe { sys::wxSize_DecByAmount(self.as_ptr(), amount as c_int) }
+    }
+
+    pub fn get_x(&self) -> i32 {
+        unsafe { sys::wxSize_GetX(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_y(&self) -> i32 {
+        unsafe { sys::wxSize_GetY(self.as_ptr()) as i32 }
+    }
+
+    pub fn inc_by_amount(&self, amount: i32) {
+        unsafe { sys::wxSize_IncByAmount(self.as_ptr(), amount as c_int) }
+    }
+
+    pub fn is_empty(&self) -> bool {
+        unsafe { sys::wxSize_IsEmpty(self.as_ptr()) != 0 }
+    }
+
+    pub fn set(&self, new_x: i32, new_y: i32) {
+        unsafe { sys::wxSize_Set(self.as_ptr(), new_x as c_int, new_y as c_int) }
+    }
+
 }
 

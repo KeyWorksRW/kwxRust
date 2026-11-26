@@ -45,6 +45,8 @@ impl WxObject for DataViewIconTextRenderer {
 impl WxDataViewRenderer for DataViewIconTextRenderer {}
 impl WxDataViewIconTextRenderer for DataViewIconTextRenderer {}
 
+use crate::support::take_cstring;
+
 impl DataViewIconTextRenderer {
     pub fn create_default() -> Self {
         let ptr = unsafe { sys::wxDataViewIconTextRenderer_CreateDefault() };
@@ -64,6 +66,10 @@ impl DataViewIconTextRenderer {
         let ptr = unsafe { sys::wxDataViewIconTextRenderer_Create(variant_type_c.as_ptr(), mode as c_int, align as c_int) };
         assert!(!ptr.is_null(), "wxDataViewIconTextRenderer_Create returned null");
         Self::from_raw(ptr)
+    }
+
+    pub fn get_default_type() -> String {
+        take_cstring(unsafe { sys::wxDataViewIconTextRenderer_GetDefaultType() })
     }
 
 }

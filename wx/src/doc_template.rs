@@ -49,6 +49,24 @@ use crate::support::WxStr;
 use crate::support::take_string;
 
 impl DocTemplate {
+    pub fn is_visible(&self) -> bool {
+        unsafe { sys::wxDocTemplate_IsVisible(self.as_ptr()) != 0 }
+    }
+
+    pub fn set_default_extension(&self, extension: impl AsRef<str>) {
+        let extension_wx = WxStr::new(extension.as_ref());
+        unsafe { sys::wxDocTemplate_SetDefaultExtension(self.as_ptr(), extension_wx.as_ptr()) }
+    }
+
+    pub fn set_description(&self, descr: impl AsRef<str>) {
+        let descr_wx = WxStr::new(descr.as_ref());
+        unsafe { sys::wxDocTemplate_SetDescription(self.as_ptr(), descr_wx.as_ptr()) }
+    }
+
+    pub fn set_flags(&self, flags: i32) {
+        unsafe { sys::wxDocTemplate_SetFlags(self.as_ptr(), flags as c_long) }
+    }
+
     pub fn get_description(&self) -> String {
         take_string(unsafe { sys::wxDocTemplate_GetDescription(self.as_ptr()) })
     }

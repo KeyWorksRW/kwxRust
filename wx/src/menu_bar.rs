@@ -4,16 +4,16 @@
 
 use std::os::raw::*;
 
-use crate::evt_handler::EvtHandler;
+use crate::window::Window;
 use crate::sys;
 use crate::traits::*;
 
 #[derive(Copy, Clone)]
-pub struct MenuBar(pub(crate) EvtHandler);
+pub struct MenuBar(pub(crate) Window);
 
 impl MenuBar {
     pub(crate) const fn from_raw(ptr: *mut c_void) -> Self {
-        Self(EvtHandler::from_raw(ptr))
+        Self(Window::from_raw(ptr))
     }
 
     /// Wraps a raw pointer without taking ownership of the native object.
@@ -29,9 +29,9 @@ impl MenuBar {
 }
 
 impl std::ops::Deref for MenuBar {
-    type Target = EvtHandler;
+    type Target = Window;
 
-    fn deref(&self) -> &EvtHandler {
+    fn deref(&self) -> &Window {
         &self.0
     }
 }
@@ -42,6 +42,7 @@ impl WxObject for MenuBar {
     }
 }
 
+impl WxWindow for MenuBar {}
 impl WxEvtHandler for MenuBar {}
 impl WxMenuBar for MenuBar {}
 
@@ -73,6 +74,14 @@ impl MenuBar {
         unsafe { sys::wxMenuBar_Detach(self.as_ptr()) }
     }
 
+    pub fn get_h_menu(&self) -> *mut c_void {
+        unsafe { sys::wxMenuBar_GetHMenu(self.as_ptr()) }
+    }
+
+    pub fn rebuild_accel_table(&self) {
+        unsafe { sys::wxMenuBar_RebuildAccelTable(self.as_ptr()) }
+    }
+
     pub fn append(&self, menu: &impl WxMenu, title: impl AsRef<str>) -> i32 {
         let title_wx = WxStr::new(title.as_ref());
         unsafe { sys::wxMenuBar_Append(self.as_ptr(), menu.as_ptr(), title_wx.as_ptr()) as i32 }
@@ -98,8 +107,8 @@ impl MenuBar {
         unsafe { sys::wxMenuBar_DeletePointer(self.as_ptr()) }
     }
 
-    pub fn enable(&self, enable: bool) -> i32 {
-        unsafe { sys::wxMenuBar_Enable(self.as_ptr(), enable as c_int) as i32 }
+    pub fn enable(&self, enable: bool) -> bool {
+        unsafe { sys::wxMenuBar_Enable(self.as_ptr(), enable as c_int) != 0 }
     }
 
     pub fn enable_item(&self, id: i32, enable: bool) {

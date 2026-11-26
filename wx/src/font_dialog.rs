@@ -44,6 +44,7 @@ impl WxObject for FontDialog {
 
 impl WxDialog for FontDialog {}
 impl WxTopLevelWindow for FontDialog {}
+impl WxNonOwnedWindow for FontDialog {}
 impl WxWindow for FontDialog {}
 impl WxEvtHandler for FontDialog {}
 impl WxFontDialog for FontDialog {}

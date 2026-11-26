@@ -4,16 +4,16 @@
 
 use std::os::raw::*;
 
-use crate::notify_event::NotifyEvent;
+use crate::command_event::CommandEvent;
 use crate::sys;
 use crate::traits::*;
 
 #[derive(Copy, Clone)]
-pub struct PropertyGridEvent(pub(crate) NotifyEvent);
+pub struct PropertyGridEvent(pub(crate) CommandEvent);
 
 impl PropertyGridEvent {
     pub(crate) const fn from_raw(ptr: *mut c_void) -> Self {
-        Self(NotifyEvent::from_raw(ptr))
+        Self(CommandEvent::from_raw(ptr))
     }
 
     /// Wraps a raw pointer without taking ownership of the native object.
@@ -29,9 +29,9 @@ impl PropertyGridEvent {
 }
 
 impl std::ops::Deref for PropertyGridEvent {
-    type Target = NotifyEvent;
+    type Target = CommandEvent;
 
-    fn deref(&self) -> &NotifyEvent {
+    fn deref(&self) -> &CommandEvent {
         &self.0
     }
 }
@@ -42,13 +42,14 @@ impl WxObject for PropertyGridEvent {
     }
 }
 
-impl WxNotifyEvent for PropertyGridEvent {}
 impl WxCommandEvent for PropertyGridEvent {}
 impl WxEvent for PropertyGridEvent {}
 impl WxPropertyGridEvent for PropertyGridEvent {}
 
 use crate::pg_property::PGProperty;
+use crate::pg_validation_info::PGValidationInfo;
 use crate::support::WxStr;
+use crate::support::take_string;
 use crate::variant::Variant;
 
 impl PropertyGridEvent {
@@ -63,6 +64,49 @@ impl PropertyGridEvent {
 
     pub fn get_validation_failure_behavior(&self) -> i32 {
         unsafe { sys::wxPropertyGridEvent_GetValidationFailureBehavior(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_main_parent(&self) -> Option<PGProperty> {
+        let ptr = unsafe { sys::wxPropertyGridEvent_GetMainParent(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(PGProperty::from_raw(ptr))
+        }
+    }
+
+    pub fn get_property_name(&self) -> String {
+        take_string(unsafe { sys::wxPropertyGridEvent_GetPropertyName(self.as_ptr()) })
+    }
+
+    pub fn get_property_value(&self) -> Option<Variant> {
+        let ptr = unsafe { sys::wxPropertyGridEvent_GetPropertyValue(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Variant::from_raw(ptr))
+        }
+    }
+
+    pub fn get_validation_info(&self) -> Option<PGValidationInfo> {
+        let ptr = unsafe { sys::wxPropertyGridEvent_GetValidationInfo(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(PGValidationInfo::from_raw(ptr))
+        }
+    }
+
+    pub fn set_can_veto(&self, can_veto: bool) {
+        unsafe { sys::wxPropertyGridEvent_SetCanVeto(self.as_ptr(), can_veto as c_int) }
+    }
+
+    pub fn set_column(&self, column: u32) {
+        unsafe { sys::wxPropertyGridEvent_SetColumn(self.as_ptr(), column as c_uint) }
+    }
+
+    pub fn was_vetoed(&self) -> bool {
+        unsafe { sys::wxPropertyGridEvent_WasVetoed(self.as_ptr()) != 0 }
     }
 
     pub fn has_property(&self) -> bool {

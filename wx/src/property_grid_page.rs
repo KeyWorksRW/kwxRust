@@ -52,7 +52,9 @@ use crate::colour::Colour;
 use crate::date_time::DateTime;
 use crate::pg_editor::PGEditor;
 use crate::pg_property::PGProperty;
+use crate::pgv_iterator::PGVIterator;
 use crate::property_category::PropertyCategory;
+use crate::property_grid::PropertyGrid;
 use crate::property_grid_page_state::PropertyGridPageState;
 use crate::support::WxStr;
 use crate::support::take_string;
@@ -115,6 +117,81 @@ impl PropertyGridPage {
 
     pub fn refresh_property(&self, property: &impl WxPGProperty) {
         unsafe { sys::wxPropertyGridPage_RefreshProperty(self.as_ptr(), property.as_ptr()) }
+    }
+
+    pub fn check_column_widths(&self, width_change: i32) {
+        unsafe { sys::wxPropertyGridPage_CheckColumnWidths(self.as_ptr(), width_change as c_int) }
+    }
+
+    pub fn enable_categories(&self, enable: bool) -> bool {
+        unsafe { sys::wxPropertyGridPage_EnableCategories(self.as_ptr(), enable as c_int) != 0 }
+    }
+
+    pub fn ensure_virtual_height(&self) {
+        unsafe { sys::wxPropertyGridPage_EnsureVirtualHeight(self.as_ptr()) }
+    }
+
+    pub fn get_actual_virtual_height(&self) -> u32 {
+        unsafe { sys::wxPropertyGridPage_GetActualVirtualHeight(self.as_ptr()) as u32 }
+    }
+
+    pub fn get_column_count(&self) -> u32 {
+        unsafe { sys::wxPropertyGridPage_GetColumnCount(self.as_ptr()) as u32 }
+    }
+
+    pub fn get_column_min_width(&self, column: i32) -> i32 {
+        unsafe { sys::wxPropertyGridPage_GetColumnMinWidth(self.as_ptr(), column as c_int) as i32 }
+    }
+
+    pub fn get_column_width(&self, column: u32) -> i32 {
+        unsafe { sys::wxPropertyGridPage_GetColumnWidth(self.as_ptr(), column as c_uint) as i32 }
+    }
+
+    pub fn get_grid(&self) -> Option<PropertyGrid> {
+        let ptr = unsafe { sys::wxPropertyGridPage_GetGrid(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(PropertyGrid::from_raw(ptr))
+        }
+    }
+
+    pub fn get_last_item(&self, flags: i32) -> Option<PGProperty> {
+        let ptr = unsafe { sys::wxPropertyGridPage_GetLastItem(self.as_ptr(), flags as c_int) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(PGProperty::from_raw(ptr))
+        }
+    }
+
+    pub fn get_virtual_height(&self) -> u32 {
+        unsafe { sys::wxPropertyGridPage_GetVirtualHeight(self.as_ptr()) as u32 }
+    }
+
+    pub fn get_virtual_width(&self) -> i32 {
+        unsafe { sys::wxPropertyGridPage_GetVirtualWidth(self.as_ptr()) as i32 }
+    }
+
+    pub fn is_displayed(&self) -> bool {
+        unsafe { sys::wxPropertyGridPage_IsDisplayed(self.as_ptr()) != 0 }
+    }
+
+    pub fn is_in_non_cat_mode(&self) -> bool {
+        unsafe { sys::wxPropertyGridPage_IsInNonCatMode(self.as_ptr()) != 0 }
+    }
+
+    pub fn virtual_height_changed(&self) {
+        unsafe { sys::wxPropertyGridPage_VirtualHeightChanged(self.as_ptr()) }
+    }
+
+    pub fn do_insert(&self, parent: &impl WxPGProperty, index: i32, property: &impl WxPGProperty) -> Option<PGProperty> {
+        let ptr = unsafe { sys::wxPropertyGridPage_DoInsert(self.as_ptr(), parent.as_ptr(), index as c_int, property.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(PGProperty::from_raw(ptr))
+        }
     }
 
     pub fn clear(&self) {
@@ -702,6 +779,36 @@ impl PropertyGridPage {
         let true_choice_wx = WxStr::new(true_choice.as_ref());
         let false_choice_wx = WxStr::new(false_choice.as_ref());
         unsafe { sys::wxPropertyGridInterface_SetBoolChoices(true_choice_wx.as_ptr(), false_choice_wx.as_ptr()) }
+    }
+
+    pub fn get_property_by_name_sub(&self, name: impl AsRef<str>, subname: impl AsRef<str>) -> Option<PGProperty> {
+        let name_wx = WxStr::new(name.as_ref());
+        let subname_wx = WxStr::new(subname.as_ref());
+        let ptr = unsafe { sys::wxPropertyGridInterface_GetPropertyByNameSub(self.as_ptr(), name_wx.as_ptr(), subname_wx.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(PGProperty::from_raw(ptr))
+        }
+    }
+
+    pub fn get_property_by_name_a(&self, name: impl AsRef<str>) -> Option<PGProperty> {
+        let name_wx = WxStr::new(name.as_ref());
+        let ptr = unsafe { sys::wxPropertyGridInterface_GetPropertyByNameA(self.as_ptr(), name_wx.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(PGProperty::from_raw(ptr))
+        }
+    }
+
+    pub fn get_v_iterator(&self, flags: i32) -> Option<PGVIterator> {
+        let ptr = unsafe { sys::wxPropertyGridInterface_GetVIterator(self.as_ptr(), flags as c_int) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(PGVIterator::from_raw(ptr))
+        }
     }
 
 }

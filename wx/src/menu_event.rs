@@ -45,6 +45,8 @@ impl WxObject for MenuEvent {
 impl WxEvent for MenuEvent {}
 impl WxMenuEvent for MenuEvent {}
 
+use crate::menu_item::MenuItem;
+
 impl MenuEvent {
     pub fn get_menu_id(&self) -> i32 {
         unsafe { sys::wxMenuEvent_GetMenuId(self.as_ptr()) as i32 }
@@ -56,6 +58,15 @@ impl MenuEvent {
 
     pub fn is_popup(&self) -> bool {
         unsafe { sys::wxMenuEvent_IsPopup(self.as_ptr()) != 0 }
+    }
+
+    pub fn get_menu_item(&self) -> Option<MenuItem> {
+        let ptr = unsafe { sys::wxMenuEvent_GetMenuItem(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(MenuItem::from_raw(ptr))
+        }
     }
 
 }

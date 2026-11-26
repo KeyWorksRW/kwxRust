@@ -45,6 +45,7 @@ impl WxObject for DocMDIParentFrame {
 impl WxMDIParentFrame for DocMDIParentFrame {}
 impl WxFrame for DocMDIParentFrame {}
 impl WxTopLevelWindow for DocMDIParentFrame {}
+impl WxNonOwnedWindow for DocMDIParentFrame {}
 impl WxWindow for DocMDIParentFrame {}
 impl WxEvtHandler for DocMDIParentFrame {}
 impl WxDocMDIParentFrame for DocMDIParentFrame {}

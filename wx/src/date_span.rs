@@ -163,5 +163,81 @@ impl DateSpan {
         unsafe { sys::wxDateSpan_IsEqualTo(self.as_ptr(), other.as_ptr()) != 0 }
     }
 
+    pub fn day() -> Option<DateSpan> {
+        let ptr = unsafe { sys::wxDateSpan_Day() };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(DateSpan::from_raw(ptr))
+        }
+    }
+
+    pub fn days(days: i32) -> Option<DateSpan> {
+        let ptr = unsafe { sys::wxDateSpan_Days(days as c_int) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(DateSpan::from_raw(ptr))
+        }
+    }
+
+    pub fn month() -> Option<DateSpan> {
+        let ptr = unsafe { sys::wxDateSpan_Month() };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(DateSpan::from_raw(ptr))
+        }
+    }
+
+    pub fn months(months: i32) -> Option<DateSpan> {
+        let ptr = unsafe { sys::wxDateSpan_Months(months as c_int) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(DateSpan::from_raw(ptr))
+        }
+    }
+
+    pub fn week() -> Option<DateSpan> {
+        let ptr = unsafe { sys::wxDateSpan_Week() };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(DateSpan::from_raw(ptr))
+        }
+    }
+
+    pub fn weeks(weeks: i32) -> Option<DateSpan> {
+        let ptr = unsafe { sys::wxDateSpan_Weeks(weeks as c_int) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(DateSpan::from_raw(ptr))
+        }
+    }
+
+    pub fn year() -> Option<DateSpan> {
+        let ptr = unsafe { sys::wxDateSpan_Year() };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(DateSpan::from_raw(ptr))
+        }
+    }
+
+    pub fn years(years: i32) -> Option<DateSpan> {
+        let ptr = unsafe { sys::wxDateSpan_Years(years as c_int) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(DateSpan::from_raw(ptr))
+        }
+    }
+
+    pub fn neg(&self) {
+        unsafe { sys::wxDateSpan_Neg(self.as_ptr()) }
+    }
+
 }
 

@@ -43,6 +43,7 @@ impl WxObject for GenericDragImage {
 }
 
 impl WxGenericDragImage for GenericDragImage {}
+
 impl GenericDragImage {
     pub fn new(cursor: &impl WxCursor) -> Self {
         let ptr = unsafe { sys::wxGenericDragImage_Create(cursor.as_ptr()) };
@@ -71,6 +72,18 @@ impl GenericDragImage {
 
     pub fn update_backing_from_window(&self, window_dc: &impl WxDC, dest_dc: &impl WxMemoryDC, x: i32, y: i32, width: i32, height: i32, xdest: i32, ydest: i32, dest_width: i32, dest_height: i32) -> bool {
         unsafe { sys::wxGenericDragImage_UpdateBackingFromWindow(self.as_ptr(), window_dc.as_ptr(), dest_dc.as_ptr(), x as c_int, y as c_int, width as c_int, height as c_int, xdest as c_int, ydest as c_int, dest_width as c_int, dest_height as c_int) != 0 }
+    }
+
+    pub fn end_drag(&self) -> bool {
+        unsafe { sys::wxGenericDragImage_EndDrag(self.as_ptr()) != 0 }
+    }
+
+    pub fn hide(&self) -> bool {
+        unsafe { sys::wxGenericDragImage_Hide(self.as_ptr()) != 0 }
+    }
+
+    pub fn show(&self) -> bool {
+        unsafe { sys::wxGenericDragImage_Show(self.as_ptr()) != 0 }
     }
 
 }

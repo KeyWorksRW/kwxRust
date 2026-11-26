@@ -81,5 +81,13 @@ impl IconLocation {
         unsafe { sys::wxIconLocation_SetFileName(self.as_ptr(), file_name_wx.as_ptr()) }
     }
 
+    pub fn get_index(&self) -> i32 {
+        unsafe { sys::wxIconLocation_GetIndex(self.as_ptr()) as i32 }
+    }
+
+    pub fn set_index(&self, index: i32) {
+        unsafe { sys::wxIconLocation_SetIndex(self.as_ptr(), index as c_int) }
+    }
+
 }
 

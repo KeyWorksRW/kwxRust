@@ -48,6 +48,7 @@ impl WxTreeListCtrl for TreeListCtrl {}
 
 use crate::client_data::ClientData;
 use crate::data_view_ctrl::DataViewCtrl;
+use crate::image_list::ImageList;
 use crate::support::Rect;
 use crate::support::WxStr;
 use crate::support::take_string;
@@ -69,6 +70,10 @@ impl TreeListCtrl {
 
     pub fn set_item_data(&self, item: &impl WxTreeListItem, data: &impl WxClientData) {
         unsafe { sys::wxTreeListCtrl_SetItemData(self.as_ptr(), item.as_ptr(), data.as_ptr()) }
+    }
+
+    pub fn set_item_comparator(&self, comparator: &impl WxTreeListItemComparator) {
+        unsafe { sys::wxTreeListCtrl_SetItemComparator(self.as_ptr(), comparator.as_ptr()) }
     }
 
     pub fn new(parent: &impl WxWindow) -> Self {
@@ -261,6 +266,27 @@ impl TreeListCtrl {
         } else {
             Some(DataViewCtrl::from_raw(ptr))
         }
+    }
+
+    pub fn get_image_count(&self) -> i32 {
+        unsafe { sys::wxTreeListCtrl_GetImageCount(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_image_list(&self) -> Option<ImageList> {
+        let ptr = unsafe { sys::wxTreeListCtrl_GetImageList(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(ImageList::from_raw(ptr))
+        }
+    }
+
+    pub fn has_images(&self) -> bool {
+        unsafe { sys::wxTreeListCtrl_HasImages(self.as_ptr()) != 0 }
+    }
+
+    pub fn take_ownership(&self) {
+        unsafe { sys::wxTreeListCtrl_TakeOwnership(self.as_ptr()) }
     }
 
 }

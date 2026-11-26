@@ -43,6 +43,10 @@ impl WxObject for String {
 }
 
 impl WxString for String {}
+use crate::support::WxStr;
+use crate::support::take_cstring;
+use crate::support::take_string;
+
 impl String {
     pub fn new(buffer: impl AsRef<str>) -> Self {
         let buffer_c = std::ffi::CString::new(buffer.as_ref()).unwrap_or_else(|_| std::ffi::CString::new("").unwrap());
@@ -97,6 +101,437 @@ impl String {
 
     pub fn to_double(&self, value: *mut f64) -> bool {
         unsafe { sys::wxString_ToDouble(self.as_ptr(), value as *mut c_double) != 0 }
+    }
+
+    pub fn create_default() -> Self {
+        let ptr = unsafe { sys::wxString_CreateDefault() };
+        assert!(!ptr.is_null(), "wxString_CreateDefault returned null");
+        Self::from_raw(ptr)
+    }
+
+    pub fn create_from_char(ch: i32, count: i32) -> Self {
+        let ptr = unsafe { sys::wxString_CreateFromChar(ch as c_int, count as c_int) };
+        assert!(!ptr.is_null(), "wxString_CreateFromChar returned null");
+        Self::from_raw(ptr)
+    }
+
+    pub fn create_copy(str: impl AsRef<str>) -> Self {
+        let str_wx = WxStr::new(str.as_ref());
+        let ptr = unsafe { sys::wxString_CreateCopy(str_wx.as_ptr()) };
+        assert!(!ptr.is_null(), "wxString_CreateCopy returned null");
+        Self::from_raw(ptr)
+    }
+
+    pub fn create_copy_len(str: impl AsRef<str>, len: i32) -> Self {
+        let str_wx = WxStr::new(str.as_ref());
+        let ptr = unsafe { sys::wxString_CreateCopyLen(str_wx.as_ptr(), len as c_int) };
+        assert!(!ptr.is_null(), "wxString_CreateCopyLen returned null");
+        Self::from_raw(ptr)
+    }
+
+    pub fn create_copy_sub(str: impl AsRef<str>, pos: i32, len: i32) -> Self {
+        let str_wx = WxStr::new(str.as_ref());
+        let ptr = unsafe { sys::wxString_CreateCopySub(str_wx.as_ptr(), pos as c_int, len as c_int) };
+        assert!(!ptr.is_null(), "wxString_CreateCopySub returned null");
+        Self::from_raw(ptr)
+    }
+
+    pub fn create_range(first: impl AsRef<str>, last: impl AsRef<str>) -> Self {
+        let first_c = std::ffi::CString::new(first.as_ref()).unwrap_or_else(|_| std::ffi::CString::new("").unwrap());
+        let last_c = std::ffi::CString::new(last.as_ref()).unwrap_or_else(|_| std::ffi::CString::new("").unwrap());
+        let ptr = unsafe { sys::wxString_CreateRange(first_c.as_ptr(), last_c.as_ptr()) };
+        assert!(!ptr.is_null(), "wxString_CreateRange returned null");
+        Self::from_raw(ptr)
+    }
+
+    pub fn create_repeat(count: i32, ch: i32) -> Self {
+        let ptr = unsafe { sys::wxString_CreateRepeat(count as c_int, ch as c_int) };
+        assert!(!ptr.is_null(), "wxString_CreateRepeat returned null");
+        Self::from_raw(ptr)
+    }
+
+    pub fn len(&self) -> usize {
+        unsafe { sys::wxString_Len(self.as_ptr()) as usize }
+    }
+
+    pub fn is_empty(&self) -> bool {
+        unsafe { sys::wxString_IsEmpty(self.as_ptr()) != 0 }
+    }
+
+    pub fn is_null_wx(&self) -> bool {
+        unsafe { sys::wxString_IsNull(self.as_ptr()) != 0 }
+    }
+
+    pub fn is_ascii(&self) -> bool {
+        unsafe { sys::wxString_IsAscii(self.as_ptr()) != 0 }
+    }
+
+    pub fn is_number(&self) -> bool {
+        unsafe { sys::wxString_IsNumber(self.as_ptr()) != 0 }
+    }
+
+    pub fn is_word(&self) -> bool {
+        unsafe { sys::wxString_IsWord(self.as_ptr()) != 0 }
+    }
+
+    pub fn clear(&self) {
+        unsafe { sys::wxString_Clear(self.as_ptr()) }
+    }
+
+    pub fn empty(&self) {
+        unsafe { sys::wxString_Empty(self.as_ptr()) }
+    }
+
+    pub fn alloc(&self, len: i32) -> bool {
+        unsafe { sys::wxString_Alloc(self.as_ptr(), len as c_int) != 0 }
+    }
+
+    pub fn shrink(&self) -> bool {
+        unsafe { sys::wxString_Shrink(self.as_ptr()) != 0 }
+    }
+
+    pub fn truncate(&self, len: i32) {
+        unsafe { sys::wxString_Truncate(self.as_ptr(), len as c_int) }
+    }
+
+    pub fn mid(&self, first: i32, count: i32) -> ::std::string::String {
+        take_cstring(unsafe { sys::wxString_Mid(self.as_ptr(), first as c_int, count as c_int) })
+    }
+
+    pub fn left(&self, count: i32) -> ::std::string::String {
+        take_cstring(unsafe { sys::wxString_Left(self.as_ptr(), count as c_int) })
+    }
+
+    pub fn right(&self, count: i32) -> ::std::string::String {
+        take_cstring(unsafe { sys::wxString_Right(self.as_ptr(), count as c_int) })
+    }
+
+    pub fn sub_string(&self, from: i32, to: i32) -> ::std::string::String {
+        take_cstring(unsafe { sys::wxString_SubString(self.as_ptr(), from as c_int, to as c_int) })
+    }
+
+    pub fn strip(&self, where_: i32) -> ::std::string::String {
+        take_cstring(unsafe { sys::wxString_Strip(self.as_ptr(), where_ as c_int) })
+    }
+
+    pub fn clone(&self) -> ::std::string::String {
+        take_string(unsafe { sys::wxString_Clone(self.as_ptr()) })
+    }
+
+    pub fn find(&self, other: impl AsRef<str>) -> i32 {
+        let other_wx = WxStr::new(other.as_ref());
+        unsafe { sys::wxString_Find(self.as_ptr(), other_wx.as_ptr()) as i32 }
+    }
+
+    pub fn find_str(&self, pattern: impl AsRef<str>) -> i32 {
+        let pattern_c = std::ffi::CString::new(pattern.as_ref()).unwrap_or_else(|_| std::ffi::CString::new("").unwrap());
+        unsafe { sys::wxString_FindStr(self.as_ptr(), pattern_c.as_ptr()) as i32 }
+    }
+
+    pub fn find_char(&self, ch: i32, from_end: bool) -> i32 {
+        unsafe { sys::wxString_FindChar(self.as_ptr(), ch as c_int, from_end as c_int) as i32 }
+    }
+
+    pub fn first(&self, ch: i32) -> i32 {
+        unsafe { sys::wxString_First(self.as_ptr(), ch as c_int) as i32 }
+    }
+
+    pub fn first_str(&self, str: impl AsRef<str>) -> i32 {
+        let str_wx = WxStr::new(str.as_ref());
+        unsafe { sys::wxString_FirstStr(self.as_ptr(), str_wx.as_ptr()) as i32 }
+    }
+
+    pub fn last(&self, ch: i32) -> i32 {
+        unsafe { sys::wxString_Last(self.as_ptr(), ch as c_int) as i32 }
+    }
+
+    pub fn last_char(&self) -> i32 {
+        unsafe { sys::wxString_LastChar(self.as_ptr()) as i32 }
+    }
+
+    pub fn index(&self, ch: i32) -> i32 {
+        unsafe { sys::wxString_Index(self.as_ptr(), ch as c_int) as i32 }
+    }
+
+    pub fn freq(&self, ch: i32) -> i32 {
+        unsafe { sys::wxString_Freq(self.as_ptr(), ch as c_int) as i32 }
+    }
+
+    pub fn contains(&self, str: impl AsRef<str>) -> bool {
+        let str_wx = WxStr::new(str.as_ref());
+        unsafe { sys::wxString_Contains(self.as_ptr(), str_wx.as_ptr()) != 0 }
+    }
+
+    pub fn starts_with(&self, prefix: impl AsRef<str>, rest: impl AsRef<str>) -> bool {
+        let prefix_wx = WxStr::new(prefix.as_ref());
+        let rest_wx = WxStr::new(rest.as_ref());
+        unsafe { sys::wxString_StartsWith(self.as_ptr(), prefix_wx.as_ptr(), rest_wx.as_ptr()) != 0 }
+    }
+
+    pub fn ends_with(&self, suffix: impl AsRef<str>, rest: impl AsRef<str>) -> bool {
+        let suffix_wx = WxStr::new(suffix.as_ref());
+        let rest_wx = WxStr::new(rest.as_ref());
+        unsafe { sys::wxString_EndsWith(self.as_ptr(), suffix_wx.as_ptr(), rest_wx.as_ptr()) != 0 }
+    }
+
+    pub fn matches(&self, mask: impl AsRef<str>) -> bool {
+        let mask_wx = WxStr::new(mask.as_ref());
+        unsafe { sys::wxString_Matches(self.as_ptr(), mask_wx.as_ptr()) != 0 }
+    }
+
+    pub fn after(&self, ch: i32) -> ::std::string::String {
+        take_cstring(unsafe { sys::wxString_After(self.as_ptr(), ch as c_int) })
+    }
+
+    pub fn after_first(&self, ch: i32) -> ::std::string::String {
+        take_cstring(unsafe { sys::wxString_AfterFirst(self.as_ptr(), ch as c_int) })
+    }
+
+    pub fn after_last(&self, ch: i32) -> ::std::string::String {
+        take_cstring(unsafe { sys::wxString_AfterLast(self.as_ptr(), ch as c_int) })
+    }
+
+    pub fn before(&self, ch: i32) -> ::std::string::String {
+        take_cstring(unsafe { sys::wxString_Before(self.as_ptr(), ch as c_int) })
+    }
+
+    pub fn before_first(&self, ch: i32, rest: impl AsRef<str>) -> ::std::string::String {
+        let rest_wx = WxStr::new(rest.as_ref());
+        take_cstring(unsafe { sys::wxString_BeforeFirst(self.as_ptr(), ch as c_int, rest_wx.as_ptr()) })
+    }
+
+    pub fn before_last(&self, ch: i32, rest: impl AsRef<str>) -> ::std::string::String {
+        let rest_wx = WxStr::new(rest.as_ref());
+        take_cstring(unsafe { sys::wxString_BeforeLast(self.as_ptr(), ch as c_int, rest_wx.as_ptr()) })
+    }
+
+    pub fn get_char(&self, index: i32) -> i32 {
+        unsafe { sys::wxString_GetChar(self.as_ptr(), index as c_int) as i32 }
+    }
+
+    pub fn set_char(&self, index: i32, ch: i32) {
+        unsafe { sys::wxString_SetChar(self.as_ptr(), index as c_int, ch as c_int) }
+    }
+
+    pub fn cmp(&self, other: impl AsRef<str>) -> i32 {
+        let other_wx = WxStr::new(other.as_ref());
+        unsafe { sys::wxString_Cmp(self.as_ptr(), other_wx.as_ptr()) as i32 }
+    }
+
+    pub fn cmp_str(&self, text: impl AsRef<str>) -> i32 {
+        let text_c = std::ffi::CString::new(text.as_ref()).unwrap_or_else(|_| std::ffi::CString::new("").unwrap());
+        unsafe { sys::wxString_CmpStr(self.as_ptr(), text_c.as_ptr()) as i32 }
+    }
+
+    pub fn cmp_no_case(&self, other: impl AsRef<str>) -> i32 {
+        let other_wx = WxStr::new(other.as_ref());
+        unsafe { sys::wxString_CmpNoCase(self.as_ptr(), other_wx.as_ptr()) as i32 }
+    }
+
+    pub fn is_same_as(&self, str: impl AsRef<str>, compare_with_case: bool) -> bool {
+        let str_wx = WxStr::new(str.as_ref());
+        unsafe { sys::wxString_IsSameAs(self.as_ptr(), str_wx.as_ptr(), compare_with_case as c_int) != 0 }
+    }
+
+    pub fn is_same_as_str(&self, str: impl AsRef<str>, compare_with_case: bool) -> bool {
+        let str_c = std::ffi::CString::new(str.as_ref()).unwrap_or_else(|_| std::ffi::CString::new("").unwrap());
+        unsafe { sys::wxString_IsSameAsStr(self.as_ptr(), str_c.as_ptr(), compare_with_case as c_int) != 0 }
+    }
+
+    pub fn is_same_as_char(&self, ch: i32, compare_with_case: bool) -> bool {
+        unsafe { sys::wxString_IsSameAsChar(self.as_ptr(), ch as c_int, compare_with_case as c_int) != 0 }
+    }
+
+    pub fn upper(&self) -> ::std::string::String {
+        take_cstring(unsafe { sys::wxString_Upper(self.as_ptr()) })
+    }
+
+    pub fn lower(&self) -> ::std::string::String {
+        take_cstring(unsafe { sys::wxString_Lower(self.as_ptr()) })
+    }
+
+    pub fn capitalize(&self) -> ::std::string::String {
+        take_cstring(unsafe { sys::wxString_Capitalize(self.as_ptr()) })
+    }
+
+    pub fn make_upper(&self) {
+        unsafe { sys::wxString_MakeUpper(self.as_ptr()) }
+    }
+
+    pub fn make_lower(&self) {
+        unsafe { sys::wxString_MakeLower(self.as_ptr()) }
+    }
+
+    pub fn make_capitalized(&self) {
+        unsafe { sys::wxString_MakeCapitalized(self.as_ptr()) }
+    }
+
+    pub fn upper_case(&self) {
+        unsafe { sys::wxString_UpperCase(self.as_ptr()) }
+    }
+
+    pub fn lower_case(&self) {
+        unsafe { sys::wxString_LowerCase(self.as_ptr()) }
+    }
+
+    pub fn trim(&self, from_right: bool) {
+        unsafe { sys::wxString_Trim(self.as_ptr(), from_right as c_int) }
+    }
+
+    pub fn pad(&self, count: i32, ch_pad: i32, from_right: bool) {
+        unsafe { sys::wxString_Pad(self.as_ptr(), count as c_int, ch_pad as c_int, from_right as c_int) }
+    }
+
+    pub fn append(&self, str: impl AsRef<str>) {
+        let str_wx = WxStr::new(str.as_ref());
+        unsafe { sys::wxString_Append(self.as_ptr(), str_wx.as_ptr()) }
+    }
+
+    pub fn append_str(&self, text: impl AsRef<str>) {
+        let text_c = std::ffi::CString::new(text.as_ref()).unwrap_or_else(|_| std::ffi::CString::new("").unwrap());
+        unsafe { sys::wxString_AppendStr(self.as_ptr(), text_c.as_ptr()) }
+    }
+
+    pub fn append_str_len(&self, text: impl AsRef<str>, len: i32) {
+        let text_c = std::ffi::CString::new(text.as_ref()).unwrap_or_else(|_| std::ffi::CString::new("").unwrap());
+        unsafe { sys::wxString_AppendStrLen(self.as_ptr(), text_c.as_ptr(), len as c_int) }
+    }
+
+    pub fn append_char(&self, ch: i32, count: i32) {
+        unsafe { sys::wxString_AppendChar(self.as_ptr(), ch as c_int, count as c_int) }
+    }
+
+    pub fn prepend(&self, str: impl AsRef<str>) {
+        let str_wx = WxStr::new(str.as_ref());
+        unsafe { sys::wxString_Prepend(self.as_ptr(), str_wx.as_ptr()) }
+    }
+
+    pub fn replace(&self, old_text: impl AsRef<str>, new_text: impl AsRef<str>, replace_all: bool) -> i32 {
+        let old_text_wx = WxStr::new(old_text.as_ref());
+        let new_text_wx = WxStr::new(new_text.as_ref());
+        unsafe { sys::wxString_Replace(self.as_ptr(), old_text_wx.as_ptr(), new_text_wx.as_ptr(), replace_all as c_int) as i32 }
+    }
+
+    pub fn remove(&self, pos: i32) {
+        unsafe { sys::wxString_Remove(self.as_ptr(), pos as c_int) }
+    }
+
+    pub fn remove_range(&self, start: i32, len: i32) {
+        unsafe { sys::wxString_RemoveRange(self.as_ptr(), start as c_int, len as c_int) }
+    }
+
+    pub fn remove_last(&self, count: i32) {
+        unsafe { sys::wxString_RemoveLast(self.as_ptr(), count as c_int) }
+    }
+
+    pub fn assign_from_utf8(&self, utf8: impl AsRef<str>, len: i32) {
+        let utf8_c = std::ffi::CString::new(utf8.as_ref()).unwrap_or_else(|_| std::ffi::CString::new("").unwrap());
+        unsafe { sys::wxString_AssignFromUTF8(self.as_ptr(), utf8_c.as_ptr(), len as c_int) }
+    }
+
+    pub fn assign_from_utf8unchecked(&self, utf8: impl AsRef<str>, len: i32) {
+        let utf8_c = std::ffi::CString::new(utf8.as_ref()).unwrap_or_else(|_| std::ffi::CString::new("").unwrap());
+        unsafe { sys::wxString_AssignFromUTF8Unchecked(self.as_ptr(), utf8_c.as_ptr(), len as c_int) }
+    }
+
+    pub fn to_int(&self, value: *mut i32) -> bool {
+        unsafe { sys::wxString_ToInt(self.as_ptr(), value as *mut c_int) != 0 }
+    }
+
+    pub fn to_u_int(&self, value: *mut u32) -> bool {
+        unsafe { sys::wxString_ToUInt(self.as_ptr(), value as *mut c_uint) != 0 }
+    }
+
+    pub fn to_u_long(&self, value: *mut u64) -> bool {
+        unsafe { sys::wxString_ToULong(self.as_ptr(), value as *mut c_ulong) != 0 }
+    }
+
+    pub fn to_u_long_long(&self, value: *mut i64) -> bool {
+        unsafe { sys::wxString_ToULongLong(self.as_ptr(), value as *mut i64) != 0 }
+    }
+
+    pub fn to_c_long(&self, value: *mut i64) -> bool {
+        unsafe { sys::wxString_ToCLong(self.as_ptr(), value as *mut c_long) != 0 }
+    }
+
+    pub fn to_cu_long(&self, value: *mut u64) -> bool {
+        unsafe { sys::wxString_ToCULong(self.as_ptr(), value as *mut c_ulong) != 0 }
+    }
+
+    pub fn to_c_double(&self, value: *mut f64) -> bool {
+        unsafe { sys::wxString_ToCDouble(self.as_ptr(), value as *mut c_double) != 0 }
+    }
+
+    pub fn to_ascii(&self, replace_with: i32) -> ::std::string::String {
+        take_cstring(unsafe { sys::wxString_ToAscii(self.as_ptr(), replace_with as c_int) })
+    }
+
+    pub fn to8bit_data(&self) -> ::std::string::String {
+        take_cstring(unsafe { sys::wxString_To8BitData(self.as_ptr()) })
+    }
+
+    pub fn to_utf8(&self) -> ::std::string::String {
+        take_cstring(unsafe { sys::wxString_ToUTF8(self.as_ptr()) })
+    }
+
+    pub fn from8bit_data(data: impl AsRef<str>) -> ::std::string::String {
+        let data_c = std::ffi::CString::new(data.as_ref()).unwrap_or_else(|_| std::ffi::CString::new("").unwrap());
+        take_string(unsafe { sys::wxString_From8BitData(data_c.as_ptr()) })
+    }
+
+    pub fn from8bit_data_len(data: impl AsRef<str>, len: i32) -> ::std::string::String {
+        let data_c = std::ffi::CString::new(data.as_ref()).unwrap_or_else(|_| std::ffi::CString::new("").unwrap());
+        take_string(unsafe { sys::wxString_From8BitDataLen(data_c.as_ptr(), len as c_int) })
+    }
+
+    pub fn from_ascii(ascii: i32) -> ::std::string::String {
+        take_string(unsafe { sys::wxString_FromAscii(ascii as c_int) })
+    }
+
+    pub fn from_ascii_str(ascii: impl AsRef<str>) -> ::std::string::String {
+        let ascii_c = std::ffi::CString::new(ascii.as_ref()).unwrap_or_else(|_| std::ffi::CString::new("").unwrap());
+        take_string(unsafe { sys::wxString_FromAsciiStr(ascii_c.as_ptr()) })
+    }
+
+    pub fn from_ascii_str_len(ascii: impl AsRef<str>, len: i32) -> ::std::string::String {
+        let ascii_c = std::ffi::CString::new(ascii.as_ref()).unwrap_or_else(|_| std::ffi::CString::new("").unwrap());
+        take_string(unsafe { sys::wxString_FromAsciiStrLen(ascii_c.as_ptr(), len as c_int) })
+    }
+
+    pub fn from_double(value: f64) -> ::std::string::String {
+        take_string(unsafe { sys::wxString_FromDouble(value as c_double) })
+    }
+
+    pub fn from_double_precision(value: f64, precision: i32) -> ::std::string::String {
+        take_string(unsafe { sys::wxString_FromDoublePrecision(value as c_double, precision as c_int) })
+    }
+
+    pub fn from_c_double(value: f64) -> ::std::string::String {
+        take_string(unsafe { sys::wxString_FromCDouble(value as c_double) })
+    }
+
+    pub fn from_c_double_precision(value: f64, precision: i32) -> ::std::string::String {
+        take_string(unsafe { sys::wxString_FromCDoublePrecision(value as c_double, precision as c_int) })
+    }
+
+    pub fn from_utf8(utf8: impl AsRef<str>) -> ::std::string::String {
+        let utf8_c = std::ffi::CString::new(utf8.as_ref()).unwrap_or_else(|_| std::ffi::CString::new("").unwrap());
+        take_string(unsafe { sys::wxString_FromUTF8(utf8_c.as_ptr()) })
+    }
+
+    pub fn from_utf8len(utf8: impl AsRef<str>, len: i32) -> ::std::string::String {
+        let utf8_c = std::ffi::CString::new(utf8.as_ref()).unwrap_or_else(|_| std::ffi::CString::new("").unwrap());
+        take_string(unsafe { sys::wxString_FromUTF8Len(utf8_c.as_ptr(), len as c_int) })
+    }
+
+    pub fn from_utf8unchecked(utf8: impl AsRef<str>) -> ::std::string::String {
+        let utf8_c = std::ffi::CString::new(utf8.as_ref()).unwrap_or_else(|_| std::ffi::CString::new("").unwrap());
+        take_string(unsafe { sys::wxString_FromUTF8Unchecked(utf8_c.as_ptr()) })
+    }
+
+    pub fn from_utf8unchecked_len(utf8: impl AsRef<str>, len: i32) -> ::std::string::String {
+        let utf8_c = std::ffi::CString::new(utf8.as_ref()).unwrap_or_else(|_| std::ffi::CString::new("").unwrap());
+        take_string(unsafe { sys::wxString_FromUTF8UncheckedLen(utf8_c.as_ptr(), len as c_int) })
     }
 
 }

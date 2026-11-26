@@ -4,16 +4,16 @@
 
 use std::os::raw::*;
 
-use crate::window::Window;
+use crate::control::Control;
 use crate::sys;
 use crate::traits::*;
 
 #[derive(Copy, Clone)]
-pub struct StatusBar(pub(crate) Window);
+pub struct StatusBar(pub(crate) Control);
 
 impl StatusBar {
     pub(crate) const fn from_raw(ptr: *mut c_void) -> Self {
-        Self(Window::from_raw(ptr))
+        Self(Control::from_raw(ptr))
     }
 
     /// Wraps a raw pointer without taking ownership of the native object.
@@ -29,9 +29,9 @@ impl StatusBar {
 }
 
 impl std::ops::Deref for StatusBar {
-    type Target = Window;
+    type Target = Control;
 
-    fn deref(&self) -> &Window {
+    fn deref(&self) -> &Control {
         &self.0
     }
 }
@@ -42,6 +42,7 @@ impl WxObject for StatusBar {
     }
 }
 
+impl WxControl for StatusBar {}
 impl WxWindow for StatusBar {}
 impl WxEvtHandler for StatusBar {}
 impl WxStatusBar for StatusBar {}

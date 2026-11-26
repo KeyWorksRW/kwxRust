@@ -44,3 +44,30 @@ impl WxObject for WebViewConfiguration {
 
 impl WxWebViewConfiguration for WebViewConfiguration {}
 
+use crate::support::WxStr;
+use crate::support::take_cstring;
+
+impl WebViewConfiguration {
+    pub fn enable_persistent_storage(&self, enable: bool) -> bool {
+        unsafe { sys::wxWebViewConfiguration_EnablePersistentStorage(self.as_ptr(), enable as c_int) != 0 }
+    }
+
+    pub fn get_backend(&self) -> String {
+        take_cstring(unsafe { sys::wxWebViewConfiguration_GetBackend(self.as_ptr()) })
+    }
+
+    pub fn get_data_path(&self) -> String {
+        take_cstring(unsafe { sys::wxWebViewConfiguration_GetDataPath(self.as_ptr()) })
+    }
+
+    pub fn set_data_path(&self, path: impl AsRef<str>) {
+        let path_wx = WxStr::new(path.as_ref());
+        unsafe { sys::wxWebViewConfiguration_SetDataPath(self.as_ptr(), path_wx.as_ptr()) }
+    }
+
+    pub fn disable_gpu_acceleration() -> bool {
+        unsafe { sys::wxWebViewConfiguration_DisableGPUAcceleration() != 0 }
+    }
+
+}
+

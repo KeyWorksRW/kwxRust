@@ -44,6 +44,7 @@ impl WxObject for PlatformInfo {
 
 impl WxPlatformInfo for PlatformInfo {}
 use crate::support::WxStr;
+use crate::support::take_cstring;
 use crate::support::take_string;
 
 impl PlatformInfo {
@@ -266,6 +267,38 @@ impl PlatformInfo {
     pub fn set_desktop_environment(&self, desktop_environment: impl AsRef<str>) {
         let desktop_environment_wx = WxStr::new(desktop_environment.as_ref());
         unsafe { sys::wxPlatformInfo_SetDesktopEnvironment(self.as_ptr(), desktop_environment_wx.as_ptr()) }
+    }
+
+    pub fn check_os_version(&self, major: i32, minor: i32, micro: i32) -> bool {
+        unsafe { sys::wxPlatformInfo_CheckOSVersion(self.as_ptr(), major as c_int, minor as c_int, micro as c_int) != 0 }
+    }
+
+    pub fn check_toolkit_version(&self, major: i32, minor: i32, micro: i32) -> bool {
+        unsafe { sys::wxPlatformInfo_CheckToolkitVersion(self.as_ptr(), major as c_int, minor as c_int, micro as c_int) != 0 }
+    }
+
+    pub fn get_linux_distribution_info_id(&self) -> String {
+        take_cstring(unsafe { sys::wxPlatformInfo_GetLinuxDistributionInfoId(self.as_ptr()) })
+    }
+
+    pub fn get_linux_distribution_info_release(&self) -> String {
+        take_cstring(unsafe { sys::wxPlatformInfo_GetLinuxDistributionInfoRelease(self.as_ptr()) })
+    }
+
+    pub fn get_linux_distribution_info_code_name(&self) -> String {
+        take_cstring(unsafe { sys::wxPlatformInfo_GetLinuxDistributionInfoCodeName(self.as_ptr()) })
+    }
+
+    pub fn get_linux_distribution_info_description(&self) -> String {
+        take_cstring(unsafe { sys::wxPlatformInfo_GetLinuxDistributionInfoDescription(self.as_ptr()) })
+    }
+
+    pub fn get_linux_distribution_info_parent_name(&self) -> String {
+        take_cstring(unsafe { sys::wxPlatformInfo_GetLinuxDistributionInfoParentName(self.as_ptr()) })
+    }
+
+    pub fn get_linux_distribution_info_parent_code_name(&self) -> String {
+        take_cstring(unsafe { sys::wxPlatformInfo_GetLinuxDistributionInfoParentCodeName(self.as_ptr()) })
     }
 
 }

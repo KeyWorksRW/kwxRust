@@ -43,6 +43,7 @@ impl WxObject for AuiTabArt {
 }
 
 impl WxAuiTabArt for AuiTabArt {}
+use crate::font::Font;
 use crate::support::Size;
 use crate::support::WxStr;
 
@@ -112,6 +113,32 @@ impl AuiTabArt {
 
     pub fn set_sizing_info(&self, size: Size, tab_count: usize) {
         unsafe { sys::wxAuiTabArt_SetSizingInfo(self.as_ptr(), size.width as c_int, size.height as c_int, tab_count) }
+    }
+
+    pub fn get_normal_font(&self) -> Option<Font> {
+        let ptr = unsafe { sys::wxAuiTabArt_GetNormalFont(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Font::from_raw(ptr))
+        }
+    }
+
+    pub fn get_selected_font(&self) -> Option<Font> {
+        let ptr = unsafe { sys::wxAuiTabArt_GetSelectedFont(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Font::from_raw(ptr))
+        }
+    }
+
+    pub fn update_colours_from_system(&self) {
+        unsafe { sys::wxAuiTabArt_UpdateColoursFromSystem(self.as_ptr()) }
+    }
+
+    pub fn update_dpi(&self) {
+        unsafe { sys::wxAuiTabArt_UpdateDpi(self.as_ptr()) }
     }
 
 }

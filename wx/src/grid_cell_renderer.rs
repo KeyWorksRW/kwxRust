@@ -48,6 +48,15 @@ impl WxGridCellRenderer for GridCellRenderer {}
 use crate::support::Rect;
 
 impl GridCellRenderer {
+    pub fn clone(&self) -> Option<GridCellRenderer> {
+        let ptr = unsafe { sys::wxGridCellRenderer_Clone(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(GridCellRenderer::from_raw(ptr))
+        }
+    }
+
     pub fn draw(&self, grid: &impl WxGrid, attr: &impl WxGridCellAttr, dc: &impl WxDC, rect: Rect, row: i32, col: i32, is_selected: bool) {
         unsafe { sys::wxGridCellRenderer_Draw(self.as_ptr(), grid.as_ptr(), attr.as_ptr(), dc.as_ptr(), rect.x as c_int, rect.y as c_int, rect.width as c_int, rect.height as c_int, row as c_int, col as c_int, is_selected as c_int) }
     }

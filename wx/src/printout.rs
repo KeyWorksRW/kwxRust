@@ -44,6 +44,7 @@ impl WxObject for Printout {
 
 impl WxPrintout for Printout {}
 
+use crate::print_preview::PrintPreview;
 use crate::support::take_string;
 
 impl Printout {
@@ -96,6 +97,10 @@ impl Printout {
         unsafe { sys::wxPrintout_IsPreview(self.as_ptr()) != 0 }
     }
 
+    pub fn on_begin_document(&self, start_page: i32, end_page: i32) -> bool {
+        unsafe { sys::wxPrintout_OnBeginDocument(self.as_ptr(), start_page as c_int, end_page as c_int) != 0 }
+    }
+
     pub fn set_dc(&self, p_object: *mut c_void, dc: *mut c_void) {
         unsafe { sys::wxPrintout_SetDC(p_object, dc) }
     }
@@ -114,6 +119,50 @@ impl Printout {
 
     pub fn set_ppi_screen(&self, p_object: *mut c_void, x: i32, y: i32) {
         unsafe { sys::wxPrintout_SetPPIScreen(p_object, x as c_int, y as c_int) }
+    }
+
+    pub fn get_logical_page_rect(&self) -> Option<crate::rect::Rect> {
+        let ptr = unsafe { sys::wxPrintout_GetLogicalPageRect(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(crate::rect::Rect::from_raw(ptr))
+        }
+    }
+
+    pub fn get_logical_paper_rect(&self) -> Option<crate::rect::Rect> {
+        let ptr = unsafe { sys::wxPrintout_GetLogicalPaperRect(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(crate::rect::Rect::from_raw(ptr))
+        }
+    }
+
+    pub fn get_paper_rect_pixels(&self) -> Option<crate::rect::Rect> {
+        let ptr = unsafe { sys::wxPrintout_GetPaperRectPixels(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(crate::rect::Rect::from_raw(ptr))
+        }
+    }
+
+    pub fn get_preview(&self) -> Option<PrintPreview> {
+        let ptr = unsafe { sys::wxPrintout_GetPreview(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(PrintPreview::from_raw(ptr))
+        }
+    }
+
+    pub fn map_screen_size_to_device(&self) {
+        unsafe { sys::wxPrintout_MapScreenSizeToDevice(self.as_ptr()) }
+    }
+
+    pub fn map_screen_size_to_paper(&self) {
+        unsafe { sys::wxPrintout_MapScreenSizeToPaper(self.as_ptr()) }
     }
 
     pub fn new(title: *mut c_void, self_: *mut c_void, fn_begin_document: *mut c_void, fn_end_document: *mut c_void, fn_begin_printing: *mut c_void, fn_end_printing: *mut c_void, fn_prepare_printing: *mut c_void, fn_print_page: *mut c_void, fn_has_page: *mut c_void, do_on_page_info: *mut c_void) -> Self {

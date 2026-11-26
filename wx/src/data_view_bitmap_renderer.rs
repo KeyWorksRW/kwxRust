@@ -45,6 +45,8 @@ impl WxObject for DataViewBitmapRenderer {
 impl WxDataViewRenderer for DataViewBitmapRenderer {}
 impl WxDataViewBitmapRenderer for DataViewBitmapRenderer {}
 
+use crate::support::take_cstring;
+
 impl DataViewBitmapRenderer {
     pub fn create_default() -> Self {
         let ptr = unsafe { sys::wxDataViewBitmapRenderer_CreateDefault() };
@@ -64,6 +66,10 @@ impl DataViewBitmapRenderer {
         let ptr = unsafe { sys::wxDataViewBitmapRenderer_Create(variant_type_c.as_ptr(), mode as c_int, align as c_int) };
         assert!(!ptr.is_null(), "wxDataViewBitmapRenderer_Create returned null");
         Self::from_raw(ptr)
+    }
+
+    pub fn get_default_type() -> String {
+        take_cstring(unsafe { sys::wxDataViewBitmapRenderer_GetDefaultType() })
     }
 
 }

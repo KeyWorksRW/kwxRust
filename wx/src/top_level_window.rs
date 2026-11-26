@@ -4,16 +4,16 @@
 
 use std::os::raw::*;
 
-use crate::window::Window;
+use crate::non_owned_window::NonOwnedWindow;
 use crate::sys;
 use crate::traits::*;
 
 #[derive(Copy, Clone)]
-pub struct TopLevelWindow(pub(crate) Window);
+pub struct TopLevelWindow(pub(crate) NonOwnedWindow);
 
 impl TopLevelWindow {
     pub(crate) const fn from_raw(ptr: *mut c_void) -> Self {
-        Self(Window::from_raw(ptr))
+        Self(NonOwnedWindow::from_raw(ptr))
     }
 
     /// Wraps a raw pointer without taking ownership of the native object.
@@ -29,9 +29,9 @@ impl TopLevelWindow {
 }
 
 impl std::ops::Deref for TopLevelWindow {
-    type Target = Window;
+    type Target = NonOwnedWindow;
 
-    fn deref(&self) -> &Window {
+    fn deref(&self) -> &NonOwnedWindow {
         &self.0
     }
 }
@@ -42,6 +42,7 @@ impl WxObject for TopLevelWindow {
     }
 }
 
+impl WxNonOwnedWindow for TopLevelWindow {}
 impl WxWindow for TopLevelWindow {}
 impl WxEvtHandler for TopLevelWindow {}
 impl WxTopLevelWindow for TopLevelWindow {}
@@ -52,6 +53,7 @@ use crate::icon_bundle::IconBundle;
 use crate::support::Size;
 use crate::support::WxStr;
 use crate::support::take_string;
+use crate::window::Window;
 
 impl TopLevelWindow {
     pub fn is_always_maximized(&self) -> bool {
@@ -82,6 +84,23 @@ impl TopLevelWindow {
         } else {
             Some(crate::size::Size::from_raw(ptr))
         }
+    }
+
+    pub fn get_tmp_default_item(&self) -> Option<Window> {
+        let ptr = unsafe { sys::wxTopLevelWindow_GetTmpDefaultItem(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Window::from_raw(ptr))
+        }
+    }
+
+    pub fn is_visible(&self) -> bool {
+        unsafe { sys::wxTopLevelWindow_IsVisible(self.as_ptr()) != 0 }
+    }
+
+    pub fn get_rect_for_top_level_children(&self, rect: &impl WxRect) {
+        unsafe { sys::wxTopLevelWindow_GetRectForTopLevelChildren(self.as_ptr(), rect.as_ptr()) }
     }
 
     pub fn enable_close_button(&self, enable: bool) -> bool {

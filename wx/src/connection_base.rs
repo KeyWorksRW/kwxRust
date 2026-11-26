@@ -44,9 +44,90 @@ impl WxObject for ConnectionBase {
 
 impl WxConnectionBase for ConnectionBase {}
 
+use crate::support::WxStr;
+
 impl ConnectionBase {
     pub fn is_text_format(format: i32) -> bool {
         unsafe { sys::wxConnectionBase_IsTextFormat(format as c_int) != 0 }
+    }
+
+    pub fn disconnect(&self) -> bool {
+        unsafe { sys::wxConnectionBase_Disconnect(self.as_ptr()) != 0 }
+    }
+
+    pub fn request(&self, item: impl AsRef<str>, size: *mut c_void, format: i32) -> *mut c_void {
+        let item_wx = WxStr::new(item.as_ref());
+        unsafe { sys::wxConnectionBase_Request(self.as_ptr(), item_wx.as_ptr(), size, format as c_int) }
+    }
+
+    pub fn on_poke(&self, topic: impl AsRef<str>, item: impl AsRef<str>, data: *mut c_void, size: i32, format: i32) -> bool {
+        let topic_wx = WxStr::new(topic.as_ref());
+        let item_wx = WxStr::new(item.as_ref());
+        unsafe { sys::wxConnectionBase_OnPoke(self.as_ptr(), topic_wx.as_ptr(), item_wx.as_ptr(), data, size as c_int, format as c_int) != 0 }
+    }
+
+    pub fn execute_str(&self, s: impl AsRef<str>, size: usize) -> bool {
+        let s_c = std::ffi::CString::new(s.as_ref()).unwrap_or_else(|_| std::ffi::CString::new("").unwrap());
+        unsafe { sys::wxConnectionBase_ExecuteStr(self.as_ptr(), s_c.as_ptr(), size) != 0 }
+    }
+
+    pub fn execute(&self, s: impl AsRef<str>) -> bool {
+        let s_wx = WxStr::new(s.as_ref());
+        unsafe { sys::wxConnectionBase_Execute(self.as_ptr(), s_wx.as_ptr()) != 0 }
+    }
+
+    pub fn poke_str(&self, item: impl AsRef<str>, s: impl AsRef<str>, size: usize) -> bool {
+        let item_wx = WxStr::new(item.as_ref());
+        let s_c = std::ffi::CString::new(s.as_ref()).unwrap_or_else(|_| std::ffi::CString::new("").unwrap());
+        unsafe { sys::wxConnectionBase_PokeStr(self.as_ptr(), item_wx.as_ptr(), s_c.as_ptr(), size) != 0 }
+    }
+
+    pub fn poke(&self, item: impl AsRef<str>, s: impl AsRef<str>) -> bool {
+        let item_wx = WxStr::new(item.as_ref());
+        let s_wx = WxStr::new(s.as_ref());
+        unsafe { sys::wxConnectionBase_Poke(self.as_ptr(), item_wx.as_ptr(), s_wx.as_ptr()) != 0 }
+    }
+
+    pub fn advise_str(&self, item: impl AsRef<str>, s: impl AsRef<str>, size: usize) -> bool {
+        let item_wx = WxStr::new(item.as_ref());
+        let s_c = std::ffi::CString::new(s.as_ref()).unwrap_or_else(|_| std::ffi::CString::new("").unwrap());
+        unsafe { sys::wxConnectionBase_AdviseStr(self.as_ptr(), item_wx.as_ptr(), s_c.as_ptr(), size) != 0 }
+    }
+
+    pub fn advise(&self, item: impl AsRef<str>, s: impl AsRef<str>) -> bool {
+        let item_wx = WxStr::new(item.as_ref());
+        let s_wx = WxStr::new(s.as_ref());
+        unsafe { sys::wxConnectionBase_Advise(self.as_ptr(), item_wx.as_ptr(), s_wx.as_ptr()) != 0 }
+    }
+
+    pub fn get_buffer_at_least(&self, bytes: usize) -> *mut c_void {
+        unsafe { sys::wxConnectionBase_GetBufferAtLeast(self.as_ptr(), bytes) }
+    }
+
+    pub fn get_connected(&self) -> bool {
+        unsafe { sys::wxConnectionBase_GetConnected(self.as_ptr()) != 0 }
+    }
+
+    pub fn set_connected(&self, c: bool) {
+        unsafe { sys::wxConnectionBase_SetConnected(self.as_ptr(), c as c_int) }
+    }
+
+    pub fn on_exec(&self, topic: impl AsRef<str>, data: impl AsRef<str>) -> bool {
+        let topic_wx = WxStr::new(topic.as_ref());
+        let data_wx = WxStr::new(data.as_ref());
+        unsafe { sys::wxConnectionBase_OnExec(self.as_ptr(), topic_wx.as_ptr(), data_wx.as_ptr()) != 0 }
+    }
+
+    pub fn on_start_advise(&self, topic: impl AsRef<str>, item: impl AsRef<str>) -> bool {
+        let topic_wx = WxStr::new(topic.as_ref());
+        let item_wx = WxStr::new(item.as_ref());
+        unsafe { sys::wxConnectionBase_OnStartAdvise(self.as_ptr(), topic_wx.as_ptr(), item_wx.as_ptr()) != 0 }
+    }
+
+    pub fn on_stop_advise(&self, topic: impl AsRef<str>, item: impl AsRef<str>) -> bool {
+        let topic_wx = WxStr::new(topic.as_ref());
+        let item_wx = WxStr::new(item.as_ref());
+        unsafe { sys::wxConnectionBase_OnStopAdvise(self.as_ptr(), topic_wx.as_ptr(), item_wx.as_ptr()) != 0 }
     }
 
 }

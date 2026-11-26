@@ -98,5 +98,13 @@ impl DragImage {
         unsafe { sys::wxDragImage_Show(self.as_ptr()) != 0 }
     }
 
+    pub fn get_cursor_himagelist(&self) -> *mut c_void {
+        unsafe { sys::wxDragImage_GetCursorHIMAGELIST(self.as_ptr()) }
+    }
+
+    pub fn get_himagelist(&self) -> *mut c_void {
+        unsafe { sys::wxDragImage_GetHIMAGELIST(self.as_ptr()) }
+    }
+
 }
 

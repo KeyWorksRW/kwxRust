@@ -4,16 +4,16 @@
 
 use std::os::raw::*;
 
-use crate::object::Object;
+use crate::app_console_base::AppConsoleBase;
 use crate::sys;
 use crate::traits::*;
 
 #[derive(Copy, Clone)]
-pub struct AppConsole(pub(crate) Object);
+pub struct AppConsole(pub(crate) AppConsoleBase);
 
 impl AppConsole {
     pub(crate) const fn from_raw(ptr: *mut c_void) -> Self {
-        Self(Object::from_raw(ptr))
+        Self(AppConsoleBase::from_raw(ptr))
     }
 
     /// Wraps a raw pointer without taking ownership of the native object.
@@ -29,9 +29,9 @@ impl AppConsole {
 }
 
 impl std::ops::Deref for AppConsole {
-    type Target = Object;
+    type Target = AppConsoleBase;
 
-    fn deref(&self) -> &Object {
+    fn deref(&self) -> &AppConsoleBase {
         &self.0
     }
 }
@@ -42,13 +42,52 @@ impl WxObject for AppConsole {
     }
 }
 
+impl WxAppConsoleBase for AppConsole {}
+impl WxEvtHandler for AppConsole {}
 impl WxAppConsole for AppConsole {}
+
 use crate::support::WxStr;
 use crate::support::take_string;
 
 impl AppConsole {
+    pub fn set_on_on_init(&self, p_function: *mut c_void) {
+        unsafe { sys::wxAppConsole_SetOnOnInit(self.as_ptr(), p_function) }
+    }
+
     pub fn set_on_on_cmd_line_parsed(&self, p_function: *mut c_void) {
         unsafe { sys::wxAppConsole_SetOnOnCmdLineParsed(self.as_ptr(), p_function) }
+    }
+
+    pub fn on_init(&self) -> i32 {
+        unsafe { sys::wxAppConsole_OnInit(self.as_ptr()) as i32 }
+    }
+
+    pub fn on_exit(&self) -> i32 {
+        unsafe { sys::wxAppConsole_OnExit(self.as_ptr()) as i32 }
+    }
+
+    pub fn on_run(&self) -> i32 {
+        unsafe { sys::wxAppConsole_OnRun(self.as_ptr()) as i32 }
+    }
+
+    pub fn on_cmd_line_parsed(&self, parser: &impl WxCmdLineParser) -> i32 {
+        unsafe { sys::wxAppConsole_OnCmdLineParsed(self.as_ptr(), parser.as_ptr()) as i32 }
+    }
+
+    pub fn on_init_cmd_line(&self, parser: &impl WxCmdLineParser) {
+        unsafe { sys::wxAppConsole_OnInitCmdLine(self.as_ptr(), parser.as_ptr()) }
+    }
+
+    pub fn filter_event(&self, event: &impl WxEvent) -> i32 {
+        unsafe { sys::wxAppConsole_FilterEvent(self.as_ptr(), event.as_ptr()) as i32 }
+    }
+
+    pub fn on_assert_failure(&self, file: impl AsRef<str>, line: i32, func: impl AsRef<str>, cond: impl AsRef<str>, msg: impl AsRef<str>) {
+        let file_c = std::ffi::CString::new(file.as_ref()).unwrap_or_else(|_| std::ffi::CString::new("").unwrap());
+        let func_c = std::ffi::CString::new(func.as_ref()).unwrap_or_else(|_| std::ffi::CString::new("").unwrap());
+        let cond_c = std::ffi::CString::new(cond.as_ref()).unwrap_or_else(|_| std::ffi::CString::new("").unwrap());
+        let msg_c = std::ffi::CString::new(msg.as_ref()).unwrap_or_else(|_| std::ffi::CString::new("").unwrap());
+        unsafe { sys::wxAppConsole_OnAssertFailure(self.as_ptr(), file_c.as_ptr(), line as c_int, func_c.as_ptr(), cond_c.as_ptr(), msg_c.as_ptr()) }
     }
 
     pub fn set_on_on_init_cmd_line(&self, p_function: *mut c_void) {

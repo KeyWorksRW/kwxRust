@@ -298,5 +298,14 @@ impl AuiManager {
         unsafe { sys::wxAuiManager_UpdateHint(self.as_ptr(), rect.as_ptr()) }
     }
 
+    pub fn get_min_pane_size(&self) -> Option<crate::size::Size> {
+        let ptr = unsafe { sys::wxAuiManager_GetMinPaneSize(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(crate::size::Size::from_raw(ptr))
+        }
+    }
+
 }
 

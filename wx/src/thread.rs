@@ -43,6 +43,8 @@ impl WxObject for Thread {
 }
 
 impl WxThread for Thread {}
+use crate::support::WxStr;
+
 impl Thread {
     pub fn new(p_object: *mut c_void, entry_func: *mut c_void, flags: i32) -> Self {
         let ptr = unsafe { sys::wxThread_Create(p_object, entry_func, flags as c_int) };
@@ -133,6 +135,48 @@ impl Thread {
 
     pub fn set_on_exit(&self, p_function: *mut c_void) {
         unsafe { sys::wxThread_SetOnExit(self.as_ptr(), p_function) }
+    }
+
+    pub fn get_kind(&self) -> i32 {
+        unsafe { sys::wxThread_GetKind(self.as_ptr()) as i32 }
+    }
+
+    pub fn is_detached(&self) -> bool {
+        unsafe { sys::wxThread_IsDetached(self.as_ptr()) != 0 }
+    }
+
+    pub fn kill(&self) -> i32 {
+        unsafe { sys::wxThread_Kill(self.as_ptr()) as i32 }
+    }
+
+    pub fn msw_get_handle(&self) -> *mut c_void {
+        unsafe { sys::wxThread_MSWGetHandle(self.as_ptr()) }
+    }
+
+    pub fn is_main() -> bool {
+        unsafe { sys::wxThread_IsMain() != 0 }
+    }
+
+    pub fn set_concurrency(level: usize) -> bool {
+        unsafe { sys::wxThread_SetConcurrency(level) != 0 }
+    }
+
+    pub fn set_name_for_current(name: impl AsRef<str>) -> bool {
+        let name_wx = WxStr::new(name.as_ref());
+        unsafe { sys::wxThread_SetNameForCurrent(name_wx.as_ptr()) != 0 }
+    }
+
+    pub fn this() -> Option<Thread> {
+        let ptr = unsafe { sys::wxThread_This() };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Thread::from_raw(ptr))
+        }
+    }
+
+    pub fn yield_() {
+        unsafe { sys::wxThread_Yield() }
     }
 
 }

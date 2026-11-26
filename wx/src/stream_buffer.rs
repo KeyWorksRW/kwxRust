@@ -43,6 +43,8 @@ impl WxObject for StreamBuffer {
 }
 
 impl WxStreamBuffer for StreamBuffer {}
+use crate::input_stream::InputStream;
+use crate::output_stream::OutputStream;
 use crate::stream_base::StreamBase;
 
 impl StreamBuffer {
@@ -167,6 +169,24 @@ impl StreamBuffer {
             None
         } else {
             Some(StreamBase::from_raw(ptr))
+        }
+    }
+
+    pub fn get_input_stream(&self) -> Option<InputStream> {
+        let ptr = unsafe { sys::wxStreamBuffer_GetInputStream(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(InputStream::from_raw(ptr))
+        }
+    }
+
+    pub fn get_output_stream(&self) -> Option<OutputStream> {
+        let ptr = unsafe { sys::wxStreamBuffer_GetOutputStream(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(OutputStream::from_raw(ptr))
         }
     }
 

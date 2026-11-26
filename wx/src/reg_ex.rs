@@ -44,7 +44,9 @@ impl WxObject for RegEx {
 
 impl WxRegEx for RegEx {}
 use crate::support::WxStr;
+use crate::support::take_cstring;
 use crate::support::take_string;
+use crate::version_info::VersionInfo;
 
 impl RegEx {
     pub fn new() -> Self {
@@ -125,6 +127,25 @@ impl RegEx {
         let text_wx = WxStr::new(text.as_ref());
         let replacement_wx = WxStr::new(replacement.as_ref());
         unsafe { sys::wxRegEx_ReplaceFirst(self.as_ptr(), text_wx.as_ptr(), replacement_wx.as_ptr()) as i32 }
+    }
+
+    pub fn quote_meta(str: impl AsRef<str>) -> String {
+        let str_wx = WxStr::new(str.as_ref());
+        take_cstring(unsafe { sys::wxRegEx_QuoteMeta(str_wx.as_ptr()) })
+    }
+
+    pub fn convert_from_basic(basic_expr: impl AsRef<str>) -> String {
+        let basic_expr_wx = WxStr::new(basic_expr.as_ref());
+        take_cstring(unsafe { sys::wxRegEx_ConvertFromBasic(basic_expr_wx.as_ptr()) })
+    }
+
+    pub fn get_library_version_info() -> Option<VersionInfo> {
+        let ptr = unsafe { sys::wxRegEx_GetLibraryVersionInfo() };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(VersionInfo::from_raw(ptr))
+        }
     }
 
 }

@@ -47,7 +47,9 @@ impl WxEvtHandler for TextValidator {}
 impl WxTextValidator for TextValidator {}
 
 use crate::support::WxStr;
+use crate::support::take_cstring;
 use crate::support::take_string;
+use crate::text_entry::TextEntry;
 
 impl TextValidator {
     pub fn new(val: *mut c_void) -> Self {
@@ -128,6 +130,35 @@ impl TextValidator {
 
     pub fn set_style(&self, style: i32) {
         unsafe { sys::wxTextValidator_SetStyle(self.as_ptr(), style as c_int) }
+    }
+
+    pub fn add_char_excludes(&self, chars: impl AsRef<str>) {
+        let chars_wx = WxStr::new(chars.as_ref());
+        unsafe { sys::wxTextValidator_AddCharExcludes(self.as_ptr(), chars_wx.as_ptr()) }
+    }
+
+    pub fn add_exclude(&self, exclude: impl AsRef<str>) {
+        let exclude_wx = WxStr::new(exclude.as_ref());
+        unsafe { sys::wxTextValidator_AddExclude(self.as_ptr(), exclude_wx.as_ptr()) }
+    }
+
+    pub fn add_include(&self, include: impl AsRef<str>) {
+        let include_wx = WxStr::new(include.as_ref());
+        unsafe { sys::wxTextValidator_AddInclude(self.as_ptr(), include_wx.as_ptr()) }
+    }
+
+    pub fn get_text_entry(&self) -> Option<TextEntry> {
+        let ptr = unsafe { sys::wxTextValidator_GetTextEntry(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(TextEntry::from_raw(ptr))
+        }
+    }
+
+    pub fn is_valid(&self, str: impl AsRef<str>) -> String {
+        let str_wx = WxStr::new(str.as_ref());
+        take_cstring(unsafe { sys::wxTextValidator_IsValid(self.as_ptr(), str_wx.as_ptr()) })
     }
 
     /// Alternative constructor wrapping `kwxTextValidator_Create`; takes every

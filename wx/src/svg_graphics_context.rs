@@ -43,6 +43,7 @@ impl WxObject for SVGGraphicsContext {
 }
 
 impl WxGraphicsContext for SVGGraphicsContext {}
+impl WxGraphicsObject for SVGGraphicsContext {}
 impl WxSVGGraphicsContext for SVGGraphicsContext {}
 
 use crate::support::Size;

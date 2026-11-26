@@ -45,6 +45,7 @@ impl WxObject for DataViewListStore {
 impl WxDataViewModel for DataViewListStore {}
 impl WxDataViewListStore for DataViewListStore {}
 
+use crate::data_view_item::DataViewItem;
 use crate::support::WxStr;
 
 impl DataViewListStore {
@@ -161,6 +162,47 @@ impl DataViewListStore {
 
     pub fn get_attr_by_row(&self, row: u32, col: u32, attr: &impl WxDataViewItemAttr) -> bool {
         unsafe { sys::wxDataViewListStore_GetAttrByRow(self.as_ptr(), row as c_uint, col as c_uint, attr.as_ptr()) != 0 }
+    }
+
+    pub fn get_count(&self) -> u32 {
+        unsafe { sys::wxDataViewListStore_GetCount(self.as_ptr()) as u32 }
+    }
+
+    pub fn get_item(&self, row: u32) -> Option<DataViewItem> {
+        let ptr = unsafe { sys::wxDataViewListStore_GetItem(self.as_ptr(), row as c_uint) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(DataViewItem::from_raw(ptr))
+        }
+    }
+
+    pub fn reset(&self, new_size: u32) {
+        unsafe { sys::wxDataViewListStore_Reset(self.as_ptr(), new_size as c_uint) }
+    }
+
+    pub fn row_appended(&self) {
+        unsafe { sys::wxDataViewListStore_RowAppended(self.as_ptr()) }
+    }
+
+    pub fn row_changed(&self, row: u32) {
+        unsafe { sys::wxDataViewListStore_RowChanged(self.as_ptr(), row as c_uint) }
+    }
+
+    pub fn row_deleted(&self, row: u32) {
+        unsafe { sys::wxDataViewListStore_RowDeleted(self.as_ptr(), row as c_uint) }
+    }
+
+    pub fn row_inserted(&self, before: u32) {
+        unsafe { sys::wxDataViewListStore_RowInserted(self.as_ptr(), before as c_uint) }
+    }
+
+    pub fn row_prepended(&self) {
+        unsafe { sys::wxDataViewListStore_RowPrepended(self.as_ptr()) }
+    }
+
+    pub fn row_value_changed(&self, row: u32, col: u32) {
+        unsafe { sys::wxDataViewListStore_RowValueChanged(self.as_ptr(), row as c_uint, col as c_uint) }
     }
 
 }

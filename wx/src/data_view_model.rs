@@ -255,5 +255,17 @@ impl DataViewModel {
         unsafe { sys::wxDataViewModel_DecRef(self.as_ptr()) }
     }
 
+    pub fn get_ref_count(&self) -> i32 {
+        unsafe { sys::wxDataViewModel_GetRefCount(self.as_ptr()) as i32 }
+    }
+
+    pub fn is_list_model(&self) -> bool {
+        unsafe { sys::wxDataViewModel_IsListModel(self.as_ptr()) != 0 }
+    }
+
+    pub fn is_virtual_list_model(&self) -> bool {
+        unsafe { sys::wxDataViewModel_IsVirtualListModel(self.as_ptr()) != 0 }
+    }
+
 }
 

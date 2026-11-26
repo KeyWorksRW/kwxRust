@@ -45,6 +45,7 @@ impl WxObject for PasswordEntryDialog {
 impl WxTextEntryDialog for PasswordEntryDialog {}
 impl WxDialog for PasswordEntryDialog {}
 impl WxTopLevelWindow for PasswordEntryDialog {}
+impl WxNonOwnedWindow for PasswordEntryDialog {}
 impl WxWindow for PasswordEntryDialog {}
 impl WxEvtHandler for PasswordEntryDialog {}
 impl WxPasswordEntryDialog for PasswordEntryDialog {}

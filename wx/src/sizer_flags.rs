@@ -44,6 +44,18 @@ impl WxObject for SizerFlags {
 
 impl WxSizerFlags for SizerFlags {}
 impl SizerFlags {
+    pub fn centre(&self) {
+        unsafe { sys::wxSizerFlags_Centre(self.as_ptr()) }
+    }
+
+    pub fn centre_horizontal(&self) {
+        unsafe { sys::wxSizerFlags_CentreHorizontal(self.as_ptr()) }
+    }
+
+    pub fn centre_vertical(&self) {
+        unsafe { sys::wxSizerFlags_CentreVertical(self.as_ptr()) }
+    }
+
     pub fn new(proportion: i32) -> Self {
         let ptr = unsafe { sys::wxSizerFlags_Create(proportion as c_int) };
         assert!(!ptr.is_null(), "wxSizerFlags_Create returned null");

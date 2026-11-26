@@ -149,5 +149,21 @@ impl Pen {
         unsafe { sys::wxPen_SetWidth(self.as_ptr(), width as c_int) }
     }
 
+    pub fn get_quality(&self) -> i32 {
+        unsafe { sys::wxPen_GetQuality(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_dash_count(&self) -> i32 {
+        unsafe { sys::wxPen_GetDashCount(self.as_ptr()) as i32 }
+    }
+
+    pub fn is_transparent(&self) -> bool {
+        unsafe { sys::wxPen_IsTransparent(self.as_ptr()) != 0 }
+    }
+
+    pub fn is_non_transparent(&self) -> bool {
+        unsafe { sys::wxPen_IsNonTransparent(self.as_ptr()) != 0 }
+    }
+
 }
 

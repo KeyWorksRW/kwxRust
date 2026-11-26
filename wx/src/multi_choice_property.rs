@@ -4,16 +4,16 @@
 
 use std::os::raw::*;
 
-use crate::pg_property::PGProperty;
+use crate::editor_dialog_property::EditorDialogProperty;
 use crate::sys;
 use crate::traits::*;
 
 #[derive(Copy, Clone)]
-pub struct MultiChoiceProperty(pub(crate) PGProperty);
+pub struct MultiChoiceProperty(pub(crate) EditorDialogProperty);
 
 impl MultiChoiceProperty {
     pub(crate) const fn from_raw(ptr: *mut c_void) -> Self {
-        Self(PGProperty::from_raw(ptr))
+        Self(EditorDialogProperty::from_raw(ptr))
     }
 
     /// Wraps a raw pointer without taking ownership of the native object.
@@ -29,9 +29,9 @@ impl MultiChoiceProperty {
 }
 
 impl std::ops::Deref for MultiChoiceProperty {
-    type Target = PGProperty;
+    type Target = EditorDialogProperty;
 
-    fn deref(&self) -> &PGProperty {
+    fn deref(&self) -> &EditorDialogProperty {
         &self.0
     }
 }
@@ -42,9 +42,11 @@ impl WxObject for MultiChoiceProperty {
     }
 }
 
+impl WxEditorDialogProperty for MultiChoiceProperty {}
 impl WxPGProperty for MultiChoiceProperty {}
 impl WxMultiChoiceProperty for MultiChoiceProperty {}
 
+use crate::array_int::ArrayInt;
 use crate::support::WxStr;
 
 impl MultiChoiceProperty {
@@ -85,6 +87,15 @@ impl MultiChoiceProperty {
         let ptr = unsafe { sys::wxMultiChoiceProperty_CreateWithChoices(label_wx.as_ptr(), name_wx.as_ptr(), choices.as_ptr(), value.as_ptr()) };
         assert!(!ptr.is_null(), "wxMultiChoiceProperty_CreateWithChoices returned null");
         Self::from_raw(ptr)
+    }
+
+    pub fn get_value_as_array_int(&self) -> Option<ArrayInt> {
+        let ptr = unsafe { sys::wxMultiChoiceProperty_GetValueAsArrayInt(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(ArrayInt::from_raw(ptr))
+        }
     }
 
 }

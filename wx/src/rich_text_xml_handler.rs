@@ -71,5 +71,15 @@ impl RichTextXMLHandler {
         unsafe { sys::wxRichTextXMLHandler_Delete(self.as_ptr()) }
     }
 
+    pub fn clear_node_to_class_map() {
+        unsafe { sys::wxRichTextXMLHandler_ClearNodeToClassMap() }
+    }
+
+    pub fn register_node_name(node_name: impl AsRef<str>, class_name: impl AsRef<str>) {
+        let node_name_wx = WxStr::new(node_name.as_ref());
+        let class_name_wx = WxStr::new(class_name.as_ref());
+        unsafe { sys::wxRichTextXMLHandler_RegisterNodeName(node_name_wx.as_ptr(), class_name_wx.as_ptr()) }
+    }
+
 }
 

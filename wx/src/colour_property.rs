@@ -4,16 +4,16 @@
 
 use std::os::raw::*;
 
-use crate::pg_property::PGProperty;
+use crate::system_colour_property::SystemColourProperty;
 use crate::sys;
 use crate::traits::*;
 
 #[derive(Copy, Clone)]
-pub struct ColourProperty(pub(crate) PGProperty);
+pub struct ColourProperty(pub(crate) SystemColourProperty);
 
 impl ColourProperty {
     pub(crate) const fn from_raw(ptr: *mut c_void) -> Self {
-        Self(PGProperty::from_raw(ptr))
+        Self(SystemColourProperty::from_raw(ptr))
     }
 
     /// Wraps a raw pointer without taking ownership of the native object.
@@ -29,9 +29,9 @@ impl ColourProperty {
 }
 
 impl std::ops::Deref for ColourProperty {
-    type Target = PGProperty;
+    type Target = SystemColourProperty;
 
-    fn deref(&self) -> &PGProperty {
+    fn deref(&self) -> &SystemColourProperty {
         &self.0
     }
 }
@@ -42,9 +42,12 @@ impl WxObject for ColourProperty {
     }
 }
 
+impl WxSystemColourProperty for ColourProperty {}
+impl WxEnumProperty for ColourProperty {}
 impl WxPGProperty for ColourProperty {}
 impl WxColourProperty for ColourProperty {}
 
+use crate::colour::Colour;
 use crate::support::WxStr;
 
 impl ColourProperty {
@@ -69,6 +72,27 @@ impl ColourProperty {
     /// wx-owned window or child is destroyed by wx.
     pub fn delete(&self) {
         unsafe { sys::wxColourProperty_Delete(self.as_ptr()) }
+    }
+
+    pub fn get_colour(&self, index: i32) -> Option<Colour> {
+        let ptr = unsafe { sys::wxColourProperty_GetColour(self.as_ptr(), index as c_int) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Colour::from_raw(ptr))
+        }
+    }
+
+    pub fn get_custom_colour_index(&self) -> i32 {
+        unsafe { sys::wxColourProperty_GetCustomColourIndex(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_index_for_value(&self, value: i32) -> i32 {
+        unsafe { sys::wxColourProperty_GetIndexForValue(self.as_ptr(), value as c_int) as i32 }
+    }
+
+    pub fn get_item_count(&self) -> usize {
+        unsafe { sys::wxColourProperty_GetItemCount(self.as_ptr()) as usize }
     }
 
 }

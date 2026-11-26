@@ -46,6 +46,8 @@ impl WxInputStream for MemoryInputStream {}
 impl WxStreamBase for MemoryInputStream {}
 impl WxMemoryInputStream for MemoryInputStream {}
 
+use crate::stream_buffer::StreamBuffer;
+
 impl MemoryInputStream {
     pub fn new(data: *mut c_void, len: i32) -> Self {
         let ptr = unsafe { sys::wxMemoryInputStream_Create(data, len as c_int) };
@@ -64,6 +66,15 @@ impl MemoryInputStream {
     /// wx-owned window or child is destroyed by wx.
     pub fn delete(&self) {
         unsafe { sys::wxMemoryInputStream_Delete(self.as_ptr()) }
+    }
+
+    pub fn get_input_stream_buffer(&self) -> Option<StreamBuffer> {
+        let ptr = unsafe { sys::wxMemoryInputStream_GetInputStreamBuffer(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(StreamBuffer::from_raw(ptr))
+        }
     }
 
 }

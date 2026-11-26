@@ -117,5 +117,9 @@ impl JoystickEvent {
         unsafe { sys::wxJoystickEvent_SetZPosition(self.as_ptr(), z_pos as c_int) }
     }
 
+    pub fn get_button_ordinal(&self) -> i32 {
+        unsafe { sys::wxJoystickEvent_GetButtonOrdinal(self.as_ptr()) as i32 }
+    }
+
 }
 

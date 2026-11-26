@@ -49,9 +49,26 @@ impl WxEvtHandler for FilePickerCtrl {}
 impl WxFilePickerCtrl for FilePickerCtrl {}
 
 use crate::support::WxStr;
+use crate::support::take_cstring;
 use crate::support::take_string;
 
 impl FilePickerCtrl {
+    pub fn set_focus_ignoring_children(&self) {
+        unsafe { sys::wxFilePickerCtrl_SetFocusIgnoringChildren(self.as_ptr()) }
+    }
+
+    pub fn get_event_type(&self) -> i32 {
+        unsafe { sys::wxFilePickerCtrl_GetEventType(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_text_ctrl_value(&self) -> String {
+        take_cstring(unsafe { sys::wxFilePickerCtrl_GetTextCtrlValue(self.as_ptr()) })
+    }
+
+    pub fn is_cwd_to_update(&self) -> bool {
+        unsafe { sys::wxFilePickerCtrl_IsCwdToUpdate(self.as_ptr()) != 0 }
+    }
+
     pub fn new(parent: &impl WxWindow, x: i32, y: i32, width: i32, height: i32, path: impl AsRef<str>, message: impl AsRef<str>, wildcard: impl AsRef<str>) -> Self {
         let path_wx = WxStr::new(path.as_ref());
         let message_wx = WxStr::new(message.as_ref());

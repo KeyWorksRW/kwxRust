@@ -44,11 +44,13 @@ impl WxObject for ProgressDialog {
 
 impl WxDialog for ProgressDialog {}
 impl WxTopLevelWindow for ProgressDialog {}
+impl WxNonOwnedWindow for ProgressDialog {}
 impl WxWindow for ProgressDialog {}
 impl WxEvtHandler for ProgressDialog {}
 impl WxProgressDialog for ProgressDialog {}
 
 use crate::support::WxStr;
+use crate::support::take_cstring;
 
 impl ProgressDialog {
     pub fn new(title: impl AsRef<str>, message: impl AsRef<str>, max: i32, parent: &impl WxWindow) -> Self {
@@ -99,6 +101,30 @@ impl ProgressDialog {
     pub fn pulse(&self, message: impl AsRef<str>, skip: *mut i32) -> bool {
         let message_wx = WxStr::new(message.as_ref());
         unsafe { sys::wxProgressDialog_Pulse(self.as_ptr(), message_wx.as_ptr(), skip as *mut c_int) != 0 }
+    }
+
+    pub fn get_message(&self) -> String {
+        take_cstring(unsafe { sys::wxProgressDialog_GetMessage(self.as_ptr()) })
+    }
+
+    pub fn get_range(&self) -> i32 {
+        unsafe { sys::wxProgressDialog_GetRange(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_value(&self) -> i32 {
+        unsafe { sys::wxProgressDialog_GetValue(self.as_ptr()) as i32 }
+    }
+
+    pub fn set_range(&self, maximum: i32) {
+        unsafe { sys::wxProgressDialog_SetRange(self.as_ptr(), maximum as c_int) }
+    }
+
+    pub fn was_cancelled(&self) -> bool {
+        unsafe { sys::wxProgressDialog_WasCancelled(self.as_ptr()) != 0 }
+    }
+
+    pub fn was_skipped(&self) -> bool {
+        unsafe { sys::wxProgressDialog_WasSkipped(self.as_ptr()) != 0 }
     }
 
 }

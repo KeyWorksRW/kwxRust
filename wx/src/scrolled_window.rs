@@ -56,6 +56,23 @@ impl ScrolledWindow {
         unsafe { sys::wxScrolledWindow_SetScrollRate(self.as_ptr(), xstep as c_int, ystep as c_int) }
     }
 
+    pub fn get_target_rect(&self) -> Option<crate::rect::Rect> {
+        let ptr = unsafe { sys::wxScrolledWindow_GetTargetRect(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(crate::rect::Rect::from_raw(ptr))
+        }
+    }
+
+    pub fn is_auto_scrolling(&self) -> bool {
+        unsafe { sys::wxScrolledWindow_IsAutoScrolling(self.as_ptr()) != 0 }
+    }
+
+    pub fn stop_auto_scrolling(&self) {
+        unsafe { sys::wxScrolledWindow_StopAutoScrolling(self.as_ptr()) }
+    }
+
     pub fn adjust_scrollbars(&self) {
         unsafe { sys::wxScrolledWindow_AdjustScrollbars(self.as_ptr()) }
     }
@@ -183,6 +200,43 @@ impl ScrolledWindow {
 
     pub fn disable_autoscroll_without_capture(&self) {
         unsafe { sys::wxScrolledWindow_DisableAutoscrollWithoutCapture(self.as_ptr()) }
+    }
+
+    /// Alternative constructor wrapping `kwxScrolledWindow_Create`; takes every
+    /// declared parameter.  `new`/`new_full` wrap the wxWidgets-own constructor.
+    pub fn new_with_state(p_object: *mut c_void, parent: &impl WxWindow, id: i32, rect: Rect, style: i32) -> Self {
+        let ptr = unsafe { sys::kwxScrolledWindow_Create(p_object, parent.as_ptr(), id as c_int, rect.x as c_int, rect.y as c_int, rect.width as c_int, rect.height as c_int, style as c_long) };
+        assert!(!ptr.is_null(), "kwxScrolledWindow_Create returned null");
+        Self::from_raw(ptr)
+    }
+
+    pub fn create_default(p_object: *mut c_void, parent: &impl WxWindow, id: i32) -> Self {
+        let ptr = unsafe { sys::kwxScrolledWindow_CreateDefault(p_object, parent.as_ptr(), id as c_int) };
+        assert!(!ptr.is_null(), "kwxScrolledWindow_CreateDefault returned null");
+        Self::from_raw(ptr)
+    }
+
+    /// Deletes the native object.  Call this only when this handle owns it, i.e.
+    /// for a value returned by a factory and not handed to wxWidgets; a
+    /// wx-owned window or child is destroyed by wx.
+    pub fn delete(&self) {
+        unsafe { sys::kwxScrolledWindow_Delete(self.as_ptr()) }
+    }
+
+    pub fn set_on_on_draw(&self, p_function: *mut c_void) {
+        unsafe { sys::kwxScrolledWindow_SetOnOnDraw(self.as_ptr(), p_function) }
+    }
+
+    pub fn set_on_get_size_available_for_scroll_target(&self, p_function: *mut c_void) {
+        unsafe { sys::kwxScrolledWindow_SetOnGetSizeAvailableForScrollTarget(self.as_ptr(), p_function) }
+    }
+
+    pub fn set_on_should_scroll_to_child_on_focus(&self, p_function: *mut c_void) {
+        unsafe { sys::kwxScrolledWindow_SetOnShouldScrollToChildOnFocus(self.as_ptr(), p_function) }
+    }
+
+    pub fn set_on_scroll_window(&self, p_function: *mut c_void) {
+        unsafe { sys::kwxScrolledWindow_SetOnScrollWindow(self.as_ptr(), p_function) }
     }
 
 }

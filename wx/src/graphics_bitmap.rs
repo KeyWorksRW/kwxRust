@@ -45,12 +45,23 @@ impl WxObject for GraphicsBitmap {
 impl WxGraphicsObject for GraphicsBitmap {}
 impl WxGraphicsBitmap for GraphicsBitmap {}
 
+use crate::image::Image;
+
 impl GraphicsBitmap {
     /// Deletes the native object.  Call this only when this handle owns it, i.e.
     /// for a value returned by a factory and not handed to wxWidgets; a
     /// wx-owned window or child is destroyed by wx.
     pub fn delete(&self) {
         unsafe { sys::wxGraphicsBitmap_Delete(self.as_ptr()) }
+    }
+
+    pub fn convert_to_image(&self) -> Option<Image> {
+        let ptr = unsafe { sys::wxGraphicsBitmap_ConvertToImage(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Image::from_raw(ptr))
+        }
     }
 
 }

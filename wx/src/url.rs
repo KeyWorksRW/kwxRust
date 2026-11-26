@@ -4,16 +4,16 @@
 
 use std::os::raw::*;
 
-use crate::object::Object;
+use crate::uri::URI;
 use crate::sys;
 use crate::traits::*;
 
 #[derive(Copy, Clone)]
-pub struct URL(pub(crate) Object);
+pub struct URL(pub(crate) URI);
 
 impl URL {
     pub(crate) const fn from_raw(ptr: *mut c_void) -> Self {
-        Self(Object::from_raw(ptr))
+        Self(URI::from_raw(ptr))
     }
 
     /// Wraps a raw pointer without taking ownership of the native object.
@@ -29,9 +29,9 @@ impl URL {
 }
 
 impl std::ops::Deref for URL {
-    type Target = Object;
+    type Target = URI;
 
-    fn deref(&self) -> &Object {
+    fn deref(&self) -> &URI {
         &self.0
     }
 }
@@ -42,6 +42,7 @@ impl WxObject for URL {
     }
 }
 
+impl WxURI for URL {}
 impl WxURL for URL {}
 
 use crate::input_stream::InputStream;

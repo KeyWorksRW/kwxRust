@@ -44,11 +44,13 @@ impl WxObject for GenericProgressDialog {
 
 impl WxDialog for GenericProgressDialog {}
 impl WxTopLevelWindow for GenericProgressDialog {}
+impl WxNonOwnedWindow for GenericProgressDialog {}
 impl WxWindow for GenericProgressDialog {}
 impl WxEvtHandler for GenericProgressDialog {}
 impl WxGenericProgressDialog for GenericProgressDialog {}
 
 use crate::support::WxStr;
+use crate::support::take_cstring;
 
 impl GenericProgressDialog {
     pub fn new(title: impl AsRef<str>, message: impl AsRef<str>, maximum: i32, parent: &impl WxWindow) -> Self {
@@ -86,6 +88,30 @@ impl GenericProgressDialog {
     /// wx-owned window or child is destroyed by wx.
     pub fn delete(&self) {
         unsafe { sys::wxGenericProgressDialog_Delete(self.as_ptr()) }
+    }
+
+    pub fn get_message(&self) -> String {
+        take_cstring(unsafe { sys::wxGenericProgressDialog_GetMessage(self.as_ptr()) })
+    }
+
+    pub fn get_range(&self) -> i32 {
+        unsafe { sys::wxGenericProgressDialog_GetRange(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_value(&self) -> i32 {
+        unsafe { sys::wxGenericProgressDialog_GetValue(self.as_ptr()) as i32 }
+    }
+
+    pub fn set_range(&self, maximum: i32) {
+        unsafe { sys::wxGenericProgressDialog_SetRange(self.as_ptr(), maximum as c_int) }
+    }
+
+    pub fn was_cancelled(&self) -> bool {
+        unsafe { sys::wxGenericProgressDialog_WasCancelled(self.as_ptr()) != 0 }
+    }
+
+    pub fn was_skipped(&self) -> bool {
+        unsafe { sys::wxGenericProgressDialog_WasSkipped(self.as_ptr()) != 0 }
     }
 
 }

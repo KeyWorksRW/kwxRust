@@ -45,6 +45,8 @@ impl WxObject for PropertyGridXmlHandler {
 impl WxXmlResourceHandler for PropertyGridXmlHandler {}
 impl WxPropertyGridXmlHandler for PropertyGridXmlHandler {}
 
+use crate::support::WxStr;
+
 impl PropertyGridXmlHandler {
     pub fn new() -> Self {
         let ptr = unsafe { sys::wxPropertyGridXmlHandler_Create() };
@@ -63,6 +65,15 @@ impl PropertyGridXmlHandler {
     /// wx-owned window or child is destroyed by wx.
     pub fn delete(&self) {
         unsafe { sys::wxPropertyGridXmlHandler_Delete(self.as_ptr()) }
+    }
+
+    pub fn add_style(&self, name: impl AsRef<str>, value: i32) {
+        let name_wx = WxStr::new(name.as_ref());
+        unsafe { sys::wxPropertyGridXmlHandler_AddStyle(self.as_ptr(), name_wx.as_ptr(), value as c_int) }
+    }
+
+    pub fn add_window_styles(&self) {
+        unsafe { sys::wxPropertyGridXmlHandler_AddWindowStyles(self.as_ptr()) }
     }
 
 }

@@ -4,16 +4,16 @@
 
 use std::os::raw::*;
 
-use crate::object::Object;
+use crate::app_traits_base::AppTraitsBase;
 use crate::sys;
 use crate::traits::*;
 
 #[derive(Copy, Clone)]
-pub struct AppTraits(pub(crate) Object);
+pub struct AppTraits(pub(crate) AppTraitsBase);
 
 impl AppTraits {
     pub(crate) const fn from_raw(ptr: *mut c_void) -> Self {
-        Self(Object::from_raw(ptr))
+        Self(AppTraitsBase::from_raw(ptr))
     }
 
     /// Wraps a raw pointer without taking ownership of the native object.
@@ -29,9 +29,9 @@ impl AppTraits {
 }
 
 impl std::ops::Deref for AppTraits {
-    type Target = Object;
+    type Target = AppTraitsBase;
 
-    fn deref(&self) -> &Object {
+    fn deref(&self) -> &AppTraitsBase {
         &self.0
     }
 }
@@ -42,7 +42,9 @@ impl WxObject for AppTraits {
     }
 }
 
+impl WxAppTraitsBase for AppTraits {}
 impl WxAppTraits for AppTraits {}
+
 use crate::log::Log;
 
 impl AppTraits {

@@ -64,5 +64,13 @@ impl DPIChangedEvent {
         }
     }
 
+    pub fn scale_x(&self, x: i32) -> i32 {
+        unsafe { sys::wxDPIChangedEvent_ScaleX(self.as_ptr(), x as c_int) as i32 }
+    }
+
+    pub fn scale_y(&self, y: i32) -> i32 {
+        unsafe { sys::wxDPIChangedEvent_ScaleY(self.as_ptr(), y as c_int) as i32 }
+    }
+
 }
 

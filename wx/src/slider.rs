@@ -50,6 +50,14 @@ impl WxSlider for Slider {}
 use crate::support::Rect;
 
 impl Slider {
+    pub fn set_min(&self, min_value: i32) {
+        unsafe { sys::wxSlider_SetMin(self.as_ptr(), min_value as c_int) }
+    }
+
+    pub fn set_max(&self, max_value: i32) {
+        unsafe { sys::wxSlider_SetMax(self.as_ptr(), max_value as c_int) }
+    }
+
     pub fn clear_sel(&self) {
         unsafe { sys::wxSlider_ClearSel(self.as_ptr()) }
     }

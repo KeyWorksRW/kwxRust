@@ -44,11 +44,13 @@ impl WxObject for PreviewFrame {
 
 impl WxFrame for PreviewFrame {}
 impl WxTopLevelWindow for PreviewFrame {}
+impl WxNonOwnedWindow for PreviewFrame {}
 impl WxWindow for PreviewFrame {}
 impl WxEvtHandler for PreviewFrame {}
 impl WxPreviewFrame for PreviewFrame {}
 
 use crate::preview_canvas::PreviewCanvas;
+use crate::preview_control_bar::PreviewControlBar;
 use crate::print_preview::PrintPreview;
 use crate::support::Rect;
 use crate::support::WxStr;
@@ -85,16 +87,21 @@ impl PreviewFrame {
         unsafe { sys::wxPreviewFrame_Initialize(self.as_ptr()) }
     }
 
+    pub fn get_control_bar(&self) -> Option<PreviewControlBar> {
+        let ptr = unsafe { sys::wxPreviewFrame_GetControlBar(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(PreviewControlBar::from_raw(ptr))
+        }
+    }
+
     /// Alternative constructor wrapping `kwxPreviewFrame_Create`; takes every
     /// declared parameter.  `new`/`new_full` wrap the wxWidgets-own constructor.
     pub fn new_with_state(p_object: *mut c_void, init: *mut c_void, create_canvas: *mut c_void, create_toolbar: *mut c_void, preview: *mut c_void, parent: &impl WxWindow, title: *mut c_void, rect: Rect, style: i32) -> Self {
         let ptr = unsafe { sys::kwxPreviewFrame_Create(p_object, init, create_canvas, create_toolbar, preview, parent.as_ptr(), title, rect.x as c_int, rect.y as c_int, rect.width as c_int, rect.height as c_int, style as c_int) };
         assert!(!ptr.is_null(), "kwxPreviewFrame_Create returned null");
         Self::from_raw(ptr)
-    }
-
-    pub fn get_control_bar(&self) -> *mut c_void {
-        unsafe { sys::kwxPreviewFrame_GetControlBar(self.as_ptr()) }
     }
 
     pub fn get_preview_canvas(&self) -> Option<PreviewCanvas> {

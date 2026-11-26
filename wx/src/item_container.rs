@@ -43,6 +43,7 @@ impl WxObject for ItemContainer {
 }
 
 impl WxItemContainer for ItemContainer {}
+use crate::array_string::ArrayString;
 use crate::client_data::ClientData;
 use crate::support::WxStr;
 use crate::support::take_string;
@@ -85,6 +86,15 @@ impl ItemContainer {
 
     pub fn has_client_untyped_data(&self, self_: &impl WxItemContainer) -> bool {
         unsafe { sys::wxItemContainer_HasClientUntypedData(self_.as_ptr()) != 0 }
+    }
+
+    pub fn get_strings(&self, self_: &impl WxItemContainer) -> Option<ArrayString> {
+        let ptr = unsafe { sys::wxItemContainer_GetStrings(self_.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(ArrayString::from_raw(ptr))
+        }
     }
 
     pub fn get_count(&self, self_: &impl WxItemContainer) -> u32 {

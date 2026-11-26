@@ -141,6 +141,13 @@ impl Translations {
         take_string(unsafe { sys::wxTranslations_GetTranslatedString(self.as_ptr(), text_wx.as_ptr(), domain_wx.as_ptr(), context_wx.as_ptr()) })
     }
 
+    pub fn get_translated_string_plural(&self, text: impl AsRef<str>, n: u32, domain: impl AsRef<str>, context: impl AsRef<str>) -> String {
+        let text_wx = WxStr::new(text.as_ref());
+        let domain_wx = WxStr::new(domain.as_ref());
+        let context_wx = WxStr::new(context.as_ref());
+        take_string(unsafe { sys::wxTranslations_GetTranslatedStringPlural(self.as_ptr(), text_wx.as_ptr(), n as c_uint, domain_wx.as_ptr(), context_wx.as_ptr()) })
+    }
+
     pub fn get_header_value(&self, header: impl AsRef<str>, domain: impl AsRef<str>) -> String {
         let header_wx = WxStr::new(header.as_ref());
         let domain_wx = WxStr::new(domain.as_ref());

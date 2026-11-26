@@ -43,3 +43,39 @@ impl WxObject for GridCellWorker {
 }
 
 impl WxGridCellWorker for GridCellWorker {}
+use crate::client_data::ClientData;
+use crate::support::WxStr;
+
+impl GridCellWorker {
+    pub fn set_parameters(&self, params: impl AsRef<str>) {
+        let params_wx = WxStr::new(params.as_ref());
+        unsafe { sys::wxGridCellWorker_SetParameters(self.as_ptr(), params_wx.as_ptr()) }
+    }
+
+    pub fn inc_ref(&self) {
+        unsafe { sys::wxGridCellWorker_IncRef(self.as_ptr()) }
+    }
+
+    pub fn dec_ref(&self) {
+        unsafe { sys::wxGridCellWorker_DecRef(self.as_ptr()) }
+    }
+
+    pub fn get_ref_count(&self) -> i32 {
+        unsafe { sys::wxGridCellWorker_GetRefCount(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_client_data(&self) -> *mut c_void {
+        unsafe { sys::wxGridCellWorker_GetClientData(self.as_ptr()) }
+    }
+
+    pub fn get_client_object(&self) -> Option<ClientData> {
+        let ptr = unsafe { sys::wxGridCellWorker_GetClientObject(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(ClientData::from_raw(ptr))
+        }
+    }
+
+}
+

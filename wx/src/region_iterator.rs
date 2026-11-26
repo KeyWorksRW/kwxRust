@@ -111,5 +111,13 @@ impl RegionIterator {
         unsafe { sys::wxRegionIterator_ResetToRegion(self.as_ptr(), region.as_ptr()) }
     }
 
+    pub fn get_w(&self) -> i32 {
+        unsafe { sys::wxRegionIterator_GetW(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_h(&self) -> i32 {
+        unsafe { sys::wxRegionIterator_GetH(self.as_ptr()) as i32 }
+    }
+
 }
 

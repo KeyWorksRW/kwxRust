@@ -44,6 +44,7 @@ impl WxObject for PropertySheetDialog {
 
 impl WxDialog for PropertySheetDialog {}
 impl WxTopLevelWindow for PropertySheetDialog {}
+impl WxNonOwnedWindow for PropertySheetDialog {}
 impl WxWindow for PropertySheetDialog {}
 impl WxEvtHandler for PropertySheetDialog {}
 impl WxPropertySheetDialog for PropertySheetDialog {}

@@ -45,9 +45,20 @@ impl WxObject for TimerEvent {
 impl WxEvent for TimerEvent {}
 impl WxTimerEvent for TimerEvent {}
 
+use crate::timer::Timer;
+
 impl TimerEvent {
     pub fn get_interval(&self) -> i32 {
         unsafe { sys::wxTimerEvent_GetInterval(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_timer(&self) -> Option<Timer> {
+        let ptr = unsafe { sys::wxTimerEvent_GetTimer(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Timer::from_raw(ptr))
+        }
     }
 
 }

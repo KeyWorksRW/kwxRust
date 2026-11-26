@@ -55,5 +55,20 @@ impl SizeEvent {
         }
     }
 
+    pub fn create_default() -> Self {
+        let ptr = unsafe { sys::wxSizeEvent_CreateDefault() };
+        assert!(!ptr.is_null(), "wxSizeEvent_CreateDefault returned null");
+        Self::from_raw(ptr)
+    }
+
+    pub fn get_rect(&self) -> Option<crate::rect::Rect> {
+        let ptr = unsafe { sys::wxSizeEvent_GetRect(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(crate::rect::Rect::from_raw(ptr))
+        }
+    }
+
 }
 

@@ -49,6 +49,8 @@ impl WxRichTextParagraphLayoutBox for RichTextParagraphLayoutBox {}
 use crate::rich_text_buffer::RichTextBuffer;
 use crate::rich_text_ctrl::RichTextCtrl;
 use crate::rich_text_object::RichTextObject;
+use crate::rich_text_paragraph::RichTextParagraph;
+use crate::rich_text_range::RichTextRange;
 use crate::rich_text_style_sheet::RichTextStyleSheet;
 use crate::support::WxStr;
 use crate::support::take_string;
@@ -201,6 +203,70 @@ impl RichTextParagraphLayoutBox {
         } else {
             Some(RichTextBuffer::from_raw(ptr))
         }
+    }
+
+    pub fn get_floating_object_count(&self) -> i32 {
+        unsafe { sys::wxRichTextParagraphLayoutBox_GetFloatingObjectCount(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_invalid_range(&self, whole_paragraphs: bool) -> Option<RichTextRange> {
+        let ptr = unsafe { sys::wxRichTextParagraphLayoutBox_GetInvalidRange(self.as_ptr(), whole_paragraphs as c_int) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(RichTextRange::from_raw(ptr))
+        }
+    }
+
+    pub fn is_dirty(&self) -> bool {
+        unsafe { sys::wxRichTextParagraphLayoutBox_IsDirty(self.as_ptr()) != 0 }
+    }
+
+    pub fn get_line_at_position(&self, pos: i32, caret_position: bool) -> *mut c_void {
+        unsafe { sys::wxRichTextParagraphLayoutBox_GetLineAtPosition(self.as_ptr(), pos as c_long, caret_position as c_int) }
+    }
+
+    pub fn get_line_at_y_position(&self, y: i32) -> *mut c_void {
+        unsafe { sys::wxRichTextParagraphLayoutBox_GetLineAtYPosition(self.as_ptr(), y as c_int) }
+    }
+
+    pub fn get_line_count(&self) -> i32 {
+        unsafe { sys::wxRichTextParagraphLayoutBox_GetLineCount(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_line_for_visible_line_number(&self, line_number: i32) -> *mut c_void {
+        unsafe { sys::wxRichTextParagraphLayoutBox_GetLineForVisibleLineNumber(self.as_ptr(), line_number as c_long) }
+    }
+
+    pub fn get_line_size_at_position(&self, pos: i32, caret_position: bool) -> Option<crate::size::Size> {
+        let ptr = unsafe { sys::wxRichTextParagraphLayoutBox_GetLineSizeAtPosition(self.as_ptr(), pos as c_long, caret_position as c_int) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(crate::size::Size::from_raw(ptr))
+        }
+    }
+
+    pub fn get_paragraph_at_line(&self, paragraph_number: i32) -> Option<RichTextParagraph> {
+        let ptr = unsafe { sys::wxRichTextParagraphLayoutBox_GetParagraphAtLine(self.as_ptr(), paragraph_number as c_long) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(RichTextParagraph::from_raw(ptr))
+        }
+    }
+
+    pub fn get_paragraph_at_position(&self, pos: i32, caret_position: bool) -> Option<RichTextParagraph> {
+        let ptr = unsafe { sys::wxRichTextParagraphLayoutBox_GetParagraphAtPosition(self.as_ptr(), pos as c_long, caret_position as c_int) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(RichTextParagraph::from_raw(ptr))
+        }
+    }
+
+    pub fn get_visible_line_number(&self, pos: i32, caret_position: bool, start_of_line: bool) -> i64 {
+        unsafe { sys::wxRichTextParagraphLayoutBox_GetVisibleLineNumber(self.as_ptr(), pos as c_long, caret_position as c_int, start_of_line as c_int) as i64 }
     }
 
 }

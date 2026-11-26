@@ -701,6 +701,16 @@ pub fn ALPHA_OPAQUE() -> i32 {
 }
 
 #[inline]
+pub fn ALPHA_TRANSPARENT() -> i32 {
+    unsafe { sys::expwxALPHA_TRANSPARENT() as i32 }
+}
+
+#[inline]
+pub fn ALWAYS_NATIVE_DOUBLE_BUFFER() -> i32 {
+    unsafe { sys::expwxALWAYS_NATIVE_DOUBLE_BUFFER() as i32 }
+}
+
+#[inline]
 pub fn ALWAYS_SHOW_SB() -> i32 {
     unsafe { sys::expwxALWAYS_SHOW_SB() as i32 }
 }
@@ -1701,6 +1711,11 @@ pub fn BITMAP_TYPE_ICO_RESOURCE() -> i32 {
 }
 
 #[inline]
+pub fn BITMAP_TYPE_IFF() -> i32 {
+    unsafe { sys::expwxBITMAP_TYPE_IFF() as i32 }
+}
+
+#[inline]
 pub fn BITMAP_TYPE_INVALID() -> i32 {
     unsafe { sys::expwxBITMAP_TYPE_INVALID() as i32 }
 }
@@ -1723,6 +1738,11 @@ pub fn BITMAP_TYPE_MACCURSOR() -> i32 {
 #[inline]
 pub fn BITMAP_TYPE_MACCURSOR_RESOURCE() -> i32 {
     unsafe { sys::expwxBITMAP_TYPE_MACCURSOR_RESOURCE() as i32 }
+}
+
+#[inline]
+pub fn BITMAP_TYPE_MAX() -> i32 {
+    unsafe { sys::expwxBITMAP_TYPE_MAX() as i32 }
 }
 
 #[inline]
@@ -1786,6 +1806,11 @@ pub fn BITMAP_TYPE_TIFF() -> i32 {
 }
 
 #[inline]
+pub fn BITMAP_TYPE_TIFF_RESOURCE() -> i32 {
+    unsafe { sys::expwxBITMAP_TYPE_TIFF_RESOURCE() as i32 }
+}
+
+#[inline]
 pub fn BITMAP_TYPE_TIF_RESOURCE() -> i32 {
     unsafe { sys::expwxBITMAP_TYPE_TIF_RESOURCE() as i32 }
 }
@@ -1793,6 +1818,11 @@ pub fn BITMAP_TYPE_TIF_RESOURCE() -> i32 {
 #[inline]
 pub fn BITMAP_TYPE_WEBP() -> i32 {
     unsafe { sys::expwxBITMAP_TYPE_WEBP() as i32 }
+}
+
+#[inline]
+pub fn BITMAP_TYPE_WEBP_RESOURCE() -> i32 {
+    unsafe { sys::expwxBITMAP_TYPE_WEBP_RESOURCE() as i32 }
 }
 
 #[inline]
@@ -1813,6 +1843,26 @@ pub fn BITMAP_TYPE_XPM() -> i32 {
 #[inline]
 pub fn BITMAP_TYPE_XPM_DATA() -> i32 {
     unsafe { sys::expwxBITMAP_TYPE_XPM_DATA() as i32 }
+}
+
+#[inline]
+pub fn BITNESS_32() -> i32 {
+    unsafe { sys::expwxBITNESS_32() as i32 }
+}
+
+#[inline]
+pub fn BITNESS_64() -> i32 {
+    unsafe { sys::expwxBITNESS_64() as i32 }
+}
+
+#[inline]
+pub fn BITNESS_INVALID() -> i32 {
+    unsafe { sys::expwxBITNESS_INVALID() as i32 }
+}
+
+#[inline]
+pub fn BITNESS_MAX() -> i32 {
+    unsafe { sys::expwxBITNESS_MAX() as i32 }
 }
 
 #[inline]
@@ -1926,6 +1976,11 @@ pub fn BMP_8BPP() -> i32 {
 }
 
 #[inline]
+pub fn BMP_8BPP_GRAY() -> i32 {
+    unsafe { sys::expwxBMP_8BPP_GRAY() as i32 }
+}
+
+#[inline]
 pub fn BMP_8BPP_GREY() -> i32 {
     unsafe { sys::expwxBMP_8BPP_GREY() as i32 }
 }
@@ -1938,6 +1993,31 @@ pub fn BMP_8BPP_PALETTE() -> i32 {
 #[inline]
 pub fn BMP_8BPP_RED() -> i32 {
     unsafe { sys::expwxBMP_8BPP_RED() as i32 }
+}
+
+#[inline]
+pub fn BOM_UTF16BE() -> i32 {
+    unsafe { sys::expwxBOM_UTF16BE() as i32 }
+}
+
+#[inline]
+pub fn BOM_UTF16LE() -> i32 {
+    unsafe { sys::expwxBOM_UTF16LE() as i32 }
+}
+
+#[inline]
+pub fn BOM_UTF32BE() -> i32 {
+    unsafe { sys::expwxBOM_UTF32BE() as i32 }
+}
+
+#[inline]
+pub fn BOM_UTF32LE() -> i32 {
+    unsafe { sys::expwxBOM_UTF32LE() as i32 }
+}
+
+#[inline]
+pub fn BOM_UTF8() -> i32 {
+    unsafe { sys::expwxBOM_UTF8() as i32 }
 }
 
 #[inline]
@@ -2031,6 +2111,11 @@ pub fn BRUSHSTYLE_FDIAGONAL_HATCH() -> i32 {
 }
 
 #[inline]
+pub fn BRUSHSTYLE_FIRST_HATCH() -> i32 {
+    unsafe { sys::expwxBRUSHSTYLE_FIRST_HATCH() as i32 }
+}
+
+#[inline]
 pub fn BRUSHSTYLE_HORIZONTAL_HATCH() -> i32 {
     unsafe { sys::expwxBRUSHSTYLE_HORIZONTAL_HATCH() as i32 }
 }
@@ -2038,6 +2123,11 @@ pub fn BRUSHSTYLE_HORIZONTAL_HATCH() -> i32 {
 #[inline]
 pub fn BRUSHSTYLE_INVALID() -> i32 {
     unsafe { sys::expwxBRUSHSTYLE_INVALID() as i32 }
+}
+
+#[inline]
+pub fn BRUSHSTYLE_LAST_HATCH() -> i32 {
+    unsafe { sys::expwxBRUSHSTYLE_LAST_HATCH() as i32 }
 }
 
 #[inline]
@@ -2156,6 +2246,11 @@ pub fn BU_TOP() -> i32 {
 }
 
 #[inline]
+pub fn BYTE_ORDER() -> i32 {
+    unsafe { sys::expwxBYTE_ORDER() as i32 }
+}
+
+#[inline]
 pub fn C2S_CSS_SYNTAX() -> i32 {
     unsafe { sys::expwxC2S_CSS_SYNTAX() as i32 }
 }
@@ -2163,6 +2258,11 @@ pub fn C2S_CSS_SYNTAX() -> i32 {
 #[inline]
 pub fn C2S_HTML_SYNTAX() -> i32 {
     unsafe { sys::expwxC2S_HTML_SYNTAX() as i32 }
+}
+
+#[inline]
+pub fn C2S_NAME() -> i32 {
+    unsafe { sys::expwxC2S_NAME() as i32 }
 }
 
 #[inline]
@@ -2271,6 +2371,11 @@ pub fn CAP_BUTT() -> i32 {
 }
 
 #[inline]
+pub fn CAP_INVALID() -> i32 {
+    unsafe { sys::expwxCAP_INVALID() as i32 }
+}
+
+#[inline]
 pub fn CAP_PROJECTING() -> i32 {
     unsafe { sys::expwxCAP_PROJECTING() as i32 }
 }
@@ -2321,6 +2426,11 @@ pub fn CENTER_FRAME() -> i32 {
 }
 
 #[inline]
+pub fn CENTER_ON_SCREEN() -> i32 {
+    unsafe { sys::expwxCENTER_ON_SCREEN() as i32 }
+}
+
+#[inline]
 pub fn CENTRE() -> i32 {
     unsafe { sys::expwxCENTRE() as i32 }
 }
@@ -2328,6 +2438,11 @@ pub fn CENTRE() -> i32 {
 #[inline]
 pub fn CENTRE_ON_SCREEN() -> i32 {
     unsafe { sys::expwxCENTRE_ON_SCREEN() as i32 }
+}
+
+#[inline]
+pub fn CHB_DEFAULT() -> i32 {
+    unsafe { sys::expwxCHB_DEFAULT() as i32 }
 }
 
 #[inline]
@@ -2433,6 +2548,16 @@ pub fn CMD_LINE_PARAM_MULTIPLE() -> i32 {
 #[inline]
 pub fn CMD_LINE_PARAM_OPTIONAL() -> i32 {
     unsafe { sys::expwxCMD_LINE_PARAM_OPTIONAL() as i32 }
+}
+
+#[inline]
+pub fn CMD_LINE_SPLIT_DOS() -> i32 {
+    unsafe { sys::expwxCMD_LINE_SPLIT_DOS() as i32 }
+}
+
+#[inline]
+pub fn CMD_LINE_SPLIT_UNIX() -> i32 {
+    unsafe { sys::expwxCMD_LINE_SPLIT_UNIX() as i32 }
 }
 
 #[inline]
@@ -2571,6 +2696,11 @@ pub fn CONFIG_USE_RELATIVE_PATH() -> i32 {
 }
 
 #[inline]
+pub fn CONFIG_USE_XDG() -> i32 {
+    unsafe { sys::expwxCONFIG_USE_XDG() as i32 }
+}
+
+#[inline]
 pub fn CONTENT_PROTECTION_ENABLED() -> i32 {
     unsafe { sys::expwxCONTENT_PROTECTION_ENABLED() as i32 }
 }
@@ -2671,8 +2801,23 @@ pub fn CONTROL_UNDETERMINED() -> i32 {
 }
 
 #[inline]
+pub fn CONVERT_STRICT() -> i32 {
+    unsafe { sys::expwxCONVERT_STRICT() as i32 }
+}
+
+#[inline]
+pub fn CONVERT_SUBSTITUTE() -> i32 {
+    unsafe { sys::expwxCONVERT_SUBSTITUTE() as i32 }
+}
+
+#[inline]
 pub fn COPY() -> i32 {
     unsafe { sys::expwxCOPY() as i32 }
+}
+
+#[inline]
+pub fn CROSS_CURSOR() -> *mut c_void {
+    unsafe { sys::expwxCROSS_CURSOR() }
 }
 
 #[inline]
@@ -2723,6 +2868,11 @@ pub fn CURSOR_LEFT_BUTTON() -> i32 {
 #[inline]
 pub fn CURSOR_MAGNIFIER() -> i32 {
     unsafe { sys::expwxCURSOR_MAGNIFIER() as i32 }
+}
+
+#[inline]
+pub fn CURSOR_MAX() -> i32 {
+    unsafe { sys::expwxCURSOR_MAX() as i32 }
 }
 
 #[inline]
@@ -2856,8 +3006,28 @@ pub fn DATAVIEW_CELL_EDITABLE() -> i32 {
 }
 
 #[inline]
+pub fn DATAVIEW_CELL_FOCUSED() -> i32 {
+    unsafe { sys::expwxDATAVIEW_CELL_FOCUSED() as i32 }
+}
+
+#[inline]
 pub fn DATAVIEW_CELL_INERT() -> i32 {
     unsafe { sys::expwxDATAVIEW_CELL_INERT() as i32 }
+}
+
+#[inline]
+pub fn DATAVIEW_CELL_INSENSITIVE() -> i32 {
+    unsafe { sys::expwxDATAVIEW_CELL_INSENSITIVE() as i32 }
+}
+
+#[inline]
+pub fn DATAVIEW_CELL_PRELIT() -> i32 {
+    unsafe { sys::expwxDATAVIEW_CELL_PRELIT() as i32 }
+}
+
+#[inline]
+pub fn DATAVIEW_CELL_SELECTED() -> i32 {
+    unsafe { sys::expwxDATAVIEW_CELL_SELECTED() as i32 }
 }
 
 #[inline]
@@ -3011,6 +3181,16 @@ pub fn DF_WAVE() -> i32 {
 }
 
 #[inline]
+pub fn DIALOG_ADAPTATION_MODE_DEFAULT() -> i32 {
+    unsafe { sys::expwxDIALOG_ADAPTATION_MODE_DEFAULT() as i32 }
+}
+
+#[inline]
+pub fn DIALOG_ADAPTATION_MODE_DISABLED() -> i32 {
+    unsafe { sys::expwxDIALOG_ADAPTATION_MODE_DISABLED() as i32 }
+}
+
+#[inline]
 pub fn DIALOG_ADAPTATION_MODE_ENABLED() -> i32 {
     unsafe { sys::expwxDIALOG_ADAPTATION_MODE_ENABLED() as i32 }
 }
@@ -3018,6 +3198,11 @@ pub fn DIALOG_ADAPTATION_MODE_ENABLED() -> i32 {
 #[inline]
 pub fn DIALOG_EX_CONTEXTHELP() -> i32 {
     unsafe { sys::expwxDIALOG_EX_CONTEXTHELP() as i32 }
+}
+
+#[inline]
+pub fn DIALOG_UNIT_COMPATIBILITY() -> i32 {
+    unsafe { sys::expwxDIALOG_UNIT_COMPATIBILITY() as i32 }
 }
 
 #[inline]
@@ -3431,6 +3616,26 @@ pub fn ELLIPSIZE_END() -> i32 {
 }
 
 #[inline]
+pub fn ELLIPSIZE_FLAGS_DEFAULT() -> i32 {
+    unsafe { sys::expwxELLIPSIZE_FLAGS_DEFAULT() as i32 }
+}
+
+#[inline]
+pub fn ELLIPSIZE_FLAGS_EXPAND_TABS() -> i32 {
+    unsafe { sys::expwxELLIPSIZE_FLAGS_EXPAND_TABS() as i32 }
+}
+
+#[inline]
+pub fn ELLIPSIZE_FLAGS_NONE() -> i32 {
+    unsafe { sys::expwxELLIPSIZE_FLAGS_NONE() as i32 }
+}
+
+#[inline]
+pub fn ELLIPSIZE_FLAGS_PROCESS_MNEMONICS() -> i32 {
+    unsafe { sys::expwxELLIPSIZE_FLAGS_PROCESS_MNEMONICS() as i32 }
+}
+
+#[inline]
 pub fn ELLIPSIZE_MIDDLE() -> i32 {
     unsafe { sys::expwxELLIPSIZE_MIDDLE() as i32 }
 }
@@ -3471,8 +3676,43 @@ pub fn EL_NO_REORDER() -> i32 {
 }
 
 #[inline]
+pub fn ENDIAN_BIG() -> i32 {
+    unsafe { sys::expwxENDIAN_BIG() as i32 }
+}
+
+#[inline]
+pub fn ENDIAN_INVALID() -> i32 {
+    unsafe { sys::expwxENDIAN_INVALID() as i32 }
+}
+
+#[inline]
+pub fn ENDIAN_LITTLE() -> i32 {
+    unsafe { sys::expwxENDIAN_LITTLE() as i32 }
+}
+
+#[inline]
+pub fn ENDIAN_MAX() -> i32 {
+    unsafe { sys::expwxENDIAN_MAX() as i32 }
+}
+
+#[inline]
+pub fn ENDIAN_PDP() -> i32 {
+    unsafe { sys::expwxENDIAN_PDP() as i32 }
+}
+
+#[inline]
 pub fn EQUIV() -> i32 {
     unsafe { sys::expwxEQUIV() as i32 }
+}
+
+#[inline]
+pub fn EVENT_PROPAGATE_MAX() -> i32 {
+    unsafe { sys::expwxEVENT_PROPAGATE_MAX() as i32 }
+}
+
+#[inline]
+pub fn EVENT_PROPAGATE_NONE() -> i32 {
+    unsafe { sys::expwxEVENT_PROPAGATE_NONE() as i32 }
 }
 
 #[inline]
@@ -3523,6 +3763,41 @@ pub fn EXEC_SYNC() -> i32 {
 #[inline]
 pub fn EXPAND() -> i32 {
     unsafe { sys::expwxEXPAND() as i32 }
+}
+
+#[inline]
+pub fn EXTEND_LAST_ON_EACH_LINE() -> i32 {
+    unsafe { sys::expwxEXTEND_LAST_ON_EACH_LINE() as i32 }
+}
+
+#[inline]
+pub fn EventFilter_Event_Ignore() -> i32 {
+    unsafe { sys::expwxEventFilter_Event_Ignore() as i32 }
+}
+
+#[inline]
+pub fn EventFilter_Event_Processed() -> i32 {
+    unsafe { sys::expwxEventFilter_Event_Processed() as i32 }
+}
+
+#[inline]
+pub fn EventFilter_Event_Skip() -> i32 {
+    unsafe { sys::expwxEventFilter_Event_Skip() as i32 }
+}
+
+#[inline]
+pub fn Event_Ignore() -> i32 {
+    unsafe { sys::expwxEvent_Ignore() as i32 }
+}
+
+#[inline]
+pub fn Event_Processed() -> i32 {
+    unsafe { sys::expwxEvent_Processed() as i32 }
+}
+
+#[inline]
+pub fn Event_Skip() -> i32 {
+    unsafe { sys::expwxEvent_Skip() as i32 }
 }
 
 #[inline]
@@ -3661,6 +3936,26 @@ pub fn FILE_EXISTS_SYMLINK() -> i32 {
 }
 
 #[inline]
+pub fn FILE_KIND_DISK() -> i32 {
+    unsafe { sys::expwxFILE_KIND_DISK() as i32 }
+}
+
+#[inline]
+pub fn FILE_KIND_PIPE() -> i32 {
+    unsafe { sys::expwxFILE_KIND_PIPE() as i32 }
+}
+
+#[inline]
+pub fn FILE_KIND_TERMINAL() -> i32 {
+    unsafe { sys::expwxFILE_KIND_TERMINAL() as i32 }
+}
+
+#[inline]
+pub fn FILE_KIND_UNKNOWN() -> i32 {
+    unsafe { sys::expwxFILE_KIND_UNKNOWN() as i32 }
+}
+
+#[inline]
 pub fn FILTER_ALPHA() -> i32 {
     unsafe { sys::expwxFILTER_ALPHA() as i32 }
 }
@@ -3741,6 +4036,11 @@ pub fn FLEX_GROWMODE_NONE() -> i32 {
 }
 
 #[inline]
+pub fn FLEX_GROWMODE_SPECIFIED() -> i32 {
+    unsafe { sys::expwxFLEX_GROWMODE_SPECIFIED() as i32 }
+}
+
+#[inline]
 pub fn FLOOD_BORDER() -> i32 {
     unsafe { sys::expwxFLOOD_BORDER() as i32 }
 }
@@ -3816,6 +4116,11 @@ pub fn FONTENCODING_ALTERNATIVE() -> i32 {
 }
 
 #[inline]
+pub fn FONTENCODING_BIG5() -> i32 {
+    unsafe { sys::expwxFONTENCODING_BIG5() as i32 }
+}
+
+#[inline]
 pub fn FONTENCODING_BULGARIAN() -> i32 {
     unsafe { sys::expwxFONTENCODING_BULGARIAN() as i32 }
 }
@@ -3861,8 +4166,18 @@ pub fn FONTENCODING_CP1257() -> i32 {
 }
 
 #[inline]
+pub fn FONTENCODING_CP1258() -> i32 {
+    unsafe { sys::expwxFONTENCODING_CP1258() as i32 }
+}
+
+#[inline]
 pub fn FONTENCODING_CP12_MAX() -> i32 {
     unsafe { sys::expwxFONTENCODING_CP12_MAX() as i32 }
+}
+
+#[inline]
+pub fn FONTENCODING_CP1361() -> i32 {
+    unsafe { sys::expwxFONTENCODING_CP1361() as i32 }
 }
 
 #[inline]
@@ -3896,8 +4211,48 @@ pub fn FONTENCODING_CP874() -> i32 {
 }
 
 #[inline]
+pub fn FONTENCODING_CP932() -> i32 {
+    unsafe { sys::expwxFONTENCODING_CP932() as i32 }
+}
+
+#[inline]
+pub fn FONTENCODING_CP936() -> i32 {
+    unsafe { sys::expwxFONTENCODING_CP936() as i32 }
+}
+
+#[inline]
+pub fn FONTENCODING_CP949() -> i32 {
+    unsafe { sys::expwxFONTENCODING_CP949() as i32 }
+}
+
+#[inline]
+pub fn FONTENCODING_CP950() -> i32 {
+    unsafe { sys::expwxFONTENCODING_CP950() as i32 }
+}
+
+#[inline]
 pub fn FONTENCODING_DEFAULT() -> i32 {
     unsafe { sys::expwxFONTENCODING_DEFAULT() as i32 }
+}
+
+#[inline]
+pub fn FONTENCODING_EUC_JP() -> i32 {
+    unsafe { sys::expwxFONTENCODING_EUC_JP() as i32 }
+}
+
+#[inline]
+pub fn FONTENCODING_EUC_KR() -> i32 {
+    unsafe { sys::expwxFONTENCODING_EUC_KR() as i32 }
+}
+
+#[inline]
+pub fn FONTENCODING_GB2312() -> i32 {
+    unsafe { sys::expwxFONTENCODING_GB2312() as i32 }
+}
+
+#[inline]
+pub fn FONTENCODING_ISO2022_JP() -> i32 {
+    unsafe { sys::expwxFONTENCODING_ISO2022_JP() as i32 }
 }
 
 #[inline]
@@ -3981,13 +4336,243 @@ pub fn FONTENCODING_ISO8859_MAX() -> i32 {
 }
 
 #[inline]
+pub fn FONTENCODING_JOHAB() -> i32 {
+    unsafe { sys::expwxFONTENCODING_JOHAB() as i32 }
+}
+
+#[inline]
 pub fn FONTENCODING_KOI8() -> i32 {
     unsafe { sys::expwxFONTENCODING_KOI8() as i32 }
 }
 
 #[inline]
+pub fn FONTENCODING_KOI8_U() -> i32 {
+    unsafe { sys::expwxFONTENCODING_KOI8_U() as i32 }
+}
+
+#[inline]
+pub fn FONTENCODING_MACARABIC() -> i32 {
+    unsafe { sys::expwxFONTENCODING_MACARABIC() as i32 }
+}
+
+#[inline]
+pub fn FONTENCODING_MACARABICEXT() -> i32 {
+    unsafe { sys::expwxFONTENCODING_MACARABICEXT() as i32 }
+}
+
+#[inline]
+pub fn FONTENCODING_MACARMENIAN() -> i32 {
+    unsafe { sys::expwxFONTENCODING_MACARMENIAN() as i32 }
+}
+
+#[inline]
+pub fn FONTENCODING_MACBENGALI() -> i32 {
+    unsafe { sys::expwxFONTENCODING_MACBENGALI() as i32 }
+}
+
+#[inline]
+pub fn FONTENCODING_MACBURMESE() -> i32 {
+    unsafe { sys::expwxFONTENCODING_MACBURMESE() as i32 }
+}
+
+#[inline]
+pub fn FONTENCODING_MACCELTIC() -> i32 {
+    unsafe { sys::expwxFONTENCODING_MACCELTIC() as i32 }
+}
+
+#[inline]
+pub fn FONTENCODING_MACCENTRALEUR() -> i32 {
+    unsafe { sys::expwxFONTENCODING_MACCENTRALEUR() as i32 }
+}
+
+#[inline]
+pub fn FONTENCODING_MACCHINESESIMP() -> i32 {
+    unsafe { sys::expwxFONTENCODING_MACCHINESESIMP() as i32 }
+}
+
+#[inline]
+pub fn FONTENCODING_MACCHINESETRAD() -> i32 {
+    unsafe { sys::expwxFONTENCODING_MACCHINESETRAD() as i32 }
+}
+
+#[inline]
+pub fn FONTENCODING_MACCROATIAN() -> i32 {
+    unsafe { sys::expwxFONTENCODING_MACCROATIAN() as i32 }
+}
+
+#[inline]
+pub fn FONTENCODING_MACCYRILLIC() -> i32 {
+    unsafe { sys::expwxFONTENCODING_MACCYRILLIC() as i32 }
+}
+
+#[inline]
+pub fn FONTENCODING_MACDEVANAGARI() -> i32 {
+    unsafe { sys::expwxFONTENCODING_MACDEVANAGARI() as i32 }
+}
+
+#[inline]
+pub fn FONTENCODING_MACDINGBATS() -> i32 {
+    unsafe { sys::expwxFONTENCODING_MACDINGBATS() as i32 }
+}
+
+#[inline]
+pub fn FONTENCODING_MACETHIOPIC() -> i32 {
+    unsafe { sys::expwxFONTENCODING_MACETHIOPIC() as i32 }
+}
+
+#[inline]
+pub fn FONTENCODING_MACGAELIC() -> i32 {
+    unsafe { sys::expwxFONTENCODING_MACGAELIC() as i32 }
+}
+
+#[inline]
+pub fn FONTENCODING_MACGEORGIAN() -> i32 {
+    unsafe { sys::expwxFONTENCODING_MACGEORGIAN() as i32 }
+}
+
+#[inline]
+pub fn FONTENCODING_MACGREEK() -> i32 {
+    unsafe { sys::expwxFONTENCODING_MACGREEK() as i32 }
+}
+
+#[inline]
+pub fn FONTENCODING_MACGUJARATI() -> i32 {
+    unsafe { sys::expwxFONTENCODING_MACGUJARATI() as i32 }
+}
+
+#[inline]
+pub fn FONTENCODING_MACGURMUKHI() -> i32 {
+    unsafe { sys::expwxFONTENCODING_MACGURMUKHI() as i32 }
+}
+
+#[inline]
+pub fn FONTENCODING_MACHEBREW() -> i32 {
+    unsafe { sys::expwxFONTENCODING_MACHEBREW() as i32 }
+}
+
+#[inline]
+pub fn FONTENCODING_MACICELANDIC() -> i32 {
+    unsafe { sys::expwxFONTENCODING_MACICELANDIC() as i32 }
+}
+
+#[inline]
+pub fn FONTENCODING_MACJAPANESE() -> i32 {
+    unsafe { sys::expwxFONTENCODING_MACJAPANESE() as i32 }
+}
+
+#[inline]
+pub fn FONTENCODING_MACKANNADA() -> i32 {
+    unsafe { sys::expwxFONTENCODING_MACKANNADA() as i32 }
+}
+
+#[inline]
+pub fn FONTENCODING_MACKEYBOARD() -> i32 {
+    unsafe { sys::expwxFONTENCODING_MACKEYBOARD() as i32 }
+}
+
+#[inline]
+pub fn FONTENCODING_MACKHMER() -> i32 {
+    unsafe { sys::expwxFONTENCODING_MACKHMER() as i32 }
+}
+
+#[inline]
+pub fn FONTENCODING_MACKOREAN() -> i32 {
+    unsafe { sys::expwxFONTENCODING_MACKOREAN() as i32 }
+}
+
+#[inline]
+pub fn FONTENCODING_MACLAOTIAN() -> i32 {
+    unsafe { sys::expwxFONTENCODING_MACLAOTIAN() as i32 }
+}
+
+#[inline]
+pub fn FONTENCODING_MACMALAJALAM() -> i32 {
+    unsafe { sys::expwxFONTENCODING_MACMALAJALAM() as i32 }
+}
+
+#[inline]
+pub fn FONTENCODING_MACMAX() -> i32 {
+    unsafe { sys::expwxFONTENCODING_MACMAX() as i32 }
+}
+
+#[inline]
+pub fn FONTENCODING_MACMIN() -> i32 {
+    unsafe { sys::expwxFONTENCODING_MACMIN() as i32 }
+}
+
+#[inline]
+pub fn FONTENCODING_MACMONGOLIAN() -> i32 {
+    unsafe { sys::expwxFONTENCODING_MACMONGOLIAN() as i32 }
+}
+
+#[inline]
+pub fn FONTENCODING_MACORIYA() -> i32 {
+    unsafe { sys::expwxFONTENCODING_MACORIYA() as i32 }
+}
+
+#[inline]
+pub fn FONTENCODING_MACROMAN() -> i32 {
+    unsafe { sys::expwxFONTENCODING_MACROMAN() as i32 }
+}
+
+#[inline]
+pub fn FONTENCODING_MACROMANIAN() -> i32 {
+    unsafe { sys::expwxFONTENCODING_MACROMANIAN() as i32 }
+}
+
+#[inline]
+pub fn FONTENCODING_MACSINHALESE() -> i32 {
+    unsafe { sys::expwxFONTENCODING_MACSINHALESE() as i32 }
+}
+
+#[inline]
+pub fn FONTENCODING_MACSYMBOL() -> i32 {
+    unsafe { sys::expwxFONTENCODING_MACSYMBOL() as i32 }
+}
+
+#[inline]
+pub fn FONTENCODING_MACTAMIL() -> i32 {
+    unsafe { sys::expwxFONTENCODING_MACTAMIL() as i32 }
+}
+
+#[inline]
+pub fn FONTENCODING_MACTELUGU() -> i32 {
+    unsafe { sys::expwxFONTENCODING_MACTELUGU() as i32 }
+}
+
+#[inline]
+pub fn FONTENCODING_MACTHAI() -> i32 {
+    unsafe { sys::expwxFONTENCODING_MACTHAI() as i32 }
+}
+
+#[inline]
+pub fn FONTENCODING_MACTIBETAN() -> i32 {
+    unsafe { sys::expwxFONTENCODING_MACTIBETAN() as i32 }
+}
+
+#[inline]
+pub fn FONTENCODING_MACTURKISH() -> i32 {
+    unsafe { sys::expwxFONTENCODING_MACTURKISH() as i32 }
+}
+
+#[inline]
+pub fn FONTENCODING_MACVIATNAMESE() -> i32 {
+    unsafe { sys::expwxFONTENCODING_MACVIATNAMESE() as i32 }
+}
+
+#[inline]
+pub fn FONTENCODING_MACVIETNAMESE() -> i32 {
+    unsafe { sys::expwxFONTENCODING_MACVIETNAMESE() as i32 }
+}
+
+#[inline]
 pub fn FONTENCODING_MAX() -> i32 {
     unsafe { sys::expwxFONTENCODING_MAX() as i32 }
+}
+
+#[inline]
+pub fn FONTENCODING_SHIFT_JIS() -> i32 {
+    unsafe { sys::expwxFONTENCODING_SHIFT_JIS() as i32 }
 }
 
 #[inline]
@@ -4001,8 +4586,38 @@ pub fn FONTENCODING_UNICODE() -> i32 {
 }
 
 #[inline]
+pub fn FONTENCODING_UTF16BE() -> i32 {
+    unsafe { sys::expwxFONTENCODING_UTF16BE() as i32 }
+}
+
+#[inline]
+pub fn FONTENCODING_UTF16LE() -> i32 {
+    unsafe { sys::expwxFONTENCODING_UTF16LE() as i32 }
+}
+
+#[inline]
+pub fn FONTENCODING_UTF32BE() -> i32 {
+    unsafe { sys::expwxFONTENCODING_UTF32BE() as i32 }
+}
+
+#[inline]
+pub fn FONTENCODING_UTF32LE() -> i32 {
+    unsafe { sys::expwxFONTENCODING_UTF32LE() as i32 }
+}
+
+#[inline]
+pub fn FONTENCODING_UTF7() -> i32 {
+    unsafe { sys::expwxFONTENCODING_UTF7() as i32 }
+}
+
+#[inline]
 pub fn FONTENCODING_UTF8() -> i32 {
     unsafe { sys::expwxFONTENCODING_UTF8() as i32 }
+}
+
+#[inline]
+pub fn FONTENCODING_VIETNAMESE() -> i32 {
+    unsafe { sys::expwxFONTENCODING_VIETNAMESE() as i32 }
 }
 
 #[inline]
@@ -4013,6 +4628,11 @@ pub fn FONTFAMILY_DECORATIVE() -> i32 {
 #[inline]
 pub fn FONTFAMILY_DEFAULT() -> i32 {
     unsafe { sys::expwxFONTFAMILY_DEFAULT() as i32 }
+}
+
+#[inline]
+pub fn FONTFAMILY_MAX() -> i32 {
+    unsafe { sys::expwxFONTFAMILY_MAX() as i32 }
 }
 
 #[inline]
@@ -4043,6 +4663,106 @@ pub fn FONTFAMILY_TELETYPE() -> i32 {
 #[inline]
 pub fn FONTFAMILY_UNKNOWN() -> i32 {
     unsafe { sys::expwxFONTFAMILY_UNKNOWN() as i32 }
+}
+
+#[inline]
+pub fn FONTFLAG_ANTIALIASED() -> i32 {
+    unsafe { sys::expwxFONTFLAG_ANTIALIASED() as i32 }
+}
+
+#[inline]
+pub fn FONTFLAG_BOLD() -> i32 {
+    unsafe { sys::expwxFONTFLAG_BOLD() as i32 }
+}
+
+#[inline]
+pub fn FONTFLAG_DEFAULT() -> i32 {
+    unsafe { sys::expwxFONTFLAG_DEFAULT() as i32 }
+}
+
+#[inline]
+pub fn FONTFLAG_ITALIC() -> i32 {
+    unsafe { sys::expwxFONTFLAG_ITALIC() as i32 }
+}
+
+#[inline]
+pub fn FONTFLAG_LIGHT() -> i32 {
+    unsafe { sys::expwxFONTFLAG_LIGHT() as i32 }
+}
+
+#[inline]
+pub fn FONTFLAG_MASK() -> i32 {
+    unsafe { sys::expwxFONTFLAG_MASK() as i32 }
+}
+
+#[inline]
+pub fn FONTFLAG_NOT_ANTIALIASED() -> i32 {
+    unsafe { sys::expwxFONTFLAG_NOT_ANTIALIASED() as i32 }
+}
+
+#[inline]
+pub fn FONTFLAG_SLANT() -> i32 {
+    unsafe { sys::expwxFONTFLAG_SLANT() as i32 }
+}
+
+#[inline]
+pub fn FONTFLAG_STRIKETHROUGH() -> i32 {
+    unsafe { sys::expwxFONTFLAG_STRIKETHROUGH() as i32 }
+}
+
+#[inline]
+pub fn FONTFLAG_UNDERLINED() -> i32 {
+    unsafe { sys::expwxFONTFLAG_UNDERLINED() as i32 }
+}
+
+#[inline]
+pub fn FONTRESTRICT_FIXEDPITCH() -> i32 {
+    unsafe { sys::expwxFONTRESTRICT_FIXEDPITCH() as i32 }
+}
+
+#[inline]
+pub fn FONTRESTRICT_NONE() -> i32 {
+    unsafe { sys::expwxFONTRESTRICT_NONE() as i32 }
+}
+
+#[inline]
+pub fn FONTRESTRICT_SCALABLE() -> i32 {
+    unsafe { sys::expwxFONTRESTRICT_SCALABLE() as i32 }
+}
+
+#[inline]
+pub fn FONTSIZE_LARGE() -> i32 {
+    unsafe { sys::expwxFONTSIZE_LARGE() as i32 }
+}
+
+#[inline]
+pub fn FONTSIZE_MEDIUM() -> i32 {
+    unsafe { sys::expwxFONTSIZE_MEDIUM() as i32 }
+}
+
+#[inline]
+pub fn FONTSIZE_SMALL() -> i32 {
+    unsafe { sys::expwxFONTSIZE_SMALL() as i32 }
+}
+
+#[inline]
+pub fn FONTSIZE_XX_LARGE() -> i32 {
+    unsafe { sys::expwxFONTSIZE_XX_LARGE() as i32 }
+}
+
+#[inline]
+pub fn FONTSIZE_XX_SMALL() -> i32 {
+    unsafe { sys::expwxFONTSIZE_XX_SMALL() as i32 }
+}
+
+#[inline]
+pub fn FONTSIZE_X_LARGE() -> i32 {
+    unsafe { sys::expwxFONTSIZE_X_LARGE() as i32 }
+}
+
+#[inline]
+pub fn FONTSIZE_X_SMALL() -> i32 {
+    unsafe { sys::expwxFONTSIZE_X_SMALL() as i32 }
 }
 
 #[inline]
@@ -4261,6 +4981,11 @@ pub fn FSW_EVENT_RENAME() -> i32 {
 }
 
 #[inline]
+pub fn FSW_EVENT_UNMOUNT() -> i32 {
+    unsafe { sys::expwxFSW_EVENT_UNMOUNT() as i32 }
+}
+
+#[inline]
 pub fn FSW_EVENT_WARNING() -> i32 {
     unsafe { sys::expwxFSW_EVENT_WARNING() as i32 }
 }
@@ -4306,8 +5031,43 @@ pub fn FileSelectorDefaultWildcardStr() -> String {
 }
 
 #[inline]
+pub fn File_read() -> i32 {
+    unsafe { sys::expwxFile_read() as i32 }
+}
+
+#[inline]
+pub fn File_read_write() -> i32 {
+    unsafe { sys::expwxFile_read_write() as i32 }
+}
+
+#[inline]
+pub fn File_write() -> i32 {
+    unsafe { sys::expwxFile_write() as i32 }
+}
+
+#[inline]
+pub fn File_write_append() -> i32 {
+    unsafe { sys::expwxFile_write_append() as i32 }
+}
+
+#[inline]
+pub fn File_write_excl() -> i32 {
+    unsafe { sys::expwxFile_write_excl() as i32 }
+}
+
+#[inline]
+pub fn FromCurrent() -> i32 {
+    unsafe { sys::expwxFromCurrent() as i32 }
+}
+
+#[inline]
 pub fn FromEnd() -> i32 {
     unsafe { sys::expwxFromEnd() as i32 }
+}
+
+#[inline]
+pub fn FromStart() -> i32 {
+    unsafe { sys::expwxFromStart() as i32 }
 }
 
 #[inline]
@@ -4328,6 +5088,11 @@ pub fn GA_SMOOTH() -> i32 {
 #[inline]
 pub fn GA_VERTICAL() -> i32 {
     unsafe { sys::expwxGA_VERTICAL() as i32 }
+}
+
+#[inline]
+pub fn GENERIC_BITMAPCOMBOBOX() -> i32 {
+    unsafe { sys::expwxGENERIC_BITMAPCOMBOBOX() as i32 }
 }
 
 #[inline]
@@ -4426,6 +5191,31 @@ pub fn GRID_ROW() -> i32 {
 }
 
 #[inline]
+pub fn GRID_VALUE_BOOL() -> String {
+    take_string(unsafe { sys::expwxGRID_VALUE_BOOL() })
+}
+
+#[inline]
+pub fn GRID_VALUE_CHOICE() -> String {
+    take_string(unsafe { sys::expwxGRID_VALUE_CHOICE() })
+}
+
+#[inline]
+pub fn GRID_VALUE_FLOAT() -> String {
+    take_string(unsafe { sys::expwxGRID_VALUE_FLOAT() })
+}
+
+#[inline]
+pub fn GRID_VALUE_NUMBER() -> String {
+    take_string(unsafe { sys::expwxGRID_VALUE_NUMBER() })
+}
+
+#[inline]
+pub fn GRID_VALUE_STRING() -> String {
+    take_string(unsafe { sys::expwxGRID_VALUE_STRING() })
+}
+
+#[inline]
 pub fn GROW() -> i32 {
     unsafe { sys::expwxGROW() as i32 }
 }
@@ -4491,6 +5281,11 @@ pub fn HATCHSTYLE_VERTICAL() -> i32 {
 }
 
 #[inline]
+pub fn HDR_SORT_ICON_DOWN() -> i32 {
+    unsafe { sys::expwxHDR_SORT_ICON_DOWN() as i32 }
+}
+
+#[inline]
 pub fn HDR_SORT_ICON_NONE() -> i32 {
     unsafe { sys::expwxHDR_SORT_ICON_NONE() as i32 }
 }
@@ -4526,6 +5321,11 @@ pub fn HELP() -> i32 {
 }
 
 #[inline]
+pub fn HELP_NETSCAPE() -> i32 {
+    unsafe { sys::expwxHELP_NETSCAPE() as i32 }
+}
+
+#[inline]
 pub fn HF_BOOKMARKS() -> i32 {
     unsafe { sys::expwxHF_BOOKMARKS() as i32 }
 }
@@ -4546,6 +5346,11 @@ pub fn HF_DEFAULT_STYLE() -> i32 {
 }
 
 #[inline]
+pub fn HF_EMBEDDED() -> i32 {
+    unsafe { sys::expwxHF_EMBEDDED() as i32 }
+}
+
+#[inline]
 pub fn HF_FLATTOOLBAR() -> i32 {
     unsafe { sys::expwxHF_FLATTOOLBAR() as i32 }
 }
@@ -4558,6 +5363,11 @@ pub fn HF_INDEX() -> i32 {
 #[inline]
 pub fn HF_OPENFILES() -> i32 {
     unsafe { sys::expwxHF_OPENFILES() as i32 }
+}
+
+#[inline]
+pub fn HF_OPEN_FILES() -> i32 {
+    unsafe { sys::expwxHF_OPEN_FILES() as i32 }
 }
 
 #[inline]
@@ -4663,6 +5473,16 @@ pub fn ICON_QUESTION() -> i32 {
 #[inline]
 pub fn ICON_WARNING() -> i32 {
     unsafe { sys::expwxICON_WARNING() as i32 }
+}
+
+#[inline]
+pub fn IDLE_PROCESS_ALL() -> i32 {
+    unsafe { sys::expwxIDLE_PROCESS_ALL() as i32 }
+}
+
+#[inline]
+pub fn IDLE_PROCESS_SPECIFIED() -> i32 {
+    unsafe { sys::expwxIDLE_PROCESS_SPECIFIED() as i32 }
 }
 
 #[inline]
@@ -5236,6 +6056,31 @@ pub fn ID_ZOOM_OUT() -> i32 {
 }
 
 #[inline]
+pub fn IMAGE_ALPHA_BLEND_COMPOSE() -> i32 {
+    unsafe { sys::expwxIMAGE_ALPHA_BLEND_COMPOSE() as i32 }
+}
+
+#[inline]
+pub fn IMAGE_ALPHA_BLEND_OVER() -> i32 {
+    unsafe { sys::expwxIMAGE_ALPHA_BLEND_OVER() as i32 }
+}
+
+#[inline]
+pub fn IMAGE_ALPHA_OPAQUE() -> i32 {
+    unsafe { sys::expwxIMAGE_ALPHA_OPAQUE() as i32 }
+}
+
+#[inline]
+pub fn IMAGE_ALPHA_THRESHOLD() -> i32 {
+    unsafe { sys::expwxIMAGE_ALPHA_THRESHOLD() as i32 }
+}
+
+#[inline]
+pub fn IMAGE_ALPHA_TRANSPARENT() -> i32 {
+    unsafe { sys::expwxIMAGE_ALPHA_TRANSPARENT() as i32 }
+}
+
+#[inline]
 pub fn IMAGE_LIST_NORMAL() -> i32 {
     unsafe { sys::expwxIMAGE_LIST_NORMAL() as i32 }
 }
@@ -5251,6 +6096,186 @@ pub fn IMAGE_LIST_STATE() -> i32 {
 }
 
 #[inline]
+pub fn IMAGE_OPTION_BITSPERSAMPLE() -> String {
+    take_string(unsafe { sys::expwxIMAGE_OPTION_BITSPERSAMPLE() })
+}
+
+#[inline]
+pub fn IMAGE_OPTION_BMP_FORMAT() -> String {
+    take_string(unsafe { sys::expwxIMAGE_OPTION_BMP_FORMAT() })
+}
+
+#[inline]
+pub fn IMAGE_OPTION_COMPRESSION() -> String {
+    take_string(unsafe { sys::expwxIMAGE_OPTION_COMPRESSION() })
+}
+
+#[inline]
+pub fn IMAGE_OPTION_CUR_HOTSPOT_X() -> String {
+    take_string(unsafe { sys::expwxIMAGE_OPTION_CUR_HOTSPOT_X() })
+}
+
+#[inline]
+pub fn IMAGE_OPTION_CUR_HOTSPOT_Y() -> String {
+    take_string(unsafe { sys::expwxIMAGE_OPTION_CUR_HOTSPOT_Y() })
+}
+
+#[inline]
+pub fn IMAGE_OPTION_FILENAME() -> String {
+    take_string(unsafe { sys::expwxIMAGE_OPTION_FILENAME() })
+}
+
+#[inline]
+pub fn IMAGE_OPTION_GIF_COMMENT() -> String {
+    take_string(unsafe { sys::expwxIMAGE_OPTION_GIF_COMMENT() })
+}
+
+#[inline]
+pub fn IMAGE_OPTION_GIF_TRANSPARENCY() -> String {
+    take_string(unsafe { sys::expwxIMAGE_OPTION_GIF_TRANSPARENCY() })
+}
+
+#[inline]
+pub fn IMAGE_OPTION_GIF_TRANSPARENCY_HIGHLIGHT() -> String {
+    take_string(unsafe { sys::expwxIMAGE_OPTION_GIF_TRANSPARENCY_HIGHLIGHT() })
+}
+
+#[inline]
+pub fn IMAGE_OPTION_GIF_TRANSPARENCY_UNCHANGED() -> String {
+    take_string(unsafe { sys::expwxIMAGE_OPTION_GIF_TRANSPARENCY_UNCHANGED() })
+}
+
+#[inline]
+pub fn IMAGE_OPTION_IMAGEDESCRIPTOR() -> String {
+    take_string(unsafe { sys::expwxIMAGE_OPTION_IMAGEDESCRIPTOR() })
+}
+
+#[inline]
+pub fn IMAGE_OPTION_MAX_HEIGHT() -> String {
+    take_string(unsafe { sys::expwxIMAGE_OPTION_MAX_HEIGHT() })
+}
+
+#[inline]
+pub fn IMAGE_OPTION_MAX_WIDTH() -> String {
+    take_string(unsafe { sys::expwxIMAGE_OPTION_MAX_WIDTH() })
+}
+
+#[inline]
+pub fn IMAGE_OPTION_ORIGINAL_HEIGHT() -> String {
+    take_string(unsafe { sys::expwxIMAGE_OPTION_ORIGINAL_HEIGHT() })
+}
+
+#[inline]
+pub fn IMAGE_OPTION_ORIGINAL_WIDTH() -> String {
+    take_string(unsafe { sys::expwxIMAGE_OPTION_ORIGINAL_WIDTH() })
+}
+
+#[inline]
+pub fn IMAGE_OPTION_PNG_BITDEPTH() -> String {
+    take_string(unsafe { sys::expwxIMAGE_OPTION_PNG_BITDEPTH() })
+}
+
+#[inline]
+pub fn IMAGE_OPTION_PNG_COMPRESSION_BUFFER_SIZE() -> String {
+    take_string(unsafe { sys::expwxIMAGE_OPTION_PNG_COMPRESSION_BUFFER_SIZE() })
+}
+
+#[inline]
+pub fn IMAGE_OPTION_PNG_COMPRESSION_LEVEL() -> String {
+    take_string(unsafe { sys::expwxIMAGE_OPTION_PNG_COMPRESSION_LEVEL() })
+}
+
+#[inline]
+pub fn IMAGE_OPTION_PNG_COMPRESSION_MEM_LEVEL() -> String {
+    take_string(unsafe { sys::expwxIMAGE_OPTION_PNG_COMPRESSION_MEM_LEVEL() })
+}
+
+#[inline]
+pub fn IMAGE_OPTION_PNG_COMPRESSION_STRATEGY() -> String {
+    take_string(unsafe { sys::expwxIMAGE_OPTION_PNG_COMPRESSION_STRATEGY() })
+}
+
+#[inline]
+pub fn IMAGE_OPTION_PNG_DESCRIPTION() -> String {
+    take_string(unsafe { sys::expwxIMAGE_OPTION_PNG_DESCRIPTION() })
+}
+
+#[inline]
+pub fn IMAGE_OPTION_PNG_FILTER() -> String {
+    take_string(unsafe { sys::expwxIMAGE_OPTION_PNG_FILTER() })
+}
+
+#[inline]
+pub fn IMAGE_OPTION_PNG_FORMAT() -> String {
+    take_string(unsafe { sys::expwxIMAGE_OPTION_PNG_FORMAT() })
+}
+
+#[inline]
+pub fn IMAGE_OPTION_QUALITY() -> String {
+    take_string(unsafe { sys::expwxIMAGE_OPTION_QUALITY() })
+}
+
+#[inline]
+pub fn IMAGE_OPTION_RESOLUTION() -> String {
+    take_string(unsafe { sys::expwxIMAGE_OPTION_RESOLUTION() })
+}
+
+#[inline]
+pub fn IMAGE_OPTION_RESOLUTIONUNIT() -> String {
+    take_string(unsafe { sys::expwxIMAGE_OPTION_RESOLUTIONUNIT() })
+}
+
+#[inline]
+pub fn IMAGE_OPTION_RESOLUTIONX() -> String {
+    take_string(unsafe { sys::expwxIMAGE_OPTION_RESOLUTIONX() })
+}
+
+#[inline]
+pub fn IMAGE_OPTION_RESOLUTIONY() -> String {
+    take_string(unsafe { sys::expwxIMAGE_OPTION_RESOLUTIONY() })
+}
+
+#[inline]
+pub fn IMAGE_OPTION_SAMPLESPERPIXEL() -> String {
+    take_string(unsafe { sys::expwxIMAGE_OPTION_SAMPLESPERPIXEL() })
+}
+
+#[inline]
+pub fn IMAGE_OPTION_TIFF_BITSPERSAMPLE() -> String {
+    take_string(unsafe { sys::expwxIMAGE_OPTION_TIFF_BITSPERSAMPLE() })
+}
+
+#[inline]
+pub fn IMAGE_OPTION_TIFF_COMPRESSION() -> String {
+    take_string(unsafe { sys::expwxIMAGE_OPTION_TIFF_COMPRESSION() })
+}
+
+#[inline]
+pub fn IMAGE_OPTION_TIFF_IMAGEDESCRIPTOR() -> String {
+    take_string(unsafe { sys::expwxIMAGE_OPTION_TIFF_IMAGEDESCRIPTOR() })
+}
+
+#[inline]
+pub fn IMAGE_OPTION_TIFF_PHOTOMETRIC() -> String {
+    take_string(unsafe { sys::expwxIMAGE_OPTION_TIFF_PHOTOMETRIC() })
+}
+
+#[inline]
+pub fn IMAGE_OPTION_TIFF_SAMPLESPERPIXEL() -> String {
+    take_string(unsafe { sys::expwxIMAGE_OPTION_TIFF_SAMPLESPERPIXEL() })
+}
+
+#[inline]
+pub fn IMAGE_OPTION_WEBP_FORMAT() -> String {
+    take_string(unsafe { sys::expwxIMAGE_OPTION_WEBP_FORMAT() })
+}
+
+#[inline]
+pub fn IMAGE_OPTION_WEBP_QUALITY() -> String {
+    take_string(unsafe { sys::expwxIMAGE_OPTION_WEBP_QUALITY() })
+}
+
+#[inline]
 pub fn IMAGE_QUALITY_BICUBIC() -> i32 {
     unsafe { sys::expwxIMAGE_QUALITY_BICUBIC() as i32 }
 }
@@ -5263,6 +6288,11 @@ pub fn IMAGE_QUALITY_BILINEAR() -> i32 {
 #[inline]
 pub fn IMAGE_QUALITY_BOX_AVERAGE() -> i32 {
     unsafe { sys::expwxIMAGE_QUALITY_BOX_AVERAGE() as i32 }
+}
+
+#[inline]
+pub fn IMAGE_QUALITY_FAST() -> i32 {
+    unsafe { sys::expwxIMAGE_QUALITY_FAST() as i32 }
 }
 
 #[inline]
@@ -5306,8 +6336,58 @@ pub fn INVERT() -> i32 {
 }
 
 #[inline]
+pub fn IPC_BITMAP() -> i32 {
+    unsafe { sys::expwxIPC_BITMAP() as i32 }
+}
+
+#[inline]
+pub fn IPC_DIB() -> i32 {
+    unsafe { sys::expwxIPC_DIB() as i32 }
+}
+
+#[inline]
+pub fn IPC_DIF() -> i32 {
+    unsafe { sys::expwxIPC_DIF() as i32 }
+}
+
+#[inline]
+pub fn IPC_ENHMETAFILE() -> i32 {
+    unsafe { sys::expwxIPC_ENHMETAFILE() as i32 }
+}
+
+#[inline]
+pub fn IPC_FILENAME() -> i32 {
+    unsafe { sys::expwxIPC_FILENAME() as i32 }
+}
+
+#[inline]
 pub fn IPC_INVALID() -> i32 {
     unsafe { sys::expwxIPC_INVALID() as i32 }
+}
+
+#[inline]
+pub fn IPC_LOCALE() -> i32 {
+    unsafe { sys::expwxIPC_LOCALE() as i32 }
+}
+
+#[inline]
+pub fn IPC_METAFILE() -> i32 {
+    unsafe { sys::expwxIPC_METAFILE() as i32 }
+}
+
+#[inline]
+pub fn IPC_OEMTEXT() -> i32 {
+    unsafe { sys::expwxIPC_OEMTEXT() as i32 }
+}
+
+#[inline]
+pub fn IPC_PALETTE() -> i32 {
+    unsafe { sys::expwxIPC_PALETTE() as i32 }
+}
+
+#[inline]
+pub fn IPC_PENDATA() -> i32 {
+    unsafe { sys::expwxIPC_PENDATA() as i32 }
 }
 
 #[inline]
@@ -5316,8 +6396,23 @@ pub fn IPC_PRIVATE() -> i32 {
 }
 
 #[inline]
+pub fn IPC_RIFF() -> i32 {
+    unsafe { sys::expwxIPC_RIFF() as i32 }
+}
+
+#[inline]
+pub fn IPC_SYLK() -> i32 {
+    unsafe { sys::expwxIPC_SYLK() as i32 }
+}
+
+#[inline]
 pub fn IPC_TEXT() -> i32 {
     unsafe { sys::expwxIPC_TEXT() as i32 }
+}
+
+#[inline]
+pub fn IPC_TIFF() -> i32 {
+    unsafe { sys::expwxIPC_TIFF() as i32 }
 }
 
 #[inline]
@@ -5326,8 +6421,23 @@ pub fn IPC_UNICODETEXT() -> i32 {
 }
 
 #[inline]
+pub fn IPC_UTF16TEXT() -> i32 {
+    unsafe { sys::expwxIPC_UTF16TEXT() as i32 }
+}
+
+#[inline]
+pub fn IPC_UTF32TEXT() -> i32 {
+    unsafe { sys::expwxIPC_UTF32TEXT() as i32 }
+}
+
+#[inline]
 pub fn IPC_UTF8TEXT() -> i32 {
     unsafe { sys::expwxIPC_UTF8TEXT() as i32 }
+}
+
+#[inline]
+pub fn IPC_WAVE() -> i32 {
+    unsafe { sys::expwxIPC_WAVE() as i32 }
 }
 
 #[inline]
@@ -5366,6 +6476,21 @@ pub fn ITEM_SEPARATOR() -> i32 {
 }
 
 #[inline]
+pub fn IconBundle_FALLBACK_NEAREST_LARGER() -> i32 {
+    unsafe { sys::expwxIconBundle_FALLBACK_NEAREST_LARGER() as i32 }
+}
+
+#[inline]
+pub fn IconBundle_FALLBACK_NONE() -> i32 {
+    unsafe { sys::expwxIconBundle_FALLBACK_NONE() as i32 }
+}
+
+#[inline]
+pub fn IconBundle_FALLBACK_SYSTEM() -> i32 {
+    unsafe { sys::expwxIconBundle_FALLBACK_SYSTEM() as i32 }
+}
+
+#[inline]
 pub fn InfoBar_Timeout_Auto() -> i32 {
     unsafe { sys::expwxInfoBar_Timeout_Auto() as i32 }
 }
@@ -5378,6 +6503,11 @@ pub fn InfoBar_Timeout_Never() -> i32 {
 #[inline]
 pub fn JOIN_BEVEL() -> i32 {
     unsafe { sys::expwxJOIN_BEVEL() as i32 }
+}
+
+#[inline]
+pub fn JOIN_INVALID() -> i32 {
+    unsafe { sys::expwxJOIN_INVALID() as i32 }
 }
 
 #[inline]
@@ -6771,6 +7901,11 @@ pub fn LC_USER_TEXT() -> i32 {
 }
 
 #[inline]
+pub fn LC_VIRTUAL() -> i32 {
+    unsafe { sys::expwxLC_VIRTUAL() as i32 }
+}
+
+#[inline]
 pub fn LC_VRULES() -> i32 {
     unsafe { sys::expwxLC_VRULES() as i32 }
 }
@@ -6796,6 +7931,26 @@ pub fn LIGHT_GREY_PEN() -> *mut c_void {
 }
 
 #[inline]
+pub fn LIST_ALIGN_DEFAULT() -> i32 {
+    unsafe { sys::expwxLIST_ALIGN_DEFAULT() as i32 }
+}
+
+#[inline]
+pub fn LIST_ALIGN_LEFT() -> i32 {
+    unsafe { sys::expwxLIST_ALIGN_LEFT() as i32 }
+}
+
+#[inline]
+pub fn LIST_ALIGN_SNAP_TO_GRID() -> i32 {
+    unsafe { sys::expwxLIST_ALIGN_SNAP_TO_GRID() as i32 }
+}
+
+#[inline]
+pub fn LIST_ALIGN_TOP() -> i32 {
+    unsafe { sys::expwxLIST_ALIGN_TOP() as i32 }
+}
+
+#[inline]
 pub fn LIST_AUTOSIZE() -> i32 {
     unsafe { sys::expwxLIST_AUTOSIZE() as i32 }
 }
@@ -6803,6 +7958,31 @@ pub fn LIST_AUTOSIZE() -> i32 {
 #[inline]
 pub fn LIST_AUTOSIZE_USEHEADER() -> i32 {
     unsafe { sys::expwxLIST_AUTOSIZE_USEHEADER() as i32 }
+}
+
+#[inline]
+pub fn LIST_DEFAULT_COL_WIDTH() -> i32 {
+    unsafe { sys::expwxLIST_DEFAULT_COL_WIDTH() as i32 }
+}
+
+#[inline]
+pub fn LIST_FIND_DOWN() -> i32 {
+    unsafe { sys::expwxLIST_FIND_DOWN() as i32 }
+}
+
+#[inline]
+pub fn LIST_FIND_LEFT() -> i32 {
+    unsafe { sys::expwxLIST_FIND_LEFT() as i32 }
+}
+
+#[inline]
+pub fn LIST_FIND_RIGHT() -> i32 {
+    unsafe { sys::expwxLIST_FIND_RIGHT() as i32 }
+}
+
+#[inline]
+pub fn LIST_FIND_UP() -> i32 {
+    unsafe { sys::expwxLIST_FIND_UP() as i32 }
 }
 
 #[inline]
@@ -6823,6 +8003,46 @@ pub fn LIST_FORMAT_LEFT() -> i32 {
 #[inline]
 pub fn LIST_FORMAT_RIGHT() -> i32 {
     unsafe { sys::expwxLIST_FORMAT_RIGHT() as i32 }
+}
+
+#[inline]
+pub fn LIST_HITTEST_ABOVE() -> i32 {
+    unsafe { sys::expwxLIST_HITTEST_ABOVE() as i32 }
+}
+
+#[inline]
+pub fn LIST_HITTEST_BELOW() -> i32 {
+    unsafe { sys::expwxLIST_HITTEST_BELOW() as i32 }
+}
+
+#[inline]
+pub fn LIST_HITTEST_NOWHERE() -> i32 {
+    unsafe { sys::expwxLIST_HITTEST_NOWHERE() as i32 }
+}
+
+#[inline]
+pub fn LIST_HITTEST_ONITEMICON() -> i32 {
+    unsafe { sys::expwxLIST_HITTEST_ONITEMICON() as i32 }
+}
+
+#[inline]
+pub fn LIST_HITTEST_ONITEMLABEL() -> i32 {
+    unsafe { sys::expwxLIST_HITTEST_ONITEMLABEL() as i32 }
+}
+
+#[inline]
+pub fn LIST_HITTEST_ONITEMSTATEICON() -> i32 {
+    unsafe { sys::expwxLIST_HITTEST_ONITEMSTATEICON() as i32 }
+}
+
+#[inline]
+pub fn LIST_HITTEST_TOLEFT() -> i32 {
+    unsafe { sys::expwxLIST_HITTEST_TOLEFT() as i32 }
+}
+
+#[inline]
+pub fn LIST_HITTEST_TORIGHT() -> i32 {
+    unsafe { sys::expwxLIST_HITTEST_TORIGHT() as i32 }
 }
 
 #[inline]
@@ -6996,6 +8216,11 @@ pub fn MB_DOCKABLE() -> i32 {
 }
 
 #[inline]
+pub fn MC_NO_AUTORESIZE() -> i32 {
+    unsafe { sys::expwxMC_NO_AUTORESIZE() as i32 }
+}
+
+#[inline]
 pub fn MEDIACTRLPLAYERCONTROLS_DEFAULT() -> i32 {
     unsafe { sys::expwxMEDIACTRLPLAYERCONTROLS_DEFAULT() as i32 }
 }
@@ -7028,6 +8253,11 @@ pub fn MEDIUM_GREY_PEN() -> *mut c_void {
 #[inline]
 pub fn MENU_TEAROFF() -> i32 {
     unsafe { sys::expwxMENU_TEAROFF() as i32 }
+}
+
+#[inline]
+pub fn MINIMIZE() -> i32 {
+    unsafe { sys::expwxMINIMIZE() as i32 }
 }
 
 #[inline]
@@ -7111,13 +8341,58 @@ pub fn MORE() -> i32 {
 }
 
 #[inline]
+pub fn MOUSE_BTN_ANY() -> i32 {
+    unsafe { sys::expwxMOUSE_BTN_ANY() as i32 }
+}
+
+#[inline]
+pub fn MOUSE_BTN_AUX1() -> i32 {
+    unsafe { sys::expwxMOUSE_BTN_AUX1() as i32 }
+}
+
+#[inline]
+pub fn MOUSE_BTN_AUX2() -> i32 {
+    unsafe { sys::expwxMOUSE_BTN_AUX2() as i32 }
+}
+
+#[inline]
 pub fn MOUSE_BTN_LEFT() -> i32 {
     unsafe { sys::expwxMOUSE_BTN_LEFT() as i32 }
 }
 
 #[inline]
+pub fn MOUSE_BTN_MAX() -> i32 {
+    unsafe { sys::expwxMOUSE_BTN_MAX() as i32 }
+}
+
+#[inline]
+pub fn MOUSE_BTN_MIDDLE() -> i32 {
+    unsafe { sys::expwxMOUSE_BTN_MIDDLE() as i32 }
+}
+
+#[inline]
+pub fn MOUSE_BTN_NONE() -> i32 {
+    unsafe { sys::expwxMOUSE_BTN_NONE() as i32 }
+}
+
+#[inline]
+pub fn MOUSE_BTN_RIGHT() -> i32 {
+    unsafe { sys::expwxMOUSE_BTN_RIGHT() as i32 }
+}
+
+#[inline]
 pub fn MOUSE_WHEEL_VERTICAL() -> i32 {
     unsafe { sys::expwxMOUSE_WHEEL_VERTICAL() as i32 }
+}
+
+#[inline]
+pub fn MSGOUT_PREFER_MSGBOX() -> i32 {
+    unsafe { sys::expwxMSGOUT_PREFER_MSGBOX() as i32 }
+}
+
+#[inline]
+pub fn MSGOUT_PREFER_STDERR() -> i32 {
+    unsafe { sys::expwxMSGOUT_PREFER_STDERR() as i32 }
 }
 
 #[inline]
@@ -7241,8 +8516,18 @@ pub fn NO_FULL_REPAINT_ON_RESIZE() -> i32 {
 }
 
 #[inline]
+pub fn NO_LEN() -> i32 {
+    unsafe { sys::expwxNO_LEN() as i32 }
+}
+
+#[inline]
 pub fn NO_OP() -> i32 {
     unsafe { sys::expwxNO_OP() as i32 }
+}
+
+#[inline]
+pub fn NUM_VAL_DEFAULT() -> i32 {
+    unsafe { sys::expwxNUM_VAL_DEFAULT() as i32 }
 }
 
 #[inline]
@@ -7278,6 +8563,46 @@ pub fn NotificationMessage_Timeout_Auto() -> i32 {
 #[inline]
 pub fn NotificationMessage_Timeout_Never() -> i32 {
     unsafe { sys::expwxNotificationMessage_Timeout_Never() as i32 }
+}
+
+#[inline]
+pub fn NumberFormatter_Style_Currency() -> i32 {
+    unsafe { sys::expwxNumberFormatter_Style_Currency() as i32 }
+}
+
+#[inline]
+pub fn NumberFormatter_Style_CurrencyCode() -> i32 {
+    unsafe { sys::expwxNumberFormatter_Style_CurrencyCode() as i32 }
+}
+
+#[inline]
+pub fn NumberFormatter_Style_CurrencySymbol() -> i32 {
+    unsafe { sys::expwxNumberFormatter_Style_CurrencySymbol() as i32 }
+}
+
+#[inline]
+pub fn NumberFormatter_Style_NoTrailingZeroes() -> i32 {
+    unsafe { sys::expwxNumberFormatter_Style_NoTrailingZeroes() as i32 }
+}
+
+#[inline]
+pub fn NumberFormatter_Style_None() -> i32 {
+    unsafe { sys::expwxNumberFormatter_Style_None() as i32 }
+}
+
+#[inline]
+pub fn NumberFormatter_Style_SignPlus() -> i32 {
+    unsafe { sys::expwxNumberFormatter_Style_SignPlus() as i32 }
+}
+
+#[inline]
+pub fn NumberFormatter_Style_SignSpace() -> i32 {
+    unsafe { sys::expwxNumberFormatter_Style_SignSpace() as i32 }
+}
+
+#[inline]
+pub fn NumberFormatter_Style_WithThousandsSep() -> i32 {
+    unsafe { sys::expwxNumberFormatter_Style_WithThousandsSep() as i32 }
 }
 
 #[inline]
@@ -7386,8 +8711,113 @@ pub fn OR_REVERSE() -> i32 {
 }
 
 #[inline]
+pub fn OSX_FILEDIALOG_ALWAYS_SHOW_TYPES() -> String {
+    take_string(unsafe { sys::expwxOSX_FILEDIALOG_ALWAYS_SHOW_TYPES() })
+}
+
+#[inline]
+pub fn OSX_USE_COCOA() -> i32 {
+    unsafe { sys::expwxOSX_USE_COCOA() as i32 }
+}
+
+#[inline]
+pub fn OSX_USE_IPHONE() -> i32 {
+    unsafe { sys::expwxOSX_USE_IPHONE() as i32 }
+}
+
+#[inline]
+pub fn OS_DOS() -> i32 {
+    unsafe { sys::expwxOS_DOS() as i32 }
+}
+
+#[inline]
+pub fn OS_MAC() -> i32 {
+    unsafe { sys::expwxOS_MAC() as i32 }
+}
+
+#[inline]
+pub fn OS_MAC_OS() -> i32 {
+    unsafe { sys::expwxOS_MAC_OS() as i32 }
+}
+
+#[inline]
+pub fn OS_MAC_OSX_DARWIN() -> i32 {
+    unsafe { sys::expwxOS_MAC_OSX_DARWIN() as i32 }
+}
+
+#[inline]
+pub fn OS_OS2() -> i32 {
+    unsafe { sys::expwxOS_OS2() as i32 }
+}
+
+#[inline]
+pub fn OS_UNIX() -> i32 {
+    unsafe { sys::expwxOS_UNIX() as i32 }
+}
+
+#[inline]
+pub fn OS_UNIX_AIX() -> i32 {
+    unsafe { sys::expwxOS_UNIX_AIX() as i32 }
+}
+
+#[inline]
+pub fn OS_UNIX_FREEBSD() -> i32 {
+    unsafe { sys::expwxOS_UNIX_FREEBSD() as i32 }
+}
+
+#[inline]
+pub fn OS_UNIX_HPUX() -> i32 {
+    unsafe { sys::expwxOS_UNIX_HPUX() as i32 }
+}
+
+#[inline]
+pub fn OS_UNIX_LINUX() -> i32 {
+    unsafe { sys::expwxOS_UNIX_LINUX() as i32 }
+}
+
+#[inline]
+pub fn OS_UNIX_NETBSD() -> i32 {
+    unsafe { sys::expwxOS_UNIX_NETBSD() as i32 }
+}
+
+#[inline]
+pub fn OS_UNIX_OPENBSD() -> i32 {
+    unsafe { sys::expwxOS_UNIX_OPENBSD() as i32 }
+}
+
+#[inline]
+pub fn OS_UNIX_SOLARIS() -> i32 {
+    unsafe { sys::expwxOS_UNIX_SOLARIS() as i32 }
+}
+
+#[inline]
+pub fn OS_UNKNOWN() -> i32 {
+    unsafe { sys::expwxOS_UNKNOWN() as i32 }
+}
+
+#[inline]
 pub fn OS_WINDOWS() -> i32 {
     unsafe { sys::expwxOS_WINDOWS() as i32 }
+}
+
+#[inline]
+pub fn OS_WINDOWS_9X() -> i32 {
+    unsafe { sys::expwxOS_WINDOWS_9X() as i32 }
+}
+
+#[inline]
+pub fn OS_WINDOWS_CE() -> i32 {
+    unsafe { sys::expwxOS_WINDOWS_CE() as i32 }
+}
+
+#[inline]
+pub fn OS_WINDOWS_MICRO() -> i32 {
+    unsafe { sys::expwxOS_WINDOWS_MICRO() as i32 }
+}
+
+#[inline]
+pub fn OS_WINDOWS_NT() -> i32 {
+    unsafe { sys::expwxOS_WINDOWS_NT() as i32 }
 }
 
 #[inline]
@@ -7731,6 +9161,16 @@ pub fn PAPER_TABLOID_EXTRA() -> i32 {
 }
 
 #[inline]
+pub fn PATH_BEOS() -> i32 {
+    unsafe { sys::expwxPATH_BEOS() as i32 }
+}
+
+#[inline]
+pub fn PATH_DOS() -> i32 {
+    unsafe { sys::expwxPATH_DOS() as i32 }
+}
+
+#[inline]
 pub fn PATH_GET_SEPARATOR() -> i32 {
     unsafe { sys::expwxPATH_GET_SEPARATOR() as i32 }
 }
@@ -7738,6 +9178,16 @@ pub fn PATH_GET_SEPARATOR() -> i32 {
 #[inline]
 pub fn PATH_GET_VOLUME() -> i32 {
     unsafe { sys::expwxPATH_GET_VOLUME() as i32 }
+}
+
+#[inline]
+pub fn PATH_MAC() -> i32 {
+    unsafe { sys::expwxPATH_MAC() as i32 }
+}
+
+#[inline]
+pub fn PATH_MAX() -> i32 {
+    unsafe { sys::expwxPATH_MAX() as i32 }
 }
 
 #[inline]
@@ -7751,8 +9201,58 @@ pub fn PATH_NATIVE() -> i32 {
 }
 
 #[inline]
+pub fn PATH_NORM_ABSOLUTE() -> i32 {
+    unsafe { sys::expwxPATH_NORM_ABSOLUTE() as i32 }
+}
+
+#[inline]
+pub fn PATH_NORM_ALL() -> i32 {
+    unsafe { sys::expwxPATH_NORM_ALL() as i32 }
+}
+
+#[inline]
+pub fn PATH_NORM_CASE() -> i32 {
+    unsafe { sys::expwxPATH_NORM_CASE() as i32 }
+}
+
+#[inline]
+pub fn PATH_NORM_DEPR_OLD_DEFAULT() -> i32 {
+    unsafe { sys::expwxPATH_NORM_DEPR_OLD_DEFAULT() as i32 }
+}
+
+#[inline]
+pub fn PATH_NORM_DOTS() -> i32 {
+    unsafe { sys::expwxPATH_NORM_DOTS() as i32 }
+}
+
+#[inline]
+pub fn PATH_NORM_ENV_VARS() -> i32 {
+    unsafe { sys::expwxPATH_NORM_ENV_VARS() as i32 }
+}
+
+#[inline]
+pub fn PATH_NORM_LONG() -> i32 {
+    unsafe { sys::expwxPATH_NORM_LONG() as i32 }
+}
+
+#[inline]
+pub fn PATH_NORM_SHORTCUT() -> i32 {
+    unsafe { sys::expwxPATH_NORM_SHORTCUT() as i32 }
+}
+
+#[inline]
+pub fn PATH_NORM_TILDE() -> i32 {
+    unsafe { sys::expwxPATH_NORM_TILDE() as i32 }
+}
+
+#[inline]
 pub fn PATH_NO_SEPARATOR() -> i32 {
     unsafe { sys::expwxPATH_NO_SEPARATOR() as i32 }
+}
+
+#[inline]
+pub fn PATH_OS2() -> i32 {
+    unsafe { sys::expwxPATH_OS2() as i32 }
 }
 
 #[inline]
@@ -7773,6 +9273,16 @@ pub fn PATH_RMDIR_RECURSIVE() -> i32 {
 #[inline]
 pub fn PATH_UNIX() -> i32 {
     unsafe { sys::expwxPATH_UNIX() as i32 }
+}
+
+#[inline]
+pub fn PATH_VMS() -> i32 {
+    unsafe { sys::expwxPATH_VMS() as i32 }
+}
+
+#[inline]
+pub fn PATH_WIN() -> i32 {
+    unsafe { sys::expwxPATH_WIN() as i32 }
 }
 
 #[inline]
@@ -7916,6 +9426,21 @@ pub fn PENSTYLE_VERTICAL_HATCH() -> i32 {
 }
 
 #[inline]
+pub fn PEN_QUALITY_DEFAULT() -> i32 {
+    unsafe { sys::expwxPEN_QUALITY_DEFAULT() as i32 }
+}
+
+#[inline]
+pub fn PEN_QUALITY_HIGH() -> i32 {
+    unsafe { sys::expwxPEN_QUALITY_HIGH() as i32 }
+}
+
+#[inline]
+pub fn PEN_QUALITY_LOW() -> i32 {
+    unsafe { sys::expwxPEN_QUALITY_LOW() as i32 }
+}
+
+#[inline]
 pub fn PEN_STOCK_BLACK() -> i32 {
     unsafe { sys::expwxPEN_STOCK_BLACK() as i32 }
 }
@@ -8023,6 +9548,11 @@ pub fn PG_ATTR_UNITS() -> String {
 #[inline]
 pub fn PG_AUTO_SORT() -> i32 {
     unsafe { sys::expwxPG_AUTO_SORT() as i32 }
+}
+
+#[inline]
+pub fn PG_BASE_HEX() -> i32 {
+    unsafe { sys::expwxPG_BASE_HEX() as i32 }
 }
 
 #[inline]
@@ -8211,6 +9741,11 @@ pub fn PG_NO_INTERNAL_BORDER() -> i32 {
 }
 
 #[inline]
+pub fn PG_PREFIX_NONE() -> i32 {
+    unsafe { sys::expwxPG_PREFIX_NONE() as i32 }
+}
+
+#[inline]
 pub fn PG_SPLITTER_AUTO_CENTER() -> i32 {
     unsafe { sys::expwxPG_SPLITTER_AUTO_CENTER() as i32 }
 }
@@ -8341,8 +9876,118 @@ pub fn PORTRAIT() -> i32 {
 }
 
 #[inline]
+pub fn PORT_BASE() -> i32 {
+    unsafe { sys::expwxPORT_BASE() as i32 }
+}
+
+#[inline]
+pub fn PORT_COCOA() -> i32 {
+    unsafe { sys::expwxPORT_COCOA() as i32 }
+}
+
+#[inline]
+pub fn PORT_DFB() -> i32 {
+    unsafe { sys::expwxPORT_DFB() as i32 }
+}
+
+#[inline]
+pub fn PORT_GTK() -> i32 {
+    unsafe { sys::expwxPORT_GTK() as i32 }
+}
+
+#[inline]
 pub fn PORT_MAC() -> i32 {
     unsafe { sys::expwxPORT_MAC() as i32 }
+}
+
+#[inline]
+pub fn PORT_MOTIF() -> i32 {
+    unsafe { sys::expwxPORT_MOTIF() as i32 }
+}
+
+#[inline]
+pub fn PORT_MSW() -> i32 {
+    unsafe { sys::expwxPORT_MSW() as i32 }
+}
+
+#[inline]
+pub fn PORT_OS2() -> i32 {
+    unsafe { sys::expwxPORT_OS2() as i32 }
+}
+
+#[inline]
+pub fn PORT_OSX() -> i32 {
+    unsafe { sys::expwxPORT_OSX() as i32 }
+}
+
+#[inline]
+pub fn PORT_PM() -> i32 {
+    unsafe { sys::expwxPORT_PM() as i32 }
+}
+
+#[inline]
+pub fn PORT_QT() -> i32 {
+    unsafe { sys::expwxPORT_QT() as i32 }
+}
+
+#[inline]
+pub fn PORT_UNKNOWN() -> i32 {
+    unsafe { sys::expwxPORT_UNKNOWN() as i32 }
+}
+
+#[inline]
+pub fn PORT_WINCE() -> i32 {
+    unsafe { sys::expwxPORT_WINCE() as i32 }
+}
+
+#[inline]
+pub fn PORT_X11() -> i32 {
+    unsafe { sys::expwxPORT_X11() as i32 }
+}
+
+#[inline]
+pub fn POSIX_GROUP_EXECUTE() -> i32 {
+    unsafe { sys::expwxPOSIX_GROUP_EXECUTE() as i32 }
+}
+
+#[inline]
+pub fn POSIX_GROUP_READ() -> i32 {
+    unsafe { sys::expwxPOSIX_GROUP_READ() as i32 }
+}
+
+#[inline]
+pub fn POSIX_GROUP_WRITE() -> i32 {
+    unsafe { sys::expwxPOSIX_GROUP_WRITE() as i32 }
+}
+
+#[inline]
+pub fn POSIX_OTHERS_EXECUTE() -> i32 {
+    unsafe { sys::expwxPOSIX_OTHERS_EXECUTE() as i32 }
+}
+
+#[inline]
+pub fn POSIX_OTHERS_READ() -> i32 {
+    unsafe { sys::expwxPOSIX_OTHERS_READ() as i32 }
+}
+
+#[inline]
+pub fn POSIX_OTHERS_WRITE() -> i32 {
+    unsafe { sys::expwxPOSIX_OTHERS_WRITE() as i32 }
+}
+
+#[inline]
+pub fn POSIX_USER_EXECUTE() -> i32 {
+    unsafe { sys::expwxPOSIX_USER_EXECUTE() as i32 }
+}
+
+#[inline]
+pub fn POSIX_USER_READ() -> i32 {
+    unsafe { sys::expwxPOSIX_USER_READ() as i32 }
+}
+
+#[inline]
+pub fn POSIX_USER_WRITE() -> i32 {
+    unsafe { sys::expwxPOSIX_USER_WRITE() as i32 }
 }
 
 #[inline]
@@ -8353,6 +9998,16 @@ pub fn POWER_BATTERY() -> i32 {
 #[inline]
 pub fn POWER_DELAY() -> i32 {
     unsafe { sys::expwxPOWER_DELAY() as i32 }
+}
+
+#[inline]
+pub fn POWER_PREVENT() -> i32 {
+    unsafe { sys::expwxPOWER_PREVENT() as i32 }
+}
+
+#[inline]
+pub fn POWER_RESOURCE_SCREEN() -> i32 {
+    unsafe { sys::expwxPOWER_RESOURCE_SCREEN() as i32 }
 }
 
 #[inline]
@@ -8443,6 +10098,16 @@ pub fn PRINT_MODE_PREVIEW() -> i32 {
 #[inline]
 pub fn PRINT_MODE_PRINTER() -> i32 {
     unsafe { sys::expwxPRINT_MODE_PRINTER() as i32 }
+}
+
+#[inline]
+pub fn PRINT_POSTSCRIPT() -> i32 {
+    unsafe { sys::expwxPRINT_POSTSCRIPT() as i32 }
+}
+
+#[inline]
+pub fn PRINT_WINDOWS() -> i32 {
+    unsafe { sys::expwxPRINT_WINDOWS() as i32 }
 }
 
 #[inline]
@@ -8538,6 +10203,36 @@ pub fn RESIZE_BORDER() -> i32 {
 #[inline]
 pub fn RETAINED() -> i32 {
     unsafe { sys::expwxRETAINED() as i32 }
+}
+
+#[inline]
+pub fn RE_MULTILINE() -> i32 {
+    unsafe { sys::expwxRE_MULTILINE() as i32 }
+}
+
+#[inline]
+pub fn RGN_AND() -> i32 {
+    unsafe { sys::expwxRGN_AND() as i32 }
+}
+
+#[inline]
+pub fn RGN_COPY() -> i32 {
+    unsafe { sys::expwxRGN_COPY() as i32 }
+}
+
+#[inline]
+pub fn RGN_DIFF() -> i32 {
+    unsafe { sys::expwxRGN_DIFF() as i32 }
+}
+
+#[inline]
+pub fn RGN_OR() -> i32 {
+    unsafe { sys::expwxRGN_OR() as i32 }
+}
+
+#[inline]
+pub fn RGN_XOR() -> i32 {
+    unsafe { sys::expwxRGN_XOR() as i32 }
 }
 
 #[inline]
@@ -9221,6 +10916,71 @@ pub fn RichTextFormattingDialog_Option_AllowPixelFontSize() -> i32 {
 }
 
 #[inline]
+pub fn RichTextStyleOrganiserDialog_ID_RICHTEXTSTYLEORGANISERDIALOG() -> i32 {
+    unsafe { sys::expwxRichTextStyleOrganiserDialog_ID_RICHTEXTSTYLEORGANISERDIALOG() as i32 }
+}
+
+#[inline]
+pub fn RichTextStyleOrganiserDialog_ID_RICHTEXTSTYLEORGANISERDIALOG_APPLY() -> i32 {
+    unsafe { sys::expwxRichTextStyleOrganiserDialog_ID_RICHTEXTSTYLEORGANISERDIALOG_APPLY() as i32 }
+}
+
+#[inline]
+pub fn RichTextStyleOrganiserDialog_ID_RICHTEXTSTYLEORGANISERDIALOG_CURRENT_STYLE() -> i32 {
+    unsafe { sys::expwxRichTextStyleOrganiserDialog_ID_RICHTEXTSTYLEORGANISERDIALOG_CURRENT_STYLE() as i32 }
+}
+
+#[inline]
+pub fn RichTextStyleOrganiserDialog_ID_RICHTEXTSTYLEORGANISERDIALOG_DELETE() -> i32 {
+    unsafe { sys::expwxRichTextStyleOrganiserDialog_ID_RICHTEXTSTYLEORGANISERDIALOG_DELETE() as i32 }
+}
+
+#[inline]
+pub fn RichTextStyleOrganiserDialog_ID_RICHTEXTSTYLEORGANISERDIALOG_EDIT() -> i32 {
+    unsafe { sys::expwxRichTextStyleOrganiserDialog_ID_RICHTEXTSTYLEORGANISERDIALOG_EDIT() as i32 }
+}
+
+#[inline]
+pub fn RichTextStyleOrganiserDialog_ID_RICHTEXTSTYLEORGANISERDIALOG_NEW_BOX() -> i32 {
+    unsafe { sys::expwxRichTextStyleOrganiserDialog_ID_RICHTEXTSTYLEORGANISERDIALOG_NEW_BOX() as i32 }
+}
+
+#[inline]
+pub fn RichTextStyleOrganiserDialog_ID_RICHTEXTSTYLEORGANISERDIALOG_NEW_CHAR() -> i32 {
+    unsafe { sys::expwxRichTextStyleOrganiserDialog_ID_RICHTEXTSTYLEORGANISERDIALOG_NEW_CHAR() as i32 }
+}
+
+#[inline]
+pub fn RichTextStyleOrganiserDialog_ID_RICHTEXTSTYLEORGANISERDIALOG_NEW_LIST() -> i32 {
+    unsafe { sys::expwxRichTextStyleOrganiserDialog_ID_RICHTEXTSTYLEORGANISERDIALOG_NEW_LIST() as i32 }
+}
+
+#[inline]
+pub fn RichTextStyleOrganiserDialog_ID_RICHTEXTSTYLEORGANISERDIALOG_NEW_PARA() -> i32 {
+    unsafe { sys::expwxRichTextStyleOrganiserDialog_ID_RICHTEXTSTYLEORGANISERDIALOG_NEW_PARA() as i32 }
+}
+
+#[inline]
+pub fn RichTextStyleOrganiserDialog_ID_RICHTEXTSTYLEORGANISERDIALOG_PREVIEW() -> i32 {
+    unsafe { sys::expwxRichTextStyleOrganiserDialog_ID_RICHTEXTSTYLEORGANISERDIALOG_PREVIEW() as i32 }
+}
+
+#[inline]
+pub fn RichTextStyleOrganiserDialog_ID_RICHTEXTSTYLEORGANISERDIALOG_RENAME() -> i32 {
+    unsafe { sys::expwxRichTextStyleOrganiserDialog_ID_RICHTEXTSTYLEORGANISERDIALOG_RENAME() as i32 }
+}
+
+#[inline]
+pub fn RichTextStyleOrganiserDialog_ID_RICHTEXTSTYLEORGANISERDIALOG_RESTART_NUMBERING() -> i32 {
+    unsafe { sys::expwxRichTextStyleOrganiserDialog_ID_RICHTEXTSTYLEORGANISERDIALOG_RESTART_NUMBERING() as i32 }
+}
+
+#[inline]
+pub fn RichTextStyleOrganiserDialog_ID_RICHTEXTSTYLEORGANISERDIALOG_STYLES() -> i32 {
+    unsafe { sys::expwxRichTextStyleOrganiserDialog_ID_RICHTEXTSTYLEORGANISERDIALOG_STYLES() as i32 }
+}
+
+#[inline]
 pub fn SASH_BOTTOM() -> i32 {
     unsafe { sys::expwxSASH_BOTTOM() as i32 }
 }
@@ -9268,6 +11028,31 @@ pub fn SASH_STATUS_OUT_OF_RANGE() -> i32 {
 #[inline]
 pub fn SASH_TOP() -> i32 {
     unsafe { sys::expwxSASH_TOP() as i32 }
+}
+
+#[inline]
+pub fn SB_FLAT() -> i32 {
+    unsafe { sys::expwxSB_FLAT() as i32 }
+}
+
+#[inline]
+pub fn SB_NORMAL() -> i32 {
+    unsafe { sys::expwxSB_NORMAL() as i32 }
+}
+
+#[inline]
+pub fn SB_RAISED() -> i32 {
+    unsafe { sys::expwxSB_RAISED() as i32 }
+}
+
+#[inline]
+pub fn SB_SUNKEN() -> i32 {
+    unsafe { sys::expwxSB_SUNKEN() as i32 }
+}
+
+#[inline]
+pub fn SEND_EVENT_POST() -> i32 {
+    unsafe { sys::expwxSEND_EVENT_POST() as i32 }
 }
 
 #[inline]
@@ -9346,6 +11131,11 @@ pub fn SHOW_EFFECT_SLIDE_TO_TOP() -> i32 {
 }
 
 #[inline]
+pub fn SHOW_SB_ALWAYS() -> i32 {
+    unsafe { sys::expwxSHOW_SB_ALWAYS() as i32 }
+}
+
+#[inline]
 pub fn SHOW_SB_DEFAULT() -> i32 {
     unsafe { sys::expwxSHOW_SB_DEFAULT() as i32 }
 }
@@ -9421,6 +11211,11 @@ pub fn SIGINT() -> i32 {
 }
 
 #[inline]
+pub fn SIGIOT() -> i32 {
+    unsafe { sys::expwxSIGIOT() as i32 }
+}
+
+#[inline]
 pub fn SIGKILL() -> i32 {
     unsafe { sys::expwxSIGKILL() as i32 }
 }
@@ -9486,8 +11281,33 @@ pub fn SIZE_AUTO_WIDTH() -> i32 {
 }
 
 #[inline]
+pub fn SIZE_CONV_IEC() -> i32 {
+    unsafe { sys::expwxSIZE_CONV_IEC() as i32 }
+}
+
+#[inline]
+pub fn SIZE_CONV_SI() -> i32 {
+    unsafe { sys::expwxSIZE_CONV_SI() as i32 }
+}
+
+#[inline]
+pub fn SIZE_CONV_TRADITIONAL() -> i32 {
+    unsafe { sys::expwxSIZE_CONV_TRADITIONAL() as i32 }
+}
+
+#[inline]
 pub fn SIZE_NO_ADJUSTMENTS() -> i32 {
     unsafe { sys::expwxSIZE_NO_ADJUSTMENTS() as i32 }
+}
+
+#[inline]
+pub fn SIZE_SET_CURRENT() -> i32 {
+    unsafe { sys::expwxSIZE_SET_CURRENT() as i32 }
+}
+
+#[inline]
+pub fn SIZE_SET_MIN() -> i32 {
+    unsafe { sys::expwxSIZE_SET_MIN() as i32 }
 }
 
 #[inline]
@@ -9691,6 +11511,26 @@ pub fn SOUTH() -> i32 {
 }
 
 #[inline]
+pub fn SPLASH_CENTRE_ON_PARENT() -> i32 {
+    unsafe { sys::expwxSPLASH_CENTRE_ON_PARENT() as i32 }
+}
+
+#[inline]
+pub fn SPLASH_CENTRE_ON_SCREEN() -> i32 {
+    unsafe { sys::expwxSPLASH_CENTRE_ON_SCREEN() as i32 }
+}
+
+#[inline]
+pub fn SPLASH_NO_TIMEOUT() -> i32 {
+    unsafe { sys::expwxSPLASH_NO_TIMEOUT() as i32 }
+}
+
+#[inline]
+pub fn SPLASH_TIMEOUT() -> i32 {
+    unsafe { sys::expwxSPLASH_TIMEOUT() as i32 }
+}
+
+#[inline]
 pub fn SPLIT_HORIZONTAL() -> i32 {
     unsafe { sys::expwxSPLIT_HORIZONTAL() as i32 }
 }
@@ -9743,6 +11583,11 @@ pub fn SP_NOBORDER() -> i32 {
 #[inline]
 pub fn SP_NOSASH() -> i32 {
     unsafe { sys::expwxSP_NOSASH() as i32 }
+}
+
+#[inline]
+pub fn SP_NO_XP_THEME() -> i32 {
+    unsafe { sys::expwxSP_NO_XP_THEME() as i32 }
 }
 
 #[inline]
@@ -9808,6 +11653,416 @@ pub fn STB_SHOW_TIPS() -> i32 {
 #[inline]
 pub fn STB_SIZEGRIP() -> i32 {
     unsafe { sys::expwxSTB_SIZEGRIP() as i32 }
+}
+
+#[inline]
+pub fn STC_ANNOTATION_BOXED() -> i32 {
+    unsafe { sys::expwxSTC_ANNOTATION_BOXED() as i32 }
+}
+
+#[inline]
+pub fn STC_ANNOTATION_HIDDEN() -> i32 {
+    unsafe { sys::expwxSTC_ANNOTATION_HIDDEN() as i32 }
+}
+
+#[inline]
+pub fn STC_ANNOTATION_STANDARD() -> i32 {
+    unsafe { sys::expwxSTC_ANNOTATION_STANDARD() as i32 }
+}
+
+#[inline]
+pub fn STC_CACHE_PAGE() -> i32 {
+    unsafe { sys::expwxSTC_CACHE_PAGE() as i32 }
+}
+
+#[inline]
+pub fn STC_CARET_EVEN() -> i32 {
+    unsafe { sys::expwxSTC_CARET_EVEN() as i32 }
+}
+
+#[inline]
+pub fn STC_CARET_SLOP() -> i32 {
+    unsafe { sys::expwxSTC_CARET_SLOP() as i32 }
+}
+
+#[inline]
+pub fn STC_CHARSET_ANSI() -> i32 {
+    unsafe { sys::expwxSTC_CHARSET_ANSI() as i32 }
+}
+
+#[inline]
+pub fn STC_CMD_DELETEBACK() -> i32 {
+    unsafe { sys::expwxSTC_CMD_DELETEBACK() as i32 }
+}
+
+#[inline]
+pub fn STC_CMD_LOWERCASE() -> i32 {
+    unsafe { sys::expwxSTC_CMD_LOWERCASE() as i32 }
+}
+
+#[inline]
+pub fn STC_CMD_TAB() -> i32 {
+    unsafe { sys::expwxSTC_CMD_TAB() as i32 }
+}
+
+#[inline]
+pub fn STC_CMD_UPPERCASE() -> i32 {
+    unsafe { sys::expwxSTC_CMD_UPPERCASE() as i32 }
+}
+
+#[inline]
+pub fn STC_EDGE_LINE() -> i32 {
+    unsafe { sys::expwxSTC_EDGE_LINE() as i32 }
+}
+
+#[inline]
+pub fn STC_EDGE_NONE() -> i32 {
+    unsafe { sys::expwxSTC_EDGE_NONE() as i32 }
+}
+
+#[inline]
+pub fn STC_EOL_CR() -> i32 {
+    unsafe { sys::expwxSTC_EOL_CR() as i32 }
+}
+
+#[inline]
+pub fn STC_EOL_CRLF() -> i32 {
+    unsafe { sys::expwxSTC_EOL_CRLF() as i32 }
+}
+
+#[inline]
+pub fn STC_EOL_LF() -> i32 {
+    unsafe { sys::expwxSTC_EOL_LF() as i32 }
+}
+
+#[inline]
+pub fn STC_FOLDFLAG_LINEAFTER_CONTRACTED() -> i32 {
+    unsafe { sys::expwxSTC_FOLDFLAG_LINEAFTER_CONTRACTED() as i32 }
+}
+
+#[inline]
+pub fn STC_FOLDFLAG_LINEBEFORE_CONTRACTED() -> i32 {
+    unsafe { sys::expwxSTC_FOLDFLAG_LINEBEFORE_CONTRACTED() as i32 }
+}
+
+#[inline]
+pub fn STC_FOLDLEVELHEADERFLAG() -> i32 {
+    unsafe { sys::expwxSTC_FOLDLEVELHEADERFLAG() as i32 }
+}
+
+#[inline]
+pub fn STC_H_ATTRIBUTE() -> i32 {
+    unsafe { sys::expwxSTC_H_ATTRIBUTE() as i32 }
+}
+
+#[inline]
+pub fn STC_H_ATTRIBUTEUNKNOWN() -> i32 {
+    unsafe { sys::expwxSTC_H_ATTRIBUTEUNKNOWN() as i32 }
+}
+
+#[inline]
+pub fn STC_H_CDATA() -> i32 {
+    unsafe { sys::expwxSTC_H_CDATA() as i32 }
+}
+
+#[inline]
+pub fn STC_H_COMMENT() -> i32 {
+    unsafe { sys::expwxSTC_H_COMMENT() as i32 }
+}
+
+#[inline]
+pub fn STC_H_DOUBLESTRING() -> i32 {
+    unsafe { sys::expwxSTC_H_DOUBLESTRING() as i32 }
+}
+
+#[inline]
+pub fn STC_H_ENTITY() -> i32 {
+    unsafe { sys::expwxSTC_H_ENTITY() as i32 }
+}
+
+#[inline]
+pub fn STC_H_OTHER() -> i32 {
+    unsafe { sys::expwxSTC_H_OTHER() as i32 }
+}
+
+#[inline]
+pub fn STC_H_SINGLESTRING() -> i32 {
+    unsafe { sys::expwxSTC_H_SINGLESTRING() as i32 }
+}
+
+#[inline]
+pub fn STC_H_TAG() -> i32 {
+    unsafe { sys::expwxSTC_H_TAG() as i32 }
+}
+
+#[inline]
+pub fn STC_H_TAGEND() -> i32 {
+    unsafe { sys::expwxSTC_H_TAGEND() as i32 }
+}
+
+#[inline]
+pub fn STC_H_TAGUNKNOWN() -> i32 {
+    unsafe { sys::expwxSTC_H_TAGUNKNOWN() as i32 }
+}
+
+#[inline]
+pub fn STC_H_XMLEND() -> i32 {
+    unsafe { sys::expwxSTC_H_XMLEND() as i32 }
+}
+
+#[inline]
+pub fn STC_H_XMLSTART() -> i32 {
+    unsafe { sys::expwxSTC_H_XMLSTART() as i32 }
+}
+
+#[inline]
+pub fn STC_KEY_TAB() -> i32 {
+    unsafe { sys::expwxSTC_KEY_TAB() as i32 }
+}
+
+#[inline]
+pub fn STC_LEX_CPP() -> i32 {
+    unsafe { sys::expwxSTC_LEX_CPP() as i32 }
+}
+
+#[inline]
+pub fn STC_LEX_HTML() -> i32 {
+    unsafe { sys::expwxSTC_LEX_HTML() as i32 }
+}
+
+#[inline]
+pub fn STC_LEX_PROPERTIES() -> i32 {
+    unsafe { sys::expwxSTC_LEX_PROPERTIES() as i32 }
+}
+
+#[inline]
+pub fn STC_LEX_PYTHON() -> i32 {
+    unsafe { sys::expwxSTC_LEX_PYTHON() as i32 }
+}
+
+#[inline]
+pub fn STC_LEX_XML() -> i32 {
+    unsafe { sys::expwxSTC_LEX_XML() as i32 }
+}
+
+#[inline]
+pub fn STC_MARGIN_NUMBER() -> i32 {
+    unsafe { sys::expwxSTC_MARGIN_NUMBER() as i32 }
+}
+
+#[inline]
+pub fn STC_MARGIN_SYMBOL() -> i32 {
+    unsafe { sys::expwxSTC_MARGIN_SYMBOL() as i32 }
+}
+
+#[inline]
+pub fn STC_MARKNUM_FOLDER() -> i32 {
+    unsafe { sys::expwxSTC_MARKNUM_FOLDER() as i32 }
+}
+
+#[inline]
+pub fn STC_MARKNUM_FOLDEREND() -> i32 {
+    unsafe { sys::expwxSTC_MARKNUM_FOLDEREND() as i32 }
+}
+
+#[inline]
+pub fn STC_MARKNUM_FOLDERMIDTAIL() -> i32 {
+    unsafe { sys::expwxSTC_MARKNUM_FOLDERMIDTAIL() as i32 }
+}
+
+#[inline]
+pub fn STC_MARKNUM_FOLDEROPEN() -> i32 {
+    unsafe { sys::expwxSTC_MARKNUM_FOLDEROPEN() as i32 }
+}
+
+#[inline]
+pub fn STC_MARKNUM_FOLDEROPENMID() -> i32 {
+    unsafe { sys::expwxSTC_MARKNUM_FOLDEROPENMID() as i32 }
+}
+
+#[inline]
+pub fn STC_MARKNUM_FOLDERSUB() -> i32 {
+    unsafe { sys::expwxSTC_MARKNUM_FOLDERSUB() as i32 }
+}
+
+#[inline]
+pub fn STC_MARKNUM_FOLDERTAIL() -> i32 {
+    unsafe { sys::expwxSTC_MARKNUM_FOLDERTAIL() as i32 }
+}
+
+#[inline]
+pub fn STC_MARK_ARROWDOWN() -> i32 {
+    unsafe { sys::expwxSTC_MARK_ARROWDOWN() as i32 }
+}
+
+#[inline]
+pub fn STC_MARK_BOXMINUS() -> i32 {
+    unsafe { sys::expwxSTC_MARK_BOXMINUS() as i32 }
+}
+
+#[inline]
+pub fn STC_MARK_BOXMINUSCONNECTED() -> i32 {
+    unsafe { sys::expwxSTC_MARK_BOXMINUSCONNECTED() as i32 }
+}
+
+#[inline]
+pub fn STC_MARK_BOXPLUS() -> i32 {
+    unsafe { sys::expwxSTC_MARK_BOXPLUS() as i32 }
+}
+
+#[inline]
+pub fn STC_MARK_BOXPLUSCONNECTED() -> i32 {
+    unsafe { sys::expwxSTC_MARK_BOXPLUSCONNECTED() as i32 }
+}
+
+#[inline]
+pub fn STC_MARK_DOTDOTDOT() -> i32 {
+    unsafe { sys::expwxSTC_MARK_DOTDOTDOT() as i32 }
+}
+
+#[inline]
+pub fn STC_MARK_EMPTY() -> i32 {
+    unsafe { sys::expwxSTC_MARK_EMPTY() as i32 }
+}
+
+#[inline]
+pub fn STC_MARK_LCORNER() -> i32 {
+    unsafe { sys::expwxSTC_MARK_LCORNER() as i32 }
+}
+
+#[inline]
+pub fn STC_MARK_ROUNDRECT() -> i32 {
+    unsafe { sys::expwxSTC_MARK_ROUNDRECT() as i32 }
+}
+
+#[inline]
+pub fn STC_MARK_TCORNER() -> i32 {
+    unsafe { sys::expwxSTC_MARK_TCORNER() as i32 }
+}
+
+#[inline]
+pub fn STC_MARK_VLINE() -> i32 {
+    unsafe { sys::expwxSTC_MARK_VLINE() as i32 }
+}
+
+#[inline]
+pub fn STC_MASK_FOLDERS() -> i32 {
+    unsafe { sys::expwxSTC_MASK_FOLDERS() as i32 }
+}
+
+#[inline]
+pub fn STC_MULTIPASTE_EACH() -> i32 {
+    unsafe { sys::expwxSTC_MULTIPASTE_EACH() as i32 }
+}
+
+#[inline]
+pub fn STC_MULTIPASTE_ONCE() -> i32 {
+    unsafe { sys::expwxSTC_MULTIPASTE_ONCE() as i32 }
+}
+
+#[inline]
+pub fn STC_POPUP_ALL() -> i32 {
+    unsafe { sys::expwxSTC_POPUP_ALL() as i32 }
+}
+
+#[inline]
+pub fn STC_POPUP_NEVER() -> i32 {
+    unsafe { sys::expwxSTC_POPUP_NEVER() as i32 }
+}
+
+#[inline]
+pub fn STC_STYLE_DEFAULT() -> i32 {
+    unsafe { sys::expwxSTC_STYLE_DEFAULT() as i32 }
+}
+
+#[inline]
+pub fn STC_STYLE_INDENTGUIDE() -> i32 {
+    unsafe { sys::expwxSTC_STYLE_INDENTGUIDE() as i32 }
+}
+
+#[inline]
+pub fn STC_STYLE_LASTPREDEFINED() -> i32 {
+    unsafe { sys::expwxSTC_STYLE_LASTPREDEFINED() as i32 }
+}
+
+#[inline]
+pub fn STC_STYLE_LINENUMBER() -> i32 {
+    unsafe { sys::expwxSTC_STYLE_LINENUMBER() as i32 }
+}
+
+#[inline]
+pub fn STC_TECHNOLOGY_DEFAULT() -> i32 {
+    unsafe { sys::expwxSTC_TECHNOLOGY_DEFAULT() as i32 }
+}
+
+#[inline]
+pub fn STC_TECHNOLOGY_DIRECTWRITE() -> i32 {
+    unsafe { sys::expwxSTC_TECHNOLOGY_DIRECTWRITE() as i32 }
+}
+
+#[inline]
+pub fn STC_VISIBLE_SLOP() -> i32 {
+    unsafe { sys::expwxSTC_VISIBLE_SLOP() as i32 }
+}
+
+#[inline]
+pub fn STC_VISIBLE_STRICT() -> i32 {
+    unsafe { sys::expwxSTC_VISIBLE_STRICT() as i32 }
+}
+
+#[inline]
+pub fn STC_WRAPVISUALFLAG_END() -> i32 {
+    unsafe { sys::expwxSTC_WRAPVISUALFLAG_END() as i32 }
+}
+
+#[inline]
+pub fn STC_WRAP_NONE() -> i32 {
+    unsafe { sys::expwxSTC_WRAP_NONE() as i32 }
+}
+
+#[inline]
+pub fn STC_WRAP_WORD() -> i32 {
+    unsafe { sys::expwxSTC_WRAP_WORD() as i32 }
+}
+
+#[inline]
+pub fn STC_WS_INVISIBLE() -> i32 {
+    unsafe { sys::expwxSTC_WS_INVISIBLE() as i32 }
+}
+
+#[inline]
+pub fn STC_WS_VISIBLEALWAYS() -> i32 {
+    unsafe { sys::expwxSTC_WS_VISIBLEALWAYS() as i32 }
+}
+
+#[inline]
+pub fn STOCK_FOR_BUTTON() -> i32 {
+    unsafe { sys::expwxSTOCK_FOR_BUTTON() as i32 }
+}
+
+#[inline]
+pub fn STOCK_MENU() -> i32 {
+    unsafe { sys::expwxSTOCK_MENU() as i32 }
+}
+
+#[inline]
+pub fn STOCK_NOFLAGS() -> i32 {
+    unsafe { sys::expwxSTOCK_NOFLAGS() as i32 }
+}
+
+#[inline]
+pub fn STOCK_WITHOUT_ELLIPSIS() -> i32 {
+    unsafe { sys::expwxSTOCK_WITHOUT_ELLIPSIS() as i32 }
+}
+
+#[inline]
+pub fn STOCK_WITH_ACCELERATOR() -> i32 {
+    unsafe { sys::expwxSTOCK_WITH_ACCELERATOR() as i32 }
+}
+
+#[inline]
+pub fn STOCK_WITH_MNEMONIC() -> i32 {
+    unsafe { sys::expwxSTOCK_WITH_MNEMONIC() as i32 }
 }
 
 #[inline]
@@ -9936,8 +12191,33 @@ pub fn SYS_BORDER_Y() -> i32 {
 }
 
 #[inline]
+pub fn SYS_CAN_DRAW_FRAME_DECORATIONS() -> i32 {
+    unsafe { sys::expwxSYS_CAN_DRAW_FRAME_DECORATIONS() as i32 }
+}
+
+#[inline]
+pub fn SYS_CAN_ICONIZE_FRAME() -> i32 {
+    unsafe { sys::expwxSYS_CAN_ICONIZE_FRAME() as i32 }
+}
+
+#[inline]
 pub fn SYS_CAPTION_Y() -> i32 {
     unsafe { sys::expwxSYS_CAPTION_Y() as i32 }
+}
+
+#[inline]
+pub fn SYS_CARET_OFF_MSEC() -> i32 {
+    unsafe { sys::expwxSYS_CARET_OFF_MSEC() as i32 }
+}
+
+#[inline]
+pub fn SYS_CARET_ON_MSEC() -> i32 {
+    unsafe { sys::expwxSYS_CARET_ON_MSEC() as i32 }
+}
+
+#[inline]
+pub fn SYS_CARET_TIMEOUT_MSEC() -> i32 {
+    unsafe { sys::expwxSYS_CARET_TIMEOUT_MSEC() as i32 }
 }
 
 #[inline]
@@ -10023,6 +12303,11 @@ pub fn SYS_COLOUR_CAPTIONTEXT() -> i32 {
 #[inline]
 pub fn SYS_COLOUR_DESKTOP() -> i32 {
     unsafe { sys::expwxSYS_COLOUR_DESKTOP() as i32 }
+}
+
+#[inline]
+pub fn SYS_COLOUR_FRAMEBK() -> i32 {
+    unsafe { sys::expwxSYS_COLOUR_FRAMEBK() as i32 }
 }
 
 #[inline]
@@ -10151,6 +12436,11 @@ pub fn SYS_COLOUR_WINDOWTEXT() -> i32 {
 }
 
 #[inline]
+pub fn SYS_CURSOR_SIZE() -> i32 {
+    unsafe { sys::expwxSYS_CURSOR_SIZE() as i32 }
+}
+
+#[inline]
 pub fn SYS_CURSOR_X() -> i32 {
     unsafe { sys::expwxSYS_CURSOR_X() as i32 }
 }
@@ -10158,6 +12448,11 @@ pub fn SYS_CURSOR_X() -> i32 {
 #[inline]
 pub fn SYS_CURSOR_Y() -> i32 {
     unsafe { sys::expwxSYS_CURSOR_Y() as i32 }
+}
+
+#[inline]
+pub fn SYS_DCLICK_MSEC() -> i32 {
+    unsafe { sys::expwxSYS_DCLICK_MSEC() as i32 }
 }
 
 #[inline]
@@ -10243,6 +12538,11 @@ pub fn SYS_ICONSPACING_X() -> i32 {
 #[inline]
 pub fn SYS_ICONSPACING_Y() -> i32 {
     unsafe { sys::expwxSYS_ICONSPACING_Y() as i32 }
+}
+
+#[inline]
+pub fn SYS_ICONTITLE_FONT() -> i32 {
+    unsafe { sys::expwxSYS_ICONTITLE_FONT() as i32 }
 }
 
 #[inline]
@@ -10346,6 +12646,11 @@ pub fn SYS_SYSTEM_FONT() -> i32 {
 }
 
 #[inline]
+pub fn SYS_TABLET_PRESENT() -> i32 {
+    unsafe { sys::expwxSYS_TABLET_PRESENT() as i32 }
+}
+
+#[inline]
 pub fn SYS_VSCROLL_ARROW_X() -> i32 {
     unsafe { sys::expwxSYS_VSCROLL_ARROW_X() as i32 }
 }
@@ -10376,8 +12681,148 @@ pub fn SYS_WINDOWMIN_Y() -> i32 {
 }
 
 #[inline]
+pub fn S_DEFAULT() -> i32 {
+    unsafe { sys::expwxS_DEFAULT() as i32 }
+}
+
+#[inline]
 pub fn S_DIR_DEFAULT() -> i32 {
     unsafe { sys::expwxS_DIR_DEFAULT() as i32 }
+}
+
+#[inline]
+pub fn S_IRGRP() -> i32 {
+    unsafe { sys::expwxS_IRGRP() as i32 }
+}
+
+#[inline]
+pub fn S_IROTH() -> i32 {
+    unsafe { sys::expwxS_IROTH() as i32 }
+}
+
+#[inline]
+pub fn S_IRUSR() -> i32 {
+    unsafe { sys::expwxS_IRUSR() as i32 }
+}
+
+#[inline]
+pub fn S_IWGRP() -> i32 {
+    unsafe { sys::expwxS_IWGRP() as i32 }
+}
+
+#[inline]
+pub fn S_IWOTH() -> i32 {
+    unsafe { sys::expwxS_IWOTH() as i32 }
+}
+
+#[inline]
+pub fn S_IWUSR() -> i32 {
+    unsafe { sys::expwxS_IWUSR() as i32 }
+}
+
+#[inline]
+pub fn S_IXGRP() -> i32 {
+    unsafe { sys::expwxS_IXGRP() as i32 }
+}
+
+#[inline]
+pub fn S_IXOTH() -> i32 {
+    unsafe { sys::expwxS_IXOTH() as i32 }
+}
+
+#[inline]
+pub fn S_IXUSR() -> i32 {
+    unsafe { sys::expwxS_IXUSR() as i32 }
+}
+
+#[inline]
+pub fn StandardPathsBase_AppInfo_AppName() -> i32 {
+    unsafe { sys::expwxStandardPathsBase_AppInfo_AppName() as i32 }
+}
+
+#[inline]
+pub fn StandardPathsBase_AppInfo_None() -> i32 {
+    unsafe { sys::expwxStandardPathsBase_AppInfo_None() as i32 }
+}
+
+#[inline]
+pub fn StandardPathsBase_AppInfo_VendorName() -> i32 {
+    unsafe { sys::expwxStandardPathsBase_AppInfo_VendorName() as i32 }
+}
+
+#[inline]
+pub fn StandardPathsBase_ConfigFileConv_Dot() -> i32 {
+    unsafe { sys::expwxStandardPathsBase_ConfigFileConv_Dot() as i32 }
+}
+
+#[inline]
+pub fn StandardPathsBase_ConfigFileConv_Ext() -> i32 {
+    unsafe { sys::expwxStandardPathsBase_ConfigFileConv_Ext() as i32 }
+}
+
+#[inline]
+pub fn StandardPathsBase_Dir_Cache() -> i32 {
+    unsafe { sys::expwxStandardPathsBase_Dir_Cache() as i32 }
+}
+
+#[inline]
+pub fn StandardPathsBase_Dir_Config() -> i32 {
+    unsafe { sys::expwxStandardPathsBase_Dir_Config() as i32 }
+}
+
+#[inline]
+pub fn StandardPathsBase_Dir_Desktop() -> i32 {
+    unsafe { sys::expwxStandardPathsBase_Dir_Desktop() as i32 }
+}
+
+#[inline]
+pub fn StandardPathsBase_Dir_Documents() -> i32 {
+    unsafe { sys::expwxStandardPathsBase_Dir_Documents() as i32 }
+}
+
+#[inline]
+pub fn StandardPathsBase_Dir_Downloads() -> i32 {
+    unsafe { sys::expwxStandardPathsBase_Dir_Downloads() as i32 }
+}
+
+#[inline]
+pub fn StandardPathsBase_Dir_Music() -> i32 {
+    unsafe { sys::expwxStandardPathsBase_Dir_Music() as i32 }
+}
+
+#[inline]
+pub fn StandardPathsBase_Dir_Pictures() -> i32 {
+    unsafe { sys::expwxStandardPathsBase_Dir_Pictures() as i32 }
+}
+
+#[inline]
+pub fn StandardPathsBase_Dir_Videos() -> i32 {
+    unsafe { sys::expwxStandardPathsBase_Dir_Videos() as i32 }
+}
+
+#[inline]
+pub fn StandardPathsBase_FileLayout_Classic() -> i32 {
+    unsafe { sys::expwxStandardPathsBase_FileLayout_Classic() as i32 }
+}
+
+#[inline]
+pub fn StandardPathsBase_FileLayout_XDG() -> i32 {
+    unsafe { sys::expwxStandardPathsBase_FileLayout_XDG() as i32 }
+}
+
+#[inline]
+pub fn StandardPathsBase_ResourceCat_Max() -> i32 {
+    unsafe { sys::expwxStandardPathsBase_ResourceCat_Max() as i32 }
+}
+
+#[inline]
+pub fn StandardPathsBase_ResourceCat_Messages() -> i32 {
+    unsafe { sys::expwxStandardPathsBase_ResourceCat_Messages() as i32 }
+}
+
+#[inline]
+pub fn StandardPathsBase_ResourceCat_None() -> i32 {
+    unsafe { sys::expwxStandardPathsBase_ResourceCat_None() as i32 }
 }
 
 #[inline]
@@ -10398,6 +12843,31 @@ pub fn StaticBitmapBase_Scale_Fill() -> i32 {
 #[inline]
 pub fn StaticBitmapBase_Scale_None() -> i32 {
     unsafe { sys::expwxStaticBitmapBase_Scale_None() as i32 }
+}
+
+#[inline]
+pub fn String_both() -> i32 {
+    unsafe { sys::expwxString_both() as i32 }
+}
+
+#[inline]
+pub fn String_exact() -> i32 {
+    unsafe { sys::expwxString_exact() as i32 }
+}
+
+#[inline]
+pub fn String_ignoreCase() -> i32 {
+    unsafe { sys::expwxString_ignoreCase() as i32 }
+}
+
+#[inline]
+pub fn String_leading() -> i32 {
+    unsafe { sys::expwxString_leading() as i32 }
+}
+
+#[inline]
+pub fn String_trailing() -> i32 {
+    unsafe { sys::expwxString_trailing() as i32 }
 }
 
 #[inline]
@@ -10466,6 +12936,36 @@ pub fn Style_WithThousandsSep() -> i32 {
 }
 
 #[inline]
+pub fn SymbolPickerDialog_ID_SYMBOLPICKERDIALOG() -> i32 {
+    unsafe { sys::expwxSymbolPickerDialog_ID_SYMBOLPICKERDIALOG() as i32 }
+}
+
+#[inline]
+pub fn SymbolPickerDialog_ID_SYMBOLPICKERDIALOG_CHARACTERCODE() -> i32 {
+    unsafe { sys::expwxSymbolPickerDialog_ID_SYMBOLPICKERDIALOG_CHARACTERCODE() as i32 }
+}
+
+#[inline]
+pub fn SymbolPickerDialog_ID_SYMBOLPICKERDIALOG_FONT() -> i32 {
+    unsafe { sys::expwxSymbolPickerDialog_ID_SYMBOLPICKERDIALOG_FONT() as i32 }
+}
+
+#[inline]
+pub fn SymbolPickerDialog_ID_SYMBOLPICKERDIALOG_FROM() -> i32 {
+    unsafe { sys::expwxSymbolPickerDialog_ID_SYMBOLPICKERDIALOG_FROM() as i32 }
+}
+
+#[inline]
+pub fn SymbolPickerDialog_ID_SYMBOLPICKERDIALOG_LISTCTRL() -> i32 {
+    unsafe { sys::expwxSymbolPickerDialog_ID_SYMBOLPICKERDIALOG_LISTCTRL() as i32 }
+}
+
+#[inline]
+pub fn SymbolPickerDialog_ID_SYMBOLPICKERDIALOG_SUBSET() -> i32 {
+    unsafe { sys::expwxSymbolPickerDialog_ID_SYMBOLPICKERDIALOG_SUBSET() as i32 }
+}
+
+#[inline]
 pub fn SysMetric_CursorSize() -> i32 {
     unsafe { sys::expwxSysMetric_CursorSize() as i32 }
 }
@@ -10521,6 +13021,16 @@ pub fn TASKBAR_JUMP_LIST_TASK() -> i32 {
 }
 
 #[inline]
+pub fn TBI_DEFAULT_TYPE() -> i32 {
+    unsafe { sys::expwxTBI_DEFAULT_TYPE() as i32 }
+}
+
+#[inline]
+pub fn TBI_DOCK() -> i32 {
+    unsafe { sys::expwxTBI_DOCK() as i32 }
+}
+
+#[inline]
 pub fn TBK_BUTTONBAR() -> i32 {
     unsafe { sys::expwxTBK_BUTTONBAR() as i32 }
 }
@@ -10533,6 +13043,11 @@ pub fn TBK_HORZ_LAYOUT() -> i32 {
 #[inline]
 pub fn TB_BOTTOM() -> i32 {
     unsafe { sys::expwxTB_BOTTOM() as i32 }
+}
+
+#[inline]
+pub fn TB_DEFAULT_STYLE() -> i32 {
+    unsafe { sys::expwxTB_DEFAULT_STYLE() as i32 }
 }
 
 #[inline]
@@ -11121,6 +13636,11 @@ pub fn TE_BESTWRAP() -> i32 {
 }
 
 #[inline]
+pub fn TE_CENTER() -> i32 {
+    unsafe { sys::expwxTE_CENTER() as i32 }
+}
+
+#[inline]
 pub fn TE_CENTRE() -> i32 {
     unsafe { sys::expwxTE_CENTRE() as i32 }
 }
@@ -11286,8 +13806,33 @@ pub fn TL_USER_3STATE() -> i32 {
 }
 
 #[inline]
+pub fn TOKEN_DEFAULT() -> i32 {
+    unsafe { sys::expwxTOKEN_DEFAULT() as i32 }
+}
+
+#[inline]
+pub fn TOKEN_INVALID() -> i32 {
+    unsafe { sys::expwxTOKEN_INVALID() as i32 }
+}
+
+#[inline]
+pub fn TOKEN_RET_DELIMS() -> i32 {
+    unsafe { sys::expwxTOKEN_RET_DELIMS() as i32 }
+}
+
+#[inline]
 pub fn TOKEN_RET_EMPTY() -> i32 {
     unsafe { sys::expwxTOKEN_RET_EMPTY() as i32 }
+}
+
+#[inline]
+pub fn TOKEN_RET_EMPTY_ALL() -> i32 {
+    unsafe { sys::expwxTOKEN_RET_EMPTY_ALL() as i32 }
+}
+
+#[inline]
+pub fn TOKEN_STRTOK() -> i32 {
+    unsafe { sys::expwxTOKEN_STRTOK() as i32 }
 }
 
 #[inline]
@@ -11321,8 +13866,48 @@ pub fn TOUCH_ALL_GESTURES() -> i32 {
 }
 
 #[inline]
+pub fn TOUCH_HORIZONTAL_PAN_GESTURE() -> i32 {
+    unsafe { sys::expwxTOUCH_HORIZONTAL_PAN_GESTURE() as i32 }
+}
+
+#[inline]
+pub fn TOUCH_NONE() -> i32 {
+    unsafe { sys::expwxTOUCH_NONE() as i32 }
+}
+
+#[inline]
+pub fn TOUCH_PAN_GESTURES() -> i32 {
+    unsafe { sys::expwxTOUCH_PAN_GESTURES() as i32 }
+}
+
+#[inline]
+pub fn TOUCH_PRESS_GESTURES() -> i32 {
+    unsafe { sys::expwxTOUCH_PRESS_GESTURES() as i32 }
+}
+
+#[inline]
 pub fn TOUCH_RAW_EVENTS() -> i32 {
     unsafe { sys::expwxTOUCH_RAW_EVENTS() as i32 }
+}
+
+#[inline]
+pub fn TOUCH_ROTATE_GESTURE() -> i32 {
+    unsafe { sys::expwxTOUCH_ROTATE_GESTURE() as i32 }
+}
+
+#[inline]
+pub fn TOUCH_VERTICAL_PAN_GESTURE() -> i32 {
+    unsafe { sys::expwxTOUCH_VERTICAL_PAN_GESTURE() as i32 }
+}
+
+#[inline]
+pub fn TOUCH_ZOOM_GESTURE() -> i32 {
+    unsafe { sys::expwxTOUCH_ZOOM_GESTURE() as i32 }
+}
+
+#[inline]
+pub fn TP_DEFAULT() -> i32 {
+    unsafe { sys::expwxTP_DEFAULT() as i32 }
 }
 
 #[inline]
@@ -11413,6 +13998,16 @@ pub fn TREE_HITTEST_TOLEFT() -> i32 {
 #[inline]
 pub fn TREE_HITTEST_TORIGHT() -> i32 {
     unsafe { sys::expwxTREE_HITTEST_TORIGHT() as i32 }
+}
+
+#[inline]
+pub fn TREE_ITEMSTATE_NEXT() -> i32 {
+    unsafe { sys::expwxTREE_ITEMSTATE_NEXT() as i32 }
+}
+
+#[inline]
+pub fn TREE_ITEMSTATE_NONE() -> i32 {
+    unsafe { sys::expwxTREE_ITEMSTATE_NONE() as i32 }
 }
 
 #[inline]
@@ -11521,6 +14116,66 @@ pub fn UP() -> i32 {
 }
 
 #[inline]
+pub fn URI_FRAGMENT() -> i32 {
+    unsafe { sys::expwxURI_FRAGMENT() as i32 }
+}
+
+#[inline]
+pub fn URI_IPV4ADDRESS() -> i32 {
+    unsafe { sys::expwxURI_IPV4ADDRESS() as i32 }
+}
+
+#[inline]
+pub fn URI_IPV6ADDRESS() -> i32 {
+    unsafe { sys::expwxURI_IPV6ADDRESS() as i32 }
+}
+
+#[inline]
+pub fn URI_IPVFUTURE() -> i32 {
+    unsafe { sys::expwxURI_IPVFUTURE() as i32 }
+}
+
+#[inline]
+pub fn URI_PATH() -> i32 {
+    unsafe { sys::expwxURI_PATH() as i32 }
+}
+
+#[inline]
+pub fn URI_PORT() -> i32 {
+    unsafe { sys::expwxURI_PORT() as i32 }
+}
+
+#[inline]
+pub fn URI_QUERY() -> i32 {
+    unsafe { sys::expwxURI_QUERY() as i32 }
+}
+
+#[inline]
+pub fn URI_REGNAME() -> i32 {
+    unsafe { sys::expwxURI_REGNAME() as i32 }
+}
+
+#[inline]
+pub fn URI_SCHEME() -> i32 {
+    unsafe { sys::expwxURI_SCHEME() as i32 }
+}
+
+#[inline]
+pub fn URI_SERVER() -> i32 {
+    unsafe { sys::expwxURI_SERVER() as i32 }
+}
+
+#[inline]
+pub fn URI_STRICT() -> i32 {
+    unsafe { sys::expwxURI_STRICT() as i32 }
+}
+
+#[inline]
+pub fn URI_USERINFO() -> i32 {
+    unsafe { sys::expwxURI_USERINFO() as i32 }
+}
+
+#[inline]
 pub fn URL_NOERR() -> i32 {
     unsafe { sys::expwxURL_NOERR() as i32 }
 }
@@ -11531,8 +14186,18 @@ pub fn USER_ATTENTION_ERROR() -> i32 {
 }
 
 #[inline]
+pub fn USER_ATTENTION_INFO() -> i32 {
+    unsafe { sys::expwxUSER_ATTENTION_INFO() as i32 }
+}
+
+#[inline]
 pub fn VERSION_NUM_DOT_STRING() -> String {
     take_string(unsafe { sys::expwxVERSION_NUM_DOT_STRING() })
+}
+
+#[inline]
+pub fn VERSION_STRING() -> String {
+    take_string(unsafe { sys::expwxVERSION_STRING() })
 }
 
 #[inline]
@@ -11726,6 +14391,11 @@ pub fn WINDOW_VARIANT_LARGE() -> i32 {
 }
 
 #[inline]
+pub fn WINDOW_VARIANT_MAX() -> i32 {
+    unsafe { sys::expwxWINDOW_VARIANT_MAX() as i32 }
+}
+
+#[inline]
 pub fn WINDOW_VARIANT_MINI() -> i32 {
     unsafe { sys::expwxWINDOW_VARIANT_MINI() as i32 }
 }
@@ -11781,6 +14451,16 @@ pub fn WIZARD_VALIGN_TOP() -> i32 {
 }
 
 #[inline]
+pub fn WRAPSIZER_DEFAULT_FLAGS() -> i32 {
+    unsafe { sys::expwxWRAPSIZER_DEFAULT_FLAGS() as i32 }
+}
+
+#[inline]
+pub fn WS_EX_BLOCK_EVENTS() -> i32 {
+    unsafe { sys::expwxWS_EX_BLOCK_EVENTS() as i32 }
+}
+
+#[inline]
 pub fn WS_EX_VALIDATE_RECURSIVELY() -> i32 {
     unsafe { sys::expwxWS_EX_VALIDATE_RECURSIVELY() as i32 }
 }
@@ -11798,6 +14478,16 @@ pub fn XML_TEXT_NODE() -> i32 {
 #[inline]
 pub fn XOR() -> i32 {
     unsafe { sys::expwxXOR() as i32 }
+}
+
+#[inline]
+pub fn XRC_NO_RELOADING() -> i32 {
+    unsafe { sys::expwxXRC_NO_RELOADING() as i32 }
+}
+
+#[inline]
+pub fn XRC_NO_SUBCLASSING() -> i32 {
+    unsafe { sys::expwxXRC_NO_SUBCLASSING() as i32 }
 }
 
 #[inline]

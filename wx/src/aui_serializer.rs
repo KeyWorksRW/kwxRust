@@ -4,16 +4,16 @@
 
 use std::os::raw::*;
 
-use crate::object::Object;
+use crate::aui_book_serializer::AuiBookSerializer;
 use crate::sys;
 use crate::traits::*;
 
 #[derive(Copy, Clone)]
-pub struct AuiSerializer(pub(crate) Object);
+pub struct AuiSerializer(pub(crate) AuiBookSerializer);
 
 impl AuiSerializer {
     pub(crate) const fn from_raw(ptr: *mut c_void) -> Self {
-        Self(Object::from_raw(ptr))
+        Self(AuiBookSerializer::from_raw(ptr))
     }
 
     /// Wraps a raw pointer without taking ownership of the native object.
@@ -29,9 +29,9 @@ impl AuiSerializer {
 }
 
 impl std::ops::Deref for AuiSerializer {
-    type Target = Object;
+    type Target = AuiBookSerializer;
 
-    fn deref(&self) -> &Object {
+    fn deref(&self) -> &AuiBookSerializer {
         &self.0
     }
 }
@@ -42,8 +42,42 @@ impl WxObject for AuiSerializer {
     }
 }
 
+impl WxAuiBookSerializer for AuiSerializer {}
 impl WxAuiSerializer for AuiSerializer {}
+
 impl AuiSerializer {
+    pub fn before_save(&self) {
+        unsafe { sys::wxAuiSerializer_BeforeSave(self.as_ptr()) }
+    }
+
+    pub fn before_save_panes(&self) {
+        unsafe { sys::wxAuiSerializer_BeforeSavePanes(self.as_ptr()) }
+    }
+
+    pub fn save_pane(&self, pane: &impl WxAuiPaneLayoutInfo) {
+        unsafe { sys::wxAuiSerializer_SavePane(self.as_ptr(), pane.as_ptr()) }
+    }
+
+    pub fn after_save_panes(&self) {
+        unsafe { sys::wxAuiSerializer_AfterSavePanes(self.as_ptr()) }
+    }
+
+    pub fn before_save_notebooks(&self) {
+        unsafe { sys::wxAuiSerializer_BeforeSaveNotebooks(self.as_ptr()) }
+    }
+
+    pub fn after_save_notebooks(&self) {
+        unsafe { sys::wxAuiSerializer_AfterSaveNotebooks(self.as_ptr()) }
+    }
+
+    pub fn after_save(&self) {
+        unsafe { sys::wxAuiSerializer_AfterSave(self.as_ptr()) }
+    }
+
+    pub fn after_save_notebook(&self) {
+        unsafe { sys::wxAuiSerializer_AfterSaveNotebook(self.as_ptr()) }
+    }
+
     pub fn new(p_object: *mut c_void) -> Self {
         let ptr = unsafe { sys::kwxAuiSerializer_Create(p_object) };
         assert!(!ptr.is_null(), "kwxAuiSerializer_Create returned null");
@@ -101,30 +135,6 @@ impl AuiSerializer {
 
     pub fn set_on_after_save_notebook(&self, p_function: *mut c_void) {
         unsafe { sys::kwxAuiSerializer_SetOnAfterSaveNotebook(self.as_ptr(), p_function) }
-    }
-
-    pub fn before_save(&self) {
-        unsafe { sys::kwxAuiSerializer_BeforeSave(self.as_ptr()) }
-    }
-
-    pub fn before_save_panes(&self) {
-        unsafe { sys::kwxAuiSerializer_BeforeSavePanes(self.as_ptr()) }
-    }
-
-    pub fn after_save_panes(&self) {
-        unsafe { sys::kwxAuiSerializer_AfterSavePanes(self.as_ptr()) }
-    }
-
-    pub fn before_save_notebooks(&self) {
-        unsafe { sys::kwxAuiSerializer_BeforeSaveNotebooks(self.as_ptr()) }
-    }
-
-    pub fn after_save_notebooks(&self) {
-        unsafe { sys::kwxAuiSerializer_AfterSaveNotebooks(self.as_ptr()) }
-    }
-
-    pub fn after_save(&self) {
-        unsafe { sys::kwxAuiSerializer_AfterSave(self.as_ptr()) }
     }
 
 }

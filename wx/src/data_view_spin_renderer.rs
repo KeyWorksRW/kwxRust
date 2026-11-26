@@ -46,6 +46,8 @@ impl WxDataViewCustomRenderer for DataViewSpinRenderer {}
 impl WxDataViewRenderer for DataViewSpinRenderer {}
 impl WxDataViewSpinRenderer for DataViewSpinRenderer {}
 
+use crate::support::take_cstring;
+
 impl DataViewSpinRenderer {
     pub fn new(min: i32, max: i32, mode: i32, align: i32) -> Self {
         let ptr = unsafe { sys::wxDataViewSpinRenderer_Create(min as c_int, max as c_int, mode as c_int, align as c_int) };
@@ -57,6 +59,10 @@ impl DataViewSpinRenderer {
         let ptr = unsafe { sys::wxDataViewSpinRenderer_Create(min as c_int, max as c_int, mode as c_int, align as c_int) };
         assert!(!ptr.is_null(), "wxDataViewSpinRenderer_Create returned null");
         Self::from_raw(ptr)
+    }
+
+    pub fn get_default_type() -> String {
+        take_cstring(unsafe { sys::wxDataViewSpinRenderer_GetDefaultType() })
     }
 
 }

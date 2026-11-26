@@ -126,5 +126,31 @@ impl Caret {
         unsafe { sys::wxCaret_Show(self.as_ptr()) }
     }
 
+    pub fn get_position_point(&self) -> Option<crate::point::Point> {
+        let ptr = unsafe { sys::wxCaret_GetPositionPoint(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(crate::point::Point::from_raw(ptr))
+        }
+    }
+
+    pub fn get_size_value(&self) -> Option<crate::size::Size> {
+        let ptr = unsafe { sys::wxCaret_GetSizeValue(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(crate::size::Size::from_raw(ptr))
+        }
+    }
+
+    pub fn on_kill_focus(&self) {
+        unsafe { sys::wxCaret_OnKillFocus(self.as_ptr()) }
+    }
+
+    pub fn on_set_focus(&self) {
+        unsafe { sys::wxCaret_OnSetFocus(self.as_ptr()) }
+    }
+
 }
 

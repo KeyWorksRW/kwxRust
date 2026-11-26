@@ -43,10 +43,78 @@ impl WxObject for GridCellAttr {
 }
 
 impl WxGridCellAttr for GridCellAttr {}
+use crate::client_data::ClientData;
 use crate::grid_cell_editor::GridCellEditor;
 use crate::grid_cell_renderer::GridCellRenderer;
+use crate::grid_fit_mode::GridFitMode;
 
 impl GridCellAttr {
+    pub fn can_overflow(&self) -> bool {
+        unsafe { sys::wxGridCellAttr_CanOverflow(self.as_ptr()) != 0 }
+    }
+
+    pub fn get_client_data(&self) -> *mut c_void {
+        unsafe { sys::wxGridCellAttr_GetClientData(self.as_ptr()) }
+    }
+
+    pub fn get_client_object(&self) -> Option<ClientData> {
+        let ptr = unsafe { sys::wxGridCellAttr_GetClientObject(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(ClientData::from_raw(ptr))
+        }
+    }
+
+    pub fn get_fit_mode(&self) -> Option<GridFitMode> {
+        let ptr = unsafe { sys::wxGridCellAttr_GetFitMode(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(GridFitMode::from_raw(ptr))
+        }
+    }
+
+    pub fn get_kind(&self) -> i32 {
+        unsafe { sys::wxGridCellAttr_GetKind(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_non_default_alignment(&self, h_align: *mut i32, v_align: *mut i32) {
+        unsafe { sys::wxGridCellAttr_GetNonDefaultAlignment(self.as_ptr(), h_align as *mut c_int, v_align as *mut c_int) }
+    }
+
+    pub fn get_overflow(&self) -> bool {
+        unsafe { sys::wxGridCellAttr_GetOverflow(self.as_ptr()) != 0 }
+    }
+
+    pub fn get_ref_count(&self) -> i32 {
+        unsafe { sys::wxGridCellAttr_GetRefCount(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_size(&self, num_rows: *mut i32, num_cols: *mut i32) {
+        unsafe { sys::wxGridCellAttr_GetSize(self.as_ptr(), num_rows as *mut c_int, num_cols as *mut c_int) }
+    }
+
+    pub fn has_overflow_mode(&self) -> bool {
+        unsafe { sys::wxGridCellAttr_HasOverflowMode(self.as_ptr()) != 0 }
+    }
+
+    pub fn has_read_write_mode(&self) -> bool {
+        unsafe { sys::wxGridCellAttr_HasReadWriteMode(self.as_ptr()) != 0 }
+    }
+
+    pub fn has_size(&self) -> bool {
+        unsafe { sys::wxGridCellAttr_HasSize(self.as_ptr()) != 0 }
+    }
+
+    pub fn set_overflow(&self, allow: bool) {
+        unsafe { sys::wxGridCellAttr_SetOverflow(self.as_ptr(), allow as c_int) }
+    }
+
+    pub fn set_size(&self, num_rows: i32, num_cols: i32) {
+        unsafe { sys::wxGridCellAttr_SetSize(self.as_ptr(), num_rows as c_int, num_cols as c_int) }
+    }
+
     pub fn ctor() -> Option<GridCellAttr> {
         let ptr = unsafe { sys::wxGridCellAttr_Ctor() };
         if ptr.is_null() {

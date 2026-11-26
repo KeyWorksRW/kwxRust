@@ -43,6 +43,8 @@ impl WxObject for DropSource {
 }
 
 impl WxDropSource for DropSource {}
+use crate::data_object::DataObject;
+
 impl DropSource {
     pub fn new(data: &impl WxDataObject, win: &impl WxWindow, copy: *mut c_void, move_: *mut c_void, none: *mut c_void) -> Self {
         let ptr = unsafe { sys::DropSource_Create(data.as_ptr(), win.as_ptr(), copy, move_, none) };
@@ -71,6 +73,15 @@ impl DropSource {
     /// wx-owned window or child is destroyed by wx.
     pub fn delete(&self) {
         unsafe { sys::DropSource_Delete(self.as_ptr()) }
+    }
+
+    pub fn get_data_object(&self) -> Option<DataObject> {
+        let ptr = unsafe { sys::wxDropSource_GetDataObject(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(DataObject::from_raw(ptr))
+        }
     }
 
 }

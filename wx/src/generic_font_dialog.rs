@@ -44,6 +44,7 @@ impl WxObject for GenericFontDialog {
 
 impl WxDialog for GenericFontDialog {}
 impl WxTopLevelWindow for GenericFontDialog {}
+impl WxNonOwnedWindow for GenericFontDialog {}
 impl WxWindow for GenericFontDialog {}
 impl WxEvtHandler for GenericFontDialog {}
 impl WxGenericFontDialog for GenericFontDialog {}
@@ -70,6 +71,10 @@ impl GenericFontDialog {
     /// wx-owned window or child is destroyed by wx.
     pub fn delete(&self) {
         unsafe { sys::wxGenericFontDialog_Delete(self.as_ptr()) }
+    }
+
+    pub fn initialize_font(&self) {
+        unsafe { sys::wxGenericFontDialog_InitializeFont(self.as_ptr()) }
     }
 
 }

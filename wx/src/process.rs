@@ -102,6 +102,10 @@ impl Process {
         unsafe { sys::wxProcess_IsInputOpened(self.as_ptr()) != 0 }
     }
 
+    pub fn set_pid(&self, pid: i32) {
+        unsafe { sys::wxProcess_SetPid(self.as_ptr(), pid as c_long) }
+    }
+
     pub fn close_output(&self) {
         unsafe { sys::wxProcess_CloseOutput(self.as_ptr()) }
     }

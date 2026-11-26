@@ -71,5 +71,9 @@ impl Overlay {
         unsafe { sys::wxOverlay_SetOpacity(self.as_ptr(), alpha as c_int) }
     }
 
+    pub fn is_native(&self) -> bool {
+        unsafe { sys::wxOverlay_IsNative(self.as_ptr()) != 0 }
+    }
+
 }
 

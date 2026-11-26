@@ -4,16 +4,16 @@
 
 use std::os::raw::*;
 
-use crate::object::Object;
+use crate::graphics_object::GraphicsObject;
 use crate::sys;
 use crate::traits::*;
 
 #[derive(Copy, Clone)]
-pub struct GraphicsContext(pub(crate) Object);
+pub struct GraphicsContext(pub(crate) GraphicsObject);
 
 impl GraphicsContext {
     pub(crate) const fn from_raw(ptr: *mut c_void) -> Self {
-        Self(Object::from_raw(ptr))
+        Self(GraphicsObject::from_raw(ptr))
     }
 
     /// Wraps a raw pointer without taking ownership of the native object.
@@ -29,9 +29,9 @@ impl GraphicsContext {
 }
 
 impl std::ops::Deref for GraphicsContext {
-    type Target = Object;
+    type Target = GraphicsObject;
 
-    fn deref(&self) -> &Object {
+    fn deref(&self) -> &GraphicsObject {
         &self.0
     }
 }
@@ -42,7 +42,9 @@ impl WxObject for GraphicsContext {
     }
 }
 
+impl WxGraphicsObject for GraphicsContext {}
 impl WxGraphicsContext for GraphicsContext {}
+
 use crate::graphics_bitmap::GraphicsBitmap;
 use crate::graphics_brush::GraphicsBrush;
 use crate::graphics_font::GraphicsFont;
@@ -50,6 +52,7 @@ use crate::graphics_matrix::GraphicsMatrix;
 use crate::graphics_path::GraphicsPath;
 use crate::graphics_pen::GraphicsPen;
 use crate::support::WxStr;
+use crate::window::Window;
 
 impl GraphicsContext {
     pub fn clip(&self, region: &impl WxRegion) {
@@ -167,6 +170,10 @@ impl GraphicsContext {
         } else {
             Some(crate::size::Size::from_raw(ptr))
         }
+    }
+
+    pub fn from_dip_int(&self, value: i32) -> i32 {
+        unsafe { sys::wxGraphicsContext_FromDIPInt(self.as_ptr(), value as c_int) as i32 }
     }
 
     pub fn set_antialias_mode(&self, antialias: i32) -> bool {
@@ -387,6 +394,72 @@ impl GraphicsContext {
 
     pub fn translate(&self, dx: f64, dy: f64) {
         unsafe { sys::wxGraphicsContext_Translate(self.as_ptr(), dx as c_double, dy as c_double) }
+    }
+
+    pub fn disable_offset(&self) {
+        unsafe { sys::wxGraphicsContext_DisableOffset(self.as_ptr()) }
+    }
+
+    pub fn enable_offset(&self, enable: bool) {
+        unsafe { sys::wxGraphicsContext_EnableOffset(self.as_ptr(), enable as c_int) }
+    }
+
+    pub fn offset_enabled(&self) -> bool {
+        unsafe { sys::wxGraphicsContext_OffsetEnabled(self.as_ptr()) != 0 }
+    }
+
+    pub fn should_offset(&self) -> bool {
+        unsafe { sys::wxGraphicsContext_ShouldOffset(self.as_ptr()) != 0 }
+    }
+
+    pub fn get_content_scale_factor(&self) -> f64 {
+        unsafe { sys::wxGraphicsContext_GetContentScaleFactor(self.as_ptr()) as f64 }
+    }
+
+    pub fn set_content_scale_factor(&self, factor: f64) {
+        unsafe { sys::wxGraphicsContext_SetContentScaleFactor(self.as_ptr(), factor as c_double) }
+    }
+
+    pub fn get_window(&self) -> Option<Window> {
+        let ptr = unsafe { sys::wxGraphicsContext_GetWindow(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Window::from_raw(ptr))
+        }
+    }
+
+    pub fn to_dip(&self, value: i32) -> i32 {
+        unsafe { sys::wxGraphicsContext_ToDIP(self.as_ptr(), value as c_int) as i32 }
+    }
+
+    pub fn end_doc(&self) {
+        unsafe { sys::wxGraphicsContext_EndDoc(self.as_ptr()) }
+    }
+
+    pub fn end_page(&self) {
+        unsafe { sys::wxGraphicsContext_EndPage(self.as_ptr()) }
+    }
+
+    pub fn flush(&self) {
+        unsafe { sys::wxGraphicsContext_Flush(self.as_ptr()) }
+    }
+
+    pub fn get_antialias_mode(&self) -> i32 {
+        unsafe { sys::wxGraphicsContext_GetAntialiasMode(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_composition_mode(&self) -> i32 {
+        unsafe { sys::wxGraphicsContext_GetCompositionMode(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_interpolation_quality(&self) -> i32 {
+        unsafe { sys::wxGraphicsContext_GetInterpolationQuality(self.as_ptr()) as i32 }
+    }
+
+    pub fn start_doc(&self, message: impl AsRef<str>) -> bool {
+        let message_wx = WxStr::new(message.as_ref());
+        unsafe { sys::wxGraphicsContext_StartDoc(self.as_ptr(), message_wx.as_ptr()) != 0 }
     }
 
 }

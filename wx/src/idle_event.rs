@@ -54,5 +54,28 @@ impl IdleEvent {
         unsafe { sys::wxIdleEvent_RequestMore(self.as_ptr(), need_more as c_int) }
     }
 
+    pub fn new() -> Self {
+        let ptr = unsafe { sys::wxIdleEvent_Create() };
+        assert!(!ptr.is_null(), "wxIdleEvent_Create returned null");
+        Self::from_raw(ptr)
+    }
+
+    pub fn new_full() -> Self {
+        let ptr = unsafe { sys::wxIdleEvent_Create() };
+        assert!(!ptr.is_null(), "wxIdleEvent_Create returned null");
+        Self::from_raw(ptr)
+    }
+
+    /// Deletes the native object.  Call this only when this handle owns it, i.e.
+    /// for a value returned by a factory and not handed to wxWidgets; a
+    /// wx-owned window or child is destroyed by wx.
+    pub fn delete(&self) {
+        unsafe { sys::wxIdleEvent_Delete(self.as_ptr()) }
+    }
+
+    pub fn get_mode() -> i32 {
+        unsafe { sys::wxIdleEvent_GetMode() as i32 }
+    }
+
 }
 

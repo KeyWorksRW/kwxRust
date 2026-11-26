@@ -4,16 +4,16 @@
 
 use std::os::raw::*;
 
-use crate::pg_property::PGProperty;
+use crate::editor_dialog_property::EditorDialogProperty;
 use crate::sys;
 use crate::traits::*;
 
 #[derive(Copy, Clone)]
-pub struct FontProperty(pub(crate) PGProperty);
+pub struct FontProperty(pub(crate) EditorDialogProperty);
 
 impl FontProperty {
     pub(crate) const fn from_raw(ptr: *mut c_void) -> Self {
-        Self(PGProperty::from_raw(ptr))
+        Self(EditorDialogProperty::from_raw(ptr))
     }
 
     /// Wraps a raw pointer without taking ownership of the native object.
@@ -29,9 +29,9 @@ impl FontProperty {
 }
 
 impl std::ops::Deref for FontProperty {
-    type Target = PGProperty;
+    type Target = EditorDialogProperty;
 
-    fn deref(&self) -> &PGProperty {
+    fn deref(&self) -> &EditorDialogProperty {
         &self.0
     }
 }
@@ -42,10 +42,12 @@ impl WxObject for FontProperty {
     }
 }
 
+impl WxEditorDialogProperty for FontProperty {}
 impl WxPGProperty for FontProperty {}
 impl WxFontProperty for FontProperty {}
 
 use crate::support::WxStr;
+use crate::variant::Variant;
 
 impl FontProperty {
     pub fn new(label: impl AsRef<str>, name: impl AsRef<str>, value: &impl WxFont) -> Self {
@@ -69,6 +71,15 @@ impl FontProperty {
     /// wx-owned window or child is destroyed by wx.
     pub fn delete(&self) {
         unsafe { sys::wxFontProperty_Delete(self.as_ptr()) }
+    }
+
+    pub fn child_changed(&self, this_value: &impl WxVariant, child_index: i32, child_value: &impl WxVariant) -> Option<Variant> {
+        let ptr = unsafe { sys::wxFontProperty_ChildChanged(self.as_ptr(), this_value.as_ptr(), child_index as c_int, child_value.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Variant::from_raw(ptr))
+        }
     }
 
 }

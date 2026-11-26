@@ -44,6 +44,9 @@ impl WxObject for DataViewRenderer {
 
 impl WxDataViewRenderer for DataViewRenderer {}
 
+use crate::data_view_item_attr::DataViewItemAttr;
+use crate::dc::DC;
+use crate::support::WxStr;
 use crate::support::take_string;
 
 impl DataViewRenderer {
@@ -93,6 +96,54 @@ impl DataViewRenderer {
 
     pub fn get_accessible_description(&self) -> String {
         take_string(unsafe { sys::wxDataViewRenderer_GetAccessibleDescription(self.as_ptr()) })
+    }
+
+    pub fn get_attr(&self) -> Option<DataViewItemAttr> {
+        let ptr = unsafe { sys::wxDataViewRenderer_GetAttr(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(DataViewItemAttr::from_raw(ptr))
+        }
+    }
+
+    pub fn get_enabled(&self) -> bool {
+        unsafe { sys::wxDataViewRenderer_GetEnabled(self.as_ptr()) != 0 }
+    }
+
+    pub fn set_state(&self, state: i32) {
+        unsafe { sys::wxDataViewRenderer_SetState(self.as_ptr(), state as c_int) }
+    }
+
+    pub fn is_custom_renderer(&self) -> bool {
+        unsafe { sys::wxDataViewRenderer_IsCustomRenderer(self.as_ptr()) != 0 }
+    }
+
+    pub fn is_compatible_variant_type(&self, variant_type: impl AsRef<str>) -> bool {
+        let variant_type_wx = WxStr::new(variant_type.as_ref());
+        unsafe { sys::wxDataViewRenderer_IsCompatibleVariantType(self.as_ptr(), variant_type_wx.as_ptr()) != 0 }
+    }
+
+    pub fn has_editor_ctrl(&self) -> bool {
+        unsafe { sys::wxDataViewRenderer_HasEditorCtrl(self.as_ptr()) != 0 }
+    }
+
+    pub fn get_size(&self) -> Option<crate::size::Size> {
+        let ptr = unsafe { sys::wxDataViewRenderer_GetSize(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(crate::size::Size::from_raw(ptr))
+        }
+    }
+
+    pub fn get_dc(&self) -> Option<DC> {
+        let ptr = unsafe { sys::wxDataViewRenderer_GetDC(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(DC::from_raw(ptr))
+        }
     }
 
 }

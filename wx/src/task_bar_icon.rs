@@ -48,6 +48,16 @@ impl WxTaskBarIcon for TaskBarIcon {}
 use crate::support::WxStr;
 
 impl TaskBarIcon {
+    pub fn is_available() -> bool {
+        unsafe { sys::wxTaskBarIcon_IsAvailable() != 0 }
+    }
+
+    pub fn show_balloon(&self, title: impl AsRef<str>, text: impl AsRef<str>, msec: u32, flags: i32) -> bool {
+        let title_wx = WxStr::new(title.as_ref());
+        let text_wx = WxStr::new(text.as_ref());
+        unsafe { sys::wxTaskBarIcon_ShowBalloon(self.as_ptr(), title_wx.as_ptr(), text_wx.as_ptr(), msec as c_uint, flags as c_int) != 0 }
+    }
+
     pub fn new() -> Self {
         let ptr = unsafe { sys::wxTaskBarIcon_Create() };
         assert!(!ptr.is_null(), "wxTaskBarIcon_Create returned null");
@@ -86,6 +96,10 @@ impl TaskBarIcon {
     pub fn set_icon(&self, icon: &impl WxIcon, text: impl AsRef<str>) -> bool {
         let text_wx = WxStr::new(text.as_ref());
         unsafe { sys::wxTaskBarIcon_SetIcon(self.as_ptr(), icon.as_ptr(), text_wx.as_ptr()) != 0 }
+    }
+
+    pub fn destroy(&self) {
+        unsafe { sys::wxTaskBarIcon_Destroy(self.as_ptr()) }
     }
 
 }

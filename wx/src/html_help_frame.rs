@@ -44,6 +44,7 @@ impl WxObject for HtmlHelpFrame {
 
 impl WxFrame for HtmlHelpFrame {}
 impl WxTopLevelWindow for HtmlHelpFrame {}
+impl WxNonOwnedWindow for HtmlHelpFrame {}
 impl WxWindow for HtmlHelpFrame {}
 impl WxEvtHandler for HtmlHelpFrame {}
 impl WxHtmlHelpFrame for HtmlHelpFrame {}

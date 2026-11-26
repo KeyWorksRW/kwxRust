@@ -195,5 +195,99 @@ impl TimeSpan {
         take_string(unsafe { sys::wxTimeSpan_Format(self.as_ptr(), format_wx.as_ptr()) })
     }
 
+    pub fn day() -> Option<TimeSpan> {
+        let ptr = unsafe { sys::wxTimeSpan_Day() };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(TimeSpan::from_raw(ptr))
+        }
+    }
+
+    pub fn days(days: i32) -> Option<TimeSpan> {
+        let ptr = unsafe { sys::wxTimeSpan_Days(days as c_long) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(TimeSpan::from_raw(ptr))
+        }
+    }
+
+    pub fn hour() -> Option<TimeSpan> {
+        let ptr = unsafe { sys::wxTimeSpan_Hour() };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(TimeSpan::from_raw(ptr))
+        }
+    }
+
+    pub fn hours(hours: i32) -> Option<TimeSpan> {
+        let ptr = unsafe { sys::wxTimeSpan_Hours(hours as c_long) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(TimeSpan::from_raw(ptr))
+        }
+    }
+
+    pub fn millisecond() -> Option<TimeSpan> {
+        let ptr = unsafe { sys::wxTimeSpan_Millisecond() };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(TimeSpan::from_raw(ptr))
+        }
+    }
+
+    pub fn minute() -> Option<TimeSpan> {
+        let ptr = unsafe { sys::wxTimeSpan_Minute() };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(TimeSpan::from_raw(ptr))
+        }
+    }
+
+    pub fn minutes(minutes: i32) -> Option<TimeSpan> {
+        let ptr = unsafe { sys::wxTimeSpan_Minutes(minutes as c_long) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(TimeSpan::from_raw(ptr))
+        }
+    }
+
+    pub fn second() -> Option<TimeSpan> {
+        let ptr = unsafe { sys::wxTimeSpan_Second() };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(TimeSpan::from_raw(ptr))
+        }
+    }
+
+    pub fn week() -> Option<TimeSpan> {
+        let ptr = unsafe { sys::wxTimeSpan_Week() };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(TimeSpan::from_raw(ptr))
+        }
+    }
+
+    pub fn weeks(weeks: i32) -> Option<TimeSpan> {
+        let ptr = unsafe { sys::wxTimeSpan_Weeks(weeks as c_long) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(TimeSpan::from_raw(ptr))
+        }
+    }
+
+    pub fn neg(&self) {
+        unsafe { sys::wxTimeSpan_Neg(self.as_ptr()) }
+    }
+
 }
 

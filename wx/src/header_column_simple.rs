@@ -43,6 +43,8 @@ impl WxObject for HeaderColumnSimple {
 }
 
 impl WxHeaderColumnSimple for HeaderColumnSimple {}
+use crate::bitmap::Bitmap;
+use crate::bitmap_bundle::BitmapBundle;
 use crate::support::WxStr;
 use crate::support::take_string;
 
@@ -129,6 +131,88 @@ impl HeaderColumnSimple {
 
     pub fn set_width(&self, width: i32) {
         unsafe { sys::wxHeaderColumnSimple_SetWidth(self.as_ptr(), width as c_int) }
+    }
+
+    pub fn change_flag(&self, flag: i32, set: bool) {
+        unsafe { sys::wxHeaderColumnSimple_ChangeFlag(self.as_ptr(), flag as c_int, set as c_int) }
+    }
+
+    pub fn clear_flag(&self, flag: i32) {
+        unsafe { sys::wxHeaderColumnSimple_ClearFlag(self.as_ptr(), flag as c_int) }
+    }
+
+    pub fn get_bitmap(&self) -> Option<Bitmap> {
+        let ptr = unsafe { sys::wxHeaderColumnSimple_GetBitmap(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Bitmap::from_raw(ptr))
+        }
+    }
+
+    pub fn get_bitmap_bundle(&self) -> Option<BitmapBundle> {
+        let ptr = unsafe { sys::wxHeaderColumnSimple_GetBitmapBundle(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(BitmapBundle::from_raw(ptr))
+        }
+    }
+
+    pub fn has_flag(&self, flag: i32) -> bool {
+        unsafe { sys::wxHeaderColumnSimple_HasFlag(self.as_ptr(), flag as c_int) != 0 }
+    }
+
+    pub fn is_shown(&self) -> bool {
+        unsafe { sys::wxHeaderColumnSimple_IsShown(self.as_ptr()) != 0 }
+    }
+
+    pub fn is_hidden(&self) -> bool {
+        unsafe { sys::wxHeaderColumnSimple_IsHidden(self.as_ptr()) != 0 }
+    }
+
+    pub fn is_reorderable(&self) -> bool {
+        unsafe { sys::wxHeaderColumnSimple_IsReorderable(self.as_ptr()) != 0 }
+    }
+
+    pub fn is_resizeable(&self) -> bool {
+        unsafe { sys::wxHeaderColumnSimple_IsResizeable(self.as_ptr()) != 0 }
+    }
+
+    pub fn is_sortable(&self) -> bool {
+        unsafe { sys::wxHeaderColumnSimple_IsSortable(self.as_ptr()) != 0 }
+    }
+
+    pub fn set_flag(&self, flag: i32) {
+        unsafe { sys::wxHeaderColumnSimple_SetFlag(self.as_ptr(), flag as c_int) }
+    }
+
+    pub fn set_hidden(&self, hidden: bool) {
+        unsafe { sys::wxHeaderColumnSimple_SetHidden(self.as_ptr(), hidden as c_int) }
+    }
+
+    pub fn set_reorderable(&self, reorderable: bool) {
+        unsafe { sys::wxHeaderColumnSimple_SetReorderable(self.as_ptr(), reorderable as c_int) }
+    }
+
+    pub fn set_resizeable(&self, resizable: bool) {
+        unsafe { sys::wxHeaderColumnSimple_SetResizeable(self.as_ptr(), resizable as c_int) }
+    }
+
+    pub fn set_sortable(&self, sortable: bool) {
+        unsafe { sys::wxHeaderColumnSimple_SetSortable(self.as_ptr(), sortable as c_int) }
+    }
+
+    pub fn toggle_flag(&self, flag: i32) {
+        unsafe { sys::wxHeaderColumnSimple_ToggleFlag(self.as_ptr(), flag as c_int) }
+    }
+
+    pub fn toggle_sort_order(&self) {
+        unsafe { sys::wxHeaderColumnSimple_ToggleSortOrder(self.as_ptr()) }
+    }
+
+    pub fn unset_as_sort_key(&self) {
+        unsafe { sys::wxHeaderColumnSimple_UnsetAsSortKey(self.as_ptr()) }
     }
 
 }

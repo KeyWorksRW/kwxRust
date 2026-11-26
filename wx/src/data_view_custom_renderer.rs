@@ -49,6 +49,7 @@ use crate::dc::DC;
 use crate::mouse_event::MouseEvent;
 use crate::support::Rect;
 use crate::support::WxStr;
+use crate::support::take_cstring;
 use crate::variant::Variant;
 use crate::window::Window;
 
@@ -258,6 +259,10 @@ impl DataViewCustomRenderer {
     pub fn set_accessible_description(&self, description: impl AsRef<str>) {
         let description_wx = WxStr::new(description.as_ref());
         unsafe { sys::wxDataViewCustomRenderer_SetAccessibleDescription(self.as_ptr(), description_wx.as_ptr()) }
+    }
+
+    pub fn get_default_type() -> String {
+        take_cstring(unsafe { sys::wxDataViewCustomRenderer_GetDefaultType() })
     }
 
 }

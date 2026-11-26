@@ -49,6 +49,7 @@ impl WxSystemColourProperty for SystemColourProperty {}
 use crate::colour::Colour;
 use crate::colour_property_value::ColourPropertyValue;
 use crate::support::WxStr;
+use crate::support::take_string;
 
 impl SystemColourProperty {
     pub fn new(label: impl AsRef<str>, name: impl AsRef<str>, value: &impl WxColourPropertyValue) -> Self {
@@ -94,6 +95,14 @@ impl SystemColourProperty {
 
     pub fn col_to_ind(&self, colour: &impl WxColour) -> i32 {
         unsafe { sys::wxSystemColourProperty_ColToInd(self.as_ptr(), colour.as_ptr()) as i32 }
+    }
+
+    pub fn colour_to_string(&self, colour: &impl WxColour, index: i32, flags: i32) -> String {
+        take_string(unsafe { sys::wxSystemColourProperty_ColourToString(self.as_ptr(), colour.as_ptr(), index as c_int, flags as c_int) })
+    }
+
+    pub fn get_custom_colour_index(&self) -> i32 {
+        unsafe { sys::wxSystemColourProperty_GetCustomColourIndex(self.as_ptr()) as i32 }
     }
 
 }

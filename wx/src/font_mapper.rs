@@ -44,6 +44,7 @@ impl WxObject for FontMapper {
 
 impl WxFontMapper for FontMapper {}
 use crate::support::WxStr;
+use crate::support::take_cstring;
 use crate::support::take_string;
 
 impl FontMapper {
@@ -94,9 +95,41 @@ impl FontMapper {
         unsafe { sys::wxFontMapper_GetAltForEncoding(self.as_ptr(), encoding as c_int, alt_encoding, buffer_wx.as_ptr()) != 0 }
     }
 
+    pub fn get_alt_for_encoding_interactive(&self, encoding: i32, alt_encoding: *mut i32, facename: impl AsRef<str>, interactive: bool) -> bool {
+        let facename_wx = WxStr::new(facename.as_ref());
+        unsafe { sys::wxFontMapper_GetAltForEncodingInteractive(self.as_ptr(), encoding as c_int, alt_encoding as *mut c_int, facename_wx.as_ptr(), interactive as c_int) != 0 }
+    }
+
     pub fn is_encoding_available(&self, encoding: i32, buffer: impl AsRef<str>) -> bool {
         let buffer_wx = WxStr::new(buffer.as_ref());
         unsafe { sys::wxFontMapper_IsEncodingAvailable(self.as_ptr(), encoding as c_int, buffer_wx.as_ptr()) != 0 }
+    }
+
+    pub fn set_config_path(&self, prefix: impl AsRef<str>) {
+        let prefix_wx = WxStr::new(prefix.as_ref());
+        unsafe { sys::wxFontMapper_SetConfigPath(self.as_ptr(), prefix_wx.as_ptr()) }
+    }
+
+    pub fn set_dialog_title(&self, title: impl AsRef<str>) {
+        let title_wx = WxStr::new(title.as_ref());
+        unsafe { sys::wxFontMapper_SetDialogTitle(self.as_ptr(), title_wx.as_ptr()) }
+    }
+
+    pub fn get_default_config_path() -> String {
+        take_cstring(unsafe { sys::wxFontMapper_GetDefaultConfigPath() })
+    }
+
+    pub fn get_encoding_from_name(name: impl AsRef<str>) -> i32 {
+        let name_wx = WxStr::new(name.as_ref());
+        unsafe { sys::wxFontMapper_GetEncodingFromName(name_wx.as_ptr()) as i32 }
+    }
+
+    pub fn reset() {
+        unsafe { sys::wxFontMapper_Reset() }
+    }
+
+    pub fn is_dummy(&self) -> bool {
+        unsafe { sys::wxFontMapper_IsDummy(self.as_ptr()) != 0 }
     }
 
 }

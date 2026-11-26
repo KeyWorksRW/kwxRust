@@ -57,8 +57,10 @@ use crate::pg_cell::PGCell;
 use crate::pg_editor::PGEditor;
 use crate::pg_property::PGProperty;
 use crate::pg_validation_info::PGValidationInfo;
+use crate::pgv_iterator::PGVIterator;
 use crate::property_category::PropertyCategory;
 use crate::property_grid_page_state::PropertyGridPageState;
+use crate::status_bar::StatusBar;
 use crate::support::Rect;
 use crate::support::WxStr;
 use crate::support::take_string;
@@ -536,6 +538,84 @@ impl PropertyGrid {
 
     pub fn set_font(&self, font: &impl WxFont) -> bool {
         unsafe { sys::wxPropertyGrid_SetFont(self.as_ptr(), font.as_ptr()) != 0 }
+    }
+
+    pub fn auto_get_translation(enable: bool) {
+        unsafe { sys::wxPropertyGrid_AutoGetTranslation(enable as c_int) }
+    }
+
+    pub fn expand_escape_sequences(dest: impl AsRef<str>, source: impl AsRef<str>) -> String {
+        let dest_wx = WxStr::new(dest.as_ref());
+        let source_wx = WxStr::new(source.as_ref());
+        take_string(unsafe { sys::wxPropertyGrid_ExpandEscapeSequences(dest_wx.as_ptr(), source_wx.as_ptr()) })
+    }
+
+    pub fn is_small_screen() -> bool {
+        unsafe { sys::wxPropertyGrid_IsSmallScreen() != 0 }
+    }
+
+    pub fn enable_system_theme(&self, enable: bool) {
+        unsafe { sys::wxPropertyGrid_EnableSystemTheme(self.as_ptr(), enable as c_int) }
+    }
+
+    pub fn is_system_theme_disabled(&self) -> bool {
+        unsafe { sys::wxPropertyGrid_IsSystemThemeDisabled(self.as_ptr()) != 0 }
+    }
+
+    pub fn get_common_value_count(&self) -> u32 {
+        unsafe { sys::wxPropertyGrid_GetCommonValueCount(self.as_ptr()) as u32 }
+    }
+
+    pub fn get_common_value_label(&self, index: u32) -> String {
+        take_string(unsafe { sys::wxPropertyGrid_GetCommonValueLabel(self.as_ptr(), index as c_uint) })
+    }
+
+    pub fn get_item_at_y(&self, y: i32) -> Option<PGProperty> {
+        let ptr = unsafe { sys::wxPropertyGrid_GetItemAtY(self.as_ptr(), y as c_int) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(PGProperty::from_raw(ptr))
+        }
+    }
+
+    pub fn get_primary_editor(&self) -> Option<Window> {
+        let ptr = unsafe { sys::wxPropertyGrid_GetPrimaryEditor(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Window::from_raw(ptr))
+        }
+    }
+
+    pub fn get_unspecified_common_value(&self) -> i32 {
+        unsafe { sys::wxPropertyGrid_GetUnspecifiedCommonValue(self.as_ptr()) as i32 }
+    }
+
+    pub fn set_unspecified_common_value(&self, index: i32) {
+        unsafe { sys::wxPropertyGrid_SetUnspecifiedCommonValue(self.as_ptr(), index as c_int) }
+    }
+
+    pub fn set_cur_control_bold_font(&self) {
+        unsafe { sys::wxPropertyGrid_SetCurControlBoldFont(self.as_ptr()) }
+    }
+
+    pub fn setup_text_ctrl_value(&self, text: impl AsRef<str>) {
+        let text_wx = WxStr::new(text.as_ref());
+        unsafe { sys::wxPropertyGrid_SetupTextCtrlValue(self.as_ptr(), text_wx.as_ptr()) }
+    }
+
+    pub fn was_value_changed_in_event(&self) -> bool {
+        unsafe { sys::wxPropertyGrid_WasValueChangedInEvent(self.as_ptr()) != 0 }
+    }
+
+    pub fn get_status_bar(&self) -> Option<StatusBar> {
+        let ptr = unsafe { sys::wxPropertyGrid_GetStatusBar(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(StatusBar::from_raw(ptr))
+        }
     }
 
     pub fn get_property_value(&self, id: &impl WxPGProperty) -> Option<Variant> {
@@ -1091,6 +1171,36 @@ impl PropertyGrid {
         let true_choice_wx = WxStr::new(true_choice.as_ref());
         let false_choice_wx = WxStr::new(false_choice.as_ref());
         unsafe { sys::wxPropertyGridInterface_SetBoolChoices(true_choice_wx.as_ptr(), false_choice_wx.as_ptr()) }
+    }
+
+    pub fn get_property_by_name_sub(&self, name: impl AsRef<str>, subname: impl AsRef<str>) -> Option<PGProperty> {
+        let name_wx = WxStr::new(name.as_ref());
+        let subname_wx = WxStr::new(subname.as_ref());
+        let ptr = unsafe { sys::wxPropertyGridInterface_GetPropertyByNameSub(self.as_ptr(), name_wx.as_ptr(), subname_wx.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(PGProperty::from_raw(ptr))
+        }
+    }
+
+    pub fn get_property_by_name_a(&self, name: impl AsRef<str>) -> Option<PGProperty> {
+        let name_wx = WxStr::new(name.as_ref());
+        let ptr = unsafe { sys::wxPropertyGridInterface_GetPropertyByNameA(self.as_ptr(), name_wx.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(PGProperty::from_raw(ptr))
+        }
+    }
+
+    pub fn get_v_iterator(&self, flags: i32) -> Option<PGVIterator> {
+        let ptr = unsafe { sys::wxPropertyGridInterface_GetVIterator(self.as_ptr(), flags as c_int) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(PGVIterator::from_raw(ptr))
+        }
     }
 
 }

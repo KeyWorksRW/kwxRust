@@ -45,6 +45,7 @@ impl WxObject for FileConfig {
 impl WxConfigBase for FileConfig {}
 impl WxFileConfig for FileConfig {}
 
+use crate::file_name::FileName;
 use crate::support::WxStr;
 use crate::support::take_string;
 
@@ -95,6 +96,34 @@ impl FileConfig {
 
     pub fn disable_auto_save(&self) {
         unsafe { sys::wxFileConfig_DisableAutoSave(self.as_ptr()) }
+    }
+
+    pub fn migrate_local_file(name: impl AsRef<str>, new_style: i32, old_style: i32, old_path_out: impl AsRef<str>, new_path_out: impl AsRef<str>, error_out: impl AsRef<str>) {
+        let name_wx = WxStr::new(name.as_ref());
+        let old_path_out_wx = WxStr::new(old_path_out.as_ref());
+        let new_path_out_wx = WxStr::new(new_path_out.as_ref());
+        let error_out_wx = WxStr::new(error_out.as_ref());
+        unsafe { sys::wxFileConfig_MigrateLocalFile(name_wx.as_ptr(), new_style as c_int, old_style as c_int, old_path_out_wx.as_ptr(), new_path_out_wx.as_ptr(), error_out_wx.as_ptr()) }
+    }
+
+    pub fn get_global_file(sz_file: impl AsRef<str>) -> Option<FileName> {
+        let sz_file_wx = WxStr::new(sz_file.as_ref());
+        let ptr = unsafe { sys::wxFileConfig_GetGlobalFile(sz_file_wx.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(FileName::from_raw(ptr))
+        }
+    }
+
+    pub fn get_local_file(sz_file: impl AsRef<str>, style: i32) -> Option<FileName> {
+        let sz_file_wx = WxStr::new(sz_file.as_ref());
+        let ptr = unsafe { sys::wxFileConfig_GetLocalFile(sz_file_wx.as_ptr(), style as c_int) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(FileName::from_raw(ptr))
+        }
     }
 
 }

@@ -52,6 +52,7 @@ use crate::combo_popup::ComboPopup;
 use crate::support::Rect;
 use crate::support::WxStr;
 use crate::support::take_string;
+use crate::window::Window;
 
 impl ComboCtrl {
     pub fn copy(&self) {
@@ -322,6 +323,31 @@ impl ComboCtrl {
 
     pub fn use_alt_popup_window(&self, enable: bool) {
         unsafe { sys::wxComboCtrl_UseAltPopupWindow(self.as_ptr(), enable as c_int) }
+    }
+
+    pub fn get_button(&self) -> Option<Window> {
+        let ptr = unsafe { sys::wxComboCtrl_GetButton(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Window::from_raw(ptr))
+        }
+    }
+
+    pub fn is_created(&self) -> bool {
+        unsafe { sys::wxComboCtrl_IsCreated(self.as_ptr()) != 0 }
+    }
+
+    pub fn on_popup_destroy(&self) {
+        unsafe { sys::wxComboCtrl_OnPopupDestroy(self.as_ptr()) }
+    }
+
+    pub fn on_popup_dismiss(&self, generate_event: bool) {
+        unsafe { sys::wxComboCtrl_OnPopupDismiss(self.as_ptr(), generate_event as c_int) }
+    }
+
+    pub fn on_button_click(&self) {
+        unsafe { sys::wxComboCtrl_OnButtonClick(self.as_ptr()) }
     }
 
     pub fn create_default(p_object: *mut c_void) -> Self {

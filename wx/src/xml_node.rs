@@ -205,5 +205,9 @@ impl XmlNode {
         unsafe { sys::wxXmlNode_SetNoConversion(self.as_ptr(), no_conversion as c_int) }
     }
 
+    pub fn is_whitespace_only(&self) -> bool {
+        unsafe { sys::wxXmlNode_IsWhitespaceOnly(self.as_ptr()) != 0 }
+    }
+
 }
 

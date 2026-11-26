@@ -158,5 +158,80 @@ impl CmdLineParser {
         unsafe { sys::wxCmdLineParser_GetOptionLong(self.as_ptr(), name_wx.as_ptr(), default_value as c_long) as i64 }
     }
 
+    pub fn create_from_argv(argc: i32, argv: *mut c_void) -> Self {
+        let ptr = unsafe { sys::wxCmdLineParser_CreateFromArgv(argc as c_int, argv) };
+        assert!(!ptr.is_null(), "wxCmdLineParser_CreateFromArgv returned null");
+        Self::from_raw(ptr)
+    }
+
+    pub fn create_from_string(cmdline: impl AsRef<str>) -> Self {
+        let cmdline_wx = WxStr::new(cmdline.as_ref());
+        let ptr = unsafe { sys::wxCmdLineParser_CreateFromString(cmdline_wx.as_ptr()) };
+        assert!(!ptr.is_null(), "wxCmdLineParser_CreateFromString returned null");
+        Self::from_raw(ptr)
+    }
+
+    pub fn add_long_switch(&self, long_name: impl AsRef<str>, desc: impl AsRef<str>, flags: i32) {
+        let long_name_wx = WxStr::new(long_name.as_ref());
+        let desc_wx = WxStr::new(desc.as_ref());
+        unsafe { sys::wxCmdLineParser_AddLongSwitch(self.as_ptr(), long_name_wx.as_ptr(), desc_wx.as_ptr(), flags as c_int) }
+    }
+
+    pub fn are_long_options_enabled(&self) -> bool {
+        unsafe { sys::wxCmdLineParser_AreLongOptionsEnabled(self.as_ptr()) != 0 }
+    }
+
+    pub fn disable_long_options(&self) {
+        unsafe { sys::wxCmdLineParser_DisableLongOptions(self.as_ptr()) }
+    }
+
+    pub fn enable_long_options(&self, enable: bool) {
+        unsafe { sys::wxCmdLineParser_EnableLongOptions(self.as_ptr(), enable as c_int) }
+    }
+
+    pub fn found_double(&self, name: impl AsRef<str>, value: *mut f64) -> bool {
+        let name_wx = WxStr::new(name.as_ref());
+        unsafe { sys::wxCmdLineParser_FoundDouble(self.as_ptr(), name_wx.as_ptr(), value as *mut c_double) != 0 }
+    }
+
+    pub fn found_long(&self, name: impl AsRef<str>, value: *mut i64) -> bool {
+        let name_wx = WxStr::new(name.as_ref());
+        unsafe { sys::wxCmdLineParser_FoundLong(self.as_ptr(), name_wx.as_ptr(), value as *mut c_long) != 0 }
+    }
+
+    pub fn found_str(&self, name: impl AsRef<str>, value: impl AsRef<str>) -> bool {
+        let name_wx = WxStr::new(name.as_ref());
+        let value_wx = WxStr::new(value.as_ref());
+        unsafe { sys::wxCmdLineParser_FoundStr(self.as_ptr(), name_wx.as_ptr(), value_wx.as_ptr()) != 0 }
+    }
+
+    pub fn reset(&self) {
+        unsafe { sys::wxCmdLineParser_Reset(self.as_ptr()) }
+    }
+
+    pub fn set_cmd_line(&self, cmdline: impl AsRef<str>) {
+        let cmdline_wx = WxStr::new(cmdline.as_ref());
+        unsafe { sys::wxCmdLineParser_SetCmdLine(self.as_ptr(), cmdline_wx.as_ptr()) }
+    }
+
+    pub fn set_cmd_line_argv(&self, argc: i32, argv: *mut c_void) {
+        unsafe { sys::wxCmdLineParser_SetCmdLineArgv(self.as_ptr(), argc as c_int, argv) }
+    }
+
+    pub fn set_logo(&self, logo: impl AsRef<str>) {
+        let logo_wx = WxStr::new(logo.as_ref());
+        unsafe { sys::wxCmdLineParser_SetLogo(self.as_ptr(), logo_wx.as_ptr()) }
+    }
+
+    pub fn set_switch_chars(&self, switch_chars: impl AsRef<str>) {
+        let switch_chars_wx = WxStr::new(switch_chars.as_ref());
+        unsafe { sys::wxCmdLineParser_SetSwitchChars(self.as_ptr(), switch_chars_wx.as_ptr()) }
+    }
+
+    pub fn set_usage_synopsis(&self, synopsis: impl AsRef<str>) {
+        let synopsis_wx = WxStr::new(synopsis.as_ref());
+        unsafe { sys::wxCmdLineParser_SetUsageSynopsis(self.as_ptr(), synopsis_wx.as_ptr()) }
+    }
+
 }
 

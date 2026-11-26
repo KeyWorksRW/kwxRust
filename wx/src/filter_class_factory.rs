@@ -45,6 +45,7 @@ impl WxObject for FilterClassFactory {
 impl WxFilterClassFactoryBase for FilterClassFactory {}
 impl WxFilterClassFactory for FilterClassFactory {}
 
+use crate::class_info::ClassInfo;
 use crate::filter_input_stream::FilterInputStream;
 use crate::filter_output_stream::FilterOutputStream;
 use crate::support::WxStr;
@@ -93,6 +94,27 @@ impl FilterClassFactory {
             None
         } else {
             Some(FilterClassFactory::from_raw(ptr))
+        }
+    }
+
+    pub fn push_front(&self) {
+        unsafe { sys::wxFilterClassFactory_PushFront(self.as_ptr()) }
+    }
+
+    pub fn remove(&self) {
+        unsafe { sys::wxFilterClassFactory_Remove(self.as_ptr()) }
+    }
+
+    pub fn un_share(&self) {
+        unsafe { sys::wxFilterClassFactory_UnShare(self.as_ptr()) }
+    }
+
+    pub fn get_class_info(&self) -> Option<ClassInfo> {
+        let ptr = unsafe { sys::wxFilterClassFactory_GetClassInfo(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(ClassInfo::from_raw(ptr))
         }
     }
 

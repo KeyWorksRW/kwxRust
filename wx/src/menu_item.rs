@@ -46,8 +46,12 @@ impl WxMenuItem for MenuItem {}
 
 use crate::accelerator_entry::AcceleratorEntry;
 use crate::bitmap::Bitmap;
+use crate::bitmap_bundle::BitmapBundle;
+use crate::colour::Colour;
+use crate::font::Font;
 use crate::menu::Menu;
 use crate::support::WxStr;
+use crate::support::take_cstring;
 use crate::support::take_string;
 
 impl MenuItem {
@@ -71,6 +75,128 @@ impl MenuItem {
         let ptr = unsafe { sys::wxMenuItem_CreateSeparator() };
         assert!(!ptr.is_null(), "wxMenuItem_CreateSeparator returned null");
         Self::from_raw(ptr)
+    }
+
+    pub fn get_bitmap_checked(&self, checked: bool) -> Option<Bitmap> {
+        let ptr = unsafe { sys::wxMenuItem_GetBitmapChecked(self.as_ptr(), checked as c_int) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Bitmap::from_raw(ptr))
+        }
+    }
+
+    pub fn get_bitmap_bundle(&self) -> Option<BitmapBundle> {
+        let ptr = unsafe { sys::wxMenuItem_GetBitmapBundle(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(BitmapBundle::from_raw(ptr))
+        }
+    }
+
+    pub fn get_bitmap_bundle_checked(&self, checked: bool) -> Option<BitmapBundle> {
+        let ptr = unsafe { sys::wxMenuItem_GetBitmapBundleChecked(self.as_ptr(), checked as c_int) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(BitmapBundle::from_raw(ptr))
+        }
+    }
+
+    pub fn get_disabled_bitmap(&self) -> Option<Bitmap> {
+        let ptr = unsafe { sys::wxMenuItem_GetDisabledBitmap(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Bitmap::from_raw(ptr))
+        }
+    }
+
+    pub fn get_disabled_bitmap_bundle(&self) -> Option<BitmapBundle> {
+        let ptr = unsafe { sys::wxMenuItem_GetDisabledBitmapBundle(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(BitmapBundle::from_raw(ptr))
+        }
+    }
+
+    pub fn get_font(&self) -> Option<Font> {
+        let ptr = unsafe { sys::wxMenuItem_GetFont(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Font::from_raw(ptr))
+        }
+    }
+
+    pub fn get_text_colour(&self) -> Option<Colour> {
+        let ptr = unsafe { sys::wxMenuItem_GetTextColour(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Colour::from_raw(ptr))
+        }
+    }
+
+    pub fn get_background_colour(&self) -> Option<Colour> {
+        let ptr = unsafe { sys::wxMenuItem_GetBackgroundColour(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Colour::from_raw(ptr))
+        }
+    }
+
+    pub fn get_margin_width(&self) -> i32 {
+        unsafe { sys::wxMenuItem_GetMarginWidth(self.as_ptr()) as i32 }
+    }
+
+    pub fn set_margin_width(&self, width: i32) {
+        unsafe { sys::wxMenuItem_SetMarginWidth(self.as_ptr(), width as c_int) }
+    }
+
+    pub fn get_default_margin_width() -> i32 {
+        unsafe { sys::wxMenuItem_GetDefaultMarginWidth() as i32 }
+    }
+
+    pub fn measure_accel_width(&self) -> i32 {
+        unsafe { sys::wxMenuItem_MeasureAccelWidth(self.as_ptr()) as i32 }
+    }
+
+    pub fn is_owner_drawn(&self) -> bool {
+        unsafe { sys::wxMenuItem_IsOwnerDrawn(self.as_ptr()) != 0 }
+    }
+
+    pub fn set_owner_drawn(&self, owner_drawn: bool) {
+        unsafe { sys::wxMenuItem_SetOwnerDrawn(self.as_ptr(), owner_drawn as c_int) }
+    }
+
+    pub fn get_name(&self) -> String {
+        take_cstring(unsafe { sys::wxMenuItem_GetName(self.as_ptr()) })
+    }
+
+    pub fn get_accel_from_string(label: impl AsRef<str>) -> Option<AcceleratorEntry> {
+        let label_wx = WxStr::new(label.as_ref());
+        let ptr = unsafe { sys::wxMenuItem_GetAccelFromString(label_wx.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(AcceleratorEntry::from_raw(ptr))
+        }
+    }
+
+    pub fn clear_extra_accels(&self) {
+        unsafe { sys::wxMenuItem_ClearExtraAccels(self.as_ptr()) }
+    }
+
+    pub fn set_font(&self, font: &impl WxFont) {
+        unsafe { sys::wxMenuItem_SetFont(self.as_ptr(), font.as_ptr()) }
+    }
+
+    pub fn set_text_colour(&self, text_colour: &impl WxColour) {
+        unsafe { sys::wxMenuItem_SetTextColour(self.as_ptr(), text_colour.as_ptr()) }
     }
 
     pub fn check(&self, check: bool) {

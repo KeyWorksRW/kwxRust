@@ -83,5 +83,11 @@ impl Point {
         unsafe { sys::wxPoint_SetY(self.as_ptr(), height as c_int) }
     }
 
+    pub fn create_default() -> Self {
+        let ptr = unsafe { sys::wxPoint_CreateDefault() };
+        assert!(!ptr.is_null(), "wxPoint_CreateDefault returned null");
+        Self::from_raw(ptr)
+    }
+
 }
 

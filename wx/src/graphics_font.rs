@@ -4,16 +4,16 @@
 
 use std::os::raw::*;
 
-use crate::object::Object;
+use crate::graphics_object::GraphicsObject;
 use crate::sys;
 use crate::traits::*;
 
 #[derive(Copy, Clone)]
-pub struct GraphicsFont(pub(crate) Object);
+pub struct GraphicsFont(pub(crate) GraphicsObject);
 
 impl GraphicsFont {
     pub(crate) const fn from_raw(ptr: *mut c_void) -> Self {
-        Self(Object::from_raw(ptr))
+        Self(GraphicsObject::from_raw(ptr))
     }
 
     /// Wraps a raw pointer without taking ownership of the native object.
@@ -29,9 +29,9 @@ impl GraphicsFont {
 }
 
 impl std::ops::Deref for GraphicsFont {
-    type Target = Object;
+    type Target = GraphicsObject;
 
-    fn deref(&self) -> &Object {
+    fn deref(&self) -> &GraphicsObject {
         &self.0
     }
 }
@@ -42,7 +42,9 @@ impl WxObject for GraphicsFont {
     }
 }
 
+impl WxGraphicsObject for GraphicsFont {}
 impl WxGraphicsFont for GraphicsFont {}
+
 impl GraphicsFont {
     pub fn new() -> Self {
         let ptr = unsafe { sys::wxGraphicsFont_Create() };

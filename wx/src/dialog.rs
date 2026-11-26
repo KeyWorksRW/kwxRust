@@ -43,6 +43,7 @@ impl WxObject for Dialog {
 }
 
 impl WxTopLevelWindow for Dialog {}
+impl WxNonOwnedWindow for Dialog {}
 impl WxWindow for Dialog {}
 impl WxEvtHandler for Dialog {}
 impl WxDialog for Dialog {}
@@ -121,6 +122,23 @@ impl Dialog {
         } else {
             Some(Window::from_raw(ptr))
         }
+    }
+
+    pub fn get_parent_for_modal_dialog(&self) -> Option<Window> {
+        let ptr = unsafe { sys::wxDialog_GetParentForModalDialog(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Window::from_raw(ptr))
+        }
+    }
+
+    pub fn set_focus_ignoring_children(&self) {
+        unsafe { sys::wxDialog_SetFocusIgnoringChildren(self.as_ptr()) }
+    }
+
+    pub fn get_main_button_ids(&self, ids: *mut c_void, count: i32) -> i32 {
+        unsafe { sys::wxDialog_GetMainButtonIds(self.as_ptr(), ids, count as c_int) as i32 }
     }
 
     pub fn new(parent: &impl WxWindow, text: impl AsRef<str>) -> Self {

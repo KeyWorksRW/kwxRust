@@ -89,5 +89,9 @@ impl HeaderCtrlSimple {
         unsafe { sys::wxHeaderCtrlSimple_ShowSortIndicator(self.as_ptr(), idx as c_uint, ascending as c_int) }
     }
 
+    pub fn delete_all_columns(&self) {
+        unsafe { sys::wxHeaderCtrlSimple_DeleteAllColumns(self.as_ptr()) }
+    }
+
 }
 

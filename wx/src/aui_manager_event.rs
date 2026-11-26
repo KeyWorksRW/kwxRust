@@ -4,16 +4,16 @@
 
 use std::os::raw::*;
 
-use crate::evt_handler::EvtHandler;
+use crate::event::Event;
 use crate::sys;
 use crate::traits::*;
 
 #[derive(Copy, Clone)]
-pub struct AuiManagerEvent(pub(crate) EvtHandler);
+pub struct AuiManagerEvent(pub(crate) Event);
 
 impl AuiManagerEvent {
     pub(crate) const fn from_raw(ptr: *mut c_void) -> Self {
-        Self(EvtHandler::from_raw(ptr))
+        Self(Event::from_raw(ptr))
     }
 
     /// Wraps a raw pointer without taking ownership of the native object.
@@ -29,9 +29,9 @@ impl AuiManagerEvent {
 }
 
 impl std::ops::Deref for AuiManagerEvent {
-    type Target = EvtHandler;
+    type Target = Event;
 
-    fn deref(&self) -> &EvtHandler {
+    fn deref(&self) -> &Event {
         &self.0
     }
 }
@@ -42,7 +42,7 @@ impl WxObject for AuiManagerEvent {
     }
 }
 
-impl WxEvtHandler for AuiManagerEvent {}
+impl WxEvent for AuiManagerEvent {}
 impl WxAuiManagerEvent for AuiManagerEvent {}
 
 use crate::aui_manager::AuiManager;

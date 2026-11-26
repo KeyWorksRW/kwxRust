@@ -156,5 +156,18 @@ impl ArtProvider {
         unsafe { sys::PopProvider() != 0 }
     }
 
+    pub fn get_message_box_icon(flags: i32) -> Option<Icon> {
+        let ptr = unsafe { sys::wxArtProvider_GetMessageBoxIcon(flags as c_int) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Icon::from_raw(ptr))
+        }
+    }
+
+    pub fn get_message_box_icon_id(flags: i32) -> String {
+        take_cstring(unsafe { sys::wxArtProvider_GetMessageBoxIconId(flags as c_int) })
+    }
+
 }
 

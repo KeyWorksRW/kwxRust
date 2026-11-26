@@ -44,6 +44,7 @@ impl WxObject for PGArrayEditorDialog {
 
 impl WxDialog for PGArrayEditorDialog {}
 impl WxTopLevelWindow for PGArrayEditorDialog {}
+impl WxNonOwnedWindow for PGArrayEditorDialog {}
 impl WxWindow for PGArrayEditorDialog {}
 impl WxEvtHandler for PGArrayEditorDialog {}
 impl WxPGArrayEditorDialog for PGArrayEditorDialog {}

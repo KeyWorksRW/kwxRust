@@ -163,5 +163,41 @@ impl GraphicsRenderer {
         unsafe { sys::wxGraphicsRenderer_GetVersion(self.as_ptr(), major as *mut c_int, minor as *mut c_int, micro as *mut c_int) }
     }
 
+    pub fn get_default() -> Option<GraphicsRenderer> {
+        let ptr = unsafe { sys::wxGraphicsRenderer_GetDefault() };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(GraphicsRenderer::from_raw(ptr))
+        }
+    }
+
+    pub fn get_cairo() -> Option<GraphicsRenderer> {
+        let ptr = unsafe { sys::wxGraphicsRenderer_GetCairo() };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(GraphicsRenderer::from_raw(ptr))
+        }
+    }
+
+    pub fn get_gdi_plus() -> Option<GraphicsRenderer> {
+        let ptr = unsafe { sys::wxGraphicsRenderer_GetGDIPlus() };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(GraphicsRenderer::from_raw(ptr))
+        }
+    }
+
+    pub fn get_direct2d() -> Option<GraphicsRenderer> {
+        let ptr = unsafe { sys::wxGraphicsRenderer_GetDirect2D() };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(GraphicsRenderer::from_raw(ptr))
+        }
+    }
+
 }
 

@@ -4,16 +4,16 @@
 
 use std::os::raw::*;
 
-use crate::event::Event;
+use crate::command_event::CommandEvent;
 use crate::sys;
 use crate::traits::*;
 
 #[derive(Copy, Clone)]
-pub struct UpdateUIEvent(pub(crate) Event);
+pub struct UpdateUIEvent(pub(crate) CommandEvent);
 
 impl UpdateUIEvent {
     pub(crate) const fn from_raw(ptr: *mut c_void) -> Self {
-        Self(Event::from_raw(ptr))
+        Self(CommandEvent::from_raw(ptr))
     }
 
     /// Wraps a raw pointer without taking ownership of the native object.
@@ -29,9 +29,9 @@ impl UpdateUIEvent {
 }
 
 impl std::ops::Deref for UpdateUIEvent {
-    type Target = Event;
+    type Target = CommandEvent;
 
-    fn deref(&self) -> &Event {
+    fn deref(&self) -> &CommandEvent {
         &self.0
     }
 }
@@ -42,6 +42,7 @@ impl WxObject for UpdateUIEvent {
     }
 }
 
+impl WxCommandEvent for UpdateUIEvent {}
 impl WxEvent for UpdateUIEvent {}
 impl WxUpdateUIEvent for UpdateUIEvent {}
 
@@ -84,6 +85,54 @@ impl UpdateUIEvent {
     pub fn set_text(&self, text: impl AsRef<str>) {
         let text_wx = WxStr::new(text.as_ref());
         unsafe { sys::wxUpdateUIEvent_SetText(self.as_ptr(), text_wx.as_ptr()) }
+    }
+
+    pub fn allow3rd_state(&self, b: bool) {
+        unsafe { sys::wxUpdateUIEvent_Allow3rdState(self.as_ptr(), b as c_int) }
+    }
+
+    pub fn disallow_check(&self) {
+        unsafe { sys::wxUpdateUIEvent_DisallowCheck(self.as_ptr()) }
+    }
+
+    pub fn get3state_value(&self) -> i32 {
+        unsafe { sys::wxUpdateUIEvent_Get3StateValue(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_set_shown(&self) -> bool {
+        unsafe { sys::wxUpdateUIEvent_GetSetShown(self.as_ptr()) != 0 }
+    }
+
+    pub fn get_shown(&self) -> bool {
+        unsafe { sys::wxUpdateUIEvent_GetShown(self.as_ptr()) != 0 }
+    }
+
+    pub fn is3state(&self) -> bool {
+        unsafe { sys::wxUpdateUIEvent_Is3State(self.as_ptr()) != 0 }
+    }
+
+    pub fn is_checkable(&self) -> bool {
+        unsafe { sys::wxUpdateUIEvent_IsCheckable(self.as_ptr()) != 0 }
+    }
+
+    pub fn show(&self, show: bool) {
+        unsafe { sys::wxUpdateUIEvent_Show(self.as_ptr(), show as c_int) }
+    }
+
+    pub fn get_mode() -> i32 {
+        unsafe { sys::wxUpdateUIEvent_GetMode() as i32 }
+    }
+
+    pub fn get_update_interval() -> i64 {
+        unsafe { sys::wxUpdateUIEvent_GetUpdateInterval() as i64 }
+    }
+
+    pub fn reset_update_time() {
+        unsafe { sys::wxUpdateUIEvent_ResetUpdateTime() }
+    }
+
+    pub fn set_update_interval(update_interval: i32) {
+        unsafe { sys::wxUpdateUIEvent_SetUpdateInterval(update_interval as c_long) }
     }
 
 }

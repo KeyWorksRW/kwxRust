@@ -43,6 +43,7 @@ impl WxObject for Animation {
 }
 
 impl WxAnimation for Animation {}
+
 use crate::support::WxStr;
 
 impl Animation {
@@ -99,6 +100,14 @@ impl Animation {
 
     pub fn load(&self, stream: &impl WxInputStream, type_: i32) -> bool {
         unsafe { sys::wxAnimation_Load(self.as_ptr(), stream.as_ptr(), type_ as c_int) != 0 }
+    }
+
+    pub fn clean_up_handlers() {
+        unsafe { sys::wxAnimation_CleanUpHandlers() }
+    }
+
+    pub fn init_standard_handlers() {
+        unsafe { sys::wxAnimation_InitStandardHandlers() }
     }
 
 }

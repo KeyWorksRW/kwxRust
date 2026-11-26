@@ -44,6 +44,7 @@ impl WxObject for CredentialEntryDialog {
 
 impl WxDialog for CredentialEntryDialog {}
 impl WxTopLevelWindow for CredentialEntryDialog {}
+impl WxNonOwnedWindow for CredentialEntryDialog {}
 impl WxWindow for CredentialEntryDialog {}
 impl WxEvtHandler for CredentialEntryDialog {}
 impl WxCredentialEntryDialog for CredentialEntryDialog {}
@@ -95,6 +96,11 @@ impl CredentialEntryDialog {
     /// wx-owned window or child is destroyed by wx.
     pub fn delete(&self) {
         unsafe { sys::wxCredentialEntryDialog_Delete(self.as_ptr()) }
+    }
+
+    pub fn get_credentials(&self, user_out: impl AsRef<str>, password_out: &impl WxSecretValue) {
+        let user_out_wx = WxStr::new(user_out.as_ref());
+        unsafe { sys::wxCredentialEntryDialog_GetCredentials(self.as_ptr(), user_out_wx.as_ptr(), password_out.as_ptr()) }
     }
 
 }

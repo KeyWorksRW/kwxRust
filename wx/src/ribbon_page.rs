@@ -48,11 +48,59 @@ impl WxWindow for RibbonPage {}
 impl WxEvtHandler for RibbonPage {}
 impl WxRibbonPage for RibbonPage {}
 
+use crate::bitmap::Bitmap;
+use crate::bitmap_bundle::BitmapBundle;
 use crate::ribbon_art_provider::RibbonArtProvider;
 use crate::support::WxStr;
 use crate::support::take_string;
 
 impl RibbonPage {
+    pub fn get_icon(&self) -> Option<Bitmap> {
+        let ptr = unsafe { sys::wxRibbonPage_GetIcon(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Bitmap::from_raw(ptr))
+        }
+    }
+
+    pub fn get_icon_bundle(&self) -> Option<BitmapBundle> {
+        let ptr = unsafe { sys::wxRibbonPage_GetIconBundle(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(BitmapBundle::from_raw(ptr))
+        }
+    }
+
+    pub fn get_major_axis(&self) -> i32 {
+        unsafe { sys::wxRibbonPage_GetMajorAxis(self.as_ptr()) as i32 }
+    }
+
+    pub fn scroll_sections(&self, sections: i32) -> bool {
+        unsafe { sys::wxRibbonPage_ScrollSections(self.as_ptr(), sections as c_int) != 0 }
+    }
+
+    pub fn hide_if_expanded(&self) {
+        unsafe { sys::wxRibbonPage_HideIfExpanded(self.as_ptr()) }
+    }
+
+    pub fn has_focusable_items(&self) -> bool {
+        unsafe { sys::wxRibbonPage_HasFocusableItems(self.as_ptr()) != 0 }
+    }
+
+    pub fn focus_first_item(&self) -> bool {
+        unsafe { sys::wxRibbonPage_FocusFirstItem(self.as_ptr()) != 0 }
+    }
+
+    pub fn focus_last_item(&self) -> bool {
+        unsafe { sys::wxRibbonPage_FocusLastItem(self.as_ptr()) != 0 }
+    }
+
+    pub fn clear_focused_item(&self) {
+        unsafe { sys::wxRibbonPage_ClearFocusedItem(self.as_ptr()) }
+    }
+
     pub fn new(parent: &impl WxRibbonBar, label: impl AsRef<str>, icon: &impl WxBitmap) -> Self {
         let label_wx = WxStr::new(label.as_ref());
         let ptr = unsafe { sys::wxRibbonPage_Create(parent.as_ptr(), -1, label_wx.as_ptr(), icon.as_ptr(), 0) };

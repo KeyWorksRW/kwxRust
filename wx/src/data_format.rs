@@ -87,5 +87,13 @@ impl DataFormat {
         unsafe { sys::wxDataFormat_SetType(self.as_ptr(), typ as c_int) }
     }
 
+    pub fn get_format_id(&self) -> i32 {
+        unsafe { sys::wxDataFormat_GetFormatId(self.as_ptr()) as i32 }
+    }
+
+    pub fn is_standard(&self) -> bool {
+        unsafe { sys::wxDataFormat_IsStandard(self.as_ptr()) != 0 }
+    }
+
 }
 

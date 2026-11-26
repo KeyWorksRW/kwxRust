@@ -46,11 +46,50 @@ impl WxEvtHandler for DocManager {}
 impl WxDocManager for DocManager {}
 
 use crate::doc_template::DocTemplate;
+use crate::doc_vector::DocVector;
 use crate::document::Document;
 use crate::support::WxStr;
+use crate::support::take_cstring;
 use crate::view::View;
 
 impl DocManager {
+    pub fn find_document_by_path(&self, path: impl AsRef<str>) -> Option<Document> {
+        let path_wx = WxStr::new(path.as_ref());
+        let ptr = unsafe { sys::wxDocManager_FindDocumentByPath(self.as_ptr(), path_wx.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Document::from_raw(ptr))
+        }
+    }
+
+    pub fn get_any_usable_view(&self) -> Option<View> {
+        let ptr = unsafe { sys::wxDocManager_GetAnyUsableView(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(View::from_raw(ptr))
+        }
+    }
+
+    pub fn get_last_directory(&self) -> String {
+        take_cstring(unsafe { sys::wxDocManager_GetLastDirectory(self.as_ptr()) })
+    }
+
+    pub fn set_last_directory(&self, dir: impl AsRef<str>) {
+        let dir_wx = WxStr::new(dir.as_ref());
+        unsafe { sys::wxDocManager_SetLastDirectory(self.as_ptr(), dir_wx.as_ptr()) }
+    }
+
+    pub fn get_documents_vector(&self) -> Option<DocVector> {
+        let ptr = unsafe { sys::wxDocManager_GetDocumentsVector(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(DocVector::from_raw(ptr))
+        }
+    }
+
     pub fn new(flags: i32, initialize: bool) -> Self {
         let ptr = unsafe { sys::wxDocManager_Create(flags as c_int, initialize as c_int) };
         assert!(!ptr.is_null(), "wxDocManager_Create returned null");

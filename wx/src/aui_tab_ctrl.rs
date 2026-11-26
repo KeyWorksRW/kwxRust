@@ -47,6 +47,7 @@ impl WxWindow for AuiTabCtrl {}
 impl WxEvtHandler for AuiTabCtrl {}
 impl WxAuiTabCtrl for AuiTabCtrl {}
 
+use crate::aui_notebook::AuiNotebook;
 use crate::aui_notebook_page::AuiNotebookPage;
 use crate::aui_notebook_page_array::AuiNotebookPageArray;
 use crate::aui_tab_art::AuiTabArt;
@@ -191,6 +192,44 @@ impl AuiTabCtrl {
 
     pub fn make_tab_visible(&self, tab_page: i32, win: &impl WxWindow) {
         unsafe { sys::wxAuiTabCtrl_MakeTabVisible(self.as_ptr(), tab_page as c_int, win.as_ptr()) }
+    }
+
+    pub fn get_book(&self) -> Option<AuiNotebook> {
+        let ptr = unsafe { sys::wxAuiTabCtrl_GetBook(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(AuiNotebook::from_raw(ptr))
+        }
+    }
+
+    pub fn get_hint_screen_rect(&self) -> Option<crate::rect::Rect> {
+        let ptr = unsafe { sys::wxAuiTabCtrl_GetHintScreenRect(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(crate::rect::Rect::from_raw(ptr))
+        }
+    }
+
+    pub fn is_dragging(&self) -> bool {
+        unsafe { sys::wxAuiTabCtrl_IsDragging(self.as_ptr()) != 0 }
+    }
+
+    pub fn is_flag_set(&self, flag: u32) -> bool {
+        unsafe { sys::wxAuiTabCtrl_IsFlagSet(self.as_ptr(), flag as c_uint) != 0 }
+    }
+
+    pub fn remove_all(&self) {
+        unsafe { sys::wxAuiTabCtrl_RemoveAll(self.as_ptr()) }
+    }
+
+    pub fn remove_page_at(&self, idx: usize) {
+        unsafe { sys::wxAuiTabCtrl_RemovePageAt(self.as_ptr(), idx) }
+    }
+
+    pub fn set_row_height(&self, row_height: i32) {
+        unsafe { sys::wxAuiTabCtrl_SetRowHeight(self.as_ptr(), row_height as c_int) }
     }
 
 }

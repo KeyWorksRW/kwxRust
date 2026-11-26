@@ -47,12 +47,15 @@ impl WxWindow for ListCtrl {}
 impl WxEvtHandler for ListCtrl {}
 impl WxListCtrl for ListCtrl {}
 
+use crate::array_int::ArrayInt;
 use crate::colour::Colour;
 use crate::font::Font;
 use crate::image_list::ImageList;
+use crate::item_attr::ItemAttr;
 use crate::support::Point;
 use crate::support::Rect;
 use crate::support::WxStr;
+use crate::support::take_cstring;
 use crate::support::take_string;
 use crate::text_ctrl::TextCtrl;
 
@@ -180,6 +183,56 @@ impl ListCtrl {
 
     pub fn get_updated_ascending_sort_indicator(&self, col: i32) -> bool {
         unsafe { sys::wxListCtrl_GetUpdatedAscendingSortIndicator(self.as_ptr(), col as c_int) != 0 }
+    }
+
+    pub fn enable_system_theme(&self, enable: bool) {
+        unsafe { sys::wxListCtrl_EnableSystemTheme(self.as_ptr(), enable as c_int) }
+    }
+
+    pub fn is_system_theme_disabled(&self) -> bool {
+        unsafe { sys::wxListCtrl_IsSystemThemeDisabled(self.as_ptr()) != 0 }
+    }
+
+    pub fn get_columns_order(&self) -> Option<ArrayInt> {
+        let ptr = unsafe { sys::wxListCtrl_GetColumnsOrder(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(ArrayInt::from_raw(ptr))
+        }
+    }
+
+    pub fn on_get_item_text(&self, item: i32, column: i32) -> String {
+        take_cstring(unsafe { sys::wxListCtrl_OnGetItemText(self.as_ptr(), item as c_long, column as c_long) })
+    }
+
+    pub fn on_get_item_attr(&self, item: i32) -> Option<ItemAttr> {
+        let ptr = unsafe { sys::wxListCtrl_OnGetItemAttr(self.as_ptr(), item as c_long) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(ItemAttr::from_raw(ptr))
+        }
+    }
+
+    pub fn on_get_item_is_checked(&self, item: i32) -> bool {
+        unsafe { sys::wxListCtrl_OnGetItemIsChecked(self.as_ptr(), item as c_long) != 0 }
+    }
+
+    pub fn on_get_item_column_image(&self, item: i32, column: i32) -> i32 {
+        unsafe { sys::wxListCtrl_OnGetItemColumnImage(self.as_ptr(), item as c_long, column as c_long) as i32 }
+    }
+
+    pub fn set_normal_images(&self, images: &impl WxBitmapBundleArray) {
+        unsafe { sys::wxListCtrl_SetNormalImages(self.as_ptr(), images.as_ptr()) }
+    }
+
+    pub fn set_small_images(&self, images: &impl WxBitmapBundleArray) {
+        unsafe { sys::wxListCtrl_SetSmallImages(self.as_ptr(), images.as_ptr()) }
+    }
+
+    pub fn set_columns_order(&self, order: &impl WxArrayInt) -> bool {
+        unsafe { sys::wxListCtrl_SetColumnsOrder(self.as_ptr(), order.as_ptr()) != 0 }
     }
 
     pub fn arrange(&self, flag: i32) -> bool {
@@ -504,6 +557,62 @@ impl ListCtrl {
 
     pub fn set_header_attr(&self, attr: &impl WxItemAttr) -> bool {
         unsafe { sys::wxListCtrl_SetHeaderAttr(self.as_ptr(), attr.as_ptr()) != 0 }
+    }
+
+    /// Alternative constructor wrapping `kwxListCtrl_Create`; takes every
+    /// declared parameter.  `new`/`new_full` wrap the wxWidgets-own constructor.
+    pub fn new_with_state(p_object: *mut c_void, parent: &impl WxWindow, id: i32, rect: Rect, style: i32) -> Self {
+        let ptr = unsafe { sys::kwxListCtrl_Create(p_object, parent.as_ptr(), id as c_int, rect.x as c_int, rect.y as c_int, rect.width as c_int, rect.height as c_int, style as c_long) };
+        assert!(!ptr.is_null(), "kwxListCtrl_Create returned null");
+        Self::from_raw(ptr)
+    }
+
+    /// Deletes the native object.  Call this only when this handle owns it, i.e.
+    /// for a value returned by a factory and not handed to wxWidgets; a
+    /// wx-owned window or child is destroyed by wx.
+    pub fn delete(&self) {
+        unsafe { sys::kwxListCtrl_Delete(self.as_ptr()) }
+    }
+
+    pub fn set_on_get_item_text_with_data(&self, p_function: *mut c_void, data: *mut c_void) {
+        unsafe { sys::kwxListCtrl_SetOnGetItemTextWithData(self.as_ptr(), p_function, data) }
+    }
+
+    pub fn set_on_get_item_is_checked_with_data(&self, p_function: *mut c_void, data: *mut c_void) {
+        unsafe { sys::kwxListCtrl_SetOnGetItemIsCheckedWithData(self.as_ptr(), p_function, data) }
+    }
+
+    pub fn set_on_get_item_column_image_with_data(&self, p_function: *mut c_void, data: *mut c_void) {
+        unsafe { sys::kwxListCtrl_SetOnGetItemColumnImageWithData(self.as_ptr(), p_function, data) }
+    }
+
+    pub fn set_on_get_item_attr_with_data(&self, p_function: *mut c_void, data: *mut c_void) {
+        unsafe { sys::kwxListCtrl_SetOnGetItemAttrWithData(self.as_ptr(), p_function, data) }
+    }
+
+    pub fn get_pending_item(&self) -> i64 {
+        unsafe { sys::kwxListCtrl_GetPendingItem(self.as_ptr()) as i64 }
+    }
+
+    pub fn get_pending_column(&self) -> i64 {
+        unsafe { sys::kwxListCtrl_GetPendingColumn(self.as_ptr()) as i64 }
+    }
+
+    pub fn set_get_item_text_result(&self, text: impl AsRef<str>) {
+        let text_wx = WxStr::new(text.as_ref());
+        unsafe { sys::kwxListCtrl_SetGetItemTextResult(self.as_ptr(), text_wx.as_ptr()) }
+    }
+
+    pub fn set_get_item_is_checked_result(&self, result: bool) {
+        unsafe { sys::kwxListCtrl_SetGetItemIsCheckedResult(self.as_ptr(), result as c_int) }
+    }
+
+    pub fn set_get_item_column_image_result(&self, result: i32) {
+        unsafe { sys::kwxListCtrl_SetGetItemColumnImageResult(self.as_ptr(), result as c_int) }
+    }
+
+    pub fn set_get_item_attr_result(&self, attr: &impl WxItemAttr) {
+        unsafe { sys::kwxListCtrl_SetGetItemAttrResult(self.as_ptr(), attr.as_ptr()) }
     }
 
 }

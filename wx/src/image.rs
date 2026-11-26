@@ -571,14 +571,22 @@ impl Image {
         take_string(unsafe { sys::wxImage_GetOption(self.as_ptr(), name_wx.as_ptr()) })
     }
 
-    pub fn get_option_int(&self, name: impl AsRef<str>) -> bool {
+    pub fn get_option_int(&self, name: impl AsRef<str>) -> i32 {
         let name_wx = WxStr::new(name.as_ref());
-        unsafe { sys::wxImage_GetOptionInt(self.as_ptr(), name_wx.as_ptr()) != 0 }
+        unsafe { sys::wxImage_GetOptionInt(self.as_ptr(), name_wx.as_ptr()) as i32 }
     }
 
     pub fn has_option(&self, name: impl AsRef<str>) -> bool {
         let name_wx = WxStr::new(name.as_ref());
         unsafe { sys::wxImage_HasOption(self.as_ptr(), name_wx.as_ptr()) != 0 }
+    }
+
+    pub fn hs_vto_rgb(hue: f64, saturation: f64, value: f64, red: *mut f64, green: *mut f64, blue: *mut f64) {
+        unsafe { sys::wxImage_HSVtoRGB(hue as c_double, saturation as c_double, value as c_double, red as *mut c_double, green as *mut c_double, blue as *mut c_double) }
+    }
+
+    pub fn rg_bto_hsv(red: i32, green: i32, blue: i32, hue: *mut f64, saturation: *mut f64, value: *mut f64) {
+        unsafe { sys::wxImage_RGBtoHSV(red as c_int, green as c_int, blue as c_int, hue as *mut c_double, saturation as *mut c_double, value as *mut c_double) }
     }
 
     pub fn initialize(&self, size: Size, clear: bool) {
@@ -604,6 +612,10 @@ impl Image {
 
     pub fn is_ok(&self) -> bool {
         unsafe { sys::wxImage_IsOk(self.as_ptr()) != 0 }
+    }
+
+    pub fn ok(&self) -> bool {
+        unsafe { sys::wxImage_Ok(self.as_ptr()) != 0 }
     }
 
     pub fn paste(&self, image: &impl WxImage, point: Point, alpha_blend: i32) {

@@ -208,5 +208,63 @@ impl Rect {
         unsafe { sys::wxRect_SetY(self.as_ptr(), y as c_int) }
     }
 
+    pub fn create_default() -> Self {
+        let ptr = unsafe { sys::wxRect_CreateDefault() };
+        assert!(!ptr.is_null(), "wxRect_CreateDefault returned null");
+        Self::from_raw(ptr)
+    }
+
+    pub fn get_bottom_right(&self) -> Option<crate::point::Point> {
+        let ptr = unsafe { sys::wxRect_GetBottomRight(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(crate::point::Point::from_raw(ptr))
+        }
+    }
+
+    pub fn get_left_bottom(&self) -> Option<crate::point::Point> {
+        let ptr = unsafe { sys::wxRect_GetLeftBottom(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(crate::point::Point::from_raw(ptr))
+        }
+    }
+
+    pub fn get_right_bottom(&self) -> Option<crate::point::Point> {
+        let ptr = unsafe { sys::wxRect_GetRightBottom(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(crate::point::Point::from_raw(ptr))
+        }
+    }
+
+    pub fn get_right_top(&self) -> Option<crate::point::Point> {
+        let ptr = unsafe { sys::wxRect_GetRightTop(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(crate::point::Point::from_raw(ptr))
+        }
+    }
+
+    pub fn is_empty(&self) -> bool {
+        unsafe { sys::wxRect_IsEmpty(self.as_ptr()) != 0 }
+    }
+
+    pub fn set_bottom(&self, bottom: i32) {
+        unsafe { sys::wxRect_SetBottom(self.as_ptr(), bottom as c_int) }
+    }
+
+    pub fn set_right(&self, right: i32) {
+        unsafe { sys::wxRect_SetRight(self.as_ptr(), right as c_int) }
+    }
+
+    pub fn set_top(&self, top: i32) {
+        unsafe { sys::wxRect_SetTop(self.as_ptr(), top as c_int) }
+    }
+
 }
 

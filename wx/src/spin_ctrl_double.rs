@@ -47,10 +47,45 @@ impl WxWindow for SpinCtrlDouble {}
 impl WxEvtHandler for SpinCtrlDouble {}
 impl WxSpinCtrlDouble for SpinCtrlDouble {}
 
+use crate::spin_button::SpinButton;
 use crate::support::Rect;
 use crate::support::WxStr;
+use crate::support::take_cstring;
 
 impl SpinCtrlDouble {
+    pub fn get_spin_button(&self) -> Option<SpinButton> {
+        let ptr = unsafe { sys::wxSpinCtrlDouble_GetSpinButton(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(SpinButton::from_raw(ptr))
+        }
+    }
+
+    pub fn set_focus_ignoring_children(&self) {
+        unsafe { sys::wxSpinCtrlDouble_SetFocusIgnoringChildren(self.as_ptr()) }
+    }
+
+    pub fn set_selection(&self, from: i32, to: i32) {
+        unsafe { sys::wxSpinCtrlDouble_SetSelection(self.as_ptr(), from as c_long, to as c_long) }
+    }
+
+    pub fn get_base(&self) -> i32 {
+        unsafe { sys::wxSpinCtrlDouble_GetBase(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_snap_to_ticks(&self) -> bool {
+        unsafe { sys::wxSpinCtrlDouble_GetSnapToTicks(self.as_ptr()) != 0 }
+    }
+
+    pub fn get_text_value(&self) -> String {
+        take_cstring(unsafe { sys::wxSpinCtrlDouble_GetTextValue(self.as_ptr()) })
+    }
+
+    pub fn set_snap_to_ticks(&self, snap_to_ticks: bool) {
+        unsafe { sys::wxSpinCtrlDouble_SetSnapToTicks(self.as_ptr(), snap_to_ticks as c_int) }
+    }
+
     pub fn new(parent: &impl WxWindow, value: impl AsRef<str>, min: f64, max: f64, initial: f64, inc: f64) -> Self {
         let value_wx = WxStr::new(value.as_ref());
         let ptr = unsafe { sys::wxSpinCtrlDouble_Create(parent.as_ptr(), -1, value_wx.as_ptr(), Rect::default().x as c_int, Rect::default().y as c_int, Rect::default().width as c_int, Rect::default().height as c_int, 0, min as c_double, max as c_double, initial as c_double, inc as c_double) };

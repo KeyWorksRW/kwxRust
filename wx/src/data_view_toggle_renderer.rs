@@ -45,6 +45,8 @@ impl WxObject for DataViewToggleRenderer {
 impl WxDataViewRenderer for DataViewToggleRenderer {}
 impl WxDataViewToggleRenderer for DataViewToggleRenderer {}
 
+use crate::support::take_cstring;
+
 impl DataViewToggleRenderer {
     pub fn create_default() -> Self {
         let ptr = unsafe { sys::wxDataViewToggleRenderer_CreateDefault() };
@@ -68,6 +70,10 @@ impl DataViewToggleRenderer {
 
     pub fn show_as_radio(&self, radio: bool) {
         unsafe { sys::wxDataViewToggleRenderer_ShowAsRadio(self.as_ptr(), radio as c_int) }
+    }
+
+    pub fn get_default_type() -> String {
+        take_cstring(unsafe { sys::wxDataViewToggleRenderer_GetDefaultType() })
     }
 
 }

@@ -45,6 +45,7 @@ impl WxObject for Region {
 impl WxGDIObject for Region {}
 impl WxRegion for Region {}
 
+use crate::bitmap::Bitmap;
 use crate::support::Point;
 use crate::support::Rect;
 
@@ -77,6 +78,18 @@ impl Region {
         Self::from_raw(ptr)
     }
 
+    pub fn create_from_bitmap(bmp: &impl WxBitmap, trans_colour: &impl WxColour, tolerance: i32) -> Self {
+        let ptr = unsafe { sys::wxRegion_CreateFromBitmap(bmp.as_ptr(), trans_colour.as_ptr(), tolerance as c_int) };
+        assert!(!ptr.is_null(), "wxRegion_CreateFromBitmap returned null");
+        Self::from_raw(ptr)
+    }
+
+    pub fn create_from_bitmap_mask(bmp: &impl WxBitmap) -> Self {
+        let ptr = unsafe { sys::wxRegion_CreateFromBitmapMask(bmp.as_ptr()) };
+        assert!(!ptr.is_null(), "wxRegion_CreateFromBitmapMask returned null");
+        Self::from_raw(ptr)
+    }
+
     /// Deletes the native object.  Call this only when this handle owns it, i.e.
     /// for a value returned by a factory and not handed to wxWidgets; a
     /// wx-owned window or child is destroyed by wx.
@@ -86,6 +99,10 @@ impl Region {
 
     pub fn is_empty(&self) -> bool {
         unsafe { sys::wxRegion_IsEmpty(self.as_ptr()) != 0 }
+    }
+
+    pub fn offset(&self, point: Point) -> bool {
+        unsafe { sys::wxRegion_Offset(self.as_ptr(), point.x as c_int, point.y as c_int) != 0 }
     }
 
     pub fn get_box(&self, x: *mut c_void, y: *mut c_void, width: *mut c_void, height: *mut c_void) {
@@ -122,6 +139,19 @@ impl Region {
 
     pub fn xor_region(&self, region: &impl WxRegion) -> bool {
         unsafe { sys::wxRegion_XorRegion(self.as_ptr(), region.as_ptr()) != 0 }
+    }
+
+    pub fn convert_to_bitmap(&self) -> Option<Bitmap> {
+        let ptr = unsafe { sys::wxRegion_ConvertToBitmap(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Bitmap::from_raw(ptr))
+        }
+    }
+
+    pub fn empty(&self) -> bool {
+        unsafe { sys::wxRegion_Empty(self.as_ptr()) != 0 }
     }
 
 }

@@ -44,12 +44,15 @@ impl WxObject for AuiMDIChildFrame {
 
 impl WxFrame for AuiMDIChildFrame {}
 impl WxTopLevelWindow for AuiMDIChildFrame {}
+impl WxNonOwnedWindow for AuiMDIChildFrame {}
 impl WxWindow for AuiMDIChildFrame {}
 impl WxEvtHandler for AuiMDIChildFrame {}
 impl WxAuiMDIChildFrame for AuiMDIChildFrame {}
 
+use crate::aui_mdi_parent_frame::AuiMDIParentFrame;
 use crate::icon::Icon;
 use crate::icon_bundle::IconBundle;
+use crate::mdi_parent_frame::MDIParentFrame;
 use crate::menu_bar::MenuBar;
 use crate::status_bar::StatusBar;
 use crate::support::Rect;
@@ -167,6 +170,24 @@ impl AuiMDIChildFrame {
             None
         } else {
             Some(Window::from_raw(ptr))
+        }
+    }
+
+    pub fn get_mdi_parent_frame(&self) -> Option<AuiMDIParentFrame> {
+        let ptr = unsafe { sys::wxAuiMDIChildFrame_GetMDIParentFrame(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(AuiMDIParentFrame::from_raw(ptr))
+        }
+    }
+
+    pub fn get_mdi_parent_frame_base(&self) -> Option<MDIParentFrame> {
+        let ptr = unsafe { sys::wxAuiMDIChildFrame_GetMDIParentFrameBase(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(MDIParentFrame::from_raw(ptr))
         }
     }
 

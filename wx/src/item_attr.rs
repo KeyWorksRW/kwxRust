@@ -125,5 +125,9 @@ impl ItemAttr {
         }
     }
 
+    pub fn is_default(&self) -> bool {
+        unsafe { sys::wxItemAttr_IsDefault(self.as_ptr()) != 0 }
+    }
+
 }
 

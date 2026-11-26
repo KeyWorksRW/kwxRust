@@ -44,3 +44,18 @@ impl WxObject for GDIObject {
 
 impl WxGDIObject for GDIObject {}
 
+impl GDIObject {
+    pub fn is_ok(&self) -> bool {
+        unsafe { sys::wxGDIObject_IsOk(self.as_ptr()) != 0 }
+    }
+
+    pub fn is_null_wx(&self) -> bool {
+        unsafe { sys::wxGDIObject_IsNull(self.as_ptr()) != 0 }
+    }
+
+    pub fn ok(&self) -> bool {
+        unsafe { sys::wxGDIObject_Ok(self.as_ptr()) != 0 }
+    }
+
+}
+

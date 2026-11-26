@@ -47,7 +47,10 @@ impl WxWindow for RichTextCtrl {}
 impl WxEvtHandler for RichTextCtrl {}
 impl WxRichTextCtrl for RichTextCtrl {}
 
+use crate::array_string::ArrayString;
+use crate::bitmap::Bitmap;
 use crate::command_processor::CommandProcessor;
+use crate::cursor::Cursor;
 use crate::menu::Menu;
 use crate::rich_text_box::RichTextBox;
 use crate::rich_text_buffer::RichTextBuffer;
@@ -59,8 +62,10 @@ use crate::rich_text_table::RichTextTable;
 use crate::support::Point;
 use crate::support::Rect;
 use crate::support::WxStr;
+use crate::support::take_cstring;
 use crate::support::take_string;
 use crate::text_attr::TextAttr;
+use crate::window::Window;
 
 impl RichTextCtrl {
     pub fn get_buffer(&self) -> Option<RichTextBuffer> {
@@ -571,6 +576,280 @@ impl RichTextCtrl {
 
     pub fn get_first_visible_point(&self, x: *mut i32, y: *mut i32) {
         unsafe { sys::wxRichTextCtrl_GetFirstVisiblePoint(self.as_ptr(), x as *mut c_int, y as *mut c_int) }
+    }
+
+    pub fn calc_scrolled_position(&self, x: i32, y: i32, xx: *mut i32, yy: *mut i32) {
+        unsafe { sys::wxRichTextCtrl_CalcScrolledPosition(self.as_ptr(), x as c_int, y as c_int, xx as *mut c_int, yy as *mut c_int) }
+    }
+
+    pub fn calc_unscrolled_position(&self, x: i32, y: i32, xx: *mut i32, yy: *mut i32) {
+        unsafe { sys::wxRichTextCtrl_CalcUnscrolledPosition(self.as_ptr(), x as c_int, y as c_int, xx as *mut c_int, yy as *mut c_int) }
+    }
+
+    pub fn disable_auto_scroll_outside(&self) {
+        unsafe { sys::wxRichTextCtrl_DisableAutoScrollOutside(self.as_ptr()) }
+    }
+
+    pub fn disable_autoscroll_without_capture(&self) {
+        unsafe { sys::wxRichTextCtrl_DisableAutoscrollWithoutCapture(self.as_ptr()) }
+    }
+
+    pub fn disable_keyboard_scrolling(&self) {
+        unsafe { sys::wxRichTextCtrl_DisableKeyboardScrolling(self.as_ptr()) }
+    }
+
+    pub fn enable_autoscroll_without_capture(&self) {
+        unsafe { sys::wxRichTextCtrl_EnableAutoscrollWithoutCapture(self.as_ptr()) }
+    }
+
+    pub fn enable_scrolling(&self, x_scrolling: bool, y_scrolling: bool) {
+        unsafe { sys::wxRichTextCtrl_EnableScrolling(self.as_ptr(), x_scrolling as c_int, y_scrolling as c_int) }
+    }
+
+    pub fn get_scroll_lines(&self, orient: i32) -> i32 {
+        unsafe { sys::wxRichTextCtrl_GetScrollLines(self.as_ptr(), orient as c_int) as i32 }
+    }
+
+    pub fn get_scroll_page_size(&self, orient: i32) -> i32 {
+        unsafe { sys::wxRichTextCtrl_GetScrollPageSize(self.as_ptr(), orient as c_int) as i32 }
+    }
+
+    pub fn get_scroll_pixels_per_unit(&self, pixels_per_unit_x: *mut i32, pixels_per_unit_y: *mut i32) {
+        unsafe { sys::wxRichTextCtrl_GetScrollPixelsPerUnit(self.as_ptr(), pixels_per_unit_x as *mut c_int, pixels_per_unit_y as *mut c_int) }
+    }
+
+    pub fn get_target_rect(&self) -> Option<crate::rect::Rect> {
+        let ptr = unsafe { sys::wxRichTextCtrl_GetTargetRect(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(crate::rect::Rect::from_raw(ptr))
+        }
+    }
+
+    pub fn get_target_window(&self) -> Option<Window> {
+        let ptr = unsafe { sys::wxRichTextCtrl_GetTargetWindow(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Window::from_raw(ptr))
+        }
+    }
+
+    pub fn get_view_start(&self, x: *mut i32, y: *mut i32) {
+        unsafe { sys::wxRichTextCtrl_GetViewStart(self.as_ptr(), x as *mut c_int, y as *mut c_int) }
+    }
+
+    pub fn get_view_start_point(&self) -> Option<crate::point::Point> {
+        let ptr = unsafe { sys::wxRichTextCtrl_GetViewStartPoint(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(crate::point::Point::from_raw(ptr))
+        }
+    }
+
+    pub fn is_auto_scrolling(&self) -> bool {
+        unsafe { sys::wxRichTextCtrl_IsAutoScrolling(self.as_ptr()) != 0 }
+    }
+
+    pub fn is_scrollbar_shown(&self, orient: i32) -> bool {
+        unsafe { sys::wxRichTextCtrl_IsScrollbarShown(self.as_ptr(), orient as c_int) != 0 }
+    }
+
+    pub fn scroll(&self, x: i32, y: i32) {
+        unsafe { sys::wxRichTextCtrl_Scroll(self.as_ptr(), x as c_int, y as c_int) }
+    }
+
+    pub fn set_scale_xy(&self, xs: f64, ys: f64) {
+        unsafe { sys::wxRichTextCtrl_SetScaleXY(self.as_ptr(), xs as c_double, ys as c_double) }
+    }
+
+    pub fn get_scale_x(&self) -> f64 {
+        unsafe { sys::wxRichTextCtrl_GetScaleX(self.as_ptr()) as f64 }
+    }
+
+    pub fn get_scale_y(&self) -> f64 {
+        unsafe { sys::wxRichTextCtrl_GetScaleY(self.as_ptr()) as f64 }
+    }
+
+    pub fn set_scroll_page_size(&self, orient: i32, page_size: i32) {
+        unsafe { sys::wxRichTextCtrl_SetScrollPageSize(self.as_ptr(), orient as c_int, page_size as c_int) }
+    }
+
+    pub fn set_scroll_rate(&self, xstep: i32, ystep: i32) {
+        unsafe { sys::wxRichTextCtrl_SetScrollRate(self.as_ptr(), xstep as c_int, ystep as c_int) }
+    }
+
+    pub fn set_scrollbars(&self, pixels_per_unit_x: i32, pixels_per_unit_y: i32, no_units_x: i32, no_units_y: i32, x_pos: i32, y_pos: i32, no_refresh: bool) {
+        unsafe { sys::wxRichTextCtrl_SetScrollbars(self.as_ptr(), pixels_per_unit_x as c_int, pixels_per_unit_y as c_int, no_units_x as c_int, no_units_y as c_int, x_pos as c_int, y_pos as c_int, no_refresh as c_int) }
+    }
+
+    pub fn stop_auto_scrolling(&self) {
+        unsafe { sys::wxRichTextCtrl_StopAutoScrolling(self.as_ptr()) }
+    }
+
+    pub fn adjust_scrollbars(&self) {
+        unsafe { sys::wxRichTextCtrl_AdjustScrollbars(self.as_ptr()) }
+    }
+
+    pub fn get_buffer_bitmap(&self) -> Option<Bitmap> {
+        let ptr = unsafe { sys::wxRichTextCtrl_GetBufferBitmap(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Bitmap::from_raw(ptr))
+        }
+    }
+
+    pub fn get_caret_position_for_default_style(&self) -> i64 {
+        unsafe { sys::wxRichTextCtrl_GetCaretPositionForDefaultStyle(self.as_ptr()) as i64 }
+    }
+
+    pub fn set_caret_position_for_default_style(&self, pos: i32) {
+        unsafe { sys::wxRichTextCtrl_SetCaretPositionForDefaultStyle(self.as_ptr(), pos as c_long) }
+    }
+
+    pub fn is_default_style_showing(&self) -> bool {
+        unsafe { sys::wxRichTextCtrl_IsDefaultStyleShowing(self.as_ptr()) != 0 }
+    }
+
+    pub fn enable_images(&self, enable: bool) {
+        unsafe { sys::wxRichTextCtrl_EnableImages(self.as_ptr(), enable as c_int) }
+    }
+
+    pub fn get_images_enabled(&self) -> bool {
+        unsafe { sys::wxRichTextCtrl_GetImagesEnabled(self.as_ptr()) != 0 }
+    }
+
+    pub fn enable_delayed_image_loading(&self, enable: bool) {
+        unsafe { sys::wxRichTextCtrl_EnableDelayedImageLoading(self.as_ptr(), enable as c_int) }
+    }
+
+    pub fn get_delayed_image_loading(&self) -> bool {
+        unsafe { sys::wxRichTextCtrl_GetDelayedImageLoading(self.as_ptr()) != 0 }
+    }
+
+    pub fn process_delayed_image_loading(&self, refresh: bool) -> bool {
+        unsafe { sys::wxRichTextCtrl_ProcessDelayedImageLoading(self.as_ptr(), refresh as c_int) != 0 }
+    }
+
+    pub fn request_delayed_image_processing(&self) {
+        unsafe { sys::wxRichTextCtrl_RequestDelayedImageProcessing(self.as_ptr()) }
+    }
+
+    pub fn get_visible_line_for_caret_position(&self, caret_position: i32) -> *mut c_void {
+        unsafe { sys::wxRichTextCtrl_GetVisibleLineForCaretPosition(self.as_ptr(), caret_position as c_long) }
+    }
+
+    pub fn move_caret_back(&self, old_position: i32) {
+        unsafe { sys::wxRichTextCtrl_MoveCaretBack(self.as_ptr(), old_position as c_long) }
+    }
+
+    pub fn move_caret_forward(&self, old_position: i32) {
+        unsafe { sys::wxRichTextCtrl_MoveCaretForward(self.as_ptr(), old_position as c_long) }
+    }
+
+    pub fn position_to_coords(&self, pos: i32) -> Option<crate::point::Point> {
+        let ptr = unsafe { sys::wxRichTextCtrl_PositionToCoords(self.as_ptr(), pos as c_long) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(crate::point::Point::from_raw(ptr))
+        }
+    }
+
+    pub fn invalidate(&self) {
+        unsafe { sys::wxRichTextCtrl_Invalidate(self.as_ptr()) }
+    }
+
+    pub fn set_modified(&self, modified: bool) {
+        unsafe { sys::wxRichTextCtrl_SetModified(self.as_ptr(), modified as c_int) }
+    }
+
+    pub fn empty_undo_buffer(&self) {
+        unsafe { sys::wxRichTextCtrl_EmptyUndoBuffer(self.as_ptr()) }
+    }
+
+    pub fn begin_batch_undo(&self, cmd_name: impl AsRef<str>) -> bool {
+        let cmd_name_wx = WxStr::new(cmd_name.as_ref());
+        unsafe { sys::wxRichTextCtrl_BeginBatchUndo(self.as_ptr(), cmd_name_wx.as_ptr()) != 0 }
+    }
+
+    pub fn end_batch_undo(&self) -> bool {
+        unsafe { sys::wxRichTextCtrl_EndBatchUndo(self.as_ptr()) != 0 }
+    }
+
+    pub fn batching_undo(&self) -> bool {
+        unsafe { sys::wxRichTextCtrl_BatchingUndo(self.as_ptr()) != 0 }
+    }
+
+    pub fn suppressing_undo(&self) -> bool {
+        unsafe { sys::wxRichTextCtrl_SuppressingUndo(self.as_ptr()) != 0 }
+    }
+
+    pub fn delete_selected_content(&self, new_pos: *mut i64) -> bool {
+        unsafe { sys::wxRichTextCtrl_DeleteSelectedContent(self.as_ptr(), new_pos as *mut c_long) != 0 }
+    }
+
+    pub fn extend_selection(&self, old_position: i32, new_position: i32, flags: i32) -> bool {
+        unsafe { sys::wxRichTextCtrl_ExtendSelection(self.as_ptr(), old_position as c_long, new_position as c_long, flags as c_int) != 0 }
+    }
+
+    pub fn keyboard_navigate(&self, key_code: i32, flags: i32) -> bool {
+        unsafe { sys::wxRichTextCtrl_KeyboardNavigate(self.as_ptr(), key_code as c_int, flags as c_int) != 0 }
+    }
+
+    pub fn is_rtf_supported(&self) -> bool {
+        unsafe { sys::wxRichTextCtrl_IsRTFSupported(self.as_ptr()) != 0 }
+    }
+
+    pub fn get_rtf_value(&self) -> String {
+        take_cstring(unsafe { sys::wxRichTextCtrl_GetRTFValue(self.as_ptr()) })
+    }
+
+    pub fn set_rtf_value(&self, value: impl AsRef<str>) {
+        let value_wx = WxStr::new(value.as_ref());
+        unsafe { sys::wxRichTextCtrl_SetRTFValue(self.as_ptr(), value_wx.as_ptr()) }
+    }
+
+    pub fn get_line_height(&self) -> i32 {
+        unsafe { sys::wxRichTextCtrl_GetLineHeight(self.as_ptr()) as i32 }
+    }
+
+    pub fn set_line_height(&self, height: i32) {
+        unsafe { sys::wxRichTextCtrl_SetLineHeight(self.as_ptr(), height as c_int) }
+    }
+
+    pub fn get_text_cursor(&self) -> Option<Cursor> {
+        let ptr = unsafe { sys::wxRichTextCtrl_GetTextCursor(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Cursor::from_raw(ptr))
+        }
+    }
+
+    pub fn get_url_cursor(&self) -> Option<Cursor> {
+        let ptr = unsafe { sys::wxRichTextCtrl_GetURLCursor(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Cursor::from_raw(ptr))
+        }
+    }
+
+    pub fn get_available_font_names() -> Option<ArrayString> {
+        let ptr = unsafe { sys::wxRichTextCtrl_GetAvailableFontNames() };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(ArrayString::from_raw(ptr))
+        }
+    }
+
+    pub fn clear_available_font_names() {
+        unsafe { sys::wxRichTextCtrl_ClearAvailableFontNames() }
     }
 
     pub fn new(parent: &impl WxWindow) -> Self {

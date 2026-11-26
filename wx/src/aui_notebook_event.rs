@@ -72,5 +72,13 @@ impl AuiNotebookEvent {
         }
     }
 
+    pub fn set_old_selection(&self, n_old_sel: i32) {
+        unsafe { sys::wxAuiNotebookEvent_SetOldSelection(self.as_ptr(), n_old_sel as c_int) }
+    }
+
+    pub fn set_selection(&self, n_sel: i32) {
+        unsafe { sys::wxAuiNotebookEvent_SetSelection(self.as_ptr(), n_sel as c_int) }
+    }
+
 }
 

@@ -45,10 +45,31 @@ impl WxObject for View {
 impl WxEvtHandler for View {}
 impl WxView for View {}
 
+use crate::doc_manager::DocManager;
 use crate::document::Document;
+use crate::support::WxStr;
+use crate::support::take_cstring;
 use crate::window::Window;
 
 impl View {
+    pub fn get_document_manager(&self) -> Option<DocManager> {
+        let ptr = unsafe { sys::wxView_GetDocumentManager(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(DocManager::from_raw(ptr))
+        }
+    }
+
+    pub fn get_view_name(&self) -> String {
+        take_cstring(unsafe { sys::wxView_GetViewName(self.as_ptr()) })
+    }
+
+    pub fn set_view_name(&self, name: impl AsRef<str>) {
+        let name_wx = WxStr::new(name.as_ref());
+        unsafe { sys::wxView_SetViewName(self.as_ptr(), name_wx.as_ptr()) }
+    }
+
     pub fn set_on_on_draw(&self, p_function: *mut c_void) {
         unsafe { sys::wxView_SetOnOnDraw(self.as_ptr(), p_function) }
     }
@@ -79,6 +100,18 @@ impl View {
 
     pub fn set_on_close_result(&self, result: bool) {
         unsafe { sys::wxView_SetOnCloseResult(self.as_ptr(), result as c_int) }
+    }
+
+    pub fn on_close(&self, delete_window: bool) -> bool {
+        unsafe { sys::wxView_OnClose(self.as_ptr(), delete_window as c_int) != 0 }
+    }
+
+    pub fn on_create(&self, document: &impl WxDocument, flags: i32) -> bool {
+        unsafe { sys::wxView_OnCreate(self.as_ptr(), document.as_ptr(), flags as c_long) != 0 }
+    }
+
+    pub fn on_update(&self, sender: &impl WxView, hint: &impl WxObject) {
+        unsafe { sys::wxView_OnUpdate(self.as_ptr(), sender.as_ptr(), hint.as_ptr()) }
     }
 
     pub fn activate(&self, activate: bool) {

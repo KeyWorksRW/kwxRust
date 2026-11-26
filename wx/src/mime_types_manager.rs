@@ -93,5 +93,21 @@ impl MimeTypesManager {
         unsafe { sys::wxMimeTypesManager_IsOfType(self.as_ptr(), type__wx.as_ptr(), wildcard_wx.as_ptr()) != 0 }
     }
 
+    /// Deletes the native object.  Call this only when this handle owns it, i.e.
+    /// for a value returned by a factory and not handed to wxWidgets; a
+    /// wx-owned window or child is destroyed by wx.
+    pub fn delete(&self) {
+        unsafe { sys::wxMimeTypesManager_Delete(self.as_ptr()) }
+    }
+
+    pub fn clear_data(&self) {
+        unsafe { sys::wxMimeTypesManager_ClearData(self.as_ptr()) }
+    }
+
+    pub fn initialize(&self, mailcap_style: i32, extra_dir: impl AsRef<str>) {
+        let extra_dir_wx = WxStr::new(extra_dir.as_ref());
+        unsafe { sys::wxMimeTypesManager_Initialize(self.as_ptr(), mailcap_style as c_int, extra_dir_wx.as_ptr()) }
+    }
+
 }
 

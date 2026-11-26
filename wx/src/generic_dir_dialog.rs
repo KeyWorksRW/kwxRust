@@ -44,12 +44,14 @@ impl WxObject for GenericDirDialog {
 
 impl WxDialog for GenericDirDialog {}
 impl WxTopLevelWindow for GenericDirDialog {}
+impl WxNonOwnedWindow for GenericDirDialog {}
 impl WxWindow for GenericDirDialog {}
 impl WxEvtHandler for GenericDirDialog {}
 impl WxGenericDirDialog for GenericDirDialog {}
 
 use crate::support::WxStr;
 use crate::support::take_string;
+use crate::text_ctrl::TextCtrl;
 
 impl GenericDirDialog {
     pub fn new(parent: &impl WxWindow, message: impl AsRef<str>, directory: impl AsRef<str>) -> Self {
@@ -95,6 +97,15 @@ impl GenericDirDialog {
     /// wx-owned window or child is destroyed by wx.
     pub fn delete(&self) {
         unsafe { sys::wxGenericDirDialog_Delete(self.as_ptr()) }
+    }
+
+    pub fn get_input_ctrl(&self) -> Option<TextCtrl> {
+        let ptr = unsafe { sys::wxGenericDirDialog_GetInputCtrl(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(TextCtrl::from_raw(ptr))
+        }
     }
 
 }

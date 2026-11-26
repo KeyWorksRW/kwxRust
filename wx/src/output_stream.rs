@@ -46,6 +46,14 @@ impl WxStreamBase for OutputStream {}
 impl WxOutputStream for OutputStream {}
 
 impl OutputStream {
+    pub fn close(&self) -> bool {
+        unsafe { sys::wxOutputStream_Close(self.as_ptr()) != 0 }
+    }
+
+    pub fn tell_o(&self) -> i64 {
+        unsafe { sys::wxOutputStream_TellO(self.as_ptr()) as i64 }
+    }
+
     /// Deletes the native object.  Call this only when this handle owns it, i.e.
     /// for a value returned by a factory and not handed to wxWidgets; a
     /// wx-owned window or child is destroyed by wx.

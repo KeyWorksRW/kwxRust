@@ -87,6 +87,10 @@ impl CheckBox {
         unsafe { sys::wxCheckBox_GetValue(self.as_ptr()) != 0 }
     }
 
+    pub fn is_checked(&self) -> bool {
+        unsafe { sys::wxCheckBox_IsChecked(self.as_ptr()) != 0 }
+    }
+
     pub fn set_value(&self, value: bool) {
         unsafe { sys::wxCheckBox_SetValue(self.as_ptr(), value as c_int) }
     }

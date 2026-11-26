@@ -149,5 +149,77 @@ impl Colour {
         unsafe { sys::wxColour_ValidName(name) != 0 }
     }
 
+    pub fn create_utf8(colour_name: impl AsRef<str>) -> Self {
+        let colour_name_c = std::ffi::CString::new(colour_name.as_ref()).unwrap_or_else(|_| std::ffi::CString::new("").unwrap());
+        let ptr = unsafe { sys::wxColour_CreateUTF8(colour_name_c.as_ptr()) };
+        assert!(!ptr.is_null(), "wxColour_CreateUTF8 returned null");
+        Self::from_raw(ptr)
+    }
+
+    pub fn change_lightness(&self, alpha: i32) -> Option<Colour> {
+        let ptr = unsafe { sys::wxColour_ChangeLightness(self.as_ptr(), alpha as c_int) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Colour::from_raw(ptr))
+        }
+    }
+
+    pub fn get_red(&self) -> i32 {
+        unsafe { sys::wxColour_GetRed(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_green(&self) -> i32 {
+        unsafe { sys::wxColour_GetGreen(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_blue(&self) -> i32 {
+        unsafe { sys::wxColour_GetBlue(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_alpha(&self) -> i32 {
+        unsafe { sys::wxColour_GetAlpha(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_luminance(&self) -> f64 {
+        unsafe { sys::wxColour_GetLuminance(self.as_ptr()) as f64 }
+    }
+
+    pub fn get_rgb(&self) -> i32 {
+        unsafe { sys::wxColour_GetRGB(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_rgba(&self) -> i32 {
+        unsafe { sys::wxColour_GetRGBA(self.as_ptr()) as i32 }
+    }
+
+    pub fn is_opaque(&self) -> bool {
+        unsafe { sys::wxColour_IsOpaque(self.as_ptr()) != 0 }
+    }
+
+    pub fn is_translucent(&self) -> bool {
+        unsafe { sys::wxColour_IsTranslucent(self.as_ptr()) != 0 }
+    }
+
+    pub fn is_transparent(&self) -> bool {
+        unsafe { sys::wxColour_IsTransparent(self.as_ptr()) != 0 }
+    }
+
+    pub fn is_solid(&self) -> bool {
+        unsafe { sys::wxColour_IsSolid(self.as_ptr()) != 0 }
+    }
+
+    pub fn ok(&self) -> bool {
+        unsafe { sys::wxColour_Ok(self.as_ptr()) != 0 }
+    }
+
+    pub fn make_disabled_in_place(&self, brightness: i32) {
+        unsafe { sys::wxColour_MakeDisabledInPlace(self.as_ptr(), brightness as c_int) }
+    }
+
+    pub fn alpha_blend(foreground: i32, background: i32, alpha: f64) -> u8 {
+        unsafe { sys::wxColour_AlphaBlend(foreground as c_int, background as c_int, alpha as c_double) as u8 }
+    }
+
 }
 

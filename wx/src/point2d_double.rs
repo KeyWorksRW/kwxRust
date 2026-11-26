@@ -93,5 +93,35 @@ impl Point2DDouble {
         unsafe { sys::wxPoint2DDouble_Subtract(self.as_ptr(), dx as c_double, dy as c_double) }
     }
 
+    pub fn get_rounded(&self) -> Option<crate::point::Point> {
+        let ptr = unsafe { sys::wxPoint2DDouble_GetRounded(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(crate::point::Point::from_raw(ptr))
+        }
+    }
+
+    pub fn get_floor(&self) -> Option<crate::point::Point> {
+        let ptr = unsafe { sys::wxPoint2DDouble_GetFloor(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(crate::point::Point::from_raw(ptr))
+        }
+    }
+
+    pub fn get_vector_angle(&self) -> f64 {
+        unsafe { sys::wxPoint2DDouble_GetVectorAngle(self.as_ptr()) as f64 }
+    }
+
+    pub fn get_vector_length(&self) -> f64 {
+        unsafe { sys::wxPoint2DDouble_GetVectorLength(self.as_ptr()) as f64 }
+    }
+
+    pub fn normalize(&self) {
+        unsafe { sys::wxPoint2DDouble_Normalize(self.as_ptr()) }
+    }
+
 }
 

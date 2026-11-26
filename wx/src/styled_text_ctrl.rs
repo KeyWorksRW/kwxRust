@@ -4,16 +4,16 @@
 
 use std::os::raw::*;
 
-use crate::object::Object;
+use crate::control::Control;
 use crate::sys;
 use crate::traits::*;
 
 #[derive(Copy, Clone)]
-pub struct StyledTextCtrl(pub(crate) Object);
+pub struct StyledTextCtrl(pub(crate) Control);
 
 impl StyledTextCtrl {
     pub(crate) const fn from_raw(ptr: *mut c_void) -> Self {
-        Self(Object::from_raw(ptr))
+        Self(Control::from_raw(ptr))
     }
 
     /// Wraps a raw pointer without taking ownership of the native object.
@@ -29,9 +29,9 @@ impl StyledTextCtrl {
 }
 
 impl std::ops::Deref for StyledTextCtrl {
-    type Target = Object;
+    type Target = Control;
 
-    fn deref(&self) -> &Object {
+    fn deref(&self) -> &Control {
         &self.0
     }
 }
@@ -42,10 +42,18 @@ impl WxObject for StyledTextCtrl {
     }
 }
 
+impl WxControl for StyledTextCtrl {}
+impl WxWindow for StyledTextCtrl {}
+impl WxEvtHandler for StyledTextCtrl {}
 impl WxStyledTextCtrl for StyledTextCtrl {}
+
 use crate::colour::Colour;
+use crate::font::Font;
+use crate::memory_buffer::MemoryBuffer;
 use crate::support::WxStr;
+use crate::support::take_cstring;
 use crate::support::take_string;
+use crate::version_info::VersionInfo;
 
 impl StyledTextCtrl {
     pub fn add_ref_document(&self, p_object: *mut c_void, doc_pointer: *mut c_void) {
@@ -1494,6 +1502,1819 @@ impl StyledTextCtrl {
 
     pub fn word_start_position(&self, p_object: *mut c_void, pos: i32, only_word_characters: bool) -> i32 {
         unsafe { sys::wxStyledTextCtrl_WordStartPosition(p_object, pos as c_int, only_word_characters as c_int) as i32 }
+    }
+
+    pub fn add_selection(&self, caret: i32, anchor: i32) {
+        unsafe { sys::wxStyledTextCtrl_AddSelection(self.as_ptr(), caret as c_int, anchor as c_int) }
+    }
+
+    pub fn add_tab_stop(&self, line: i32, x: i32) {
+        unsafe { sys::wxStyledTextCtrl_AddTabStop(self.as_ptr(), line as c_int, x as c_int) }
+    }
+
+    pub fn add_text_raw(&self, text: impl AsRef<str>, length: i32) {
+        let text_c = std::ffi::CString::new(text.as_ref()).unwrap_or_else(|_| std::ffi::CString::new("").unwrap());
+        unsafe { sys::wxStyledTextCtrl_AddTextRaw(self.as_ptr(), text_c.as_ptr(), length as c_int) }
+    }
+
+    pub fn add_undo_action(&self, token: i32, flags: i32) {
+        unsafe { sys::wxStyledTextCtrl_AddUndoAction(self.as_ptr(), token as c_int, flags as c_int) }
+    }
+
+    pub fn allocate(&self, bytes: i32) {
+        unsafe { sys::wxStyledTextCtrl_Allocate(self.as_ptr(), bytes as c_int) }
+    }
+
+    pub fn allocate_extended_styles(&self, number_styles: i32) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_AllocateExtendedStyles(self.as_ptr(), number_styles as c_int) as i32 }
+    }
+
+    pub fn allocate_sub_styles(&self, style_base: i32, number_styles: i32) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_AllocateSubStyles(self.as_ptr(), style_base as c_int, number_styles as c_int) as i32 }
+    }
+
+    pub fn annotation_clear_line(&self, line: i32) {
+        unsafe { sys::wxStyledTextCtrl_AnnotationClearLine(self.as_ptr(), line as c_int) }
+    }
+
+    pub fn annotation_get_lines(&self, line: i32) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_AnnotationGetLines(self.as_ptr(), line as c_int) as i32 }
+    }
+
+    pub fn annotation_get_style(&self, line: i32) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_AnnotationGetStyle(self.as_ptr(), line as c_int) as i32 }
+    }
+
+    pub fn annotation_get_style_offset(&self) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_AnnotationGetStyleOffset(self.as_ptr()) as i32 }
+    }
+
+    pub fn annotation_get_styles(&self, line: i32) -> String {
+        take_cstring(unsafe { sys::wxStyledTextCtrl_AnnotationGetStyles(self.as_ptr(), line as c_int) })
+    }
+
+    pub fn annotation_get_visible(&self) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_AnnotationGetVisible(self.as_ptr()) as i32 }
+    }
+
+    pub fn annotation_set_style_offset(&self, style: i32) {
+        unsafe { sys::wxStyledTextCtrl_AnnotationSetStyleOffset(self.as_ptr(), style as c_int) }
+    }
+
+    pub fn annotation_set_styles(&self, line: i32, styles: impl AsRef<str>) {
+        let styles_wx = WxStr::new(styles.as_ref());
+        unsafe { sys::wxStyledTextCtrl_AnnotationSetStyles(self.as_ptr(), line as c_int, styles_wx.as_ptr()) }
+    }
+
+    pub fn append_text_raw(&self, text: impl AsRef<str>, length: i32) {
+        let text_c = std::ffi::CString::new(text.as_ref()).unwrap_or_else(|_| std::ffi::CString::new("").unwrap());
+        unsafe { sys::wxStyledTextCtrl_AppendTextRaw(self.as_ptr(), text_c.as_ptr(), length as c_int) }
+    }
+
+    pub fn auto_comp_get_case_insensitive_behaviour(&self) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_AutoCompGetCaseInsensitiveBehaviour(self.as_ptr()) as i32 }
+    }
+
+    pub fn auto_comp_get_current(&self) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_AutoCompGetCurrent(self.as_ptr()) as i32 }
+    }
+
+    pub fn auto_comp_get_current_text(&self) -> String {
+        take_cstring(unsafe { sys::wxStyledTextCtrl_AutoCompGetCurrentText(self.as_ptr()) })
+    }
+
+    pub fn auto_comp_get_max_height(&self) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_AutoCompGetMaxHeight(self.as_ptr()) as i32 }
+    }
+
+    pub fn auto_comp_get_max_width(&self) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_AutoCompGetMaxWidth(self.as_ptr()) as i32 }
+    }
+
+    pub fn auto_comp_get_multi(&self) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_AutoCompGetMulti(self.as_ptr()) as i32 }
+    }
+
+    pub fn auto_comp_get_order(&self) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_AutoCompGetOrder(self.as_ptr()) as i32 }
+    }
+
+    pub fn auto_comp_set_case_insensitive_behaviour(&self, behaviour: i32) {
+        unsafe { sys::wxStyledTextCtrl_AutoCompSetCaseInsensitiveBehaviour(self.as_ptr(), behaviour as c_int) }
+    }
+
+    pub fn auto_comp_set_max_height(&self, row_count: i32) {
+        unsafe { sys::wxStyledTextCtrl_AutoCompSetMaxHeight(self.as_ptr(), row_count as c_int) }
+    }
+
+    pub fn auto_comp_set_max_width(&self, character_count: i32) {
+        unsafe { sys::wxStyledTextCtrl_AutoCompSetMaxWidth(self.as_ptr(), character_count as c_int) }
+    }
+
+    pub fn auto_comp_set_multi(&self, multi: i32) {
+        unsafe { sys::wxStyledTextCtrl_AutoCompSetMulti(self.as_ptr(), multi as c_int) }
+    }
+
+    pub fn auto_comp_set_order(&self, order: i32) {
+        unsafe { sys::wxStyledTextCtrl_AutoCompSetOrder(self.as_ptr(), order as c_int) }
+    }
+
+    pub fn back_tab(&self) {
+        unsafe { sys::wxStyledTextCtrl_BackTab(self.as_ptr()) }
+    }
+
+    pub fn brace_bad_light_indicator(&self, use_setting: bool, indicator: i32) {
+        unsafe { sys::wxStyledTextCtrl_BraceBadLightIndicator(self.as_ptr(), use_setting as c_int, indicator as c_int) }
+    }
+
+    pub fn brace_highlight_indicator(&self, use_setting: bool, indicator: i32) {
+        unsafe { sys::wxStyledTextCtrl_BraceHighlightIndicator(self.as_ptr(), use_setting as c_int, indicator as c_int) }
+    }
+
+    pub fn brace_match_next(&self, pos: i32, start_pos: i32) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_BraceMatchNext(self.as_ptr(), pos as c_int, start_pos as c_int) as i32 }
+    }
+
+    pub fn call_tip_set_pos_at_start(&self, pos_start: i32) {
+        unsafe { sys::wxStyledTextCtrl_CallTipSetPosAtStart(self.as_ptr(), pos_start as c_int) }
+    }
+
+    pub fn call_tip_set_position(&self, above: bool) {
+        unsafe { sys::wxStyledTextCtrl_CallTipSetPosition(self.as_ptr(), above as c_int) }
+    }
+
+    pub fn call_tip_use_style(&self, tab_size: i32) {
+        unsafe { sys::wxStyledTextCtrl_CallTipUseStyle(self.as_ptr(), tab_size as c_int) }
+    }
+
+    pub fn cancel(&self) {
+        unsafe { sys::wxStyledTextCtrl_Cancel(self.as_ptr()) }
+    }
+
+    pub fn change_insertion(&self, length: i32, text: impl AsRef<str>) {
+        let text_wx = WxStr::new(text.as_ref());
+        unsafe { sys::wxStyledTextCtrl_ChangeInsertion(self.as_ptr(), length as c_int, text_wx.as_ptr()) }
+    }
+
+    pub fn change_lexer_state(&self, start: i32, end: i32) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_ChangeLexerState(self.as_ptr(), start as c_int, end as c_int) as i32 }
+    }
+
+    pub fn char_left(&self) {
+        unsafe { sys::wxStyledTextCtrl_CharLeft(self.as_ptr()) }
+    }
+
+    pub fn char_left_extend(&self) {
+        unsafe { sys::wxStyledTextCtrl_CharLeftExtend(self.as_ptr()) }
+    }
+
+    pub fn char_left_rect_extend(&self) {
+        unsafe { sys::wxStyledTextCtrl_CharLeftRectExtend(self.as_ptr()) }
+    }
+
+    pub fn char_position_from_point(&self, x: i32, y: i32) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_CharPositionFromPoint(self.as_ptr(), x as c_int, y as c_int) as i32 }
+    }
+
+    pub fn char_position_from_point_close(&self, x: i32, y: i32) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_CharPositionFromPointClose(self.as_ptr(), x as c_int, y as c_int) as i32 }
+    }
+
+    pub fn char_right(&self) {
+        unsafe { sys::wxStyledTextCtrl_CharRight(self.as_ptr()) }
+    }
+
+    pub fn char_right_extend(&self) {
+        unsafe { sys::wxStyledTextCtrl_CharRightExtend(self.as_ptr()) }
+    }
+
+    pub fn char_right_rect_extend(&self) {
+        unsafe { sys::wxStyledTextCtrl_CharRightRectExtend(self.as_ptr()) }
+    }
+
+    pub fn clear_representation(&self, encoded_character: impl AsRef<str>) {
+        let encoded_character_wx = WxStr::new(encoded_character.as_ref());
+        unsafe { sys::wxStyledTextCtrl_ClearRepresentation(self.as_ptr(), encoded_character_wx.as_ptr()) }
+    }
+
+    pub fn clear_selections(&self) {
+        unsafe { sys::wxStyledTextCtrl_ClearSelections(self.as_ptr()) }
+    }
+
+    pub fn clear_tab_stops(&self, line: i32) {
+        unsafe { sys::wxStyledTextCtrl_ClearTabStops(self.as_ptr(), line as c_int) }
+    }
+
+    pub fn contracted_fold_next(&self, line_start: i32) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_ContractedFoldNext(self.as_ptr(), line_start as c_int) as i32 }
+    }
+
+    pub fn copy_allow_line(&self) {
+        unsafe { sys::wxStyledTextCtrl_CopyAllowLine(self.as_ptr()) }
+    }
+
+    pub fn count_characters(&self, start: i32, end: i32) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_CountCharacters(self.as_ptr(), start as c_int, end as c_int) as i32 }
+    }
+
+    pub fn count_code_units(&self, start: i32, end: i32) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_CountCodeUnits(self.as_ptr(), start as c_int, end as c_int) as i32 }
+    }
+
+    pub fn del_word_left(&self) {
+        unsafe { sys::wxStyledTextCtrl_DelWordLeft(self.as_ptr()) }
+    }
+
+    pub fn del_word_right(&self) {
+        unsafe { sys::wxStyledTextCtrl_DelWordRight(self.as_ptr()) }
+    }
+
+    pub fn del_word_right_end(&self) {
+        unsafe { sys::wxStyledTextCtrl_DelWordRightEnd(self.as_ptr()) }
+    }
+
+    pub fn delete_back(&self) {
+        unsafe { sys::wxStyledTextCtrl_DeleteBack(self.as_ptr()) }
+    }
+
+    pub fn delete_back_not_line(&self) {
+        unsafe { sys::wxStyledTextCtrl_DeleteBackNotLine(self.as_ptr()) }
+    }
+
+    pub fn delete_range(&self, start: i32, length_delete: i32) {
+        unsafe { sys::wxStyledTextCtrl_DeleteRange(self.as_ptr(), start as c_int, length_delete as c_int) }
+    }
+
+    pub fn describe_key_word_sets(&self) -> String {
+        take_cstring(unsafe { sys::wxStyledTextCtrl_DescribeKeyWordSets(self.as_ptr()) })
+    }
+
+    pub fn describe_property(&self, name: impl AsRef<str>) -> String {
+        let name_wx = WxStr::new(name.as_ref());
+        take_cstring(unsafe { sys::wxStyledTextCtrl_DescribeProperty(self.as_ptr(), name_wx.as_ptr()) })
+    }
+
+    pub fn description_of_style(&self, style: i32) -> String {
+        take_cstring(unsafe { sys::wxStyledTextCtrl_DescriptionOfStyle(self.as_ptr(), style as c_int) })
+    }
+
+    pub fn distance_to_secondary_styles(&self) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_DistanceToSecondaryStyles(self.as_ptr()) as i32 }
+    }
+
+    pub fn do_drag_leave(&self) {
+        unsafe { sys::wxStyledTextCtrl_DoDragLeave(self.as_ptr()) }
+    }
+
+    pub fn do_drop_text(&self, x: i32, y: i32, data: impl AsRef<str>) -> bool {
+        let data_wx = WxStr::new(data.as_ref());
+        unsafe { sys::wxStyledTextCtrl_DoDropText(self.as_ptr(), x as c_long, y as c_long, data_wx.as_ptr()) != 0 }
+    }
+
+    pub fn document_end(&self) {
+        unsafe { sys::wxStyledTextCtrl_DocumentEnd(self.as_ptr()) }
+    }
+
+    pub fn document_end_extend(&self) {
+        unsafe { sys::wxStyledTextCtrl_DocumentEndExtend(self.as_ptr()) }
+    }
+
+    pub fn document_start(&self) {
+        unsafe { sys::wxStyledTextCtrl_DocumentStart(self.as_ptr()) }
+    }
+
+    pub fn document_start_extend(&self) {
+        unsafe { sys::wxStyledTextCtrl_DocumentStartExtend(self.as_ptr()) }
+    }
+
+    pub fn drop_selection_n(&self, selection: i32) {
+        unsafe { sys::wxStyledTextCtrl_DropSelectionN(self.as_ptr(), selection as c_int) }
+    }
+
+    pub fn eol_annotation_clear_all(&self) {
+        unsafe { sys::wxStyledTextCtrl_EOLAnnotationClearAll(self.as_ptr()) }
+    }
+
+    pub fn eol_annotation_get_style(&self, line: i32) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_EOLAnnotationGetStyle(self.as_ptr(), line as c_int) as i32 }
+    }
+
+    pub fn eol_annotation_get_style_offset(&self) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_EOLAnnotationGetStyleOffset(self.as_ptr()) as i32 }
+    }
+
+    pub fn eol_annotation_get_text(&self, line: i32) -> String {
+        take_cstring(unsafe { sys::wxStyledTextCtrl_EOLAnnotationGetText(self.as_ptr(), line as c_int) })
+    }
+
+    pub fn eol_annotation_get_visible(&self) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_EOLAnnotationGetVisible(self.as_ptr()) as i32 }
+    }
+
+    pub fn eol_annotation_set_style(&self, line: i32, style: i32) {
+        unsafe { sys::wxStyledTextCtrl_EOLAnnotationSetStyle(self.as_ptr(), line as c_int, style as c_int) }
+    }
+
+    pub fn eol_annotation_set_style_offset(&self, style: i32) {
+        unsafe { sys::wxStyledTextCtrl_EOLAnnotationSetStyleOffset(self.as_ptr(), style as c_int) }
+    }
+
+    pub fn eol_annotation_set_text(&self, line: i32, text: impl AsRef<str>) {
+        let text_wx = WxStr::new(text.as_ref());
+        unsafe { sys::wxStyledTextCtrl_EOLAnnotationSetText(self.as_ptr(), line as c_int, text_wx.as_ptr()) }
+    }
+
+    pub fn eol_annotation_set_visible(&self, visible: i32) {
+        unsafe { sys::wxStyledTextCtrl_EOLAnnotationSetVisible(self.as_ptr(), visible as c_int) }
+    }
+
+    pub fn edit_toggle_overtype(&self) {
+        unsafe { sys::wxStyledTextCtrl_EditToggleOvertype(self.as_ptr()) }
+    }
+
+    pub fn expand_children(&self, line: i32, level: i32) {
+        unsafe { sys::wxStyledTextCtrl_ExpandChildren(self.as_ptr(), line as c_int, level as c_int) }
+    }
+
+    pub fn find_column(&self, line: i32, column: i32) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_FindColumn(self.as_ptr(), line as c_int, column as c_int) as i32 }
+    }
+
+    pub fn fold_all(&self, action: i32) {
+        unsafe { sys::wxStyledTextCtrl_FoldAll(self.as_ptr(), action as c_int) }
+    }
+
+    pub fn fold_children(&self, line: i32, action: i32) {
+        unsafe { sys::wxStyledTextCtrl_FoldChildren(self.as_ptr(), line as c_int, action as c_int) }
+    }
+
+    pub fn fold_display_text_get_style(&self) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_FoldDisplayTextGetStyle(self.as_ptr()) as i32 }
+    }
+
+    pub fn fold_display_text_set_style(&self, style: i32) {
+        unsafe { sys::wxStyledTextCtrl_FoldDisplayTextSetStyle(self.as_ptr(), style as c_int) }
+    }
+
+    pub fn fold_line(&self, line: i32, action: i32) {
+        unsafe { sys::wxStyledTextCtrl_FoldLine(self.as_ptr(), line as c_int, action as c_int) }
+    }
+
+    pub fn form_feed(&self) {
+        unsafe { sys::wxStyledTextCtrl_FormFeed(self.as_ptr()) }
+    }
+
+    pub fn free_sub_styles(&self) {
+        unsafe { sys::wxStyledTextCtrl_FreeSubStyles(self.as_ptr()) }
+    }
+
+    pub fn get_accessibility(&self) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_GetAccessibility(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_additional_caret_foreground(&self) -> Option<Colour> {
+        let ptr = unsafe { sys::wxStyledTextCtrl_GetAdditionalCaretForeground(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Colour::from_raw(ptr))
+        }
+    }
+
+    pub fn get_additional_carets_blink(&self) -> bool {
+        unsafe { sys::wxStyledTextCtrl_GetAdditionalCaretsBlink(self.as_ptr()) != 0 }
+    }
+
+    pub fn get_additional_carets_visible(&self) -> bool {
+        unsafe { sys::wxStyledTextCtrl_GetAdditionalCaretsVisible(self.as_ptr()) != 0 }
+    }
+
+    pub fn get_additional_sel_alpha(&self) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_GetAdditionalSelAlpha(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_all_lines_visible(&self) -> bool {
+        unsafe { sys::wxStyledTextCtrl_GetAllLinesVisible(self.as_ptr()) != 0 }
+    }
+
+    pub fn get_automatic_fold(&self) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_GetAutomaticFold(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_caret_line_back_alpha(&self) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_GetCaretLineBackAlpha(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_caret_line_frame(&self) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_GetCaretLineFrame(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_caret_line_visible_always(&self) -> bool {
+        unsafe { sys::wxStyledTextCtrl_GetCaretLineVisibleAlways(self.as_ptr()) != 0 }
+    }
+
+    pub fn get_caret_sticky(&self) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_GetCaretSticky(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_caret_style(&self) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_GetCaretStyle(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_character_category_optimization(&self) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_GetCharacterCategoryOptimization(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_character_pointer(&self) -> String {
+        take_cstring(unsafe { sys::wxStyledTextCtrl_GetCharacterPointer(self.as_ptr()) })
+    }
+
+    pub fn get_command_events(&self) -> bool {
+        unsafe { sys::wxStyledTextCtrl_GetCommandEvents(self.as_ptr()) != 0 }
+    }
+
+    pub fn get_cur_line(&self, output: *mut i32) -> String {
+        take_cstring(unsafe { sys::wxStyledTextCtrl_GetCurLine(self.as_ptr(), output as *mut c_int) })
+    }
+
+    pub fn get_default_fold_display_text(&self) -> String {
+        take_cstring(unsafe { sys::wxStyledTextCtrl_GetDefaultFoldDisplayText(self.as_ptr()) })
+    }
+
+    pub fn get_display_line_count(&self) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_GetDisplayLineCount(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_document_options(&self) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_GetDocumentOptions(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_extra_ascent(&self) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_GetExtraAscent(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_extra_descent(&self) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_GetExtraDescent(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_font_quality(&self) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_GetFontQuality(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_gap_position(&self) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_GetGapPosition(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_hotspot_active_background(&self) -> Option<Colour> {
+        let ptr = unsafe { sys::wxStyledTextCtrl_GetHotspotActiveBackground(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Colour::from_raw(ptr))
+        }
+    }
+
+    pub fn get_hotspot_active_foreground(&self) -> Option<Colour> {
+        let ptr = unsafe { sys::wxStyledTextCtrl_GetHotspotActiveForeground(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Colour::from_raw(ptr))
+        }
+    }
+
+    pub fn get_hotspot_active_underline(&self) -> bool {
+        unsafe { sys::wxStyledTextCtrl_GetHotspotActiveUnderline(self.as_ptr()) != 0 }
+    }
+
+    pub fn get_hotspot_single_line(&self) -> bool {
+        unsafe { sys::wxStyledTextCtrl_GetHotspotSingleLine(self.as_ptr()) != 0 }
+    }
+
+    pub fn get_ime_interaction(&self) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_GetIMEInteraction(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_identifier(&self) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_GetIdentifier(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_idle_styling(&self) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_GetIdleStyling(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_indicator_value(&self) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_GetIndicatorValue(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_lexer_language(&self) -> String {
+        take_cstring(unsafe { sys::wxStyledTextCtrl_GetLexerLanguage(self.as_ptr()) })
+    }
+
+    pub fn get_line_end_types_active(&self) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_GetLineEndTypesActive(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_line_end_types_allowed(&self) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_GetLineEndTypesAllowed(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_line_end_types_supported(&self) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_GetLineEndTypesSupported(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_line_sel_end_position(&self, line: i32) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_GetLineSelEndPosition(self.as_ptr(), line as c_int) as i32 }
+    }
+
+    pub fn get_line_sel_start_position(&self, line: i32) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_GetLineSelStartPosition(self.as_ptr(), line as c_int) as i32 }
+    }
+
+    pub fn get_main_selection(&self) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_GetMainSelection(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_margin_background(&self, margin: i32) -> Option<Colour> {
+        let ptr = unsafe { sys::wxStyledTextCtrl_GetMarginBackground(self.as_ptr(), margin as c_int) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Colour::from_raw(ptr))
+        }
+    }
+
+    pub fn get_margin_count(&self) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_GetMarginCount(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_margin_cursor(&self, margin: i32) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_GetMarginCursor(self.as_ptr(), margin as c_int) as i32 }
+    }
+
+    pub fn get_margin_options(&self) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_GetMarginOptions(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_marker_symbol_defined(&self, marker_number: i32) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_GetMarkerSymbolDefined(self.as_ptr(), marker_number as c_int) as i32 }
+    }
+
+    pub fn get_mouse_selection_rectangular_switch(&self) -> bool {
+        unsafe { sys::wxStyledTextCtrl_GetMouseSelectionRectangularSwitch(self.as_ptr()) != 0 }
+    }
+
+    pub fn get_mouse_wheel_captures(&self) -> bool {
+        unsafe { sys::wxStyledTextCtrl_GetMouseWheelCaptures(self.as_ptr()) != 0 }
+    }
+
+    pub fn get_move_extends_selection(&self) -> bool {
+        unsafe { sys::wxStyledTextCtrl_GetMoveExtendsSelection(self.as_ptr()) != 0 }
+    }
+
+    pub fn get_multi_edge_column(&self, which: i32) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_GetMultiEdgeColumn(self.as_ptr(), which as c_int) as i32 }
+    }
+
+    pub fn get_named_styles(&self) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_GetNamedStyles(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_next_tab_stop(&self, line: i32, x: i32) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_GetNextTabStop(self.as_ptr(), line as c_int, x as c_int) as i32 }
+    }
+
+    pub fn get_paste_convert_endings(&self) -> bool {
+        unsafe { sys::wxStyledTextCtrl_GetPasteConvertEndings(self.as_ptr()) != 0 }
+    }
+
+    pub fn get_phases_draw(&self) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_GetPhasesDraw(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_position_cache_size(&self) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_GetPositionCacheSize(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_primary_style_from_style(&self, style: i32) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_GetPrimaryStyleFromStyle(self.as_ptr(), style as c_int) as i32 }
+    }
+
+    pub fn get_property(&self, key: impl AsRef<str>) -> String {
+        let key_wx = WxStr::new(key.as_ref());
+        take_cstring(unsafe { sys::wxStyledTextCtrl_GetProperty(self.as_ptr(), key_wx.as_ptr()) })
+    }
+
+    pub fn get_property_expanded(&self, key: impl AsRef<str>) -> String {
+        let key_wx = WxStr::new(key.as_ref());
+        take_cstring(unsafe { sys::wxStyledTextCtrl_GetPropertyExpanded(self.as_ptr(), key_wx.as_ptr()) })
+    }
+
+    pub fn get_property_int(&self, key: impl AsRef<str>, default_value: i32) -> i32 {
+        let key_wx = WxStr::new(key.as_ref());
+        unsafe { sys::wxStyledTextCtrl_GetPropertyInt(self.as_ptr(), key_wx.as_ptr(), default_value as c_int) as i32 }
+    }
+
+    pub fn get_punctuation_chars(&self) -> String {
+        take_cstring(unsafe { sys::wxStyledTextCtrl_GetPunctuationChars(self.as_ptr()) })
+    }
+
+    pub fn get_range_pointer(&self, position: i32, range_length: i32) -> String {
+        take_cstring(unsafe { sys::wxStyledTextCtrl_GetRangePointer(self.as_ptr(), position as c_int, range_length as c_int) })
+    }
+
+    pub fn get_rectangular_selection_anchor(&self) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_GetRectangularSelectionAnchor(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_rectangular_selection_anchor_virtual_space(&self) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_GetRectangularSelectionAnchorVirtualSpace(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_rectangular_selection_caret(&self) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_GetRectangularSelectionCaret(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_rectangular_selection_caret_virtual_space(&self) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_GetRectangularSelectionCaretVirtualSpace(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_rectangular_selection_modifier(&self) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_GetRectangularSelectionModifier(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_representation(&self, encoded_character: impl AsRef<str>) -> String {
+        let encoded_character_wx = WxStr::new(encoded_character.as_ref());
+        take_cstring(unsafe { sys::wxStyledTextCtrl_GetRepresentation(self.as_ptr(), encoded_character_wx.as_ptr()) })
+    }
+
+    pub fn get_scroll_width_tracking(&self) -> bool {
+        unsafe { sys::wxStyledTextCtrl_GetScrollWidthTracking(self.as_ptr()) != 0 }
+    }
+
+    pub fn get_sel_alpha(&self) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_GetSelAlpha(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_sel_eol_filled(&self) -> bool {
+        unsafe { sys::wxStyledTextCtrl_GetSelEOLFilled(self.as_ptr()) != 0 }
+    }
+
+    pub fn get_selection_empty(&self) -> bool {
+        unsafe { sys::wxStyledTextCtrl_GetSelectionEmpty(self.as_ptr()) != 0 }
+    }
+
+    pub fn get_selection_mode(&self) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_GetSelectionMode(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_selection_n_anchor(&self, selection: i32) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_GetSelectionNAnchor(self.as_ptr(), selection as c_int) as i32 }
+    }
+
+    pub fn get_selection_n_anchor_virtual_space(&self, selection: i32) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_GetSelectionNAnchorVirtualSpace(self.as_ptr(), selection as c_int) as i32 }
+    }
+
+    pub fn get_selection_n_caret(&self, selection: i32) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_GetSelectionNCaret(self.as_ptr(), selection as c_int) as i32 }
+    }
+
+    pub fn get_selection_n_caret_virtual_space(&self, selection: i32) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_GetSelectionNCaretVirtualSpace(self.as_ptr(), selection as c_int) as i32 }
+    }
+
+    pub fn get_selection_n_end(&self, selection: i32) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_GetSelectionNEnd(self.as_ptr(), selection as c_int) as i32 }
+    }
+
+    pub fn get_selection_n_end_virtual_space(&self, selection: i32) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_GetSelectionNEndVirtualSpace(self.as_ptr(), selection as c_int) as i32 }
+    }
+
+    pub fn get_selection_n_start(&self, selection: i32) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_GetSelectionNStart(self.as_ptr(), selection as c_int) as i32 }
+    }
+
+    pub fn get_selection_n_start_virtual_space(&self, selection: i32) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_GetSelectionNStartVirtualSpace(self.as_ptr(), selection as c_int) as i32 }
+    }
+
+    pub fn get_selections(&self) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_GetSelections(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_style_from_sub_style(&self, sub_style: i32) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_GetStyleFromSubStyle(self.as_ptr(), sub_style as c_int) as i32 }
+    }
+
+    pub fn get_styled_text(&self, start_pos: i32, end_pos: i32) -> Option<MemoryBuffer> {
+        let ptr = unsafe { sys::wxStyledTextCtrl_GetStyledText(self.as_ptr(), start_pos as c_int, end_pos as c_int) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(MemoryBuffer::from_raw(ptr))
+        }
+    }
+
+    pub fn get_sub_style_bases(&self) -> String {
+        take_cstring(unsafe { sys::wxStyledTextCtrl_GetSubStyleBases(self.as_ptr()) })
+    }
+
+    pub fn get_sub_styles_length(&self, style_base: i32) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_GetSubStylesLength(self.as_ptr(), style_base as c_int) as i32 }
+    }
+
+    pub fn get_sub_styles_start(&self, style_base: i32) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_GetSubStylesStart(self.as_ptr(), style_base as c_int) as i32 }
+    }
+
+    pub fn get_tab_draw_mode(&self) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_GetTabDrawMode(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_tab_minimum_width(&self) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_GetTabMinimumWidth(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_tag(&self, tag_number: i32) -> String {
+        take_cstring(unsafe { sys::wxStyledTextCtrl_GetTag(self.as_ptr(), tag_number as c_int) })
+    }
+
+    pub fn get_target_end_virtual_space(&self) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_GetTargetEndVirtualSpace(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_target_start_virtual_space(&self) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_GetTargetStartVirtualSpace(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_target_text(&self) -> String {
+        take_cstring(unsafe { sys::wxStyledTextCtrl_GetTargetText(self.as_ptr()) })
+    }
+
+    pub fn get_technology(&self) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_GetTechnology(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_use_anti_aliasing(&self) -> bool {
+        unsafe { sys::wxStyledTextCtrl_GetUseAntiAliasing(self.as_ptr()) != 0 }
+    }
+
+    pub fn get_virtual_space_options(&self) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_GetVirtualSpaceOptions(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_whitespace_chars(&self) -> String {
+        take_cstring(unsafe { sys::wxStyledTextCtrl_GetWhitespaceChars(self.as_ptr()) })
+    }
+
+    pub fn get_whitespace_size(&self) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_GetWhitespaceSize(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_word_chars(&self) -> String {
+        take_cstring(unsafe { sys::wxStyledTextCtrl_GetWordChars(self.as_ptr()) })
+    }
+
+    pub fn get_wrap_indent_mode(&self) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_GetWrapIndentMode(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_wrap_start_indent(&self) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_GetWrapStartIndent(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_wrap_visual_flags(&self) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_GetWrapVisualFlags(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_wrap_visual_flags_location(&self) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_GetWrapVisualFlagsLocation(self.as_ptr()) as i32 }
+    }
+
+    pub fn home(&self) {
+        unsafe { sys::wxStyledTextCtrl_Home(self.as_ptr()) }
+    }
+
+    pub fn home_extend(&self) {
+        unsafe { sys::wxStyledTextCtrl_HomeExtend(self.as_ptr()) }
+    }
+
+    pub fn home_rect_extend(&self) {
+        unsafe { sys::wxStyledTextCtrl_HomeRectExtend(self.as_ptr()) }
+    }
+
+    pub fn home_wrap(&self) {
+        unsafe { sys::wxStyledTextCtrl_HomeWrap(self.as_ptr()) }
+    }
+
+    pub fn home_wrap_extend(&self) {
+        unsafe { sys::wxStyledTextCtrl_HomeWrapExtend(self.as_ptr()) }
+    }
+
+    pub fn indicator_all_on_for(&self, pos: i32) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_IndicatorAllOnFor(self.as_ptr(), pos as c_int) as i32 }
+    }
+
+    pub fn indicator_end(&self, indicator: i32, pos: i32) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_IndicatorEnd(self.as_ptr(), indicator as c_int, pos as c_int) as i32 }
+    }
+
+    pub fn indicator_get_alpha(&self, indicator: i32) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_IndicatorGetAlpha(self.as_ptr(), indicator as c_int) as i32 }
+    }
+
+    pub fn indicator_get_flags(&self, indicator: i32) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_IndicatorGetFlags(self.as_ptr(), indicator as c_int) as i32 }
+    }
+
+    pub fn indicator_get_hover_foreground(&self, indicator: i32) -> Option<Colour> {
+        let ptr = unsafe { sys::wxStyledTextCtrl_IndicatorGetHoverForeground(self.as_ptr(), indicator as c_int) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Colour::from_raw(ptr))
+        }
+    }
+
+    pub fn indicator_get_hover_style(&self, indicator: i32) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_IndicatorGetHoverStyle(self.as_ptr(), indicator as c_int) as i32 }
+    }
+
+    pub fn indicator_get_outline_alpha(&self, indicator: i32) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_IndicatorGetOutlineAlpha(self.as_ptr(), indicator as c_int) as i32 }
+    }
+
+    pub fn indicator_get_under(&self, indicator: i32) -> bool {
+        unsafe { sys::wxStyledTextCtrl_IndicatorGetUnder(self.as_ptr(), indicator as c_int) != 0 }
+    }
+
+    pub fn indicator_set_alpha(&self, indicator: i32, alpha: i32) {
+        unsafe { sys::wxStyledTextCtrl_IndicatorSetAlpha(self.as_ptr(), indicator as c_int, alpha as c_int) }
+    }
+
+    pub fn indicator_set_flags(&self, indicator: i32, flags: i32) {
+        unsafe { sys::wxStyledTextCtrl_IndicatorSetFlags(self.as_ptr(), indicator as c_int, flags as c_int) }
+    }
+
+    pub fn indicator_set_hover_style(&self, indicator: i32, indicator_style: i32) {
+        unsafe { sys::wxStyledTextCtrl_IndicatorSetHoverStyle(self.as_ptr(), indicator as c_int, indicator_style as c_int) }
+    }
+
+    pub fn indicator_set_outline_alpha(&self, indicator: i32, alpha: i32) {
+        unsafe { sys::wxStyledTextCtrl_IndicatorSetOutlineAlpha(self.as_ptr(), indicator as c_int, alpha as c_int) }
+    }
+
+    pub fn indicator_set_under(&self, indicator: i32, under: bool) {
+        unsafe { sys::wxStyledTextCtrl_IndicatorSetUnder(self.as_ptr(), indicator as c_int, under as c_int) }
+    }
+
+    pub fn indicator_start(&self, indicator: i32, pos: i32) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_IndicatorStart(self.as_ptr(), indicator as c_int, pos as c_int) as i32 }
+    }
+
+    pub fn indicator_value_at(&self, indicator: i32, pos: i32) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_IndicatorValueAt(self.as_ptr(), indicator as c_int, pos as c_int) as i32 }
+    }
+
+    pub fn insert_text_raw(&self, pos: i32, text: impl AsRef<str>) {
+        let text_c = std::ffi::CString::new(text.as_ref()).unwrap_or_else(|_| std::ffi::CString::new("").unwrap());
+        unsafe { sys::wxStyledTextCtrl_InsertTextRaw(self.as_ptr(), pos as c_int, text_c.as_ptr()) }
+    }
+
+    pub fn is_range_word(&self, start: i32, end: i32) -> bool {
+        unsafe { sys::wxStyledTextCtrl_IsRangeWord(self.as_ptr(), start as c_int, end as c_int) != 0 }
+    }
+
+    pub fn line_cut(&self) {
+        unsafe { sys::wxStyledTextCtrl_LineCut(self.as_ptr()) }
+    }
+
+    pub fn line_delete(&self) {
+        unsafe { sys::wxStyledTextCtrl_LineDelete(self.as_ptr()) }
+    }
+
+    pub fn line_down_extend(&self) {
+        unsafe { sys::wxStyledTextCtrl_LineDownExtend(self.as_ptr()) }
+    }
+
+    pub fn line_down_rect_extend(&self) {
+        unsafe { sys::wxStyledTextCtrl_LineDownRectExtend(self.as_ptr()) }
+    }
+
+    pub fn line_end(&self) {
+        unsafe { sys::wxStyledTextCtrl_LineEnd(self.as_ptr()) }
+    }
+
+    pub fn line_end_extend(&self) {
+        unsafe { sys::wxStyledTextCtrl_LineEndExtend(self.as_ptr()) }
+    }
+
+    pub fn line_end_rect_extend(&self) {
+        unsafe { sys::wxStyledTextCtrl_LineEndRectExtend(self.as_ptr()) }
+    }
+
+    pub fn line_end_wrap(&self) {
+        unsafe { sys::wxStyledTextCtrl_LineEndWrap(self.as_ptr()) }
+    }
+
+    pub fn line_end_wrap_extend(&self) {
+        unsafe { sys::wxStyledTextCtrl_LineEndWrapExtend(self.as_ptr()) }
+    }
+
+    pub fn line_reverse(&self) {
+        unsafe { sys::wxStyledTextCtrl_LineReverse(self.as_ptr()) }
+    }
+
+    pub fn line_scroll_down(&self) {
+        unsafe { sys::wxStyledTextCtrl_LineScrollDown(self.as_ptr()) }
+    }
+
+    pub fn line_scroll_up(&self) {
+        unsafe { sys::wxStyledTextCtrl_LineScrollUp(self.as_ptr()) }
+    }
+
+    pub fn line_transpose(&self) {
+        unsafe { sys::wxStyledTextCtrl_LineTranspose(self.as_ptr()) }
+    }
+
+    pub fn line_up_extend(&self) {
+        unsafe { sys::wxStyledTextCtrl_LineUpExtend(self.as_ptr()) }
+    }
+
+    pub fn line_up_rect_extend(&self) {
+        unsafe { sys::wxStyledTextCtrl_LineUpRectExtend(self.as_ptr()) }
+    }
+
+    pub fn load_file_with_type(&self, filename: impl AsRef<str>, file_type: i32) -> bool {
+        let filename_wx = WxStr::new(filename.as_ref());
+        unsafe { sys::wxStyledTextCtrl_LoadFileWithType(self.as_ptr(), filename_wx.as_ptr(), file_type as c_int) != 0 }
+    }
+
+    pub fn load_lexer_library(&self, path: impl AsRef<str>) {
+        let path_wx = WxStr::new(path.as_ref());
+        unsafe { sys::wxStyledTextCtrl_LoadLexerLibrary(self.as_ptr(), path_wx.as_ptr()) }
+    }
+
+    pub fn lower_case(&self) {
+        unsafe { sys::wxStyledTextCtrl_LowerCase(self.as_ptr()) }
+    }
+
+    pub fn margin_get_style(&self, line: i32) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_MarginGetStyle(self.as_ptr(), line as c_int) as i32 }
+    }
+
+    pub fn margin_get_style_offset(&self) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_MarginGetStyleOffset(self.as_ptr()) as i32 }
+    }
+
+    pub fn margin_get_styles(&self, line: i32) -> String {
+        take_cstring(unsafe { sys::wxStyledTextCtrl_MarginGetStyles(self.as_ptr(), line as c_int) })
+    }
+
+    pub fn margin_get_text(&self, line: i32) -> String {
+        take_cstring(unsafe { sys::wxStyledTextCtrl_MarginGetText(self.as_ptr(), line as c_int) })
+    }
+
+    pub fn margin_set_style(&self, line: i32, style: i32) {
+        unsafe { sys::wxStyledTextCtrl_MarginSetStyle(self.as_ptr(), line as c_int, style as c_int) }
+    }
+
+    pub fn margin_set_style_offset(&self, style: i32) {
+        unsafe { sys::wxStyledTextCtrl_MarginSetStyleOffset(self.as_ptr(), style as c_int) }
+    }
+
+    pub fn margin_set_styles(&self, line: i32, styles: impl AsRef<str>) {
+        let styles_wx = WxStr::new(styles.as_ref());
+        unsafe { sys::wxStyledTextCtrl_MarginSetStyles(self.as_ptr(), line as c_int, styles_wx.as_ptr()) }
+    }
+
+    pub fn margin_set_text(&self, line: i32, text: impl AsRef<str>) {
+        let text_wx = WxStr::new(text.as_ref());
+        unsafe { sys::wxStyledTextCtrl_MarginSetText(self.as_ptr(), line as c_int, text_wx.as_ptr()) }
+    }
+
+    pub fn margin_text_clear_all(&self) {
+        unsafe { sys::wxStyledTextCtrl_MarginTextClearAll(self.as_ptr()) }
+    }
+
+    pub fn marker_add_set(&self, line: i32, marker_set: i32) {
+        unsafe { sys::wxStyledTextCtrl_MarkerAddSet(self.as_ptr(), line as c_int, marker_set as c_int) }
+    }
+
+    pub fn marker_define_rgba_image(&self, marker_number: i32, pixels: *mut c_void) {
+        unsafe { sys::wxStyledTextCtrl_MarkerDefineRGBAImage(self.as_ptr(), marker_number as c_int, pixels) }
+    }
+
+    pub fn marker_enable_highlight(&self, enabled: bool) {
+        unsafe { sys::wxStyledTextCtrl_MarkerEnableHighlight(self.as_ptr(), enabled as c_int) }
+    }
+
+    pub fn marker_handle_from_line(&self, line: i32, which: i32) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_MarkerHandleFromLine(self.as_ptr(), line as c_int, which as c_int) as i32 }
+    }
+
+    pub fn marker_number_from_line(&self, line: i32, which: i32) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_MarkerNumberFromLine(self.as_ptr(), line as c_int, which as c_int) as i32 }
+    }
+
+    pub fn marker_set_alpha(&self, marker_number: i32, alpha: i32) {
+        unsafe { sys::wxStyledTextCtrl_MarkerSetAlpha(self.as_ptr(), marker_number as c_int, alpha as c_int) }
+    }
+
+    pub fn move_selected_lines_down(&self) {
+        unsafe { sys::wxStyledTextCtrl_MoveSelectedLinesDown(self.as_ptr()) }
+    }
+
+    pub fn move_selected_lines_up(&self) {
+        unsafe { sys::wxStyledTextCtrl_MoveSelectedLinesUp(self.as_ptr()) }
+    }
+
+    pub fn multi_edge_clear_all(&self) {
+        unsafe { sys::wxStyledTextCtrl_MultiEdgeClearAll(self.as_ptr()) }
+    }
+
+    pub fn multiple_select_add_each(&self) {
+        unsafe { sys::wxStyledTextCtrl_MultipleSelectAddEach(self.as_ptr()) }
+    }
+
+    pub fn multiple_select_add_next(&self) {
+        unsafe { sys::wxStyledTextCtrl_MultipleSelectAddNext(self.as_ptr()) }
+    }
+
+    pub fn name_of_style(&self, style: i32) -> String {
+        take_cstring(unsafe { sys::wxStyledTextCtrl_NameOfStyle(self.as_ptr(), style as c_int) })
+    }
+
+    pub fn new_line(&self) {
+        unsafe { sys::wxStyledTextCtrl_NewLine(self.as_ptr()) }
+    }
+
+    pub fn page_down_extend(&self) {
+        unsafe { sys::wxStyledTextCtrl_PageDownExtend(self.as_ptr()) }
+    }
+
+    pub fn page_down_rect_extend(&self) {
+        unsafe { sys::wxStyledTextCtrl_PageDownRectExtend(self.as_ptr()) }
+    }
+
+    pub fn page_up_extend(&self) {
+        unsafe { sys::wxStyledTextCtrl_PageUpExtend(self.as_ptr()) }
+    }
+
+    pub fn page_up_rect_extend(&self) {
+        unsafe { sys::wxStyledTextCtrl_PageUpRectExtend(self.as_ptr()) }
+    }
+
+    pub fn para_down(&self) {
+        unsafe { sys::wxStyledTextCtrl_ParaDown(self.as_ptr()) }
+    }
+
+    pub fn para_down_extend(&self) {
+        unsafe { sys::wxStyledTextCtrl_ParaDownExtend(self.as_ptr()) }
+    }
+
+    pub fn para_up(&self) {
+        unsafe { sys::wxStyledTextCtrl_ParaUp(self.as_ptr()) }
+    }
+
+    pub fn para_up_extend(&self) {
+        unsafe { sys::wxStyledTextCtrl_ParaUpExtend(self.as_ptr()) }
+    }
+
+    pub fn position_relative(&self, pos: i32, relative: i32) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_PositionRelative(self.as_ptr(), pos as c_int, relative as c_int) as i32 }
+    }
+
+    pub fn position_relative_code_units(&self, pos: i32, relative: i32) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_PositionRelativeCodeUnits(self.as_ptr(), pos as c_int, relative as c_int) as i32 }
+    }
+
+    pub fn position_to_coords(&self, pos: i32) -> Option<crate::point::Point> {
+        let ptr = unsafe { sys::wxStyledTextCtrl_PositionToCoords(self.as_ptr(), pos as c_long) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(crate::point::Point::from_raw(ptr))
+        }
+    }
+
+    pub fn property_names(&self) -> String {
+        take_cstring(unsafe { sys::wxStyledTextCtrl_PropertyNames(self.as_ptr()) })
+    }
+
+    pub fn property_type(&self, name: impl AsRef<str>) -> i32 {
+        let name_wx = WxStr::new(name.as_ref());
+        unsafe { sys::wxStyledTextCtrl_PropertyType(self.as_ptr(), name_wx.as_ptr()) as i32 }
+    }
+
+    pub fn rgba_image_set_height(&self, height: i32) {
+        unsafe { sys::wxStyledTextCtrl_RGBAImageSetHeight(self.as_ptr(), height as c_int) }
+    }
+
+    pub fn rgba_image_set_scale(&self, scale_percent: i32) {
+        unsafe { sys::wxStyledTextCtrl_RGBAImageSetScale(self.as_ptr(), scale_percent as c_int) }
+    }
+
+    pub fn rgba_image_set_width(&self, width: i32) {
+        unsafe { sys::wxStyledTextCtrl_RGBAImageSetWidth(self.as_ptr(), width as c_int) }
+    }
+
+    pub fn register_rgba_image(&self, type_: i32, pixels: *mut c_void) {
+        unsafe { sys::wxStyledTextCtrl_RegisterRGBAImage(self.as_ptr(), type_ as c_int, pixels) }
+    }
+
+    pub fn release_all_extended_styles(&self) {
+        unsafe { sys::wxStyledTextCtrl_ReleaseAllExtendedStyles(self.as_ptr()) }
+    }
+
+    pub fn replace_selection_raw(&self, text: impl AsRef<str>) {
+        let text_c = std::ffi::CString::new(text.as_ref()).unwrap_or_else(|_| std::ffi::CString::new("").unwrap());
+        unsafe { sys::wxStyledTextCtrl_ReplaceSelectionRaw(self.as_ptr(), text_c.as_ptr()) }
+    }
+
+    pub fn replace_target_re_raw(&self, text: impl AsRef<str>, length: i32) -> i32 {
+        let text_c = std::ffi::CString::new(text.as_ref()).unwrap_or_else(|_| std::ffi::CString::new("").unwrap());
+        unsafe { sys::wxStyledTextCtrl_ReplaceTargetRERaw(self.as_ptr(), text_c.as_ptr(), length as c_int) as i32 }
+    }
+
+    pub fn replace_target_raw(&self, text: impl AsRef<str>, length: i32) -> i32 {
+        let text_c = std::ffi::CString::new(text.as_ref()).unwrap_or_else(|_| std::ffi::CString::new("").unwrap());
+        unsafe { sys::wxStyledTextCtrl_ReplaceTargetRaw(self.as_ptr(), text_c.as_ptr(), length as c_int) as i32 }
+    }
+
+    pub fn rotate_selection(&self) {
+        unsafe { sys::wxStyledTextCtrl_RotateSelection(self.as_ptr()) }
+    }
+
+    pub fn save_file_with_type(&self, filename: impl AsRef<str>, file_type: i32) -> bool {
+        let filename_wx = WxStr::new(filename.as_ref());
+        unsafe { sys::wxStyledTextCtrl_SaveFileWithType(self.as_ptr(), filename_wx.as_ptr(), file_type as c_int) != 0 }
+    }
+
+    pub fn scroll_range(&self, secondary: i32, primary: i32) {
+        unsafe { sys::wxStyledTextCtrl_ScrollRange(self.as_ptr(), secondary as c_int, primary as c_int) }
+    }
+
+    pub fn scroll_to_end(&self) {
+        unsafe { sys::wxStyledTextCtrl_ScrollToEnd(self.as_ptr()) }
+    }
+
+    pub fn scroll_to_start(&self) {
+        unsafe { sys::wxStyledTextCtrl_ScrollToStart(self.as_ptr()) }
+    }
+
+    pub fn selection_duplicate(&self) {
+        unsafe { sys::wxStyledTextCtrl_SelectionDuplicate(self.as_ptr()) }
+    }
+
+    pub fn set_accessibility(&self, accessibility: i32) {
+        unsafe { sys::wxStyledTextCtrl_SetAccessibility(self.as_ptr(), accessibility as c_int) }
+    }
+
+    pub fn set_additional_carets_blink(&self, additional_carets_blink: bool) {
+        unsafe { sys::wxStyledTextCtrl_SetAdditionalCaretsBlink(self.as_ptr(), additional_carets_blink as c_int) }
+    }
+
+    pub fn set_additional_carets_visible(&self, additional_carets_visible: bool) {
+        unsafe { sys::wxStyledTextCtrl_SetAdditionalCaretsVisible(self.as_ptr(), additional_carets_visible as c_int) }
+    }
+
+    pub fn set_additional_sel_alpha(&self, alpha: i32) {
+        unsafe { sys::wxStyledTextCtrl_SetAdditionalSelAlpha(self.as_ptr(), alpha as c_int) }
+    }
+
+    pub fn set_automatic_fold(&self, automatic_fold: i32) {
+        unsafe { sys::wxStyledTextCtrl_SetAutomaticFold(self.as_ptr(), automatic_fold as c_int) }
+    }
+
+    pub fn set_caret_line_back_alpha(&self, alpha: i32) {
+        unsafe { sys::wxStyledTextCtrl_SetCaretLineBackAlpha(self.as_ptr(), alpha as c_int) }
+    }
+
+    pub fn set_caret_line_frame(&self, width: i32) {
+        unsafe { sys::wxStyledTextCtrl_SetCaretLineFrame(self.as_ptr(), width as c_int) }
+    }
+
+    pub fn set_caret_line_visible_always(&self, always_visible: bool) {
+        unsafe { sys::wxStyledTextCtrl_SetCaretLineVisibleAlways(self.as_ptr(), always_visible as c_int) }
+    }
+
+    pub fn set_caret_sticky(&self, use_caret_sticky_behaviour: i32) {
+        unsafe { sys::wxStyledTextCtrl_SetCaretSticky(self.as_ptr(), use_caret_sticky_behaviour as c_int) }
+    }
+
+    pub fn set_caret_style(&self, caret_style: i32) {
+        unsafe { sys::wxStyledTextCtrl_SetCaretStyle(self.as_ptr(), caret_style as c_int) }
+    }
+
+    pub fn set_character_category_optimization(&self, count_characters: i32) {
+        unsafe { sys::wxStyledTextCtrl_SetCharacterCategoryOptimization(self.as_ptr(), count_characters as c_int) }
+    }
+
+    pub fn set_chars_default(&self) {
+        unsafe { sys::wxStyledTextCtrl_SetCharsDefault(self.as_ptr()) }
+    }
+
+    pub fn set_command_events(&self, command_events: bool) {
+        unsafe { sys::wxStyledTextCtrl_SetCommandEvents(self.as_ptr(), command_events as c_int) }
+    }
+
+    pub fn set_custom_drawn(&self, custom_drawn: bool) {
+        unsafe { sys::wxStyledTextCtrl_SetCustomDrawn(self.as_ptr(), custom_drawn as c_int) }
+    }
+
+    pub fn set_default_fold_display_text(&self, text: impl AsRef<str>) {
+        let text_wx = WxStr::new(text.as_ref());
+        unsafe { sys::wxStyledTextCtrl_SetDefaultFoldDisplayText(self.as_ptr(), text_wx.as_ptr()) }
+    }
+
+    pub fn set_empty_selection(&self, caret: i32) {
+        unsafe { sys::wxStyledTextCtrl_SetEmptySelection(self.as_ptr(), caret as c_int) }
+    }
+
+    pub fn set_extra_ascent(&self, extra_ascent: i32) {
+        unsafe { sys::wxStyledTextCtrl_SetExtraAscent(self.as_ptr(), extra_ascent as c_int) }
+    }
+
+    pub fn set_extra_descent(&self, extra_descent: i32) {
+        unsafe { sys::wxStyledTextCtrl_SetExtraDescent(self.as_ptr(), extra_descent as c_int) }
+    }
+
+    pub fn set_first_visible_line(&self, display_line: i32) {
+        unsafe { sys::wxStyledTextCtrl_SetFirstVisibleLine(self.as_ptr(), display_line as c_int) }
+    }
+
+    pub fn set_font_quality(&self, font_quality: i32) {
+        unsafe { sys::wxStyledTextCtrl_SetFontQuality(self.as_ptr(), font_quality as c_int) }
+    }
+
+    pub fn set_hotspot_single_line(&self, single_line: bool) {
+        unsafe { sys::wxStyledTextCtrl_SetHotspotSingleLine(self.as_ptr(), single_line as c_int) }
+    }
+
+    pub fn set_ime_interaction(&self, ime_interaction: i32) {
+        unsafe { sys::wxStyledTextCtrl_SetIMEInteraction(self.as_ptr(), ime_interaction as c_int) }
+    }
+
+    pub fn set_identifier(&self, identifier: i32) {
+        unsafe { sys::wxStyledTextCtrl_SetIdentifier(self.as_ptr(), identifier as c_int) }
+    }
+
+    pub fn set_identifiers(&self, style: i32, identifiers: impl AsRef<str>) {
+        let identifiers_wx = WxStr::new(identifiers.as_ref());
+        unsafe { sys::wxStyledTextCtrl_SetIdentifiers(self.as_ptr(), style as c_int, identifiers_wx.as_ptr()) }
+    }
+
+    pub fn set_idle_styling(&self, idle_styling: i32) {
+        unsafe { sys::wxStyledTextCtrl_SetIdleStyling(self.as_ptr(), idle_styling as c_int) }
+    }
+
+    pub fn set_indicator_current(&self, indicator: i32) {
+        unsafe { sys::wxStyledTextCtrl_SetIndicatorCurrent(self.as_ptr(), indicator as c_int) }
+    }
+
+    pub fn set_indicator_value(&self, value: i32) {
+        unsafe { sys::wxStyledTextCtrl_SetIndicatorValue(self.as_ptr(), value as c_int) }
+    }
+
+    pub fn set_line_end_types_allowed(&self, line_end_bit_set: i32) {
+        unsafe { sys::wxStyledTextCtrl_SetLineEndTypesAllowed(self.as_ptr(), line_end_bit_set as c_int) }
+    }
+
+    pub fn set_main_selection(&self, selection: i32) {
+        unsafe { sys::wxStyledTextCtrl_SetMainSelection(self.as_ptr(), selection as c_int) }
+    }
+
+    pub fn set_margin_count(&self, margins: i32) {
+        unsafe { sys::wxStyledTextCtrl_SetMarginCount(self.as_ptr(), margins as c_int) }
+    }
+
+    pub fn set_margin_cursor(&self, margin: i32, cursor: i32) {
+        unsafe { sys::wxStyledTextCtrl_SetMarginCursor(self.as_ptr(), margin as c_int, cursor as c_int) }
+    }
+
+    pub fn set_margin_options(&self, margin_options: i32) {
+        unsafe { sys::wxStyledTextCtrl_SetMarginOptions(self.as_ptr(), margin_options as c_int) }
+    }
+
+    pub fn set_modified(&self, modified: bool) {
+        unsafe { sys::wxStyledTextCtrl_SetModified(self.as_ptr(), modified as c_int) }
+    }
+
+    pub fn set_mouse_selection_rectangular_switch(&self, mouse_selection_rectangular_switch: bool) {
+        unsafe { sys::wxStyledTextCtrl_SetMouseSelectionRectangularSwitch(self.as_ptr(), mouse_selection_rectangular_switch as c_int) }
+    }
+
+    pub fn set_mouse_wheel_captures(&self, captures: bool) {
+        unsafe { sys::wxStyledTextCtrl_SetMouseWheelCaptures(self.as_ptr(), captures as c_int) }
+    }
+
+    pub fn set_paste_convert_endings(&self, convert: bool) {
+        unsafe { sys::wxStyledTextCtrl_SetPasteConvertEndings(self.as_ptr(), convert as c_int) }
+    }
+
+    pub fn set_phases_draw(&self, phases: i32) {
+        unsafe { sys::wxStyledTextCtrl_SetPhasesDraw(self.as_ptr(), phases as c_int) }
+    }
+
+    pub fn set_position_cache_size(&self, size: i32) {
+        unsafe { sys::wxStyledTextCtrl_SetPositionCacheSize(self.as_ptr(), size as c_int) }
+    }
+
+    pub fn set_punctuation_chars(&self, characters: impl AsRef<str>) {
+        let characters_wx = WxStr::new(characters.as_ref());
+        unsafe { sys::wxStyledTextCtrl_SetPunctuationChars(self.as_ptr(), characters_wx.as_ptr()) }
+    }
+
+    pub fn set_rectangular_selection_anchor(&self, anchor: i32) {
+        unsafe { sys::wxStyledTextCtrl_SetRectangularSelectionAnchor(self.as_ptr(), anchor as c_int) }
+    }
+
+    pub fn set_rectangular_selection_anchor_virtual_space(&self, space: i32) {
+        unsafe { sys::wxStyledTextCtrl_SetRectangularSelectionAnchorVirtualSpace(self.as_ptr(), space as c_int) }
+    }
+
+    pub fn set_rectangular_selection_caret(&self, caret: i32) {
+        unsafe { sys::wxStyledTextCtrl_SetRectangularSelectionCaret(self.as_ptr(), caret as c_int) }
+    }
+
+    pub fn set_rectangular_selection_caret_virtual_space(&self, space: i32) {
+        unsafe { sys::wxStyledTextCtrl_SetRectangularSelectionCaretVirtualSpace(self.as_ptr(), space as c_int) }
+    }
+
+    pub fn set_rectangular_selection_modifier(&self, modifier: i32) {
+        unsafe { sys::wxStyledTextCtrl_SetRectangularSelectionModifier(self.as_ptr(), modifier as c_int) }
+    }
+
+    pub fn set_representation(&self, encoded_character: impl AsRef<str>, representation: impl AsRef<str>) {
+        let encoded_character_wx = WxStr::new(encoded_character.as_ref());
+        let representation_wx = WxStr::new(representation.as_ref());
+        unsafe { sys::wxStyledTextCtrl_SetRepresentation(self.as_ptr(), encoded_character_wx.as_ptr(), representation_wx.as_ptr()) }
+    }
+
+    pub fn set_scroll_width_tracking(&self, tracking: bool) {
+        unsafe { sys::wxStyledTextCtrl_SetScrollWidthTracking(self.as_ptr(), tracking as c_int) }
+    }
+
+    pub fn set_sel_alpha(&self, alpha: i32) {
+        unsafe { sys::wxStyledTextCtrl_SetSelAlpha(self.as_ptr(), alpha as c_int) }
+    }
+
+    pub fn set_sel_eol_filled(&self, filled: bool) {
+        unsafe { sys::wxStyledTextCtrl_SetSelEOLFilled(self.as_ptr(), filled as c_int) }
+    }
+
+    pub fn set_selection_mode(&self, selection_mode: i32) {
+        unsafe { sys::wxStyledTextCtrl_SetSelectionMode(self.as_ptr(), selection_mode as c_int) }
+    }
+
+    pub fn set_selection_n_anchor(&self, selection: i32, anchor: i32) {
+        unsafe { sys::wxStyledTextCtrl_SetSelectionNAnchor(self.as_ptr(), selection as c_int, anchor as c_int) }
+    }
+
+    pub fn set_selection_n_anchor_virtual_space(&self, selection: i32, space: i32) {
+        unsafe { sys::wxStyledTextCtrl_SetSelectionNAnchorVirtualSpace(self.as_ptr(), selection as c_int, space as c_int) }
+    }
+
+    pub fn set_selection_n_caret(&self, selection: i32, caret: i32) {
+        unsafe { sys::wxStyledTextCtrl_SetSelectionNCaret(self.as_ptr(), selection as c_int, caret as c_int) }
+    }
+
+    pub fn set_selection_n_caret_virtual_space(&self, selection: i32, space: i32) {
+        unsafe { sys::wxStyledTextCtrl_SetSelectionNCaretVirtualSpace(self.as_ptr(), selection as c_int, space as c_int) }
+    }
+
+    pub fn set_selection_n_end(&self, selection: i32, caret: i32) {
+        unsafe { sys::wxStyledTextCtrl_SetSelectionNEnd(self.as_ptr(), selection as c_int, caret as c_int) }
+    }
+
+    pub fn set_selection_n_start(&self, selection: i32, anchor: i32) {
+        unsafe { sys::wxStyledTextCtrl_SetSelectionNStart(self.as_ptr(), selection as c_int, anchor as c_int) }
+    }
+
+    pub fn set_tab_draw_mode(&self, tab_draw_mode: i32) {
+        unsafe { sys::wxStyledTextCtrl_SetTabDrawMode(self.as_ptr(), tab_draw_mode as c_int) }
+    }
+
+    pub fn set_tab_minimum_width(&self, pixels: i32) {
+        unsafe { sys::wxStyledTextCtrl_SetTabMinimumWidth(self.as_ptr(), pixels as c_int) }
+    }
+
+    pub fn set_target_end_virtual_space(&self, space: i32) {
+        unsafe { sys::wxStyledTextCtrl_SetTargetEndVirtualSpace(self.as_ptr(), space as c_int) }
+    }
+
+    pub fn set_target_range(&self, start: i32, end: i32) {
+        unsafe { sys::wxStyledTextCtrl_SetTargetRange(self.as_ptr(), start as c_int, end as c_int) }
+    }
+
+    pub fn set_target_start_virtual_space(&self, space: i32) {
+        unsafe { sys::wxStyledTextCtrl_SetTargetStartVirtualSpace(self.as_ptr(), space as c_int) }
+    }
+
+    pub fn set_text_raw(&self, text: impl AsRef<str>) {
+        let text_c = std::ffi::CString::new(text.as_ref()).unwrap_or_else(|_| std::ffi::CString::new("").unwrap());
+        unsafe { sys::wxStyledTextCtrl_SetTextRaw(self.as_ptr(), text_c.as_ptr()) }
+    }
+
+    pub fn set_use_anti_aliasing(&self, use_aa: bool) {
+        unsafe { sys::wxStyledTextCtrl_SetUseAntiAliasing(self.as_ptr(), use_aa as c_int) }
+    }
+
+    pub fn set_virtual_space_options(&self, virtual_space_options: i32) {
+        unsafe { sys::wxStyledTextCtrl_SetVirtualSpaceOptions(self.as_ptr(), virtual_space_options as c_int) }
+    }
+
+    pub fn set_whitespace_chars(&self, characters: impl AsRef<str>) {
+        let characters_wx = WxStr::new(characters.as_ref());
+        unsafe { sys::wxStyledTextCtrl_SetWhitespaceChars(self.as_ptr(), characters_wx.as_ptr()) }
+    }
+
+    pub fn set_whitespace_size(&self, size: i32) {
+        unsafe { sys::wxStyledTextCtrl_SetWhitespaceSize(self.as_ptr(), size as c_int) }
+    }
+
+    pub fn set_wrap_indent_mode(&self, wrap_indent_mode: i32) {
+        unsafe { sys::wxStyledTextCtrl_SetWrapIndentMode(self.as_ptr(), wrap_indent_mode as c_int) }
+    }
+
+    pub fn set_wrap_start_indent(&self, indent: i32) {
+        unsafe { sys::wxStyledTextCtrl_SetWrapStartIndent(self.as_ptr(), indent as c_int) }
+    }
+
+    pub fn set_wrap_visual_flags_location(&self, wrap_visual_flags_location: i32) {
+        unsafe { sys::wxStyledTextCtrl_SetWrapVisualFlagsLocation(self.as_ptr(), wrap_visual_flags_location as c_int) }
+    }
+
+    pub fn stuttered_page_down(&self) {
+        unsafe { sys::wxStyledTextCtrl_StutteredPageDown(self.as_ptr()) }
+    }
+
+    pub fn stuttered_page_down_extend(&self) {
+        unsafe { sys::wxStyledTextCtrl_StutteredPageDownExtend(self.as_ptr()) }
+    }
+
+    pub fn stuttered_page_up(&self) {
+        unsafe { sys::wxStyledTextCtrl_StutteredPageUp(self.as_ptr()) }
+    }
+
+    pub fn stuttered_page_up_extend(&self) {
+        unsafe { sys::wxStyledTextCtrl_StutteredPageUpExtend(self.as_ptr()) }
+    }
+
+    pub fn style_get_bold(&self, style: i32) -> bool {
+        unsafe { sys::wxStyledTextCtrl_StyleGetBold(self.as_ptr(), style as c_int) != 0 }
+    }
+
+    pub fn style_get_case(&self, style: i32) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_StyleGetCase(self.as_ptr(), style as c_int) as i32 }
+    }
+
+    pub fn style_get_changeable(&self, style: i32) -> bool {
+        unsafe { sys::wxStyledTextCtrl_StyleGetChangeable(self.as_ptr(), style as c_int) != 0 }
+    }
+
+    pub fn style_get_character_set(&self, style: i32) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_StyleGetCharacterSet(self.as_ptr(), style as c_int) as i32 }
+    }
+
+    pub fn style_get_eol_filled(&self, style: i32) -> bool {
+        unsafe { sys::wxStyledTextCtrl_StyleGetEOLFilled(self.as_ptr(), style as c_int) != 0 }
+    }
+
+    pub fn style_get_face_name(&self, style: i32) -> String {
+        take_cstring(unsafe { sys::wxStyledTextCtrl_StyleGetFaceName(self.as_ptr(), style as c_int) })
+    }
+
+    pub fn style_get_font(&self, style: i32) -> Option<Font> {
+        let ptr = unsafe { sys::wxStyledTextCtrl_StyleGetFont(self.as_ptr(), style as c_int) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Font::from_raw(ptr))
+        }
+    }
+
+    pub fn style_get_hot_spot(&self, style: i32) -> bool {
+        unsafe { sys::wxStyledTextCtrl_StyleGetHotSpot(self.as_ptr(), style as c_int) != 0 }
+    }
+
+    pub fn style_get_italic(&self, style: i32) -> bool {
+        unsafe { sys::wxStyledTextCtrl_StyleGetItalic(self.as_ptr(), style as c_int) != 0 }
+    }
+
+    pub fn style_get_size(&self, style: i32) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_StyleGetSize(self.as_ptr(), style as c_int) as i32 }
+    }
+
+    pub fn style_get_underline(&self, style: i32) -> bool {
+        unsafe { sys::wxStyledTextCtrl_StyleGetUnderline(self.as_ptr(), style as c_int) != 0 }
+    }
+
+    pub fn style_get_visible(&self, style: i32) -> bool {
+        unsafe { sys::wxStyledTextCtrl_StyleGetVisible(self.as_ptr(), style as c_int) != 0 }
+    }
+
+    pub fn style_get_weight(&self, style: i32) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_StyleGetWeight(self.as_ptr(), style as c_int) as i32 }
+    }
+
+    pub fn style_set_weight(&self, style: i32, weight: i32) {
+        unsafe { sys::wxStyledTextCtrl_StyleSetWeight(self.as_ptr(), style as c_int, weight as c_int) }
+    }
+
+    pub fn swap_main_anchor_caret(&self) {
+        unsafe { sys::wxStyledTextCtrl_SwapMainAnchorCaret(self.as_ptr()) }
+    }
+
+    pub fn tab(&self) {
+        unsafe { sys::wxStyledTextCtrl_Tab(self.as_ptr()) }
+    }
+
+    pub fn tags_of_style(&self, style: i32) -> String {
+        take_cstring(unsafe { sys::wxStyledTextCtrl_TagsOfStyle(self.as_ptr(), style as c_int) })
+    }
+
+    pub fn target_whole_document(&self) {
+        unsafe { sys::wxStyledTextCtrl_TargetWholeDocument(self.as_ptr()) }
+    }
+
+    pub fn toggle_caret_sticky(&self) {
+        unsafe { sys::wxStyledTextCtrl_ToggleCaretSticky(self.as_ptr()) }
+    }
+
+    pub fn toggle_fold_show_text(&self, line: i32, text: impl AsRef<str>) {
+        let text_wx = WxStr::new(text.as_ref());
+        unsafe { sys::wxStyledTextCtrl_ToggleFoldShowText(self.as_ptr(), line as c_int, text_wx.as_ptr()) }
+    }
+
+    pub fn upper_case(&self) {
+        unsafe { sys::wxStyledTextCtrl_UpperCase(self.as_ptr()) }
+    }
+
+    pub fn vc_home(&self) {
+        unsafe { sys::wxStyledTextCtrl_VCHome(self.as_ptr()) }
+    }
+
+    pub fn vc_home_display(&self) {
+        unsafe { sys::wxStyledTextCtrl_VCHomeDisplay(self.as_ptr()) }
+    }
+
+    pub fn vc_home_display_extend(&self) {
+        unsafe { sys::wxStyledTextCtrl_VCHomeDisplayExtend(self.as_ptr()) }
+    }
+
+    pub fn vc_home_extend(&self) {
+        unsafe { sys::wxStyledTextCtrl_VCHomeExtend(self.as_ptr()) }
+    }
+
+    pub fn vc_home_rect_extend(&self) {
+        unsafe { sys::wxStyledTextCtrl_VCHomeRectExtend(self.as_ptr()) }
+    }
+
+    pub fn vc_home_wrap(&self) {
+        unsafe { sys::wxStyledTextCtrl_VCHomeWrap(self.as_ptr()) }
+    }
+
+    pub fn vc_home_wrap_extend(&self) {
+        unsafe { sys::wxStyledTextCtrl_VCHomeWrapExtend(self.as_ptr()) }
+    }
+
+    pub fn vertical_centre_caret(&self) {
+        unsafe { sys::wxStyledTextCtrl_VerticalCentreCaret(self.as_ptr()) }
+    }
+
+    pub fn word_left(&self) {
+        unsafe { sys::wxStyledTextCtrl_WordLeft(self.as_ptr()) }
+    }
+
+    pub fn word_left_end(&self) {
+        unsafe { sys::wxStyledTextCtrl_WordLeftEnd(self.as_ptr()) }
+    }
+
+    pub fn word_left_end_extend(&self) {
+        unsafe { sys::wxStyledTextCtrl_WordLeftEndExtend(self.as_ptr()) }
+    }
+
+    pub fn word_left_extend(&self) {
+        unsafe { sys::wxStyledTextCtrl_WordLeftExtend(self.as_ptr()) }
+    }
+
+    pub fn word_right(&self) {
+        unsafe { sys::wxStyledTextCtrl_WordRight(self.as_ptr()) }
+    }
+
+    pub fn word_right_end(&self) {
+        unsafe { sys::wxStyledTextCtrl_WordRightEnd(self.as_ptr()) }
+    }
+
+    pub fn word_right_end_extend(&self) {
+        unsafe { sys::wxStyledTextCtrl_WordRightEndExtend(self.as_ptr()) }
+    }
+
+    pub fn word_right_extend(&self) {
+        unsafe { sys::wxStyledTextCtrl_WordRightExtend(self.as_ptr()) }
+    }
+
+    pub fn wrap_count(&self, doc_line: i32) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_WrapCount(self.as_ptr(), doc_line as c_int) as i32 }
+    }
+
+    pub fn zoom_in(&self) {
+        unsafe { sys::wxStyledTextCtrl_ZoomIn(self.as_ptr()) }
+    }
+
+    pub fn zoom_out(&self) {
+        unsafe { sys::wxStyledTextCtrl_ZoomOut(self.as_ptr()) }
+    }
+
+    pub fn get_lexer_version_info() -> Option<VersionInfo> {
+        let ptr = unsafe { sys::wxStyledTextCtrl_GetLexerVersionInfo() };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(VersionInfo::from_raw(ptr))
+        }
+    }
+
+    pub fn get_library_version_info() -> Option<VersionInfo> {
+        let ptr = unsafe { sys::wxStyledTextCtrl_GetLibraryVersionInfo() };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(VersionInfo::from_raw(ptr))
+        }
+    }
+
+    pub fn discard_edits(&self) {
+        unsafe { sys::wxStyledTextCtrl_DiscardEdits(self.as_ptr()) }
+    }
+
+    pub fn get_line_length(&self, line_no: i32) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_GetLineLength(self.as_ptr(), line_no as c_long) as i32 }
+    }
+
+    pub fn get_line_text(&self, line_no: i32) -> String {
+        take_cstring(unsafe { sys::wxStyledTextCtrl_GetLineText(self.as_ptr(), line_no as c_long) })
+    }
+
+    pub fn get_number_of_lines(&self) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_GetNumberOfLines(self.as_ptr()) as i32 }
+    }
+
+    pub fn is_modified(&self) -> bool {
+        unsafe { sys::wxStyledTextCtrl_IsModified(self.as_ptr()) != 0 }
+    }
+
+    pub fn mark_dirty(&self) {
+        unsafe { sys::wxStyledTextCtrl_MarkDirty(self.as_ptr()) }
+    }
+
+    pub fn position_to_xy(&self, pos: i32, x: *mut i64, y: *mut i64) -> bool {
+        unsafe { sys::wxStyledTextCtrl_PositionToXY(self.as_ptr(), pos as c_long, x as *mut c_long, y as *mut c_long) != 0 }
+    }
+
+    pub fn show_position(&self, pos: i32) {
+        unsafe { sys::wxStyledTextCtrl_ShowPosition(self.as_ptr(), pos as c_long) }
+    }
+
+    pub fn xy_to_position(&self, x: i32, y: i32) -> i64 {
+        unsafe { sys::wxStyledTextCtrl_XYToPosition(self.as_ptr(), x as c_long, y as c_long) as i64 }
+    }
+
+    pub fn convert_to_upper_case(&self) {
+        unsafe { sys::wxTextEntry_ConvertToUpperCase(self.as_ptr()) }
+    }
+
+    pub fn forward_enable_text_changed_events(&self, enable: bool) {
+        unsafe { sys::wxTextEntry_ForwardEnableTextChangedEvents(self.as_ptr(), enable as c_int) }
+    }
+
+    pub fn set_value(&self, value: impl AsRef<str>) {
+        let value_wx = WxStr::new(value.as_ref());
+        unsafe { sys::wxTextEntry_SetValue(self.as_ptr(), value_wx.as_ptr()) }
+    }
+
+    pub fn change_value(&self, value: impl AsRef<str>) {
+        let value_wx = WxStr::new(value.as_ref());
+        unsafe { sys::wxTextEntry_ChangeValue(self.as_ptr(), value_wx.as_ptr()) }
+    }
+
+    pub fn get_value(&self) -> String {
+        take_string(unsafe { sys::wxTextEntry_GetValue(self.as_ptr()) })
+    }
+
+    pub fn get_range(&self, from: i32, to: i32) -> String {
+        take_string(unsafe { sys::wxTextEntry_GetRange(self.as_ptr(), from as c_long, to as c_long) })
+    }
+
+    pub fn is_empty(&self) -> bool {
+        unsafe { sys::wxTextEntry_IsEmpty(self.as_ptr()) != 0 }
+    }
+
+    pub fn write_text(&self, text: impl AsRef<str>) {
+        let text_wx = WxStr::new(text.as_ref());
+        unsafe { sys::wxTextEntry_WriteText(self.as_ptr(), text_wx.as_ptr()) }
+    }
+
+    pub fn replace(&self, from: i32, to: i32, value: impl AsRef<str>) {
+        let value_wx = WxStr::new(value.as_ref());
+        unsafe { sys::wxTextEntry_Replace(self.as_ptr(), from as c_long, to as c_long, value_wx.as_ptr()) }
+    }
+
+    pub fn remove(&self, from: i32, to: i32) {
+        unsafe { sys::wxTextEntry_Remove(self.as_ptr(), from as c_long, to as c_long) }
+    }
+
+    pub fn remove_selection(&self) {
+        unsafe { sys::wxTextEntry_RemoveSelection(self.as_ptr()) }
+    }
+
+    pub fn can_copy(&self) -> bool {
+        unsafe { sys::wxTextEntry_CanCopy(self.as_ptr()) != 0 }
+    }
+
+    pub fn can_cut(&self) -> bool {
+        unsafe { sys::wxTextEntry_CanCut(self.as_ptr()) != 0 }
+    }
+
+    pub fn set_insertion_point(&self, pos: i32) {
+        unsafe { sys::wxTextEntry_SetInsertionPoint(self.as_ptr(), pos as c_long) }
+    }
+
+    pub fn set_insertion_point_end(&self) {
+        unsafe { sys::wxTextEntry_SetInsertionPointEnd(self.as_ptr()) }
+    }
+
+    pub fn get_insertion_point(&self) -> i64 {
+        unsafe { sys::wxTextEntry_GetInsertionPoint(self.as_ptr()) as i64 }
+    }
+
+    pub fn get_last_position(&self) -> i64 {
+        unsafe { sys::wxTextEntry_GetLastPosition(self.as_ptr()) as i64 }
+    }
+
+    pub fn select_none(&self) {
+        unsafe { sys::wxTextEntry_SelectNone(self.as_ptr()) }
+    }
+
+    pub fn has_selection(&self) -> bool {
+        unsafe { sys::wxTextEntry_HasSelection(self.as_ptr()) != 0 }
+    }
+
+    pub fn get_string_selection(&self) -> String {
+        take_string(unsafe { sys::wxTextEntry_GetStringSelection(self.as_ptr()) })
+    }
+
+    pub fn is_editable(&self) -> bool {
+        unsafe { sys::wxTextEntry_IsEditable(self.as_ptr()) != 0 }
+    }
+
+    pub fn set_editable(&self, editable: bool) {
+        unsafe { sys::wxTextEntry_SetEditable(self.as_ptr(), editable as c_int) }
+    }
+
+    pub fn set_max_length(&self, len: u64) {
+        unsafe { sys::wxTextEntry_SetMaxLength(self.as_ptr(), len as c_ulong) }
+    }
+
+    pub fn force_upper(&self) {
+        unsafe { sys::wxTextEntry_ForceUpper(self.as_ptr()) }
+    }
+
+    pub fn set_hint(&self, hint: impl AsRef<str>) -> bool {
+        let hint_wx = WxStr::new(hint.as_ref());
+        unsafe { sys::wxTextEntry_SetHint(self.as_ptr(), hint_wx.as_ptr()) != 0 }
+    }
+
+    pub fn get_hint(&self) -> String {
+        take_string(unsafe { sys::wxTextEntry_GetHint(self.as_ptr()) })
+    }
+
+    pub fn get_margins(&self, left: *mut i32, top: *mut i32) {
+        unsafe { sys::wxTextEntry_GetMargins(self.as_ptr(), left as *mut c_int, top as *mut c_int) }
+    }
+
+    pub fn auto_complete(&self, count: i32, items: *mut c_void) -> bool {
+        unsafe { sys::wxTextEntry_AutoComplete(self.as_ptr(), count as c_int, items) != 0 }
+    }
+
+    pub fn auto_complete_strings(&self, items: &impl WxArrayString) -> bool {
+        unsafe { sys::wxTextEntry_AutoCompleteStrings(self.as_ptr(), items.as_ptr()) != 0 }
+    }
+
+    pub fn auto_complete_file_names(&self) -> bool {
+        unsafe { sys::wxTextEntry_AutoCompleteFileNames(self.as_ptr()) != 0 }
+    }
+
+    pub fn auto_complete_directories(&self) -> bool {
+        unsafe { sys::wxTextEntry_AutoCompleteDirectories(self.as_ptr()) != 0 }
+    }
+
+    pub fn auto_complete_completer(&self, completer: &impl WxTextCompleterSimple) -> bool {
+        unsafe { sys::wxTextEntry_AutoCompleteCompleter(self.as_ptr(), completer.as_ptr()) != 0 }
     }
 
 }

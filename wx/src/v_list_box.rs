@@ -4,16 +4,16 @@
 
 use std::os::raw::*;
 
-use crate::v_scrolled_window::VScrolledWindow;
+use crate::v_scrolled_canvas::VScrolledCanvas;
 use crate::sys;
 use crate::traits::*;
 
 #[derive(Copy, Clone)]
-pub struct VListBox(pub(crate) VScrolledWindow);
+pub struct VListBox(pub(crate) VScrolledCanvas);
 
 impl VListBox {
     pub(crate) const fn from_raw(ptr: *mut c_void) -> Self {
-        Self(VScrolledWindow::from_raw(ptr))
+        Self(VScrolledCanvas::from_raw(ptr))
     }
 
     /// Wraps a raw pointer without taking ownership of the native object.
@@ -29,9 +29,9 @@ impl VListBox {
 }
 
 impl std::ops::Deref for VListBox {
-    type Target = VScrolledWindow;
+    type Target = VScrolledCanvas;
 
-    fn deref(&self) -> &VScrolledWindow {
+    fn deref(&self) -> &VScrolledCanvas {
         &self.0
     }
 }
@@ -42,14 +42,14 @@ impl WxObject for VListBox {
     }
 }
 
-impl WxVScrolledWindow for VListBox {}
-impl WxPanel for VListBox {}
+impl WxVScrolledCanvas for VListBox {}
 impl WxWindow for VListBox {}
 impl WxEvtHandler for VListBox {}
 impl WxVListBox for VListBox {}
 
 use crate::support::Rect;
 use crate::support::WxStr;
+use crate::window::Window;
 
 impl VListBox {
     pub fn clear(&self) {
@@ -147,6 +147,128 @@ impl VListBox {
 
     pub fn set_on_on_measure_item(&self, p_function: *mut c_void) {
         unsafe { sys::wxVListBox_SetOnOnMeasureItem(self.as_ptr(), p_function) }
+    }
+
+    pub fn calc_scrolled_position(&self, coord: i32) -> i32 {
+        unsafe { sys::wxVListBox_CalcScrolledPosition(self.as_ptr(), coord as c_int) as i32 }
+    }
+
+    pub fn calc_unscrolled_position(&self, coord: i32) -> i32 {
+        unsafe { sys::wxVListBox_CalcUnscrolledPosition(self.as_ptr(), coord as c_int) as i32 }
+    }
+
+    pub fn disable_keyboard_scrolling(&self) {
+        unsafe { sys::wxVListBox_DisableKeyboardScrolling(self.as_ptr()) }
+    }
+
+    pub fn enable_physical_scrolling(&self, scrolling: bool) {
+        unsafe { sys::wxVListBox_EnablePhysicalScrolling(self.as_ptr(), scrolling as c_int) }
+    }
+
+    pub fn get_current(&self) -> i32 {
+        unsafe { sys::wxVListBox_GetCurrent(self.as_ptr()) as i32 }
+    }
+
+    pub fn set_current(&self, current: i32) {
+        unsafe { sys::wxVListBox_SetCurrent(self.as_ptr(), current as c_int) }
+    }
+
+    pub fn get_margins(&self) -> Option<crate::point::Point> {
+        let ptr = unsafe { sys::wxVListBox_GetMargins(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(crate::point::Point::from_raw(ptr))
+        }
+    }
+
+    pub fn get_row_count(&self) -> usize {
+        unsafe { sys::wxVListBox_GetRowCount(self.as_ptr()) as usize }
+    }
+
+    pub fn set_row_count(&self, row_count: usize) {
+        unsafe { sys::wxVListBox_SetRowCount(self.as_ptr(), row_count) }
+    }
+
+    pub fn get_visible_begin(&self) -> usize {
+        unsafe { sys::wxVListBox_GetVisibleBegin(self.as_ptr()) as usize }
+    }
+
+    pub fn get_visible_end(&self) -> usize {
+        unsafe { sys::wxVListBox_GetVisibleEnd(self.as_ptr()) as usize }
+    }
+
+    pub fn get_visible_rows_begin(&self) -> usize {
+        unsafe { sys::wxVListBox_GetVisibleRowsBegin(self.as_ptr()) as usize }
+    }
+
+    pub fn get_visible_rows_end(&self) -> usize {
+        unsafe { sys::wxVListBox_GetVisibleRowsEnd(self.as_ptr()) as usize }
+    }
+
+    pub fn is_row_visible(&self, row: usize) -> bool {
+        unsafe { sys::wxVListBox_IsRowVisible(self.as_ptr(), row) != 0 }
+    }
+
+    pub fn is_visible(&self, unit: usize) -> bool {
+        unsafe { sys::wxVListBox_IsVisible(self.as_ptr(), unit) != 0 }
+    }
+
+    pub fn scroll_to_row(&self, row: usize) -> bool {
+        unsafe { sys::wxVListBox_ScrollToRow(self.as_ptr(), row) != 0 }
+    }
+
+    pub fn scroll_rows(&self, rows: i32) -> bool {
+        unsafe { sys::wxVListBox_ScrollRows(self.as_ptr(), rows as c_int) != 0 }
+    }
+
+    pub fn scroll_row_pages(&self, pages: i32) -> bool {
+        unsafe { sys::wxVListBox_ScrollRowPages(self.as_ptr(), pages as c_int) != 0 }
+    }
+
+    pub fn refresh_row(&self, row: usize) {
+        unsafe { sys::wxVListBox_RefreshRow(self.as_ptr(), row) }
+    }
+
+    pub fn refresh_rows(&self, from: usize, to: usize) {
+        unsafe { sys::wxVListBox_RefreshRows(self.as_ptr(), from, to) }
+    }
+
+    pub fn refresh_selected(&self) {
+        unsafe { sys::wxVListBox_RefreshSelected(self.as_ptr()) }
+    }
+
+    pub fn refresh_all(&self) {
+        unsafe { sys::wxVListBox_RefreshAll(self.as_ptr()) }
+    }
+
+    pub fn get_target_window(&self) -> Option<Window> {
+        let ptr = unsafe { sys::wxVListBox_GetTargetWindow(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Window::from_raw(ptr))
+        }
+    }
+
+    pub fn remove_scrollbar(&self) {
+        unsafe { sys::wxVListBox_RemoveScrollbar(self.as_ptr()) }
+    }
+
+    pub fn get_orientation_target_size(&self) -> i32 {
+        unsafe { sys::wxVListBox_GetOrientationTargetSize(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_non_orientation_target_size(&self) -> i32 {
+        unsafe { sys::wxVListBox_GetNonOrientationTargetSize(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_orientation(&self) -> i32 {
+        unsafe { sys::wxVListBox_GetOrientation(self.as_ptr()) as i32 }
+    }
+
+    pub fn update_scrollbar(&self) {
+        unsafe { sys::wxVListBox_UpdateScrollbar(self.as_ptr()) }
     }
 
     pub fn new(p_object: *mut c_void, parent: &impl WxWindow) -> Self {

@@ -46,6 +46,7 @@ impl WxPGProperty for UIntProperty {}
 impl WxUIntProperty for UIntProperty {}
 
 use crate::support::WxStr;
+use crate::variant::Variant;
 
 impl UIntProperty {
     pub fn new(label: impl AsRef<str>, name: impl AsRef<str>, value: u64) -> Self {
@@ -69,6 +70,19 @@ impl UIntProperty {
     /// wx-owned window or child is destroyed by wx.
     pub fn delete(&self) {
         unsafe { sys::wxUIntProperty_Delete(self.as_ptr()) }
+    }
+
+    pub fn add_spin_step_value(&self, step_scale: i32) -> Option<Variant> {
+        let ptr = unsafe { sys::wxUIntProperty_AddSpinStepValue(self.as_ptr(), step_scale as c_long) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Variant::from_raw(ptr))
+        }
+    }
+
+    pub fn use_spin_motion(&self) -> bool {
+        unsafe { sys::wxUIntProperty_UseSpinMotion(self.as_ptr()) != 0 }
     }
 
 }

@@ -4,16 +4,16 @@
 
 use std::os::raw::*;
 
-use crate::event::Event;
+use crate::command_event::CommandEvent;
 use crate::sys;
 use crate::traits::*;
 
 #[derive(Copy, Clone)]
-pub struct ScrollEvent(pub(crate) Event);
+pub struct ScrollEvent(pub(crate) CommandEvent);
 
 impl ScrollEvent {
     pub(crate) const fn from_raw(ptr: *mut c_void) -> Self {
-        Self(Event::from_raw(ptr))
+        Self(CommandEvent::from_raw(ptr))
     }
 
     /// Wraps a raw pointer without taking ownership of the native object.
@@ -29,9 +29,9 @@ impl ScrollEvent {
 }
 
 impl std::ops::Deref for ScrollEvent {
-    type Target = Event;
+    type Target = CommandEvent;
 
-    fn deref(&self) -> &Event {
+    fn deref(&self) -> &CommandEvent {
         &self.0
     }
 }
@@ -42,6 +42,7 @@ impl WxObject for ScrollEvent {
     }
 }
 
+impl WxCommandEvent for ScrollEvent {}
 impl WxEvent for ScrollEvent {}
 impl WxScrollEvent for ScrollEvent {}
 
@@ -52,6 +53,14 @@ impl ScrollEvent {
 
     pub fn get_position(&self) -> i32 {
         unsafe { sys::wxScrollEvent_GetPosition(self.as_ptr()) as i32 }
+    }
+
+    pub fn set_orientation(&self, orient: i32) {
+        unsafe { sys::wxScrollEvent_SetOrientation(self.as_ptr(), orient as c_int) }
+    }
+
+    pub fn set_position(&self, pos: i32) {
+        unsafe { sys::wxScrollEvent_SetPosition(self.as_ptr(), pos as c_int) }
     }
 
 }

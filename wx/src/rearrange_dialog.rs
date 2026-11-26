@@ -44,6 +44,7 @@ impl WxObject for RearrangeDialog {
 
 impl WxDialog for RearrangeDialog {}
 impl WxTopLevelWindow for RearrangeDialog {}
+impl WxNonOwnedWindow for RearrangeDialog {}
 impl WxWindow for RearrangeDialog {}
 impl WxEvtHandler for RearrangeDialog {}
 impl WxRearrangeDialog for RearrangeDialog {}

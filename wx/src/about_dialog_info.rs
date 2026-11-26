@@ -43,7 +43,9 @@ impl WxObject for AboutDialogInfo {
 }
 
 impl WxAboutDialogInfo for AboutDialogInfo {}
+use crate::array_string::ArrayString;
 use crate::support::WxStr;
+use crate::support::take_cstring;
 use crate::support::take_string;
 
 impl AboutDialogInfo {
@@ -189,6 +191,66 @@ impl AboutDialogInfo {
         let url_wx = WxStr::new(url.as_ref());
         let desc_wx = WxStr::new(desc.as_ref());
         unsafe { sys::wxAboutDialogInfo_SetWebSite(self.as_ptr(), url_wx.as_ptr(), desc_wx.as_ptr()) }
+    }
+
+    pub fn get_artists(&self) -> Option<ArrayString> {
+        let ptr = unsafe { sys::wxAboutDialogInfo_GetArtists(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(ArrayString::from_raw(ptr))
+        }
+    }
+
+    pub fn get_copyright_to_display(&self) -> String {
+        take_cstring(unsafe { sys::wxAboutDialogInfo_GetCopyrightToDisplay(self.as_ptr()) })
+    }
+
+    pub fn get_description_and_credits(&self) -> String {
+        take_cstring(unsafe { sys::wxAboutDialogInfo_GetDescriptionAndCredits(self.as_ptr()) })
+    }
+
+    pub fn get_developers(&self) -> Option<ArrayString> {
+        let ptr = unsafe { sys::wxAboutDialogInfo_GetDevelopers(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(ArrayString::from_raw(ptr))
+        }
+    }
+
+    pub fn get_doc_writers(&self) -> Option<ArrayString> {
+        let ptr = unsafe { sys::wxAboutDialogInfo_GetDocWriters(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(ArrayString::from_raw(ptr))
+        }
+    }
+
+    pub fn get_translators(&self) -> Option<ArrayString> {
+        let ptr = unsafe { sys::wxAboutDialogInfo_GetTranslators(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(ArrayString::from_raw(ptr))
+        }
+    }
+
+    pub fn has_copyright(&self) -> bool {
+        unsafe { sys::wxAboutDialogInfo_HasCopyright(self.as_ptr()) != 0 }
+    }
+
+    pub fn has_description(&self) -> bool {
+        unsafe { sys::wxAboutDialogInfo_HasDescription(self.as_ptr()) != 0 }
+    }
+
+    pub fn has_version(&self) -> bool {
+        unsafe { sys::wxAboutDialogInfo_HasVersion(self.as_ptr()) != 0 }
+    }
+
+    pub fn is_simple(&self) -> bool {
+        unsafe { sys::wxAboutDialogInfo_IsSimple(self.as_ptr()) != 0 }
     }
 
 }

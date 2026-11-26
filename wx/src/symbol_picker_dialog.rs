@@ -44,10 +44,13 @@ impl WxObject for SymbolPickerDialog {
 
 impl WxDialog for SymbolPickerDialog {}
 impl WxTopLevelWindow for SymbolPickerDialog {}
+impl WxNonOwnedWindow for SymbolPickerDialog {}
 impl WxWindow for SymbolPickerDialog {}
 impl WxEvtHandler for SymbolPickerDialog {}
 impl WxSymbolPickerDialog for SymbolPickerDialog {}
 
+use crate::bitmap::Bitmap;
+use crate::icon::Icon;
 use crate::support::Rect;
 use crate::support::WxStr;
 use crate::support::take_string;
@@ -133,6 +136,38 @@ impl SymbolPickerDialog {
     pub fn set_normal_text_font_name(&self, font_name: impl AsRef<str>) {
         let font_name_wx = WxStr::new(font_name.as_ref());
         unsafe { sys::wxSymbolPickerDialog_SetNormalTextFontName(self.as_ptr(), font_name_wx.as_ptr()) }
+    }
+
+    pub fn get_bitmap_resource(&self, name: impl AsRef<str>) -> Option<Bitmap> {
+        let name_wx = WxStr::new(name.as_ref());
+        let ptr = unsafe { sys::wxSymbolPickerDialog_GetBitmapResource(self.as_ptr(), name_wx.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Bitmap::from_raw(ptr))
+        }
+    }
+
+    pub fn get_icon_resource(&self, name: impl AsRef<str>) -> Option<Icon> {
+        let name_wx = WxStr::new(name.as_ref());
+        let ptr = unsafe { sys::wxSymbolPickerDialog_GetIconResource(self.as_ptr(), name_wx.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Icon::from_raw(ptr))
+        }
+    }
+
+    pub fn update_symbol_display(&self, update_symbol_list: bool, show_at_subset: bool) {
+        unsafe { sys::wxSymbolPickerDialog_UpdateSymbolDisplay(self.as_ptr(), update_symbol_list as c_int, show_at_subset as c_int) }
+    }
+
+    pub fn set_show_tool_tips(show: bool) {
+        unsafe { sys::wxSymbolPickerDialog_SetShowToolTips(show as c_int) }
+    }
+
+    pub fn show_tool_tips() -> bool {
+        unsafe { sys::wxSymbolPickerDialog_ShowToolTips() != 0 }
     }
 
 }

@@ -45,6 +45,8 @@ impl WxObject for AuiGenericTabArt {
 impl WxAuiTabArt for AuiGenericTabArt {}
 impl WxAuiGenericTabArt for AuiGenericTabArt {}
 
+use crate::font::Font;
+
 impl AuiGenericTabArt {
     pub fn new() -> Self {
         let ptr = unsafe { sys::wxAuiGenericTabArt_Create() };
@@ -73,6 +75,32 @@ impl AuiGenericTabArt {
 
     pub fn set_active_colour(&self, colour: &impl WxColour) {
         unsafe { sys::wxAuiGenericTabArt_SetActiveColour(self.as_ptr(), colour.as_ptr()) }
+    }
+
+    pub fn get_normal_font(&self) -> Option<Font> {
+        let ptr = unsafe { sys::wxAuiGenericTabArt_GetNormalFont(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Font::from_raw(ptr))
+        }
+    }
+
+    pub fn get_selected_font(&self) -> Option<Font> {
+        let ptr = unsafe { sys::wxAuiGenericTabArt_GetSelectedFont(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Font::from_raw(ptr))
+        }
+    }
+
+    pub fn update_colours_from_system(&self) {
+        unsafe { sys::wxAuiGenericTabArt_UpdateColoursFromSystem(self.as_ptr()) }
+    }
+
+    pub fn update_dpi(&self) {
+        unsafe { sys::wxAuiGenericTabArt_UpdateDpi(self.as_ptr()) }
     }
 
 }

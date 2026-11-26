@@ -44,6 +44,12 @@ impl WxObject for ArrayInt {
 
 impl WxArrayInt for ArrayInt {}
 impl ArrayInt {
+    pub fn create_count(count: i32) -> Self {
+        let ptr = unsafe { sys::wxArrayInt_CreateCount(count as c_int) };
+        assert!(!ptr.is_null(), "wxArrayInt_CreateCount returned null");
+        Self::from_raw(ptr)
+    }
+
     pub fn new() -> Self {
         let ptr = unsafe { sys::wxArrayInt_Create() };
         assert!(!ptr.is_null(), "wxArrayInt_Create returned null");
@@ -81,6 +87,46 @@ impl ArrayInt {
 
     pub fn is_empty(&self) -> bool {
         unsafe { sys::wxArrayInt_IsEmpty(self.as_ptr()) != 0 }
+    }
+
+    pub fn alloc(&self, count: i32) {
+        unsafe { sys::wxArrayInt_Alloc(self.as_ptr(), count as c_int) }
+    }
+
+    pub fn count(&self) -> i32 {
+        unsafe { sys::wxArrayInt_Count(self.as_ptr()) as i32 }
+    }
+
+    pub fn empty(&self) {
+        unsafe { sys::wxArrayInt_Empty(self.as_ptr()) }
+    }
+
+    pub fn shrink(&self) {
+        unsafe { sys::wxArrayInt_Shrink(self.as_ptr()) }
+    }
+
+    pub fn insert(&self, item: i32, index: i32) {
+        unsafe { sys::wxArrayInt_Insert(self.as_ptr(), item as c_int, index as c_int) }
+    }
+
+    pub fn remove_at(&self, index: i32, count: i32) {
+        unsafe { sys::wxArrayInt_RemoveAt(self.as_ptr(), index as c_int, count as c_int) }
+    }
+
+    pub fn remove(&self, item: i32) {
+        unsafe { sys::wxArrayInt_Remove(self.as_ptr(), item as c_int) }
+    }
+
+    pub fn set_count(&self, count: i32, value: i32) {
+        unsafe { sys::wxArrayInt_SetCount(self.as_ptr(), count as c_int, value as c_int) }
+    }
+
+    pub fn last(&self) -> i32 {
+        unsafe { sys::wxArrayInt_Last(self.as_ptr()) as i32 }
+    }
+
+    pub fn index(&self, item: i32) -> i32 {
+        unsafe { sys::wxArrayInt_Index(self.as_ptr(), item as c_int) as i32 }
     }
 
 }

@@ -43,9 +43,19 @@ impl WxObject for FontEnumerator {
 }
 
 impl WxFontEnumerator for FontEnumerator {}
+use crate::array_string::ArrayString;
 use crate::support::WxStr;
 
 impl FontEnumerator {
+    pub fn get_facenames(encoding: i32, fixed_width_only: bool) -> Option<ArrayString> {
+        let ptr = unsafe { sys::wxFontEnumerator_GetFacenames(encoding as c_int, fixed_width_only as c_int) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(ArrayString::from_raw(ptr))
+        }
+    }
+
     pub fn new(p_object: *mut c_void, p_function: *mut c_void) -> Self {
         let ptr = unsafe { sys::wxFontEnumerator_Create(p_object, p_function) };
         assert!(!ptr.is_null(), "wxFontEnumerator_Create returned null");
@@ -63,6 +73,26 @@ impl FontEnumerator {
     /// wx-owned window or child is destroyed by wx.
     pub fn delete(&self) {
         unsafe { sys::wxFontEnumerator_Delete(self.as_ptr()) }
+    }
+
+    pub fn set_on_facename(&self, p_function: *mut c_void) {
+        unsafe { sys::wxFontEnumerator_SetOnFacename(self.as_ptr(), p_function) }
+    }
+
+    pub fn set_on_font_encoding(&self, p_function: *mut c_void) {
+        unsafe { sys::wxFontEnumerator_SetOnFontEncoding(self.as_ptr(), p_function) }
+    }
+
+    pub fn set_on_facename_with_data(&self, p_function: *mut c_void, data: *mut c_void) {
+        unsafe { sys::wxFontEnumerator_SetOnFacenameWithData(self.as_ptr(), p_function, data) }
+    }
+
+    pub fn set_on_font_encoding_with_data(&self, p_function: *mut c_void, data: *mut c_void) {
+        unsafe { sys::wxFontEnumerator_SetOnFontEncodingWithData(self.as_ptr(), p_function, data) }
+    }
+
+    pub fn set_hook_result(&self, keep_going: bool) {
+        unsafe { sys::wxFontEnumerator_SetHookResult(self.as_ptr(), keep_going as c_int) }
     }
 
     pub fn enumerate_encodings(&self, facename: impl AsRef<str>) -> bool {
@@ -87,6 +117,36 @@ impl FontEnumerator {
     pub fn enumerate_encodings_to_array(&self, facename: impl AsRef<str>, out: &impl WxArrayString) -> i32 {
         let facename_wx = WxStr::new(facename.as_ref());
         unsafe { sys::wxFontEnumerator_EnumerateEncodingsToArray(self.as_ptr(), facename_wx.as_ptr(), out.as_ptr()) as i32 }
+    }
+
+    pub fn get_encodings(facename: impl AsRef<str>) -> Option<ArrayString> {
+        let facename_wx = WxStr::new(facename.as_ref());
+        let ptr = unsafe { sys::wxFontEnumerator_GetEncodings(facename_wx.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(ArrayString::from_raw(ptr))
+        }
+    }
+
+    pub fn invalidate_cache() {
+        unsafe { sys::wxFontEnumerator_InvalidateCache() }
+    }
+
+    pub fn is_valid_facename(facename: impl AsRef<str>) -> bool {
+        let facename_wx = WxStr::new(facename.as_ref());
+        unsafe { sys::wxFontEnumerator_IsValidFacename(facename_wx.as_ptr()) != 0 }
+    }
+
+    pub fn on_facename(&self, facename: impl AsRef<str>) -> bool {
+        let facename_wx = WxStr::new(facename.as_ref());
+        unsafe { sys::wxFontEnumerator_OnFacename(self.as_ptr(), facename_wx.as_ptr()) != 0 }
+    }
+
+    pub fn on_font_encoding(&self, facename: impl AsRef<str>, encoding: impl AsRef<str>) -> bool {
+        let facename_wx = WxStr::new(facename.as_ref());
+        let encoding_wx = WxStr::new(encoding.as_ref());
+        unsafe { sys::wxFontEnumerator_OnFontEncoding(self.as_ptr(), facename_wx.as_ptr(), encoding_wx.as_ptr()) != 0 }
     }
 
 }

@@ -52,6 +52,7 @@ use crate::rich_text_ctrl::RichTextCtrl;
 use crate::rich_text_style_sheet::RichTextStyleSheet;
 use crate::support::Point;
 use crate::support::Size;
+use crate::window::Window;
 
 impl RichTextStyleComboCtrl {
     pub fn new(parent: &impl WxWindow, point: Point, size: Size) -> Self {
@@ -100,6 +101,15 @@ impl RichTextStyleComboCtrl {
             None
         } else {
             Some(RichTextCtrl::from_raw(ptr))
+        }
+    }
+
+    pub fn get_button(&self) -> Option<Window> {
+        let ptr = unsafe { sys::wxRichTextStyleComboCtrl_GetButton(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Window::from_raw(ptr))
         }
     }
 

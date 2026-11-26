@@ -45,8 +45,18 @@ impl WxObject for HelpControllerBase {
 impl WxHelpControllerBase for HelpControllerBase {}
 
 use crate::support::WxStr;
+use crate::window::Window;
 
 impl HelpControllerBase {
+    pub fn get_parent_window(&self) -> Option<Window> {
+        let ptr = unsafe { sys::wxHelpControllerBase_GetParentWindow(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Window::from_raw(ptr))
+        }
+    }
+
     pub fn display_contents(&self) -> bool {
         unsafe { sys::wxHelpControllerBase_DisplayContents(self.as_ptr()) != 0 }
     }

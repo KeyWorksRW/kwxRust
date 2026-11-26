@@ -44,8 +44,10 @@ impl WxObject for Variant {
 
 impl WxVariant for Variant {}
 
+use crate::any::Any;
 use crate::array_string::ArrayString;
 use crate::colour_property_value::ColourPropertyValue;
+use crate::date_time::DateTime;
 use crate::font::Font;
 use crate::support::WxStr;
 use crate::support::take_string;
@@ -280,6 +282,61 @@ impl Variant {
         } else {
             Some(Font::from_raw(ptr))
         }
+    }
+
+    pub fn convert_to_char(&self, value: *mut c_void) -> bool {
+        unsafe { sys::wxVariant_ConvertToChar(self.as_ptr(), value) != 0 }
+    }
+
+    pub fn convert_to_int64(&self, value: *mut i64) -> bool {
+        unsafe { sys::wxVariant_ConvertToInt64(self.as_ptr(), value as *mut i64) != 0 }
+    }
+
+    pub fn convert_to_u_int64(&self, value: *mut i64) -> bool {
+        unsafe { sys::wxVariant_ConvertToUInt64(self.as_ptr(), value as *mut i64) != 0 }
+    }
+
+    pub fn convert_to_string(&self, value: impl AsRef<str>) -> bool {
+        let value_wx = WxStr::new(value.as_ref());
+        unsafe { sys::wxVariant_ConvertToString(self.as_ptr(), value_wx.as_ptr()) != 0 }
+    }
+
+    pub fn get_any(&self) -> Option<Any> {
+        let ptr = unsafe { sys::wxVariant_GetAny(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Any::from_raw(ptr))
+        }
+    }
+
+    pub fn get_date_time(&self) -> Option<DateTime> {
+        let ptr = unsafe { sys::wxVariant_GetDateTime(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(DateTime::from_raw(ptr))
+        }
+    }
+
+    pub fn get_long_long(&self) -> i64 {
+        unsafe { sys::wxVariant_GetLongLong(self.as_ptr()) as i64 }
+    }
+
+    pub fn get_u_long_long(&self) -> i64 {
+        unsafe { sys::wxVariant_GetULongLong(self.as_ptr()) as i64 }
+    }
+
+    pub fn get_integer(&self) -> i64 {
+        unsafe { sys::wxVariant_GetInteger(self.as_ptr()) as i64 }
+    }
+
+    pub fn unshare(&self) -> bool {
+        unsafe { sys::wxVariant_Unshare(self.as_ptr()) != 0 }
+    }
+
+    pub fn un_share(&self) {
+        unsafe { sys::wxVariant_UnShare(self.as_ptr()) }
     }
 
     pub fn get_colour_property_value(variant: &impl WxVariant) -> Option<ColourPropertyValue> {

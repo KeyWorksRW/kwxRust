@@ -129,5 +129,17 @@ impl SashWindow {
         unsafe { sys::wxSashWindow_SetSashVisible(self.as_ptr(), edge as c_int, sash as c_int) }
     }
 
+    pub fn sash_hit_test(&self, x: i32, y: i32, tolerance: i32) -> i32 {
+        unsafe { sys::wxSashWindow_SashHitTest(self.as_ptr(), x as c_int, y as c_int, tolerance as c_int) as i32 }
+    }
+
+    pub fn size_windows(&self) {
+        unsafe { sys::wxSashWindow_SizeWindows(self.as_ptr()) }
+    }
+
+    pub fn init_colours(&self) {
+        unsafe { sys::wxSashWindow_InitColours(self.as_ptr()) }
+    }
+
 }
 

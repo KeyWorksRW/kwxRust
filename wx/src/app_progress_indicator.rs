@@ -79,5 +79,9 @@ impl AppProgressIndicator {
         unsafe { sys::wxAppProgressIndicator_Delete(self.as_ptr()) }
     }
 
+    pub fn reset(&self) {
+        unsafe { sys::wxAppProgressIndicator_Reset(self.as_ptr()) }
+    }
+
 }
 

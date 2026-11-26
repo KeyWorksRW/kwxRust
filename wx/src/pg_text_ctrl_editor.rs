@@ -46,6 +46,10 @@ impl WxPGEditor for PGTextCtrlEditor {}
 impl WxPGTextCtrlEditor for PGTextCtrlEditor {}
 
 impl PGTextCtrlEditor {
+    pub fn on_event(&self, prop_grid: &impl WxPropertyGrid, property: &impl WxPGProperty, primary_ctrl: &impl WxWindow, event: &impl WxEvent) -> bool {
+        unsafe { sys::wxPGTextCtrlEditor_OnEvent(self.as_ptr(), prop_grid.as_ptr(), property.as_ptr(), primary_ctrl.as_ptr(), event.as_ptr()) != 0 }
+    }
+
     pub fn new(p_object: *mut c_void) -> Self {
         let ptr = unsafe { sys::kwxPGTextCtrlEditor_Create(p_object) };
         assert!(!ptr.is_null(), "kwxPGTextCtrlEditor_Create returned null");

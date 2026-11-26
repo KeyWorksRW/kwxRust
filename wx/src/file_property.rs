@@ -4,16 +4,16 @@
 
 use std::os::raw::*;
 
-use crate::pg_property::PGProperty;
+use crate::editor_dialog_property::EditorDialogProperty;
 use crate::sys;
 use crate::traits::*;
 
 #[derive(Copy, Clone)]
-pub struct FileProperty(pub(crate) PGProperty);
+pub struct FileProperty(pub(crate) EditorDialogProperty);
 
 impl FileProperty {
     pub(crate) const fn from_raw(ptr: *mut c_void) -> Self {
-        Self(PGProperty::from_raw(ptr))
+        Self(EditorDialogProperty::from_raw(ptr))
     }
 
     /// Wraps a raw pointer without taking ownership of the native object.
@@ -29,9 +29,9 @@ impl FileProperty {
 }
 
 impl std::ops::Deref for FileProperty {
-    type Target = PGProperty;
+    type Target = EditorDialogProperty;
 
-    fn deref(&self) -> &PGProperty {
+    fn deref(&self) -> &EditorDialogProperty {
         &self.0
     }
 }
@@ -42,9 +42,11 @@ impl WxObject for FileProperty {
     }
 }
 
+impl WxEditorDialogProperty for FileProperty {}
 impl WxPGProperty for FileProperty {}
 impl WxFileProperty for FileProperty {}
 
+use crate::file_name::FileName;
 use crate::support::WxStr;
 
 impl FileProperty {
@@ -53,6 +55,15 @@ impl FileProperty {
     /// wx-owned window or child is destroyed by wx.
     pub fn delete(&self) {
         unsafe { sys::wxFileProperty_Delete(self.as_ptr()) }
+    }
+
+    pub fn get_file_name(&self) -> Option<FileName> {
+        let ptr = unsafe { sys::wxFileProperty_GetFileName(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(FileName::from_raw(ptr))
+        }
     }
 
     pub fn new(label: impl AsRef<str>, name: impl AsRef<str>, value: impl AsRef<str>) -> Self {

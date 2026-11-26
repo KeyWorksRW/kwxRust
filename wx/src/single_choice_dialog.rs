@@ -44,6 +44,7 @@ impl WxObject for SingleChoiceDialog {
 
 impl WxDialog for SingleChoiceDialog {}
 impl WxTopLevelWindow for SingleChoiceDialog {}
+impl WxNonOwnedWindow for SingleChoiceDialog {}
 impl WxWindow for SingleChoiceDialog {}
 impl WxEvtHandler for SingleChoiceDialog {}
 impl WxSingleChoiceDialog for SingleChoiceDialog {}

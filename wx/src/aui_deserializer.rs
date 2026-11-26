@@ -4,16 +4,16 @@
 
 use std::os::raw::*;
 
-use crate::object::Object;
+use crate::aui_book_deserializer::AuiBookDeserializer;
 use crate::sys;
 use crate::traits::*;
 
 #[derive(Copy, Clone)]
-pub struct AuiDeserializer(pub(crate) Object);
+pub struct AuiDeserializer(pub(crate) AuiBookDeserializer);
 
 impl AuiDeserializer {
     pub(crate) const fn from_raw(ptr: *mut c_void) -> Self {
-        Self(Object::from_raw(ptr))
+        Self(AuiBookDeserializer::from_raw(ptr))
     }
 
     /// Wraps a raw pointer without taking ownership of the native object.
@@ -29,9 +29,9 @@ impl AuiDeserializer {
 }
 
 impl std::ops::Deref for AuiDeserializer {
-    type Target = Object;
+    type Target = AuiBookDeserializer;
 
-    fn deref(&self) -> &Object {
+    fn deref(&self) -> &AuiBookDeserializer {
         &self.0
     }
 }
@@ -42,11 +42,31 @@ impl WxObject for AuiDeserializer {
     }
 }
 
+impl WxAuiBookDeserializer for AuiDeserializer {}
 impl WxAuiDeserializer for AuiDeserializer {}
+
 use crate::support::WxStr;
 use crate::support::take_string;
+use crate::window::Window;
 
 impl AuiDeserializer {
+    pub fn before_load(&self) {
+        unsafe { sys::wxAuiDeserializer_BeforeLoad(self.as_ptr()) }
+    }
+
+    pub fn create_pane_window(&self, pane: &impl WxAuiPaneInfo) -> Option<Window> {
+        let ptr = unsafe { sys::wxAuiDeserializer_CreatePaneWindow(self.as_ptr(), pane.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Window::from_raw(ptr))
+        }
+    }
+
+    pub fn after_load(&self) {
+        unsafe { sys::wxAuiDeserializer_AfterLoad(self.as_ptr()) }
+    }
+
     pub fn new(manager: &impl WxAuiManager, p_object: *mut c_void) -> Self {
         let ptr = unsafe { sys::kwxAuiDeserializer_Create(manager.as_ptr(), p_object) };
         assert!(!ptr.is_null(), "kwxAuiDeserializer_Create returned null");
@@ -105,14 +125,6 @@ impl AuiDeserializer {
 
     pub fn clear_error(&self) {
         unsafe { sys::kwxAuiDeserializer_ClearError(self.as_ptr()) }
-    }
-
-    pub fn before_load(&self) {
-        unsafe { sys::kwxAuiDeserializer_BeforeLoad(self.as_ptr()) }
-    }
-
-    pub fn after_load(&self) {
-        unsafe { sys::kwxAuiDeserializer_AfterLoad(self.as_ptr()) }
     }
 
 }

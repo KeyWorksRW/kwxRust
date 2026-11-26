@@ -44,6 +44,7 @@ impl WxObject for DC {
 
 impl WxDC for DC {}
 
+use crate::affine_matrix2d::AffineMatrix2D;
 use crate::bitmap::Bitmap;
 use crate::graphics_context::GraphicsContext;
 use crate::support::Point;
@@ -649,6 +650,37 @@ impl DC {
 
     pub fn start_page(&self) {
         unsafe { sys::wxDC_StartPage(self.as_ptr()) }
+    }
+
+    pub fn get_size_value(&self) -> Option<crate::size::Size> {
+        let ptr = unsafe { sys::wxDC_GetSizeValue(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(crate::size::Size::from_raw(ptr))
+        }
+    }
+
+    pub fn get_size_mm_value(&self) -> Option<crate::size::Size> {
+        let ptr = unsafe { sys::wxDC_GetSizeMMValue(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(crate::size::Size::from_raw(ptr))
+        }
+    }
+
+    pub fn get_transform_matrix(&self) -> Option<AffineMatrix2D> {
+        let ptr = unsafe { sys::wxDC_GetTransformMatrix(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(AffineMatrix2D::from_raw(ptr))
+        }
+    }
+
+    pub fn reset_transform_matrix(&self) {
+        unsafe { sys::wxDC_ResetTransformMatrix(self.as_ptr()) }
     }
 
 }

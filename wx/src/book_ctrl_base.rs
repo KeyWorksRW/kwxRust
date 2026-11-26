@@ -47,8 +47,10 @@ impl WxWindow for BookCtrlBase {}
 impl WxEvtHandler for BookCtrlBase {}
 impl WxBookCtrlBase for BookCtrlBase {}
 
+use crate::bitmap_bundle::BitmapBundle;
 use crate::icon::Icon;
 use crate::image_list::ImageList;
+use crate::sizer::Sizer;
 use crate::support::Point;
 use crate::support::Size;
 use crate::support::WxStr;
@@ -56,6 +58,65 @@ use crate::support::take_string;
 use crate::window::Window;
 
 impl BookCtrlBase {
+    pub fn get_controller_size(&self) -> Option<crate::size::Size> {
+        let ptr = unsafe { sys::wxBookCtrlBase_GetControllerSize(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(crate::size::Size::from_raw(ptr))
+        }
+    }
+
+    pub fn get_control_margin(&self) -> i32 {
+        unsafe { sys::wxBookCtrlBase_GetControlMargin(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_control_sizer(&self) -> Option<Sizer> {
+        let ptr = unsafe { sys::wxBookCtrlBase_GetControlSizer(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Sizer::from_raw(ptr))
+        }
+    }
+
+    pub fn get_fit_to_current_page(&self) -> bool {
+        unsafe { sys::wxBookCtrlBase_GetFitToCurrentPage(self.as_ptr()) != 0 }
+    }
+
+    pub fn get_internal_border(&self) -> u32 {
+        unsafe { sys::wxBookCtrlBase_GetInternalBorder(self.as_ptr()) as u32 }
+    }
+
+    pub fn get_page_bitmap_bundle(&self, index: usize) -> Option<BitmapBundle> {
+        let ptr = unsafe { sys::wxBookCtrlBase_GetPageBitmapBundle(self.as_ptr(), index) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(BitmapBundle::from_raw(ptr))
+        }
+    }
+
+    pub fn is_vertical(&self) -> bool {
+        unsafe { sys::wxBookCtrlBase_IsVertical(self.as_ptr()) != 0 }
+    }
+
+    pub fn set_control_margin(&self, margin: i32) {
+        unsafe { sys::wxBookCtrlBase_SetControlMargin(self.as_ptr(), margin as c_int) }
+    }
+
+    pub fn set_fit_to_current_page(&self, fit: bool) {
+        unsafe { sys::wxBookCtrlBase_SetFitToCurrentPage(self.as_ptr(), fit as c_int) }
+    }
+
+    pub fn set_internal_border(&self, border: u32) {
+        unsafe { sys::wxBookCtrlBase_SetInternalBorder(self.as_ptr(), border as c_uint) }
+    }
+
+    pub fn take_ownership(&self) {
+        unsafe { sys::wxBookCtrlBase_TakeOwnership(self.as_ptr()) }
+    }
+
     pub fn create_from_default(&self, parent: &impl WxWindow, winid: i32, point: Point, size: Size, style: i32, name: impl AsRef<str>) -> bool {
         let name_wx = WxStr::new(name.as_ref());
         unsafe { sys::wxBookCtrlBase_CreateFromDefault(self.as_ptr(), parent.as_ptr(), winid as c_int, point.x as c_int, point.y as c_int, size.width as c_int, size.height as c_int, style as c_long, name_wx.as_ptr()) != 0 }

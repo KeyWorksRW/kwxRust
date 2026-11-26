@@ -47,6 +47,7 @@ impl WxEvent for FindDialogEvent {}
 impl WxFindDialogEvent for FindDialogEvent {}
 
 use crate::find_replace_dialog::FindReplaceDialog;
+use crate::support::WxStr;
 use crate::support::take_string;
 
 impl FindDialogEvent {
@@ -69,6 +70,20 @@ impl FindDialogEvent {
 
     pub fn get_replace_string(&self) -> String {
         take_string(unsafe { sys::wxFindDialogEvent_GetReplaceString(self.as_ptr()) })
+    }
+
+    pub fn set_find_string(&self, str: impl AsRef<str>) {
+        let str_wx = WxStr::new(str.as_ref());
+        unsafe { sys::wxFindDialogEvent_SetFindString(self.as_ptr(), str_wx.as_ptr()) }
+    }
+
+    pub fn set_flags(&self, flags: i32) {
+        unsafe { sys::wxFindDialogEvent_SetFlags(self.as_ptr(), flags as c_int) }
+    }
+
+    pub fn set_replace_string(&self, str: impl AsRef<str>) {
+        let str_wx = WxStr::new(str.as_ref());
+        unsafe { sys::wxFindDialogEvent_SetReplaceString(self.as_ptr(), str_wx.as_ptr()) }
     }
 
 }

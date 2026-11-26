@@ -45,6 +45,7 @@ impl WxObject for AuiSimpleTabArt {
 impl WxAuiTabArt for AuiSimpleTabArt {}
 impl WxAuiSimpleTabArt for AuiSimpleTabArt {}
 
+use crate::font::Font;
 use crate::support::Size;
 use crate::support::WxStr;
 
@@ -130,6 +131,32 @@ impl AuiSimpleTabArt {
 
     pub fn get_best_tab_ctrl_size(&self, window: &impl WxWindow, pages: &impl WxAuiNotebookPageArray, size: Size) -> i32 {
         unsafe { sys::wxAuiSimpleTabArt_GetBestTabCtrlSize(self.as_ptr(), window.as_ptr(), pages.as_ptr(), size.width as c_int, size.height as c_int) as i32 }
+    }
+
+    pub fn get_normal_font(&self) -> Option<Font> {
+        let ptr = unsafe { sys::wxAuiSimpleTabArt_GetNormalFont(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Font::from_raw(ptr))
+        }
+    }
+
+    pub fn get_selected_font(&self) -> Option<Font> {
+        let ptr = unsafe { sys::wxAuiSimpleTabArt_GetSelectedFont(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Font::from_raw(ptr))
+        }
+    }
+
+    pub fn update_colours_from_system(&self) {
+        unsafe { sys::wxAuiSimpleTabArt_UpdateColoursFromSystem(self.as_ptr()) }
+    }
+
+    pub fn update_dpi(&self) {
+        unsafe { sys::wxAuiSimpleTabArt_UpdateDpi(self.as_ptr()) }
     }
 
 }

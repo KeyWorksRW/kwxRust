@@ -63,5 +63,13 @@ impl FileDialogCustomizeHook {
         unsafe { sys::wxFileDialogCustomizeHook_Delete(self.as_ptr()) }
     }
 
+    pub fn transfer_data_from_custom_controls(&self) {
+        unsafe { sys::wxFileDialogCustomizeHook_TransferDataFromCustomControls(self.as_ptr()) }
+    }
+
+    pub fn update_custom_controls(&self) {
+        unsafe { sys::wxFileDialogCustomizeHook_UpdateCustomControls(self.as_ptr()) }
+    }
+
 }
 

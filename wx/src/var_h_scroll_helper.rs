@@ -48,6 +48,66 @@ impl VarHScrollHelper {
         unsafe { sys::wxVarHScrollHelper_SetOnOnGetColumnWidth(self.as_ptr(), p_function) }
     }
 
+    pub fn set_on_on_get_column_width_with_data(&self, p_function: *mut c_void, data: *mut c_void) {
+        unsafe { sys::wxVarHScrollHelper_SetOnOnGetColumnWidthWithData(self.as_ptr(), p_function, data) }
+    }
+
+    pub fn set_on_get_column_width_result(&self, result: i32) {
+        unsafe { sys::wxVarHScrollHelper_SetOnGetColumnWidthResult(self.as_ptr(), result as c_int) }
+    }
+
+    pub fn get_pending_column(&self) -> u32 {
+        unsafe { sys::wxVarHScrollHelper_GetPendingColumn(self.as_ptr()) as u32 }
+    }
+
+    pub fn set_column_count(&self, column_count: usize) {
+        unsafe { sys::wxVarHScrollHelper_SetColumnCount(self.as_ptr(), column_count) }
+    }
+
+    pub fn get_column_count(&self) -> usize {
+        unsafe { sys::wxVarHScrollHelper_GetColumnCount(self.as_ptr()) as usize }
+    }
+
+    pub fn get_visible_begin(&self) -> usize {
+        unsafe { sys::wxVarHScrollHelper_GetVisibleBegin(self.as_ptr()) as usize }
+    }
+
+    pub fn get_visible_end(&self) -> usize {
+        unsafe { sys::wxVarHScrollHelper_GetVisibleEnd(self.as_ptr()) as usize }
+    }
+
+    pub fn is_column_visible(&self, column: usize) -> bool {
+        unsafe { sys::wxVarHScrollHelper_IsColumnVisible(self.as_ptr(), column) != 0 }
+    }
+
+    pub fn refresh_column(&self, column: usize) {
+        unsafe { sys::wxVarHScrollHelper_RefreshColumn(self.as_ptr(), column) }
+    }
+
+    pub fn refresh_columns(&self, from: usize, to: usize) {
+        unsafe { sys::wxVarHScrollHelper_RefreshColumns(self.as_ptr(), from, to) }
+    }
+
+    pub fn scroll_columns(&self, columns: i32) -> bool {
+        unsafe { sys::wxVarHScrollHelper_ScrollColumns(self.as_ptr(), columns as c_int) != 0 }
+    }
+
+    pub fn scroll_column_pages(&self, pages: i32) -> bool {
+        unsafe { sys::wxVarHScrollHelper_ScrollColumnPages(self.as_ptr(), pages as c_int) != 0 }
+    }
+
+    pub fn scroll_to_column(&self, column: usize) -> bool {
+        unsafe { sys::wxVarHScrollHelper_ScrollToColumn(self.as_ptr(), column) != 0 }
+    }
+
+    pub fn refresh_all(&self) {
+        unsafe { sys::wxVarHScrollHelper_RefreshAll(self.as_ptr()) }
+    }
+
+    pub fn enable_physical_scrolling(&self, scrolling: bool) {
+        unsafe { sys::wxVarHScrollHelper_EnablePhysicalScrolling(self.as_ptr(), scrolling as c_int) }
+    }
+
     pub fn new(win_to_scroll: &impl WxWindow, p_object: *mut c_void) -> Self {
         let ptr = unsafe { sys::kwxVarHScrollHelper_Create(win_to_scroll.as_ptr(), p_object) };
         assert!(!ptr.is_null(), "kwxVarHScrollHelper_Create returned null");

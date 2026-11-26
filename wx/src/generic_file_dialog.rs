@@ -44,12 +44,15 @@ impl WxObject for GenericFileDialog {
 
 impl WxDialog for GenericFileDialog {}
 impl WxTopLevelWindow for GenericFileDialog {}
+impl WxNonOwnedWindow for GenericFileDialog {}
 impl WxWindow for GenericFileDialog {}
 impl WxEvtHandler for GenericFileDialog {}
 impl WxGenericFileDialog for GenericFileDialog {}
 
 use crate::support::WxStr;
+use crate::support::take_cstring;
 use crate::support::take_string;
+use crate::window::Window;
 
 impl GenericFileDialog {
     pub fn new(parent: &impl WxWindow, message: impl AsRef<str>, directory: impl AsRef<str>, filename: impl AsRef<str>, wildcard: impl AsRef<str>) -> Self {
@@ -146,6 +149,43 @@ impl GenericFileDialog {
     /// wx-owned window or child is destroyed by wx.
     pub fn delete(&self) {
         unsafe { sys::wxGenericFileDialog_Delete(self.as_ptr()) }
+    }
+
+    pub fn get_extra_control(&self) -> Option<Window> {
+        let ptr = unsafe { sys::wxGenericFileDialog_GetExtraControl(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Window::from_raw(ptr))
+        }
+    }
+
+    pub fn has_fd_flag(&self, flag: i32) -> bool {
+        unsafe { sys::wxGenericFileDialog_HasFdFlag(self.as_ptr(), flag as c_int) != 0 }
+    }
+
+    pub fn set_filter_index_from_ext(&self, ext: impl AsRef<str>) {
+        let ext_wx = WxStr::new(ext.as_ref());
+        unsafe { sys::wxGenericFileDialog_SetFilterIndexFromExt(self.as_ptr(), ext_wx.as_ptr()) }
+    }
+
+    pub fn append_extension(file_path: impl AsRef<str>, extension_list: impl AsRef<str>) -> String {
+        let file_path_wx = WxStr::new(file_path.as_ref());
+        let extension_list_wx = WxStr::new(extension_list.as_ref());
+        take_cstring(unsafe { sys::wxGenericFileDialog_AppendExtension(file_path_wx.as_ptr(), extension_list_wx.as_ptr()) })
+    }
+
+    pub fn add_shortcut(&self, directory: impl AsRef<str>, flags: i32) -> bool {
+        let directory_wx = WxStr::new(directory.as_ref());
+        unsafe { sys::wxGenericFileDialog_AddShortcut(self.as_ptr(), directory_wx.as_ptr(), flags as c_int) != 0 }
+    }
+
+    pub fn get_currently_selected_filter_index(&self) -> i32 {
+        unsafe { sys::wxGenericFileDialog_GetCurrentlySelectedFilterIndex(self.as_ptr()) as i32 }
+    }
+
+    pub fn supports_extra_control(&self) -> bool {
+        unsafe { sys::wxGenericFileDialog_SupportsExtraControl(self.as_ptr()) != 0 }
     }
 
 }

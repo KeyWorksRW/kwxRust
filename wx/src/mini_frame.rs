@@ -44,6 +44,7 @@ impl WxObject for MiniFrame {
 
 impl WxFrame for MiniFrame {}
 impl WxTopLevelWindow for MiniFrame {}
+impl WxNonOwnedWindow for MiniFrame {}
 impl WxWindow for MiniFrame {}
 impl WxEvtHandler for MiniFrame {}
 impl WxMiniFrame for MiniFrame {}

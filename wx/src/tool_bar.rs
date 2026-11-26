@@ -90,12 +90,29 @@ impl ToolBar {
         unsafe { sys::wxToolBar_GetDirection(self.as_ptr()) as i32 }
     }
 
-    pub fn get_tool_by_pos(&self, pos: i32) -> *mut c_void {
-        unsafe { sys::wxToolBar_GetToolByPos(self.as_ptr(), pos as c_int) }
+    pub fn get_tool_by_pos(&self, pos: i32) -> Option<ToolBarToolBase> {
+        let ptr = unsafe { sys::wxToolBar_GetToolByPos(self.as_ptr(), pos as c_int) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(ToolBarToolBase::from_raw(ptr))
+        }
     }
 
     pub fn set_rows(&self, n_rows: i32) {
         unsafe { sys::wxToolBar_SetRows(self.as_ptr(), n_rows as c_int) }
+    }
+
+    pub fn on_left_click(&self, toolid: i32, toggle_down: bool) -> bool {
+        unsafe { sys::wxToolBar_OnLeftClick(self.as_ptr(), toolid as c_int, toggle_down as c_int) != 0 }
+    }
+
+    pub fn on_right_click(&self, toolid: i32, x: i32, y: i32) {
+        unsafe { sys::wxToolBar_OnRightClick(self.as_ptr(), toolid as c_int, x as c_long, y as c_long) }
+    }
+
+    pub fn on_mouse_enter(&self, toolid: i32) {
+        unsafe { sys::wxToolBar_OnMouseEnter(self.as_ptr(), toolid as c_int) }
     }
 
     pub fn add_control(&self, ctrl: &impl WxControl) -> bool {
@@ -154,12 +171,12 @@ impl ToolBar {
         unsafe { sys::wxToolBar_EnableTool(self.as_ptr(), id as c_int, enable as c_int) }
     }
 
-    pub fn get_margins(&self) -> Option<crate::point::Point> {
+    pub fn get_margins(&self) -> Option<crate::size::Size> {
         let ptr = unsafe { sys::wxToolBar_GetMargins(self.as_ptr()) };
         if ptr.is_null() {
             None
         } else {
-            Some(crate::point::Point::from_raw(ptr))
+            Some(crate::size::Size::from_raw(ptr))
         }
     }
 
@@ -279,12 +296,22 @@ impl ToolBar {
         unsafe { sys::wxToolBar_AddRadioTool(self.as_ptr(), toolid as c_int, label_wx.as_ptr(), bitmap.as_ptr(), bmp_disabled.as_ptr(), short_help_wx.as_ptr(), long_help_wx.as_ptr()) }
     }
 
-    pub fn add_stretchable_space(&self) -> *mut c_void {
-        unsafe { sys::wxToolBar_AddStretchableSpace(self.as_ptr()) }
+    pub fn add_stretchable_space(&self) -> Option<ToolBarToolBase> {
+        let ptr = unsafe { sys::wxToolBar_AddStretchableSpace(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(ToolBarToolBase::from_raw(ptr))
+        }
     }
 
-    pub fn insert_stretchable_space(&self, pos: usize) -> *mut c_void {
-        unsafe { sys::wxToolBar_InsertStretchableSpace(self.as_ptr(), pos) }
+    pub fn insert_stretchable_space(&self, pos: usize) -> Option<ToolBarToolBase> {
+        let ptr = unsafe { sys::wxToolBar_InsertStretchableSpace(self.as_ptr(), pos) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(ToolBarToolBase::from_raw(ptr))
+        }
     }
 
     pub fn insert_tool(&self, pos: usize, toolid: i32, label: impl AsRef<str>, bitmap: &impl WxBitmap, bmp_disabled: &impl WxBitmap, kind: i32, short_help: impl AsRef<str>, long_help: impl AsRef<str>) {
@@ -311,8 +338,13 @@ impl ToolBar {
         unsafe { sys::wxToolBar_FindToolForPosition(self.as_ptr(), x as c_int, y as c_int) }
     }
 
-    pub fn find_by_id(&self, id: i32) -> *mut c_void {
-        unsafe { sys::wxToolBar_FindById(self.as_ptr(), id as c_int) }
+    pub fn find_by_id(&self, id: i32) -> Option<ToolBarToolBase> {
+        let ptr = unsafe { sys::wxToolBar_FindById(self.as_ptr(), id as c_int) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(ToolBarToolBase::from_raw(ptr))
+        }
     }
 
     pub fn get_tool_pos(&self, id: i32) -> i32 {

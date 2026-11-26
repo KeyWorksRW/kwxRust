@@ -98,6 +98,10 @@ impl MSAA {
         unsafe { sys::kwxMSAA_GetChild(accessible, child_id as c_int) }
     }
 
+    pub fn get_child_with_status(accessible: *mut c_void, child_id: i32, result: *mut i32) -> *mut c_void {
+        unsafe { sys::kwxMSAA_GetChildWithStatus(accessible, child_id as c_int, result as *mut c_int) }
+    }
+
     pub fn get_accessible_child_count(accessible: *mut c_void) -> i32 {
         unsafe { sys::kwxMSAA_GetAccessibleChildCount(accessible) as i32 }
     }

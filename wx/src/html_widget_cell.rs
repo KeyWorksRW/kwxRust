@@ -45,3 +45,29 @@ impl WxObject for HtmlWidgetCell {
 impl WxHtmlCell for HtmlWidgetCell {}
 impl WxHtmlWidgetCell for HtmlWidgetCell {}
 
+impl HtmlWidgetCell {
+    pub fn new(wnd: &impl WxWindow, width: i32) -> Self {
+        let ptr = unsafe { sys::wxHtmlWidgetCell_Create(wnd.as_ptr(), width as c_int) };
+        assert!(!ptr.is_null(), "wxHtmlWidgetCell_Create returned null");
+        Self::from_raw(ptr)
+    }
+
+    pub fn new_full(wnd: &impl WxWindow, width: i32) -> Self {
+        let ptr = unsafe { sys::wxHtmlWidgetCell_Create(wnd.as_ptr(), width as c_int) };
+        assert!(!ptr.is_null(), "wxHtmlWidgetCell_Create returned null");
+        Self::from_raw(ptr)
+    }
+
+    /// Deletes the native object.  Call this only when this handle owns it, i.e.
+    /// for a value returned by a factory and not handed to wxWidgets; a
+    /// wx-owned window or child is destroyed by wx.
+    pub fn delete(&self) {
+        unsafe { sys::wxHtmlWidgetCell_Delete(self.as_ptr()) }
+    }
+
+    pub fn adjust_pagebreak(&self, pagebreak: *mut i32, page_height: i32) -> bool {
+        unsafe { sys::wxHtmlWidgetCell_AdjustPagebreak(self.as_ptr(), pagebreak as *mut c_int, page_height as c_int) != 0 }
+    }
+
+}
+

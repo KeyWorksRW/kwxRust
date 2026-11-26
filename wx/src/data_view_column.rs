@@ -43,7 +43,9 @@ impl WxObject for DataViewColumn {
 }
 
 impl WxDataViewColumn for DataViewColumn {}
+use crate::bitmap::Bitmap;
 use crate::bitmap_bundle::BitmapBundle;
+use crate::data_view_ctrl::DataViewCtrl;
 use crate::data_view_renderer::DataViewRenderer;
 use crate::support::WxStr;
 use crate::support::take_string;
@@ -181,6 +183,44 @@ impl DataViewColumn {
         } else {
             Some(DataViewRenderer::from_raw(ptr))
         }
+    }
+
+    pub fn clear_flag(&self, flag: i32) {
+        unsafe { sys::wxDataViewColumn_ClearFlag(self.as_ptr(), flag as c_int) }
+    }
+
+    pub fn has_flag(&self, flag: i32) -> bool {
+        unsafe { sys::wxDataViewColumn_HasFlag(self.as_ptr(), flag as c_int) != 0 }
+    }
+
+    pub fn toggle_flag(&self, flag: i32) {
+        unsafe { sys::wxDataViewColumn_ToggleFlag(self.as_ptr(), flag as c_int) }
+    }
+
+    pub fn toggle_sort_order(&self) {
+        unsafe { sys::wxDataViewColumn_ToggleSortOrder(self.as_ptr()) }
+    }
+
+    pub fn get_owner(&self) -> Option<DataViewCtrl> {
+        let ptr = unsafe { sys::wxDataViewColumn_GetOwner(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(DataViewCtrl::from_raw(ptr))
+        }
+    }
+
+    pub fn get_bitmap(&self) -> Option<Bitmap> {
+        let ptr = unsafe { sys::wxDataViewColumn_GetBitmap(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Bitmap::from_raw(ptr))
+        }
+    }
+
+    pub fn wx_get_specified_width(&self) -> i32 {
+        unsafe { sys::wxDataViewColumn_WXGetSpecifiedWidth(self.as_ptr()) as i32 }
     }
 
 }

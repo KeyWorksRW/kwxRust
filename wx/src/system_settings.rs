@@ -73,6 +73,10 @@ impl SystemSettings {
         unsafe { sys::wxSystemSettings_GetScreenType() as i32 }
     }
 
+    pub fn set_screen_type(screen: i32) {
+        unsafe { sys::wxSystemSettings_SetScreenType(screen as c_int) }
+    }
+
     pub fn select_light_dark(col_for_light: &impl WxColour, col_for_dark: &impl WxColour) -> Option<Colour> {
         let ptr = unsafe { sys::wxSystemSettings_SelectLightDark(col_for_light.as_ptr(), col_for_dark.as_ptr()) };
         if ptr.is_null() {

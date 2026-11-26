@@ -286,5 +286,31 @@ impl SocketBase {
         unsafe { sys::wxSocketBase_IsInitialized() != 0 }
     }
 
+    pub fn create_default() -> Self {
+        let ptr = unsafe { sys::wxSocketBase_CreateDefault() };
+        assert!(!ptr.is_null(), "wxSocketBase_CreateDefault returned null");
+        Self::from_raw(ptr)
+    }
+
+    pub fn get_type(&self) -> i32 {
+        unsafe { sys::wxSocketBase_GetType(self.as_ptr()) as i32 }
+    }
+
+    pub fn init(&self) {
+        unsafe { sys::wxSocketBase_Init(self.as_ptr()) }
+    }
+
+    pub fn is_no_wait(&self) -> bool {
+        unsafe { sys::wxSocketBase_IsNoWait(self.as_ptr()) != 0 }
+    }
+
+    pub fn ok(&self) -> bool {
+        unsafe { sys::wxSocketBase_Ok(self.as_ptr()) != 0 }
+    }
+
+    pub fn get_blocking_flag_if_needed() -> i32 {
+        unsafe { sys::wxSocketBase_GetBlockingFlagIfNeeded() as i32 }
+    }
+
 }
 

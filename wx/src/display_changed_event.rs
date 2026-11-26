@@ -45,3 +45,12 @@ impl WxObject for DisplayChangedEvent {
 impl WxEvent for DisplayChangedEvent {}
 impl WxDisplayChangedEvent for DisplayChangedEvent {}
 
+impl DisplayChangedEvent {
+    pub fn create_default() -> Self {
+        let ptr = unsafe { sys::wxDisplayChangedEvent_CreateDefault() };
+        assert!(!ptr.is_null(), "wxDisplayChangedEvent_CreateDefault returned null");
+        Self::from_raw(ptr)
+    }
+
+}
+

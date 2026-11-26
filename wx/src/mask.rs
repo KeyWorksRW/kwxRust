@@ -44,6 +44,8 @@ impl WxObject for Mask {
 
 impl WxMask for Mask {}
 
+use crate::bitmap::Bitmap;
+
 impl Mask {
     pub fn new(bitmap: &impl WxBitmap) -> Self {
         let ptr = unsafe { sys::wxMask_Create(bitmap.as_ptr()) };
@@ -61,6 +63,15 @@ impl Mask {
         let ptr = unsafe { sys::wxMask_CreateColoured(bitmap.as_ptr(), colour.as_ptr()) };
         assert!(!ptr.is_null(), "wxMask_CreateColoured returned null");
         Self::from_raw(ptr)
+    }
+
+    pub fn get_bitmap(&self) -> Option<Bitmap> {
+        let ptr = unsafe { sys::wxMask_GetBitmap(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Bitmap::from_raw(ptr))
+        }
     }
 
 }

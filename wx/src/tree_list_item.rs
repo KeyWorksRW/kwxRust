@@ -76,5 +76,9 @@ impl TreeListItem {
         }
     }
 
+    pub fn unset(&self) {
+        unsafe { sys::wxTreeListItem_Unset(self.as_ptr()) }
+    }
+
 }
 

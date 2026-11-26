@@ -46,10 +46,61 @@ impl WxHelpControllerBase for HtmlHelpController {}
 impl WxHtmlHelpController for HtmlHelpController {}
 
 use crate::frame::Frame;
+use crate::html_help_data::HtmlHelpData;
+use crate::html_help_window::HtmlHelpWindow;
 use crate::support::Size;
 use crate::support::WxStr;
+use crate::window::Window;
 
 impl HtmlHelpController {
+    pub fn find_top_level_window(&self) -> Option<Window> {
+        let ptr = unsafe { sys::wxHtmlHelpController_FindTopLevelWindow(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Window::from_raw(ptr))
+        }
+    }
+
+    pub fn get_parent_window(&self) -> Option<Window> {
+        let ptr = unsafe { sys::wxHtmlHelpController_GetParentWindow(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Window::from_raw(ptr))
+        }
+    }
+
+    pub fn get_dialog(&self) -> *mut c_void {
+        unsafe { sys::wxHtmlHelpController_GetDialog(self.as_ptr()) }
+    }
+
+    pub fn get_help_data(&self) -> Option<HtmlHelpData> {
+        let ptr = unsafe { sys::wxHtmlHelpController_GetHelpData(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(HtmlHelpData::from_raw(ptr))
+        }
+    }
+
+    pub fn get_help_window(&self) -> Option<HtmlHelpWindow> {
+        let ptr = unsafe { sys::wxHtmlHelpController_GetHelpWindow(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(HtmlHelpWindow::from_raw(ptr))
+        }
+    }
+
+    pub fn make_modal_if_needed(&self) {
+        unsafe { sys::wxHtmlHelpController_MakeModalIfNeeded(self.as_ptr()) }
+    }
+
+    pub fn set_help_window(&self, help_window: &impl WxHtmlHelpWindow) {
+        unsafe { sys::wxHtmlHelpController_SetHelpWindow(self.as_ptr(), help_window.as_ptr()) }
+    }
+
     pub fn add_book(&self, book: *mut c_void, show_wait_msg: i32) -> bool {
         unsafe { sys::wxHtmlHelpController_AddBook(self.as_ptr(), book, show_wait_msg as c_int) != 0 }
     }

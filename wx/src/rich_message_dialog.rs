@@ -45,11 +45,13 @@ impl WxObject for RichMessageDialog {
 impl WxMessageDialog for RichMessageDialog {}
 impl WxDialog for RichMessageDialog {}
 impl WxTopLevelWindow for RichMessageDialog {}
+impl WxNonOwnedWindow for RichMessageDialog {}
 impl WxWindow for RichMessageDialog {}
 impl WxEvtHandler for RichMessageDialog {}
 impl WxRichMessageDialog for RichMessageDialog {}
 
 use crate::support::WxStr;
+use crate::support::take_cstring;
 
 impl RichMessageDialog {
     pub fn new(parent: &impl WxWindow, message: impl AsRef<str>, caption: impl AsRef<str>) -> Self {
@@ -96,6 +98,22 @@ impl RichMessageDialog {
     /// wx-owned window or child is destroyed by wx.
     pub fn delete(&self) {
         unsafe { sys::wxRichMessageDialog_Delete(self.as_ptr()) }
+    }
+
+    pub fn get_check_box_text(&self) -> String {
+        take_cstring(unsafe { sys::wxRichMessageDialog_GetCheckBoxText(self.as_ptr()) })
+    }
+
+    pub fn get_detailed_text(&self) -> String {
+        take_cstring(unsafe { sys::wxRichMessageDialog_GetDetailedText(self.as_ptr()) })
+    }
+
+    pub fn get_footer_icon(&self) -> i32 {
+        unsafe { sys::wxRichMessageDialog_GetFooterIcon(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_footer_text(&self) -> String {
+        take_cstring(unsafe { sys::wxRichMessageDialog_GetFooterText(self.as_ptr()) })
     }
 
 }

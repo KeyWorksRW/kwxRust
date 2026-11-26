@@ -44,6 +44,7 @@ impl WxObject for TextEntryDialog {
 
 impl WxDialog for TextEntryDialog {}
 impl WxTopLevelWindow for TextEntryDialog {}
+impl WxNonOwnedWindow for TextEntryDialog {}
 impl WxWindow for TextEntryDialog {}
 impl WxEvtHandler for TextEntryDialog {}
 impl WxTextEntryDialog for TextEntryDialog {}
@@ -51,6 +52,7 @@ impl WxTextEntryDialog for TextEntryDialog {}
 use crate::support::Size;
 use crate::support::WxStr;
 use crate::support::take_string;
+use crate::text_validator::TextValidator;
 
 impl TextEntryDialog {
     pub fn new(parent: &impl WxWindow, message: impl AsRef<str>, caption: impl AsRef<str>, value: impl AsRef<str>, x: i32, y: i32, size: Size) -> Self {
@@ -83,6 +85,23 @@ impl TextEntryDialog {
     pub fn set_value(&self, value: impl AsRef<str>) {
         let value_wx = WxStr::new(value.as_ref());
         unsafe { sys::wxTextEntryDialog_SetValue(self.as_ptr(), value_wx.as_ptr()) }
+    }
+
+    pub fn force_upper(&self) {
+        unsafe { sys::wxTextEntryDialog_ForceUpper(self.as_ptr()) }
+    }
+
+    pub fn get_text_validator(&self) -> Option<TextValidator> {
+        let ptr = unsafe { sys::wxTextEntryDialog_GetTextValidator(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(TextValidator::from_raw(ptr))
+        }
+    }
+
+    pub fn set_max_length(&self, len: u64) {
+        unsafe { sys::wxTextEntryDialog_SetMaxLength(self.as_ptr(), len as c_ulong) }
     }
 
 }

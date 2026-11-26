@@ -49,8 +49,37 @@ impl WxSpinCtrl for SpinCtrl {}
 
 use crate::support::Rect;
 use crate::support::WxStr;
+use crate::support::take_cstring;
 
 impl SpinCtrl {
+    pub fn get_range(&self, min_val: *mut i32, max_val: *mut i32) {
+        unsafe { sys::wxSpinCtrl_GetRange(self.as_ptr(), min_val as *mut c_int, max_val as *mut c_int) }
+    }
+
+    pub fn is_vertical(&self) -> bool {
+        unsafe { sys::wxSpinCtrl_IsVertical(self.as_ptr()) != 0 }
+    }
+
+    pub fn get_increment(&self) -> i32 {
+        unsafe { sys::wxSpinCtrl_GetIncrement(self.as_ptr()) as i32 }
+    }
+
+    pub fn set_min(&self, min_val: i32) {
+        unsafe { sys::wxSpinCtrl_SetMin(self.as_ptr(), min_val as c_int) }
+    }
+
+    pub fn set_max(&self, max_val: i32) {
+        unsafe { sys::wxSpinCtrl_SetMax(self.as_ptr(), max_val as c_int) }
+    }
+
+    pub fn set_selection(&self, from: i32, to: i32) {
+        unsafe { sys::wxSpinCtrl_SetSelection(self.as_ptr(), from as c_long, to as c_long) }
+    }
+
+    pub fn get_text_value(&self) -> String {
+        take_cstring(unsafe { sys::wxSpinCtrl_GetTextValue(self.as_ptr()) })
+    }
+
     pub fn new(parent: &impl WxWindow, text: impl AsRef<str>, min_val: i32, max_val: i32, init: i32) -> Self {
         let text_wx = WxStr::new(text.as_ref());
         let ptr = unsafe { sys::wxSpinCtrl_Create(parent.as_ptr(), -1, text_wx.as_ptr(), Rect::default().x as c_int, Rect::default().y as c_int, Rect::default().width as c_int, Rect::default().height as c_int, 0, min_val as c_int, max_val as c_int, init as c_int) };

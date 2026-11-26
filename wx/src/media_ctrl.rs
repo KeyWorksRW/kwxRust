@@ -4,16 +4,16 @@
 
 use std::os::raw::*;
 
-use crate::object::Object;
+use crate::control::Control;
 use crate::sys;
 use crate::traits::*;
 
 #[derive(Copy, Clone)]
-pub struct MediaCtrl(pub(crate) Object);
+pub struct MediaCtrl(pub(crate) Control);
 
 impl MediaCtrl {
     pub(crate) const fn from_raw(ptr: *mut c_void) -> Self {
-        Self(Object::from_raw(ptr))
+        Self(Control::from_raw(ptr))
     }
 
     /// Wraps a raw pointer without taking ownership of the native object.
@@ -29,9 +29,9 @@ impl MediaCtrl {
 }
 
 impl std::ops::Deref for MediaCtrl {
-    type Target = Object;
+    type Target = Control;
 
-    fn deref(&self) -> &Object {
+    fn deref(&self) -> &Control {
         &self.0
     }
 }
@@ -42,7 +42,11 @@ impl WxObject for MediaCtrl {
     }
 }
 
+impl WxControl for MediaCtrl {}
+impl WxWindow for MediaCtrl {}
+impl WxEvtHandler for MediaCtrl {}
 impl WxMediaCtrl for MediaCtrl {}
+
 use crate::support::WxStr;
 
 impl MediaCtrl {

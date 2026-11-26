@@ -44,6 +44,7 @@ impl WxObject for AuiFloatingFrame {
 
 impl WxFrame for AuiFloatingFrame {}
 impl WxTopLevelWindow for AuiFloatingFrame {}
+impl WxNonOwnedWindow for AuiFloatingFrame {}
 impl WxWindow for AuiFloatingFrame {}
 impl WxEvtHandler for AuiFloatingFrame {}
 impl WxAuiFloatingFrame for AuiFloatingFrame {}

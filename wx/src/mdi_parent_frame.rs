@@ -44,6 +44,7 @@ impl WxObject for MDIParentFrame {
 
 impl WxFrame for MDIParentFrame {}
 impl WxTopLevelWindow for MDIParentFrame {}
+impl WxNonOwnedWindow for MDIParentFrame {}
 impl WxWindow for MDIParentFrame {}
 impl WxEvtHandler for MDIParentFrame {}
 impl WxMDIParentFrame for MDIParentFrame {}
@@ -53,6 +54,7 @@ use crate::mdi_client_window::MDIClientWindow;
 use crate::menu::Menu;
 use crate::support::Rect;
 use crate::support::WxStr;
+use crate::support::take_cstring;
 
 impl MDIParentFrame {
     pub fn activate_next(&self) {
@@ -127,6 +129,14 @@ impl MDIParentFrame {
 
     pub fn tile(&self, orient: i32) {
         unsafe { sys::wxMDIParentFrame_Tile(self.as_ptr(), orient as c_int) }
+    }
+
+    pub fn msw_get_current_window_menu_label(&self) -> String {
+        take_cstring(unsafe { sys::wxMDIParentFrame_MSWGetCurrentWindowMenuLabel(self.as_ptr()) })
+    }
+
+    pub fn is_tdi() -> bool {
+        unsafe { sys::wxMDIParentFrame_IsTDI() != 0 }
     }
 
 }

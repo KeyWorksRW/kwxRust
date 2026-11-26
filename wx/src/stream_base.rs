@@ -43,12 +43,21 @@ impl WxObject for StreamBase {
 }
 
 impl WxStreamBase for StreamBase {}
+
 impl StreamBase {
     /// Deletes the native object.  Call this only when this handle owns it, i.e.
     /// for a value returned by a factory and not handed to wxWidgets; a
     /// wx-owned window or child is destroyed by wx.
     pub fn delete(&self) {
         unsafe { sys::wxStreamBase_Delete(self.as_ptr()) }
+    }
+
+    pub fn get_length(&self) -> i64 {
+        unsafe { sys::wxStreamBase_GetLength(self.as_ptr()) as i64 }
+    }
+
+    pub fn is_seekable(&self) -> bool {
+        unsafe { sys::wxStreamBase_IsSeekable(self.as_ptr()) != 0 }
     }
 
     pub fn get_last_error(&self) -> i32 {

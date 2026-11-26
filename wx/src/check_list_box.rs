@@ -48,6 +48,7 @@ impl WxWindow for CheckListBox {}
 impl WxEvtHandler for CheckListBox {}
 impl WxCheckListBox for CheckListBox {}
 
+use crate::array_string::ArrayString;
 use crate::client_data::ClientData;
 use crate::support::Rect;
 use crate::support::WxStr;
@@ -122,6 +123,15 @@ impl CheckListBox {
 
     pub fn has_client_untyped_data(&self) -> bool {
         unsafe { sys::wxItemContainer_HasClientUntypedData(self.as_ptr()) != 0 }
+    }
+
+    pub fn get_strings(&self) -> Option<ArrayString> {
+        let ptr = unsafe { sys::wxItemContainer_GetStrings(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(ArrayString::from_raw(ptr))
+        }
     }
 
     pub fn get_count(&self) -> u32 {

@@ -159,5 +159,17 @@ impl Toolbook {
         unsafe { sys::wxToolbook_SetSelection(self.as_ptr(), n_page as c_int) as i32 }
     }
 
+    pub fn enable_page(&self, page: usize, enable: bool) -> bool {
+        unsafe { sys::wxToolbook_EnablePage(self.as_ptr(), page, enable as c_int) != 0 }
+    }
+
+    pub fn realize(&self) {
+        unsafe { sys::wxToolbook_Realize(self.as_ptr()) }
+    }
+
+    pub fn set_focus_ignoring_children(&self) {
+        unsafe { sys::wxToolbook_SetFocusIgnoringChildren(self.as_ptr()) }
+    }
+
 }
 

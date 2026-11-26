@@ -111,5 +111,11 @@ impl GridSizer {
         unsafe { sys::wxGridSizer_SetVGap(self.as_ptr(), gap as c_int) }
     }
 
+    pub fn create2(rows: i32, cols: i32, vgap: i32, hgap: i32) -> Self {
+        let ptr = unsafe { sys::wxGridSizer_Create2(rows as c_int, cols as c_int, vgap as c_int, hgap as c_int) };
+        assert!(!ptr.is_null(), "wxGridSizer_Create2 returned null");
+        Self::from_raw(ptr)
+    }
+
 }
 

@@ -73,5 +73,15 @@ impl BusyInfo {
         unsafe { sys::wxBusyInfo_Delete(self.as_ptr()) }
     }
 
+    pub fn update_label(&self, str: impl AsRef<str>) {
+        let str_wx = WxStr::new(str.as_ref());
+        unsafe { sys::wxBusyInfo_UpdateLabel(self.as_ptr(), str_wx.as_ptr()) }
+    }
+
+    pub fn update_text(&self, str: impl AsRef<str>) {
+        let str_wx = WxStr::new(str.as_ref());
+        unsafe { sys::wxBusyInfo_UpdateText(self.as_ptr(), str_wx.as_ptr()) }
+    }
+
 }
 

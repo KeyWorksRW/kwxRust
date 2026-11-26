@@ -127,6 +127,26 @@ impl TreeCtrl {
         unsafe { sys::wxTreeCtrl_EnableBellOnNoMatch(self.as_ptr(), on as c_int) }
     }
 
+    pub fn enable_system_theme(&self, enable: bool) {
+        unsafe { sys::wxTreeCtrl_EnableSystemTheme(self.as_ptr(), enable as c_int) }
+    }
+
+    pub fn is_system_theme_disabled(&self) -> bool {
+        unsafe { sys::wxTreeCtrl_IsSystemThemeDisabled(self.as_ptr()) != 0 }
+    }
+
+    pub fn get_quick_best_size(&self) -> bool {
+        unsafe { sys::wxTreeCtrl_GetQuickBestSize(self.as_ptr()) != 0 }
+    }
+
+    pub fn set_quick_best_size(&self, quick: bool) {
+        unsafe { sys::wxTreeCtrl_SetQuickBestSize(self.as_ptr(), quick as c_int) }
+    }
+
+    pub fn take_ownership(&self) {
+        unsafe { sys::wxTreeCtrl_TakeOwnership(self.as_ptr()) }
+    }
+
     pub fn add_root(&self, text: impl AsRef<str>, image: i32, selected_image: i32, data: &impl WxTreeItemData, item: &impl WxTreeItemId) {
         let text_wx = WxStr::new(text.as_ref());
         unsafe { sys::wxTreeCtrl_AddRoot(self.as_ptr(), text_wx.as_ptr(), image as c_int, selected_image as c_int, data.as_ptr(), item.as_ptr()) }

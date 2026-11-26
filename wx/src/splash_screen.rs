@@ -44,6 +44,7 @@ impl WxObject for SplashScreen {
 
 impl WxFrame for SplashScreen {}
 impl WxTopLevelWindow for SplashScreen {}
+impl WxNonOwnedWindow for SplashScreen {}
 impl WxWindow for SplashScreen {}
 impl WxEvtHandler for SplashScreen {}
 impl WxSplashScreen for SplashScreen {}

@@ -45,6 +45,8 @@ impl WxObject for PNGHandler {
 impl WxImageHandler for PNGHandler {}
 impl WxPNGHandler for PNGHandler {}
 
+use crate::version_info::VersionInfo;
+
 impl PNGHandler {
     pub fn new() -> Self {
         let ptr = unsafe { sys::wxPNGHandler_Create() };
@@ -56,6 +58,15 @@ impl PNGHandler {
         let ptr = unsafe { sys::wxPNGHandler_Create() };
         assert!(!ptr.is_null(), "wxPNGHandler_Create returned null");
         Self::from_raw(ptr)
+    }
+
+    pub fn get_library_version_info() -> Option<VersionInfo> {
+        let ptr = unsafe { sys::wxPNGHandler_GetLibraryVersionInfo() };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(VersionInfo::from_raw(ptr))
+        }
     }
 
 }

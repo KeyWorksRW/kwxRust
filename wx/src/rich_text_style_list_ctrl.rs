@@ -130,5 +130,9 @@ impl RichTextStyleListCtrl {
         }
     }
 
+    pub fn style_index_to_type(&self, index: i32) -> i32 {
+        unsafe { sys::wxRichTextStyleListCtrl_StyleIndexToType(self.as_ptr(), index as c_int) as i32 }
+    }
+
 }
 

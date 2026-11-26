@@ -111,5 +111,27 @@ impl AffineMatrix2D {
         unsafe { sys::wxAffineMatrix2D_TransformDistance(self.as_ptr(), x as *mut c_double, y as *mut c_double) }
     }
 
+    pub fn create_copy(other: &impl WxAffineMatrix2D) -> Self {
+        let ptr = unsafe { sys::wxAffineMatrix2D_CreateCopy(other.as_ptr()) };
+        assert!(!ptr.is_null(), "wxAffineMatrix2D_CreateCopy returned null");
+        Self::from_raw(ptr)
+    }
+
+    pub fn get_matrix(&self, matrix: &impl WxMatrix2D, translation: &impl WxPoint2DDouble) {
+        unsafe { sys::wxAffineMatrix2D_GetMatrix(self.as_ptr(), matrix.as_ptr(), translation.as_ptr()) }
+    }
+
+    pub fn set_matrix(&self, matrix: &impl WxMatrix2D, translation: &impl WxPoint2DDouble) {
+        unsafe { sys::wxAffineMatrix2D_SetMatrix(self.as_ptr(), matrix.as_ptr(), translation.as_ptr()) }
+    }
+
+    pub fn transform_point_to(&self, src: &impl WxPoint2DDouble, dst: &impl WxPoint2DDouble) {
+        unsafe { sys::wxAffineMatrix2D_TransformPointTo(self.as_ptr(), src.as_ptr(), dst.as_ptr()) }
+    }
+
+    pub fn transform_distance_to(&self, src: &impl WxPoint2DDouble, dst: &impl WxPoint2DDouble) {
+        unsafe { sys::wxAffineMatrix2D_TransformDistanceTo(self.as_ptr(), src.as_ptr(), dst.as_ptr()) }
+    }
+
 }
 

@@ -44,6 +44,7 @@ impl WxObject for FileDialog {
 
 impl WxDialog for FileDialog {}
 impl WxTopLevelWindow for FileDialog {}
+impl WxNonOwnedWindow for FileDialog {}
 impl WxWindow for FileDialog {}
 impl WxEvtHandler for FileDialog {}
 impl WxFileDialog for FileDialog {}
@@ -51,6 +52,7 @@ impl WxFileDialog for FileDialog {}
 use crate::support::Point;
 use crate::support::Size;
 use crate::support::WxStr;
+use crate::support::take_cstring;
 use crate::support::take_string;
 use crate::window::Window;
 
@@ -172,6 +174,29 @@ impl FileDialog {
         } else {
             Some(Window::from_raw(ptr))
         }
+    }
+
+    pub fn has_fd_flag(&self, flag: i32) -> bool {
+        unsafe { sys::wxFileDialog_HasFdFlag(self.as_ptr(), flag as c_int) != 0 }
+    }
+
+    pub fn set_filter_index_from_ext(&self, ext: impl AsRef<str>) {
+        let ext_wx = WxStr::new(ext.as_ref());
+        unsafe { sys::wxFileDialog_SetFilterIndexFromExt(self.as_ptr(), ext_wx.as_ptr()) }
+    }
+
+    pub fn append_extension(file_path: impl AsRef<str>, extension_list: impl AsRef<str>) -> String {
+        let file_path_wx = WxStr::new(file_path.as_ref());
+        let extension_list_wx = WxStr::new(extension_list.as_ref());
+        take_cstring(unsafe { sys::wxFileDialog_AppendExtension(file_path_wx.as_ptr(), extension_list_wx.as_ptr()) })
+    }
+
+    pub fn supports_extra_control(&self) -> bool {
+        unsafe { sys::wxFileDialog_SupportsExtraControl(self.as_ptr()) != 0 }
+    }
+
+    pub fn get_paths_array_string(&self, paths: &impl WxArrayString) {
+        unsafe { sys::wxFileDialogBase_GetPaths(self.as_ptr(), paths.as_ptr()) }
     }
 
 }

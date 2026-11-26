@@ -62,6 +62,12 @@ impl StaticBitmap {
         Self::from_raw(ptr)
     }
 
+    pub fn create_with_bundle(parent: &impl WxWindow, id: i32, bitmap: &impl WxBitmapBundle, rect: Rect, style: i32) -> Self {
+        let ptr = unsafe { sys::wxStaticBitmap_CreateWithBundle(parent.as_ptr(), id as c_int, bitmap.as_ptr(), rect.x as c_int, rect.y as c_int, rect.width as c_int, rect.height as c_int, style as c_int) };
+        assert!(!ptr.is_null(), "wxStaticBitmap_CreateWithBundle returned null");
+        Self::from_raw(ptr)
+    }
+
     /// Deletes the native object.  Call this only when this handle owns it, i.e.
     /// for a value returned by a factory and not handed to wxWidgets; a
     /// wx-owned window or child is destroyed by wx.
@@ -91,6 +97,10 @@ impl StaticBitmap {
 
     pub fn get_scale_mode(&self) -> i32 {
         unsafe { sys::wxStaticBitmap_GetScaleMode(self.as_ptr()) as i32 }
+    }
+
+    pub fn set_bitmap_bundle(&self, bitmap: &impl WxBitmapBundle) {
+        unsafe { sys::wxStaticBitmapBase_SetBitmap(self.as_ptr(), bitmap.as_ptr()) }
     }
 
 }

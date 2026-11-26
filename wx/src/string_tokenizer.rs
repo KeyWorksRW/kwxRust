@@ -45,6 +45,7 @@ impl WxObject for StringTokenizer {
 impl WxStringTokenizer for StringTokenizer {}
 
 use crate::support::WxStr;
+use crate::support::take_cstring;
 use crate::support::take_string;
 
 impl StringTokenizer {
@@ -65,6 +66,20 @@ impl StringTokenizer {
         let delimiters_wx = WxStr::new(delimiters.as_ref());
         let ptr = unsafe { sys::wxStringTokenizer_CreateFor(str_wx.as_ptr(), delimiters_wx.as_ptr(), mode as c_int) };
         assert!(!ptr.is_null(), "wxStringTokenizer_CreateFor returned null");
+        Self::from_raw(ptr)
+    }
+
+    pub fn create_from_tokenizer(src: &impl WxStringTokenizer) -> Self {
+        let ptr = unsafe { sys::wxStringTokenizer_CreateFromTokenizer(src.as_ptr()) };
+        assert!(!ptr.is_null(), "wxStringTokenizer_CreateFromTokenizer returned null");
+        Self::from_raw(ptr)
+    }
+
+    pub fn create_ret_delims(to_tokenize: impl AsRef<str>, delims: impl AsRef<str>, ret_delim: bool) -> Self {
+        let to_tokenize_wx = WxStr::new(to_tokenize.as_ref());
+        let delims_wx = WxStr::new(delims.as_ref());
+        let ptr = unsafe { sys::wxStringTokenizer_CreateRetDelims(to_tokenize_wx.as_ptr(), delims_wx.as_ptr(), ret_delim as c_int) };
+        assert!(!ptr.is_null(), "wxStringTokenizer_CreateRetDelims returned null");
         Self::from_raw(ptr)
     }
 
@@ -96,6 +111,14 @@ impl StringTokenizer {
 
     pub fn get_next_token(&self) -> String {
         take_string(unsafe { sys::wxStringTokenizer_GetNextToken(self.as_ptr()) })
+    }
+
+    pub fn next_token(&self) -> String {
+        take_cstring(unsafe { sys::wxStringTokenizer_NextToken(self.as_ptr()) })
+    }
+
+    pub fn un_share(&self) {
+        unsafe { sys::wxStringTokenizer_UnShare(self.as_ptr()) }
     }
 
     pub fn get_last_delimiter(&self) -> u8 {

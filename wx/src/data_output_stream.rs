@@ -59,5 +59,33 @@ impl DataOutputStream {
         unsafe { sys::wxDataOutputStream_WriteString(self.as_ptr(), string_wx.as_ptr()) }
     }
 
+    pub fn big_endian_ordered(&self, be_order: bool) {
+        unsafe { sys::wxDataOutputStream_BigEndianOrdered(self.as_ptr(), be_order as c_int) }
+    }
+
+    pub fn is_ok(&self) -> bool {
+        unsafe { sys::wxDataOutputStream_IsOk(self.as_ptr()) != 0 }
+    }
+
+    pub fn use_basic_precisions(&self) {
+        unsafe { sys::wxDataOutputStream_UseBasicPrecisions(self.as_ptr()) }
+    }
+
+    pub fn write32buffer(&self, buffer: *mut c_void, size: usize) {
+        unsafe { sys::wxDataOutputStream_Write32Buffer(self.as_ptr(), buffer, size) }
+    }
+
+    pub fn write64buffer(&self, buffer: *mut c_void, size: usize) {
+        unsafe { sys::wxDataOutputStream_Write64Buffer(self.as_ptr(), buffer, size) }
+    }
+
+    pub fn write8buffer(&self, buffer: *mut c_void, size: usize) {
+        unsafe { sys::wxDataOutputStream_Write8Buffer(self.as_ptr(), buffer, size) }
+    }
+
+    pub fn write_double_buffer(&self, buffer: *mut c_void, size: usize) {
+        unsafe { sys::wxDataOutputStream_WriteDoubleBuffer(self.as_ptr(), buffer, size) }
+    }
+
 }
 

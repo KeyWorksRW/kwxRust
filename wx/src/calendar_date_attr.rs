@@ -143,5 +143,14 @@ impl CalendarDateAttr {
         unsafe { sys::wxCalendarDateAttr_SetTextColour(self.as_ptr(), col.as_ptr()) }
     }
 
+    pub fn get_mark() -> Option<CalendarDateAttr> {
+        let ptr = unsafe { sys::wxCalendarDateAttr_GetMark() };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(CalendarDateAttr::from_raw(ptr))
+        }
+    }
+
 }
 

@@ -4,16 +4,16 @@
 
 use std::os::raw::*;
 
-use crate::control::Control;
+use crate::any_button_base::AnyButtonBase;
 use crate::sys;
 use crate::traits::*;
 
 #[derive(Copy, Clone)]
-pub struct AnyButton(pub(crate) Control);
+pub struct AnyButton(pub(crate) AnyButtonBase);
 
 impl AnyButton {
     pub(crate) const fn from_raw(ptr: *mut c_void) -> Self {
-        Self(Control::from_raw(ptr))
+        Self(AnyButtonBase::from_raw(ptr))
     }
 
     /// Wraps a raw pointer without taking ownership of the native object.
@@ -29,9 +29,9 @@ impl AnyButton {
 }
 
 impl std::ops::Deref for AnyButton {
-    type Target = Control;
+    type Target = AnyButtonBase;
 
-    fn deref(&self) -> &Control {
+    fn deref(&self) -> &AnyButtonBase {
         &self.0
     }
 }
@@ -42,6 +42,7 @@ impl WxObject for AnyButton {
     }
 }
 
+impl WxAnyButtonBase for AnyButton {}
 impl WxControl for AnyButton {}
 impl WxWindow for AnyButton {}
 impl WxEvtHandler for AnyButton {}

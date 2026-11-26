@@ -44,6 +44,7 @@ impl WxObject for PrintDialog {
 
 impl WxDialog for PrintDialog {}
 impl WxTopLevelWindow for PrintDialog {}
+impl WxNonOwnedWindow for PrintDialog {}
 impl WxWindow for PrintDialog {}
 impl WxEvtHandler for PrintDialog {}
 impl WxPrintDialog for PrintDialog {}

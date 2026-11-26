@@ -4,16 +4,16 @@
 
 use std::os::raw::*;
 
-use crate::object::Object;
+use crate::panel::Panel;
 use crate::sys;
 use crate::traits::*;
 
 #[derive(Copy, Clone)]
-pub struct HVScrolledWindow(pub(crate) Object);
+pub struct HVScrolledWindow(pub(crate) Panel);
 
 impl HVScrolledWindow {
     pub(crate) const fn from_raw(ptr: *mut c_void) -> Self {
-        Self(Object::from_raw(ptr))
+        Self(Panel::from_raw(ptr))
     }
 
     /// Wraps a raw pointer without taking ownership of the native object.
@@ -29,9 +29,9 @@ impl HVScrolledWindow {
 }
 
 impl std::ops::Deref for HVScrolledWindow {
-    type Target = Object;
+    type Target = Panel;
 
-    fn deref(&self) -> &Object {
+    fn deref(&self) -> &Panel {
         &self.0
     }
 }
@@ -42,8 +42,14 @@ impl WxObject for HVScrolledWindow {
     }
 }
 
+impl WxPanel for HVScrolledWindow {}
+impl WxWindow for HVScrolledWindow {}
+impl WxEvtHandler for HVScrolledWindow {}
 impl WxHVScrolledWindow for HVScrolledWindow {}
+
+use crate::support::Rect;
 use crate::support::WxStr;
+use crate::window::Window;
 
 impl HVScrolledWindow {
     pub fn create(&self, parent: &impl WxWindow, id: i32, x: i32, y: i32, width: i32, height: i32, style: i32, name: impl AsRef<str>) -> bool {
@@ -61,6 +67,210 @@ impl HVScrolledWindow {
 
     pub fn scroll_to_row_column(&self, row: usize, column: usize) -> bool {
         unsafe { sys::wxHVScrolledWindow_ScrollToRowColumn(self.as_ptr(), row, column) != 0 }
+    }
+
+    pub fn create_with_hooks(p_object: *mut c_void, parent: &impl WxWindow, id: i32, rect: Rect, style: i32) -> Self {
+        let ptr = unsafe { sys::wxHVScrolledWindow_CreateWithHooks(p_object, parent.as_ptr(), id as c_int, rect.x as c_int, rect.y as c_int, rect.width as c_int, rect.height as c_int, style as c_long) };
+        assert!(!ptr.is_null(), "wxHVScrolledWindow_CreateWithHooks returned null");
+        Self::from_raw(ptr)
+    }
+
+    pub fn set_on_on_get_row_height(&self, p_function: *mut c_void) {
+        unsafe { sys::wxHVScrolledWindow_SetOnOnGetRowHeight(self.as_ptr(), p_function) }
+    }
+
+    pub fn set_on_on_get_row_height_with_data(&self, p_function: *mut c_void, data: *mut c_void) {
+        unsafe { sys::wxHVScrolledWindow_SetOnOnGetRowHeightWithData(self.as_ptr(), p_function, data) }
+    }
+
+    pub fn set_on_get_row_height_result(&self, result: i32) {
+        unsafe { sys::wxHVScrolledWindow_SetOnGetRowHeightResult(self.as_ptr(), result as c_int) }
+    }
+
+    pub fn get_pending_row(&self) -> u32 {
+        unsafe { sys::wxHVScrolledWindow_GetPendingRow(self.as_ptr()) as u32 }
+    }
+
+    pub fn set_on_on_get_column_width(&self, p_function: *mut c_void) {
+        unsafe { sys::wxHVScrolledWindow_SetOnOnGetColumnWidth(self.as_ptr(), p_function) }
+    }
+
+    pub fn set_on_on_get_column_width_with_data(&self, p_function: *mut c_void, data: *mut c_void) {
+        unsafe { sys::wxHVScrolledWindow_SetOnOnGetColumnWidthWithData(self.as_ptr(), p_function, data) }
+    }
+
+    pub fn set_on_get_column_width_result(&self, result: i32) {
+        unsafe { sys::wxHVScrolledWindow_SetOnGetColumnWidthResult(self.as_ptr(), result as c_int) }
+    }
+
+    pub fn get_pending_column(&self) -> u32 {
+        unsafe { sys::wxHVScrolledWindow_GetPendingColumn(self.as_ptr()) as u32 }
+    }
+
+    pub fn set_row_column_count(&self, row_count: usize, column_count: usize) {
+        unsafe { sys::wxHVScrolledWindow_SetRowColumnCount(self.as_ptr(), row_count, column_count) }
+    }
+
+    pub fn set_row_count(&self, row_count: usize) {
+        unsafe { sys::wxHVScrolledWindow_SetRowCount(self.as_ptr(), row_count) }
+    }
+
+    pub fn set_column_count(&self, column_count: usize) {
+        unsafe { sys::wxHVScrolledWindow_SetColumnCount(self.as_ptr(), column_count) }
+    }
+
+    pub fn get_row_count(&self) -> usize {
+        unsafe { sys::wxHVScrolledWindow_GetRowCount(self.as_ptr()) as usize }
+    }
+
+    pub fn get_column_count(&self) -> usize {
+        unsafe { sys::wxHVScrolledWindow_GetColumnCount(self.as_ptr()) as usize }
+    }
+
+    pub fn get_visible_rows_begin(&self) -> usize {
+        unsafe { sys::wxHVScrolledWindow_GetVisibleRowsBegin(self.as_ptr()) as usize }
+    }
+
+    pub fn get_visible_rows_end(&self) -> usize {
+        unsafe { sys::wxHVScrolledWindow_GetVisibleRowsEnd(self.as_ptr()) as usize }
+    }
+
+    pub fn get_visible_columns_begin(&self) -> usize {
+        unsafe { sys::wxHVScrolledWindow_GetVisibleColumnsBegin(self.as_ptr()) as usize }
+    }
+
+    pub fn get_visible_columns_end(&self) -> usize {
+        unsafe { sys::wxHVScrolledWindow_GetVisibleColumnsEnd(self.as_ptr()) as usize }
+    }
+
+    pub fn is_row_visible(&self, row: usize) -> bool {
+        unsafe { sys::wxHVScrolledWindow_IsRowVisible(self.as_ptr(), row) != 0 }
+    }
+
+    pub fn is_column_visible(&self, column: usize) -> bool {
+        unsafe { sys::wxHVScrolledWindow_IsColumnVisible(self.as_ptr(), column) != 0 }
+    }
+
+    pub fn refresh_row(&self, row: usize) {
+        unsafe { sys::wxHVScrolledWindow_RefreshRow(self.as_ptr(), row) }
+    }
+
+    pub fn refresh_column(&self, column: usize) {
+        unsafe { sys::wxHVScrolledWindow_RefreshColumn(self.as_ptr(), column) }
+    }
+
+    pub fn scroll_rows(&self, rows: i32) -> bool {
+        unsafe { sys::wxHVScrolledWindow_ScrollRows(self.as_ptr(), rows as c_int) != 0 }
+    }
+
+    pub fn scroll_columns(&self, columns: i32) -> bool {
+        unsafe { sys::wxHVScrolledWindow_ScrollColumns(self.as_ptr(), columns as c_int) != 0 }
+    }
+
+    pub fn scroll_to_row(&self, row: usize) -> bool {
+        unsafe { sys::wxHVScrolledWindow_ScrollToRow(self.as_ptr(), row) != 0 }
+    }
+
+    pub fn scroll_to_column(&self, column: usize) -> bool {
+        unsafe { sys::wxHVScrolledWindow_ScrollToColumn(self.as_ptr(), column) != 0 }
+    }
+
+    pub fn calc_scrolled_position(&self, coord: i32) -> i32 {
+        unsafe { sys::wxHVScrolledWindow_CalcScrolledPosition(self.as_ptr(), coord as c_int) as i32 }
+    }
+
+    pub fn calc_unscrolled_position(&self, coord: i32) -> i32 {
+        unsafe { sys::wxHVScrolledWindow_CalcUnscrolledPosition(self.as_ptr(), coord as c_int) as i32 }
+    }
+
+    pub fn disable_keyboard_scrolling(&self) {
+        unsafe { sys::wxHVScrolledWindow_DisableKeyboardScrolling(self.as_ptr()) }
+    }
+
+    pub fn enable_physical_scrolling(&self, scrolling: bool) {
+        unsafe { sys::wxHVScrolledWindow_EnablePhysicalScrolling(self.as_ptr(), scrolling as c_int) }
+    }
+
+    pub fn enable_physical_scrolling_both(&self, vscrolling: bool, hscrolling: bool) {
+        unsafe { sys::wxHVScrolledWindow_EnablePhysicalScrollingBoth(self.as_ptr(), vscrolling as c_int, hscrolling as c_int) }
+    }
+
+    pub fn get_row_column_count(&self) -> Option<crate::size::Size> {
+        let ptr = unsafe { sys::wxHVScrolledWindow_GetRowColumnCount(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(crate::size::Size::from_raw(ptr))
+        }
+    }
+
+    pub fn get_target_window(&self) -> Option<Window> {
+        let ptr = unsafe { sys::wxHVScrolledWindow_GetTargetWindow(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Window::from_raw(ptr))
+        }
+    }
+
+    pub fn get_visible_begin(&self) -> usize {
+        unsafe { sys::wxHVScrolledWindow_GetVisibleBegin(self.as_ptr()) as usize }
+    }
+
+    pub fn get_visible_end(&self) -> usize {
+        unsafe { sys::wxHVScrolledWindow_GetVisibleEnd(self.as_ptr()) as usize }
+    }
+
+    pub fn is_visible(&self, unit: usize) -> bool {
+        unsafe { sys::wxHVScrolledWindow_IsVisible(self.as_ptr(), unit) != 0 }
+    }
+
+    pub fn is_visible_cell(&self, row: usize, column: usize) -> bool {
+        unsafe { sys::wxHVScrolledWindow_IsVisibleCell(self.as_ptr(), row, column) != 0 }
+    }
+
+    pub fn remove_scrollbar(&self) {
+        unsafe { sys::wxHVScrolledWindow_RemoveScrollbar(self.as_ptr()) }
+    }
+
+    pub fn scroll_layout(&self) -> bool {
+        unsafe { sys::wxHVScrolledWindow_ScrollLayout(self.as_ptr()) != 0 }
+    }
+
+    pub fn get_orientation_target_size(&self) -> i32 {
+        unsafe { sys::wxHVScrolledWindow_GetOrientationTargetSize(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_non_orientation_target_size(&self) -> i32 {
+        unsafe { sys::wxHVScrolledWindow_GetNonOrientationTargetSize(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_orientation(&self) -> i32 {
+        unsafe { sys::wxHVScrolledWindow_GetOrientation(self.as_ptr()) as i32 }
+    }
+
+    pub fn refresh_all(&self) {
+        unsafe { sys::wxHVScrolledWindow_RefreshAll(self.as_ptr()) }
+    }
+
+    pub fn refresh_columns(&self, from: usize, to: usize) {
+        unsafe { sys::wxHVScrolledWindow_RefreshColumns(self.as_ptr(), from, to) }
+    }
+
+    pub fn refresh_rows(&self, from: usize, to: usize) {
+        unsafe { sys::wxHVScrolledWindow_RefreshRows(self.as_ptr(), from, to) }
+    }
+
+    pub fn scroll_column_pages(&self, pages: i32) -> bool {
+        unsafe { sys::wxHVScrolledWindow_ScrollColumnPages(self.as_ptr(), pages as c_int) != 0 }
+    }
+
+    pub fn scroll_row_pages(&self, pages: i32) -> bool {
+        unsafe { sys::wxHVScrolledWindow_ScrollRowPages(self.as_ptr(), pages as c_int) != 0 }
+    }
+
+    pub fn update_scrollbar(&self) {
+        unsafe { sys::wxHVScrolledWindow_UpdateScrollbar(self.as_ptr()) }
     }
 
 }

@@ -83,10 +83,12 @@ use crate::static_box_sizer::StaticBoxSizer;
 use crate::static_line::StaticLine;
 use crate::static_text::StaticText;
 use crate::support::WxStr;
+use crate::support::take_cstring;
 use crate::support::take_string;
 use crate::text_ctrl::TextCtrl;
 use crate::tool_bar::ToolBar;
 use crate::tree_ctrl::TreeCtrl;
+use crate::xml_node::XmlNode;
 
 impl XmlResource {
     pub fn get_styled_text_ctrl(win: &impl WxWindow, str_id: impl AsRef<str>) -> *mut c_void {
@@ -94,7 +96,7 @@ impl XmlResource {
         unsafe { sys::wxXmlResource_GetStyledTextCtrl(win.as_ptr(), str_id_wx.as_ptr()) }
     }
 
-    pub fn add_handler(&self, handler: &impl WxEvtHandler) {
+    pub fn add_handler(&self, handler: &impl WxXmlResourceHandler) {
         unsafe { sys::wxXmlResource_AddHandler(self.as_ptr(), handler.as_ptr()) }
     }
 
@@ -118,8 +120,9 @@ impl XmlResource {
         unsafe { sys::wxXmlResource_AddSubclassFactory(self.as_ptr(), factory) }
     }
 
-    pub fn attach_unknown_control(&self, control: &impl WxControl, parent: &impl WxWindow) -> i32 {
-        unsafe { sys::wxXmlResource_AttachUnknownControl(self.as_ptr(), control.as_ptr(), parent.as_ptr()) as i32 }
+    pub fn attach_unknown_control(&self, name: impl AsRef<str>, control: &impl WxWindow, parent: &impl WxWindow) -> bool {
+        let name_wx = WxStr::new(name.as_ref());
+        unsafe { sys::wxXmlResource_AttachUnknownControl(self.as_ptr(), name_wx.as_ptr(), control.as_ptr(), parent.as_ptr()) != 0 }
     }
 
     pub fn clear_handlers(&self) {
@@ -186,7 +189,7 @@ impl XmlResource {
         unsafe { sys::wxXmlResource_InitAllHandlers(self.as_ptr()) }
     }
 
-    pub fn insert_handler(&self, handler: &impl WxEvtHandler) {
+    pub fn insert_handler(&self, handler: &impl WxXmlResourceHandler) {
         unsafe { sys::wxXmlResource_InsertHandler(self.as_ptr(), handler.as_ptr()) }
     }
 
@@ -666,6 +669,25 @@ impl XmlResource {
 
     pub fn set_flags(&self, flags: i32) {
         unsafe { sys::wxXmlResource_SetFlags(self.as_ptr(), flags as c_int) }
+    }
+
+    pub fn enable_feature(&self, feature: impl AsRef<str>) {
+        let feature_wx = WxStr::new(feature.as_ref());
+        unsafe { sys::wxXmlResource_EnableFeature(self.as_ptr(), feature_wx.as_ptr()) }
+    }
+
+    pub fn get_resource_node(&self, name: impl AsRef<str>) -> Option<XmlNode> {
+        let name_wx = WxStr::new(name.as_ref());
+        let ptr = unsafe { sys::wxXmlResource_GetResourceNode(self.as_ptr(), name_wx.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(XmlNode::from_raw(ptr))
+        }
+    }
+
+    pub fn find_xrcid_by_id(num_id: i32) -> String {
+        take_cstring(unsafe { sys::wxXmlResource_FindXRCIDById(num_id as c_int) })
     }
 
 }

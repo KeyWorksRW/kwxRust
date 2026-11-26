@@ -44,6 +44,10 @@ impl WxObject for DataViewItem {
 
 impl WxDataViewItem for DataViewItem {}
 impl DataViewItem {
+    pub fn unset(&self) {
+        unsafe { sys::wxDataViewItem_Unset(self.as_ptr()) }
+    }
+
     pub fn new() -> Self {
         let ptr = unsafe { sys::wxDataViewItem_Create(std::ptr::null_mut()) };
         assert!(!ptr.is_null(), "wxDataViewItem_Create returned null");
@@ -63,12 +67,12 @@ impl DataViewItem {
         unsafe { sys::wxDataViewItem_Delete(self.as_ptr()) }
     }
 
-    pub fn get_id(&self, item: &impl WxDataViewItem) -> *mut c_void {
-        unsafe { sys::wxDataViewItem_GetID(item.as_ptr()) }
+    pub fn get_id(&self) -> *mut c_void {
+        unsafe { sys::wxDataViewItem_GetID(self.as_ptr()) }
     }
 
-    pub fn is_ok(&self, item: &impl WxDataViewItem) -> bool {
-        unsafe { sys::wxDataViewItem_IsOk(item.as_ptr()) != 0 }
+    pub fn is_ok(&self) -> bool {
+        unsafe { sys::wxDataViewItem_IsOk(self.as_ptr()) != 0 }
     }
 
 }

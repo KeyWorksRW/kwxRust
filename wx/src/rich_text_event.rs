@@ -47,6 +47,8 @@ impl WxCommandEvent for RichTextEvent {}
 impl WxEvent for RichTextEvent {}
 impl WxRichTextEvent for RichTextEvent {}
 
+use crate::evt_handler::EvtHandler;
+use crate::object::Object;
 use crate::rich_text_paragraph_layout_box::RichTextParagraphLayoutBox;
 use crate::rich_text_style_sheet::RichTextStyleSheet;
 
@@ -133,6 +135,37 @@ impl RichTextEvent {
 
     pub fn set_old_container(&self, container: &impl WxRichTextParagraphLayoutBox) {
         unsafe { sys::wxRichTextEvent_SetOldContainer(self.as_ptr(), container.as_ptr()) }
+    }
+
+    pub fn clone(&self) -> Option<RichTextEvent> {
+        let ptr = unsafe { sys::wxRichTextEvent_Clone(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(RichTextEvent::from_raw(ptr))
+        }
+    }
+
+    pub fn get_event_user_data(&self) -> Option<Object> {
+        let ptr = unsafe { sys::wxRichTextEvent_GetEventUserData(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Object::from_raw(ptr))
+        }
+    }
+
+    pub fn get_propagated_from(&self) -> Option<EvtHandler> {
+        let ptr = unsafe { sys::wxRichTextEvent_GetPropagatedFrom(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(EvtHandler::from_raw(ptr))
+        }
+    }
+
+    pub fn get_event_category(&self) -> i32 {
+        unsafe { sys::wxRichTextEvent_GetEventCategory(self.as_ptr()) as i32 }
     }
 
 }

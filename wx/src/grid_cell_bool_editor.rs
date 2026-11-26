@@ -46,7 +46,20 @@ impl WxGridCellEditor for GridCellBoolEditor {}
 impl WxGridCellWorker for GridCellBoolEditor {}
 impl WxGridCellBoolEditor for GridCellBoolEditor {}
 
+use crate::support::WxStr;
+
 impl GridCellBoolEditor {
+    pub fn is_true_value(value: impl AsRef<str>) -> bool {
+        let value_wx = WxStr::new(value.as_ref());
+        unsafe { sys::wxGridCellBoolEditor_IsTrueValue(value_wx.as_ptr()) != 0 }
+    }
+
+    pub fn use_string_values(value_true: impl AsRef<str>, value_false: impl AsRef<str>) {
+        let value_true_wx = WxStr::new(value_true.as_ref());
+        let value_false_wx = WxStr::new(value_false.as_ref());
+        unsafe { sys::wxGridCellBoolEditor_UseStringValues(value_true_wx.as_ptr(), value_false_wx.as_ptr()) }
+    }
+
     pub fn ctor() -> Option<GridCellBoolEditor> {
         let ptr = unsafe { sys::wxGridCellBoolEditor_Ctor() };
         if ptr.is_null() {

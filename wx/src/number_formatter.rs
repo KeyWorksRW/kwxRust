@@ -97,5 +97,15 @@ impl NumberFormatter {
         take_cstring(unsafe { sys::wxNumberFormatter_ToStringLongLong(value, style as c_int) })
     }
 
+    pub fn from_string_long_long(s: impl AsRef<str>, value: *mut i64) -> bool {
+        let s_wx = WxStr::new(s.as_ref());
+        unsafe { sys::wxNumberFormatter_FromStringLongLong(s_wx.as_ptr(), value as *mut i64) != 0 }
+    }
+
+    pub fn from_string_u_long_long(s: impl AsRef<str>, value: *mut i64) -> bool {
+        let s_wx = WxStr::new(s.as_ref());
+        unsafe { sys::wxNumberFormatter_FromStringULongLong(s_wx.as_ptr(), value as *mut i64) != 0 }
+    }
+
 }
 

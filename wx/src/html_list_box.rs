@@ -43,13 +43,13 @@ impl WxObject for HtmlListBox {
 }
 
 impl WxVListBox for HtmlListBox {}
-impl WxVScrolledWindow for HtmlListBox {}
-impl WxPanel for HtmlListBox {}
+impl WxVScrolledCanvas for HtmlListBox {}
 impl WxWindow for HtmlListBox {}
 impl WxEvtHandler for HtmlListBox {}
 impl WxHtmlListBox for HtmlListBox {}
 
 use crate::support::Rect;
+use crate::window::Window;
 
 impl HtmlListBox {
     pub fn refresh_row(&self, line: usize) {
@@ -78,6 +78,100 @@ impl HtmlListBox {
 
     pub fn set_on_get_selected_text_colour(&self, p_function: *mut c_void) {
         unsafe { sys::wxHtmlListBox_SetOnGetSelectedTextColour(self.as_ptr(), p_function) }
+    }
+
+    pub fn calc_scrolled_position(&self, coord: i32) -> i32 {
+        unsafe { sys::wxHtmlListBox_CalcScrolledPosition(self.as_ptr(), coord as c_int) as i32 }
+    }
+
+    pub fn calc_unscrolled_position(&self, coord: i32) -> i32 {
+        unsafe { sys::wxHtmlListBox_CalcUnscrolledPosition(self.as_ptr(), coord as c_int) as i32 }
+    }
+
+    pub fn disable_keyboard_scrolling(&self) {
+        unsafe { sys::wxHtmlListBox_DisableKeyboardScrolling(self.as_ptr()) }
+    }
+
+    pub fn enable_physical_scrolling(&self, scrolling: bool) {
+        unsafe { sys::wxHtmlListBox_EnablePhysicalScrolling(self.as_ptr(), scrolling as c_int) }
+    }
+
+    pub fn get_current(&self) -> i32 {
+        unsafe { sys::wxHtmlListBox_GetCurrent(self.as_ptr()) as i32 }
+    }
+
+    pub fn set_current(&self, current: i32) {
+        unsafe { sys::wxHtmlListBox_SetCurrent(self.as_ptr(), current as c_int) }
+    }
+
+    pub fn get_margins(&self) -> Option<crate::point::Point> {
+        let ptr = unsafe { sys::wxHtmlListBox_GetMargins(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(crate::point::Point::from_raw(ptr))
+        }
+    }
+
+    pub fn get_target_window(&self) -> Option<Window> {
+        let ptr = unsafe { sys::wxHtmlListBox_GetTargetWindow(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Window::from_raw(ptr))
+        }
+    }
+
+    pub fn is_visible(&self, unit: usize) -> bool {
+        unsafe { sys::wxHtmlListBox_IsVisible(self.as_ptr(), unit) != 0 }
+    }
+
+    pub fn refresh_selected(&self) {
+        unsafe { sys::wxHtmlListBox_RefreshSelected(self.as_ptr()) }
+    }
+
+    pub fn remove_scrollbar(&self) {
+        unsafe { sys::wxHtmlListBox_RemoveScrollbar(self.as_ptr()) }
+    }
+
+    pub fn get_row_count(&self) -> usize {
+        unsafe { sys::wxHtmlListBox_GetRowCount(self.as_ptr()) as usize }
+    }
+
+    pub fn set_row_count(&self, row_count: usize) {
+        unsafe { sys::wxHtmlListBox_SetRowCount(self.as_ptr(), row_count) }
+    }
+
+    pub fn get_visible_begin(&self) -> usize {
+        unsafe { sys::wxHtmlListBox_GetVisibleBegin(self.as_ptr()) as usize }
+    }
+
+    pub fn get_visible_end(&self) -> usize {
+        unsafe { sys::wxHtmlListBox_GetVisibleEnd(self.as_ptr()) as usize }
+    }
+
+    pub fn get_visible_rows_begin(&self) -> usize {
+        unsafe { sys::wxHtmlListBox_GetVisibleRowsBegin(self.as_ptr()) as usize }
+    }
+
+    pub fn get_visible_rows_end(&self) -> usize {
+        unsafe { sys::wxHtmlListBox_GetVisibleRowsEnd(self.as_ptr()) as usize }
+    }
+
+    pub fn is_row_visible(&self, row: usize) -> bool {
+        unsafe { sys::wxHtmlListBox_IsRowVisible(self.as_ptr(), row) != 0 }
+    }
+
+    pub fn scroll_to_row(&self, row: usize) -> bool {
+        unsafe { sys::wxHtmlListBox_ScrollToRow(self.as_ptr(), row) != 0 }
+    }
+
+    pub fn scroll_rows(&self, rows: i32) -> bool {
+        unsafe { sys::wxHtmlListBox_ScrollRows(self.as_ptr(), rows as c_int) != 0 }
+    }
+
+    pub fn scroll_row_pages(&self, pages: i32) -> bool {
+        unsafe { sys::wxHtmlListBox_ScrollRowPages(self.as_ptr(), pages as c_int) != 0 }
     }
 
     pub fn new(p_object: *mut c_void, parent: &impl WxWindow) -> Self {

@@ -56,5 +56,13 @@ impl SpinEvent {
         unsafe { sys::wxSpinEvent_SetPosition(self.as_ptr(), pos as c_int) }
     }
 
+    pub fn get_value(&self) -> i32 {
+        unsafe { sys::wxSpinEvent_GetValue(self.as_ptr()) as i32 }
+    }
+
+    pub fn set_value(&self, value: i32) {
+        unsafe { sys::wxSpinEvent_SetValue(self.as_ptr(), value as c_int) }
+    }
+
 }
 

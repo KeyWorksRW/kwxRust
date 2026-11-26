@@ -66,5 +66,28 @@ impl GLContext {
         unsafe { sys::wxGLContext_SetCurrent(self.as_ptr(), win.as_ptr()) != 0 }
     }
 
+    pub fn is_ok(&self) -> bool {
+        unsafe { sys::wxGLContext_IsOK(self.as_ptr()) != 0 }
+    }
+
+    /// Deletes the native object.  Call this only when this handle owns it, i.e.
+    /// for a value returned by a factory and not handed to wxWidgets; a
+    /// wx-owned window or child is destroyed by wx.
+    pub fn delete(&self) {
+        unsafe { sys::wxGLContext_Delete(self.as_ptr()) }
+    }
+
+    pub fn get_glrc(&self) -> *mut c_void {
+        unsafe { sys::wxGLContext_GetGLRC(self.as_ptr()) }
+    }
+
+    pub fn un_share(&self) {
+        unsafe { sys::wxGLContext_UnShare(self.as_ptr()) }
+    }
+
+    pub fn clear_current() {
+        unsafe { sys::wxGLContext_ClearCurrent() }
+    }
+
 }
 

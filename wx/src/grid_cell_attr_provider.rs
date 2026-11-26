@@ -45,3 +45,27 @@ impl WxObject for GridCellAttrProvider {
 impl WxClientDataContainer for GridCellAttrProvider {}
 impl WxGridCellAttrProvider for GridCellAttrProvider {}
 
+use crate::grid_cell_attr::GridCellAttr;
+use crate::grid_column_header_renderer::GridColumnHeaderRenderer;
+
+impl GridCellAttrProvider {
+    pub fn get_attr(&self, row: i32, col: i32, kind: i32) -> Option<GridCellAttr> {
+        let ptr = unsafe { sys::wxGridCellAttrProvider_GetAttr(self.as_ptr(), row as c_int, col as c_int, kind as c_int) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(GridCellAttr::from_raw(ptr))
+        }
+    }
+
+    pub fn get_column_header_renderer(&self, col: i32) -> Option<GridColumnHeaderRenderer> {
+        let ptr = unsafe { sys::wxGridCellAttrProvider_GetColumnHeaderRenderer(self.as_ptr(), col as c_int) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(GridColumnHeaderRenderer::from_raw(ptr))
+        }
+    }
+
+}
+

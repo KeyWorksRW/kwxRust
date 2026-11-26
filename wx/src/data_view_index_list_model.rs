@@ -174,5 +174,13 @@ impl DataViewIndexListModel {
         unsafe { sys::wxDataViewIndexListModel_GetItem(self.as_ptr(), row as c_uint, result.as_ptr()) }
     }
 
+    pub fn get_count(&self) -> u32 {
+        unsafe { sys::wxDataViewIndexListModel_GetCount(self.as_ptr()) as u32 }
+    }
+
+    pub fn is_enabled_by_row(&self, row: u32, col: u32) -> bool {
+        unsafe { sys::wxDataViewIndexListModel_IsEnabledByRow(self.as_ptr(), row as c_uint, col as c_uint) != 0 }
+    }
+
 }
 

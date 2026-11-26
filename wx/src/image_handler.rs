@@ -44,6 +44,7 @@ impl WxObject for ImageHandler {
 
 impl WxImageHandler for ImageHandler {}
 
+use crate::array_string::ArrayString;
 use crate::support::WxStr;
 use crate::support::take_string;
 
@@ -102,6 +103,15 @@ impl ImageHandler {
 
     pub fn save_file(&self, image: &impl WxImage, stream: &impl WxOutputStream, verbose: bool) -> bool {
         unsafe { sys::wxImageHandler_SaveFile(self.as_ptr(), image.as_ptr(), stream.as_ptr(), verbose as c_int) != 0 }
+    }
+
+    pub fn get_alt_extensions(&self) -> Option<ArrayString> {
+        let ptr = unsafe { sys::wxImageHandler_GetAltExtensions(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(ArrayString::from_raw(ptr))
+        }
     }
 
 }

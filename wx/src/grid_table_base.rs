@@ -44,12 +44,26 @@ impl WxObject for GridTableBase {
 
 impl WxGridTableBase for GridTableBase {}
 
+use crate::client_data::ClientData;
 use crate::grid::Grid;
 use crate::grid_cell_attr_provider::GridCellAttrProvider;
 use crate::support::WxStr;
 use crate::support::take_string;
 
 impl GridTableBase {
+    pub fn get_client_data(&self) -> *mut c_void {
+        unsafe { sys::wxGridTableBase_GetClientData(self.as_ptr()) }
+    }
+
+    pub fn get_client_object(&self) -> Option<ClientData> {
+        let ptr = unsafe { sys::wxGridTableBase_GetClientObject(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(ClientData::from_raw(ptr))
+        }
+    }
+
     pub fn get_number_rows(&self) -> i32 {
         unsafe { sys::wxGridTableBase_GetNumberRows(self.as_ptr()) as i32 }
     }

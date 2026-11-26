@@ -50,11 +50,59 @@ impl WxWebView for WebView {}
 use crate::support::Rect;
 use crate::support::WxStr;
 use crate::support::take_string;
+use crate::version_info::VersionInfo;
 use crate::web_view_configuration::WebViewConfiguration;
+use crate::web_view_history::WebViewHistory;
 
 impl WebView {
     pub fn register_handler(&self, handler: &impl WxWebViewHandler) {
         unsafe { sys::wxWebView_RegisterHandler(self.as_ptr(), handler.as_ptr()) }
+    }
+
+    pub fn get_backend_version_info(backend: impl AsRef<str>, context: i32) -> Option<VersionInfo> {
+        let backend_wx = WxStr::new(backend.as_ref());
+        let ptr = unsafe { sys::wxWebView_GetBackendVersionInfo(backend_wx.as_ptr(), context as c_int) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(VersionInfo::from_raw(ptr))
+        }
+    }
+
+    pub fn get_backward_history(&self) -> Option<WebViewHistory> {
+        let ptr = unsafe { sys::wxWebView_GetBackwardHistory(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(WebViewHistory::from_raw(ptr))
+        }
+    }
+
+    pub fn get_forward_history(&self) -> Option<WebViewHistory> {
+        let ptr = unsafe { sys::wxWebView_GetForwardHistory(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(WebViewHistory::from_raw(ptr))
+        }
+    }
+
+    pub fn load_history_item(&self, item: &impl WxWebViewHistoryItem) {
+        unsafe { sys::wxWebView_LoadHistoryItem(self.as_ptr(), item.as_ptr()) }
+    }
+
+    pub fn enable_browser_accelerator_keys(&self, enable: bool) {
+        unsafe { sys::wxWebView_EnableBrowserAcceleratorKeys(self.as_ptr(), enable as c_int) }
+    }
+
+    pub fn print_to_pdf(&self, file_path: impl AsRef<str>) -> bool {
+        let file_path_wx = WxStr::new(file_path.as_ref());
+        unsafe { sys::wxWebView_PrintToPDF(self.as_ptr(), file_path_wx.as_ptr()) != 0 }
+    }
+
+    pub fn run_script_async(&self, javascript: impl AsRef<str>) {
+        let javascript_wx = WxStr::new(javascript.as_ref());
+        unsafe { sys::wxWebView_RunScriptAsync(self.as_ptr(), javascript_wx.as_ptr()) }
     }
 
     pub fn new(parent: &impl WxWindow, id: i32, url: impl AsRef<str>, rect: Rect, backend: impl AsRef<str>, style: i32) -> Option<WebView> {
@@ -311,6 +359,15 @@ impl WebView {
 
     pub fn is_editable(&self) -> bool {
         unsafe { sys::wxWebView_IsEditable(self.as_ptr()) != 0 }
+    }
+
+    pub fn remove_all_user_scripts(&self) {
+        unsafe { sys::wxWebView_RemoveAllUserScripts(self.as_ptr()) }
+    }
+
+    pub fn remove_script_message_handler(&self, name: impl AsRef<str>) -> bool {
+        let name_wx = WxStr::new(name.as_ref());
+        unsafe { sys::wxWebView_RemoveScriptMessageHandler(self.as_ptr(), name_wx.as_ptr()) != 0 }
     }
 
 }

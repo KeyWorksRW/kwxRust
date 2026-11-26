@@ -44,8 +44,7 @@ impl WxObject for RichTextStyleListBox {
 
 impl WxHtmlListBox for RichTextStyleListBox {}
 impl WxVListBox for RichTextStyleListBox {}
-impl WxVScrolledWindow for RichTextStyleListBox {}
-impl WxPanel for RichTextStyleListBox {}
+impl WxVScrolledCanvas for RichTextStyleListBox {}
 impl WxWindow for RichTextStyleListBox {}
 impl WxEvtHandler for RichTextStyleListBox {}
 impl WxRichTextStyleListBox for RichTextStyleListBox {}

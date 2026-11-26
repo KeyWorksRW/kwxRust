@@ -45,6 +45,7 @@ impl WxObject for ConfigBase {
 impl WxConfigBase for ConfigBase {}
 
 use crate::support::WxStr;
+use crate::support::take_cstring;
 use crate::support::take_string;
 
 impl ConfigBase {
@@ -61,6 +62,24 @@ impl ConfigBase {
         unsafe { sys::wxConfigBase_Set(self.as_ptr()) }
     }
 
+    pub fn set_current(config: &impl WxConfigBase) -> Option<ConfigBase> {
+        let ptr = unsafe { sys::wxConfigBase_SetCurrent(config.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(ConfigBase::from_raw(ptr))
+        }
+    }
+
+    pub fn detach_current() -> Option<ConfigBase> {
+        let ptr = unsafe { sys::wxConfigBase_DetachCurrent() };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(ConfigBase::from_raw(ptr))
+        }
+    }
+
     pub fn dont_create_on_demand() {
         unsafe { sys::wxConfigBase_DontCreateOnDemand() }
     }
@@ -68,6 +87,92 @@ impl ConfigBase {
     pub fn read_long(&self, key: impl AsRef<str>, def_val: i32) -> i64 {
         let key_wx = WxStr::new(key.as_ref());
         unsafe { sys::wxConfigBase_ReadLong(self.as_ptr(), key_wx.as_ptr(), def_val as c_long) as i64 }
+    }
+
+    pub fn read_as_bool(&self, key: impl AsRef<str>, value: *mut i32) -> bool {
+        let key_wx = WxStr::new(key.as_ref());
+        unsafe { sys::wxConfigBase_ReadAsBool(self.as_ptr(), key_wx.as_ptr(), value as *mut c_int) != 0 }
+    }
+
+    pub fn read_as_bool_default(&self, key: impl AsRef<str>, value: *mut i32, def_val: bool) -> bool {
+        let key_wx = WxStr::new(key.as_ref());
+        unsafe { sys::wxConfigBase_ReadAsBoolDefault(self.as_ptr(), key_wx.as_ptr(), value as *mut c_int, def_val as c_int) != 0 }
+    }
+
+    pub fn read_as_int(&self, key: impl AsRef<str>, value: *mut i32) -> bool {
+        let key_wx = WxStr::new(key.as_ref());
+        unsafe { sys::wxConfigBase_ReadAsInt(self.as_ptr(), key_wx.as_ptr(), value as *mut c_int) != 0 }
+    }
+
+    pub fn read_as_int_default(&self, key: impl AsRef<str>, value: *mut i32, def_val: i32) -> bool {
+        let key_wx = WxStr::new(key.as_ref());
+        unsafe { sys::wxConfigBase_ReadAsIntDefault(self.as_ptr(), key_wx.as_ptr(), value as *mut c_int, def_val as c_int) != 0 }
+    }
+
+    pub fn read_as_long_default(&self, key: impl AsRef<str>, value: *mut i64, def_val: i32) -> bool {
+        let key_wx = WxStr::new(key.as_ref());
+        unsafe { sys::wxConfigBase_ReadAsLongDefault(self.as_ptr(), key_wx.as_ptr(), value as *mut c_long, def_val as c_long) != 0 }
+    }
+
+    pub fn read_as_long(&self, key: impl AsRef<str>, def_val: i32) -> i64 {
+        let key_wx = WxStr::new(key.as_ref());
+        unsafe { sys::wxConfigBase_ReadAsLong(self.as_ptr(), key_wx.as_ptr(), def_val as c_long) as i64 }
+    }
+
+    pub fn read_as_double(&self, key: impl AsRef<str>, value: *mut f64) -> bool {
+        let key_wx = WxStr::new(key.as_ref());
+        unsafe { sys::wxConfigBase_ReadAsDouble(self.as_ptr(), key_wx.as_ptr(), value as *mut c_double) != 0 }
+    }
+
+    pub fn read_as_double_default(&self, key: impl AsRef<str>, value: *mut f64, def_val: f64) -> bool {
+        let key_wx = WxStr::new(key.as_ref());
+        unsafe { sys::wxConfigBase_ReadAsDoubleDefault(self.as_ptr(), key_wx.as_ptr(), value as *mut c_double, def_val as c_double) != 0 }
+    }
+
+    pub fn read_as_long_long(&self, key: impl AsRef<str>, value: *mut i64) -> bool {
+        let key_wx = WxStr::new(key.as_ref());
+        unsafe { sys::wxConfigBase_ReadAsLongLong(self.as_ptr(), key_wx.as_ptr(), value as *mut i64) != 0 }
+    }
+
+    pub fn read_as_long_long_default(&self, key: impl AsRef<str>, value: *mut i64, def_val: i64) -> bool {
+        let key_wx = WxStr::new(key.as_ref());
+        unsafe { sys::wxConfigBase_ReadAsLongLongDefault(self.as_ptr(), key_wx.as_ptr(), value as *mut i64, def_val) != 0 }
+    }
+
+    pub fn read_as_string(&self, key: impl AsRef<str>, def_val: impl AsRef<str>) -> String {
+        let key_wx = WxStr::new(key.as_ref());
+        let def_val_c = std::ffi::CString::new(def_val.as_ref()).unwrap_or_else(|_| std::ffi::CString::new("").unwrap());
+        take_cstring(unsafe { sys::wxConfigBase_ReadAsString(self.as_ptr(), key_wx.as_ptr(), def_val_c.as_ptr()) })
+    }
+
+    pub fn read_with_default(&self, key: impl AsRef<str>, def_val: impl AsRef<str>) -> String {
+        let key_wx = WxStr::new(key.as_ref());
+        let def_val_wx = WxStr::new(def_val.as_ref());
+        take_cstring(unsafe { sys::wxConfigBase_ReadWithDefault(self.as_ptr(), key_wx.as_ptr(), def_val_wx.as_ptr()) })
+    }
+
+    pub fn read_long_long(&self, key: impl AsRef<str>, def_val: i64) -> i64 {
+        let key_wx = WxStr::new(key.as_ref());
+        unsafe { sys::wxConfigBase_ReadLongLong(self.as_ptr(), key_wx.as_ptr(), def_val) as i64 }
+    }
+
+    pub fn write_u_long(&self, key: impl AsRef<str>, value: u64) -> bool {
+        let key_wx = WxStr::new(key.as_ref());
+        unsafe { sys::wxConfigBase_WriteULong(self.as_ptr(), key_wx.as_ptr(), value as c_ulong) != 0 }
+    }
+
+    pub fn write_long_long(&self, key: impl AsRef<str>, value: i64) -> bool {
+        let key_wx = WxStr::new(key.as_ref());
+        unsafe { sys::wxConfigBase_WriteLongLong(self.as_ptr(), key_wx.as_ptr(), value) != 0 }
+    }
+
+    pub fn write_u_long_long(&self, key: impl AsRef<str>, value: i64) -> bool {
+        let key_wx = WxStr::new(key.as_ref());
+        unsafe { sys::wxConfigBase_WriteULongLong(self.as_ptr(), key_wx.as_ptr(), value) != 0 }
+    }
+
+    pub fn un_share(&self) {
+        unsafe { sys::wxConfigBase_UnShare(self.as_ptr()) }
     }
 
     pub fn new() -> Self {

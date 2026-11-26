@@ -50,6 +50,7 @@ use crate::accessible::Accessible;
 use crate::caret::Caret;
 use crate::client_data::ClientData;
 use crate::cursor::Cursor;
+use crate::cursor_bundle::CursorBundle;
 use crate::drop_target::DropTarget;
 use crate::palette::Palette;
 use crate::region::Region;
@@ -58,6 +59,7 @@ use crate::support::Point;
 use crate::support::Rect;
 use crate::support::Size;
 use crate::support::WxStr;
+use crate::support::take_cstring;
 use crate::support::take_string;
 use crate::validator::Validator;
 
@@ -172,6 +174,10 @@ impl Window {
 
     pub fn is_transparent_background_supported(&self, reason: *mut c_void) -> bool {
         unsafe { sys::wxWindow_IsTransparentBackgroundSupported(self.as_ptr(), reason) != 0 }
+    }
+
+    pub fn get_transparent_background_reason(&self) -> String {
+        take_cstring(unsafe { sys::wxWindow_GetTransparentBackgroundReason(self.as_ptr()) })
     }
 
     pub fn post_size_event(&self) {
@@ -803,6 +809,171 @@ impl Window {
         unsafe { sys::wxWindow_IsTopNavigationDomain(self.as_ptr(), kind as c_int) != 0 }
     }
 
+    pub fn as_window(&self) -> Option<Window> {
+        let ptr = unsafe { sys::wxWindow_AsWindow(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Window::from_raw(ptr))
+        }
+    }
+
+    pub fn get_capture() -> Option<Window> {
+        let ptr = unsafe { sys::wxWindow_GetCapture() };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Window::from_raw(ptr))
+        }
+    }
+
+    pub fn get_grand_parent(&self) -> Option<Window> {
+        let ptr = unsafe { sys::wxWindow_GetGrandParent(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Window::from_raw(ptr))
+        }
+    }
+
+    pub fn get_next_sibling(&self) -> Option<Window> {
+        let ptr = unsafe { sys::wxWindow_GetNextSibling(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Window::from_raw(ptr))
+        }
+    }
+
+    pub fn get_prev_sibling(&self) -> Option<Window> {
+        let ptr = unsafe { sys::wxWindow_GetPrevSibling(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Window::from_raw(ptr))
+        }
+    }
+
+    pub fn get_ancestor_with_custom_palette(&self) -> Option<Window> {
+        let ptr = unsafe { sys::wxWindow_GetAncestorWithCustomPalette(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Window::from_raw(ptr))
+        }
+    }
+
+    pub fn get_main_window_of_composite_control(&self) -> Option<Window> {
+        let ptr = unsafe { sys::wxWindow_GetMainWindowOfCompositeControl(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Window::from_raw(ptr))
+        }
+    }
+
+    pub fn find_window_for_name(&self, name: impl AsRef<str>) -> Option<Window> {
+        let name_wx = WxStr::new(name.as_ref());
+        let ptr = unsafe { sys::wxWindow_FindWindowForName(self.as_ptr(), name_wx.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Window::from_raw(ptr))
+        }
+    }
+
+    pub fn get_scroll_helper(&self) -> *mut c_void {
+        unsafe { sys::wxWindow_GetScrollHelper(self.as_ptr()) }
+    }
+
+    pub fn get_client_object(&self) -> Option<ClientData> {
+        let ptr = unsafe { sys::wxWindow_GetClientObject(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(ClientData::from_raw(ptr))
+        }
+    }
+
+    pub fn get_cursor_bundle(&self) -> Option<CursorBundle> {
+        let ptr = unsafe { sys::wxWindow_GetCursorBundle(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(CursorBundle::from_raw(ptr))
+        }
+    }
+
+    pub fn get_border_default(&self) -> i32 {
+        unsafe { sys::wxWindow_GetBorderDefault(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_best_size_wh(&self, width: *mut i32, height: *mut i32) {
+        unsafe { sys::wxWindow_GetBestSizeWH(self.as_ptr(), width as *mut c_int, height as *mut c_int) }
+    }
+
+    pub fn get_client_size_wh(&self, width: *mut i32, height: *mut i32) {
+        unsafe { sys::wxWindow_GetClientSizeWH(self.as_ptr(), width as *mut c_int, height as *mut c_int) }
+    }
+
+    pub fn get_size_wh(&self, width: *mut i32, height: *mut i32) {
+        unsafe { sys::wxWindow_GetSizeWH(self.as_ptr(), width as *mut c_int, height as *mut c_int) }
+    }
+
+    pub fn get_virtual_size_wh(&self, width: *mut i32, height: *mut i32) {
+        unsafe { sys::wxWindow_GetVirtualSizeWH(self.as_ptr(), width as *mut c_int, height as *mut c_int) }
+    }
+
+    pub fn get_position_xy(&self, x: *mut i32, y: *mut i32) {
+        unsafe { sys::wxWindow_GetPositionXY(self.as_ptr(), x as *mut c_int, y as *mut c_int) }
+    }
+
+    pub fn get_screen_position_point(&self) -> Option<crate::point::Point> {
+        let ptr = unsafe { sys::wxWindow_GetScreenPositionPoint(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(crate::point::Point::from_raw(ptr))
+        }
+    }
+
+    pub fn get_view_start_pixels(&self, x: *mut i32, y: *mut i32) {
+        unsafe { sys::wxWindow_GetViewStartPixels(self.as_ptr(), x as *mut c_int, y as *mut c_int) }
+    }
+
+    pub fn get_view_start_pixels_point(&self) -> Option<crate::point::Point> {
+        let ptr = unsafe { sys::wxWindow_GetViewStartPixelsPoint(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(crate::point::Point::from_raw(ptr))
+        }
+    }
+
+    pub fn is_exposed_area(&self, rect: Rect) -> bool {
+        unsafe { sys::wxWindow_IsExposedArea(self.as_ptr(), rect.x as c_int, rect.y as c_int, rect.width as c_int, rect.height as c_int) != 0 }
+    }
+
+    pub fn get_default_attributes(&self, font: &impl WxFont, foreground: &impl WxColour, background: &impl WxColour) {
+        unsafe { sys::wxWindow_GetDefaultAttributes(self.as_ptr(), font.as_ptr(), foreground.as_ptr(), background.as_ptr()) }
+    }
+
+    pub fn is_unlinked(&self) -> bool {
+        unsafe { sys::wxWindow_IsUnlinked(self.as_ptr()) != 0 }
+    }
+
+    pub fn inform_first_direction(&self, direction: i32, size: i32, available_other_dir: i32) -> bool {
+        unsafe { sys::wxWindow_InformFirstDirection(self.as_ptr(), direction as c_int, size as c_int, available_other_dir as c_int) != 0 }
+    }
+
+    pub fn on_internal_idle(&self) {
+        unsafe { sys::wxWindow_OnInternalIdle(self.as_ptr()) }
+    }
+
+    pub fn post_size_event_to_parent(&self) {
+        unsafe { sys::wxWindow_PostSizeEventToParent(self.as_ptr()) }
+    }
+
     pub fn add_child(&self, child: &impl WxWindow) {
         unsafe { sys::wxWindow_AddChild(self.as_ptr(), child.as_ptr()) }
     }
@@ -1124,6 +1295,16 @@ impl Window {
     pub fn get_text_extent(&self, string: impl AsRef<str>, x: *mut i32, y: *mut i32, descent: *mut i32, external_leading: *mut i32, the_font: &impl WxFont) {
         let string_wx = WxStr::new(string.as_ref());
         unsafe { sys::wxWindow_GetTextExtent(self.as_ptr(), string_wx.as_ptr(), x as *mut c_int, y as *mut c_int, descent as *mut c_int, external_leading as *mut c_int, the_font.as_ptr()) }
+    }
+
+    pub fn get_text_extent_size(&self, string: impl AsRef<str>, the_font: &impl WxFont) -> Option<crate::size::Size> {
+        let string_wx = WxStr::new(string.as_ref());
+        let ptr = unsafe { sys::wxWindow_GetTextExtentSize(self.as_ptr(), string_wx.as_ptr(), the_font.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(crate::size::Size::from_raw(ptr))
+        }
     }
 
     pub fn get_tool_tip(&self) -> String {

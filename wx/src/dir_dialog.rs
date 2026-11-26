@@ -44,6 +44,7 @@ impl WxObject for DirDialog {
 
 impl WxDialog for DirDialog {}
 impl WxTopLevelWindow for DirDialog {}
+impl WxNonOwnedWindow for DirDialog {}
 impl WxWindow for DirDialog {}
 impl WxEvtHandler for DirDialog {}
 impl WxDirDialog for DirDialog {}

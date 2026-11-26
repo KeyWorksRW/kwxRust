@@ -48,6 +48,14 @@ use crate::support::Point;
 use crate::support::Size;
 
 impl PageSetupDialogData {
+    pub fn is_ok(&self) -> bool {
+        unsafe { sys::wxPageSetupDialogData_IsOk(self.as_ptr()) != 0 }
+    }
+
+    pub fn ok(&self) -> bool {
+        unsafe { sys::wxPageSetupDialogData_Ok(self.as_ptr()) != 0 }
+    }
+
     pub fn assign(&self, data: &impl WxPageSetupDialogData) {
         unsafe { sys::wxPageSetupDialogData_Assign(self.as_ptr(), data.as_ptr()) }
     }

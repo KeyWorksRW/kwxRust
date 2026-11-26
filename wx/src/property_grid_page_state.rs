@@ -141,5 +141,9 @@ impl PropertyGridPageState {
         unsafe { sys::wxPropertyGridPageState_VirtualHeightChanged(self.as_ptr()) }
     }
 
+    pub fn ensure_virtual_height(&self) {
+        unsafe { sys::wxPropertyGridPageState_EnsureVirtualHeight(self.as_ptr()) }
+    }
+
 }
 

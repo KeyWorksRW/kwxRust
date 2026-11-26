@@ -77,5 +77,9 @@ impl WindowModalDialogEvent {
         unsafe { sys::wxWindowModalDialogEvent_Delete(self.as_ptr()) }
     }
 
+    pub fn get_return_code(&self) -> i32 {
+        unsafe { sys::wxWindowModalDialogEvent_GetReturnCode(self.as_ptr()) as i32 }
+    }
+
 }
 

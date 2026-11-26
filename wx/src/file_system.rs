@@ -110,5 +110,21 @@ impl FileSystem {
         unsafe { sys::wxFileSystem_AddHandler(handler) }
     }
 
+    pub fn find_file_in_path(&self, p_str: impl AsRef<str>, path: impl AsRef<str>, file: impl AsRef<str>) -> bool {
+        let p_str_wx = WxStr::new(p_str.as_ref());
+        let path_wx = WxStr::new(path.as_ref());
+        let file_wx = WxStr::new(file.as_ref());
+        unsafe { sys::wxFileSystem_FindFileInPath(self.as_ptr(), p_str_wx.as_ptr(), path_wx.as_ptr(), file_wx.as_ptr()) != 0 }
+    }
+
+    pub fn clean_up_handlers() {
+        unsafe { sys::wxFileSystem_CleanUpHandlers() }
+    }
+
+    pub fn has_handler_for_path(location: impl AsRef<str>) -> bool {
+        let location_wx = WxStr::new(location.as_ref());
+        unsafe { sys::wxFileSystem_HasHandlerForPath(location_wx.as_ptr()) != 0 }
+    }
+
 }
 

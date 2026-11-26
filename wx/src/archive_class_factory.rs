@@ -48,6 +48,7 @@ impl WxArchiveClassFactory for ArchiveClassFactory {}
 use crate::archive_entry::ArchiveEntry;
 use crate::archive_input_stream::ArchiveInputStream;
 use crate::archive_output_stream::ArchiveOutputStream;
+use crate::class_info::ClassInfo;
 use crate::support::WxStr;
 use crate::support::take_string;
 
@@ -109,6 +110,36 @@ impl ArchiveClassFactory {
             None
         } else {
             Some(ArchiveClassFactory::from_raw(ptr))
+        }
+    }
+
+    pub fn new_stream(&self, stream: &impl WxOutputStream) -> Option<ArchiveOutputStream> {
+        let ptr = unsafe { sys::wxArchiveClassFactory_NewStream(self.as_ptr(), stream.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(ArchiveOutputStream::from_raw(ptr))
+        }
+    }
+
+    pub fn push_front(&self) {
+        unsafe { sys::wxArchiveClassFactory_PushFront(self.as_ptr()) }
+    }
+
+    pub fn remove(&self) {
+        unsafe { sys::wxArchiveClassFactory_Remove(self.as_ptr()) }
+    }
+
+    pub fn un_share(&self) {
+        unsafe { sys::wxArchiveClassFactory_UnShare(self.as_ptr()) }
+    }
+
+    pub fn get_class_info(&self) -> Option<ClassInfo> {
+        let ptr = unsafe { sys::wxArchiveClassFactory_GetClassInfo(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(ClassInfo::from_raw(ptr))
         }
     }
 

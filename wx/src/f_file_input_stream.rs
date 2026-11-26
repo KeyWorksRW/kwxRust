@@ -46,3 +46,38 @@ impl WxInputStream for FFileInputStream {}
 impl WxStreamBase for FFileInputStream {}
 impl WxFFileInputStream for FFileInputStream {}
 
+use crate::f_file::FFile;
+use crate::support::WxStr;
+
+impl FFileInputStream {
+    pub fn new(file_name: impl AsRef<str>, mode: impl AsRef<str>) -> Self {
+        let file_name_wx = WxStr::new(file_name.as_ref());
+        let mode_wx = WxStr::new(mode.as_ref());
+        let ptr = unsafe { sys::wxFFileInputStream_Create(file_name_wx.as_ptr(), mode_wx.as_ptr()) };
+        assert!(!ptr.is_null(), "wxFFileInputStream_Create returned null");
+        Self::from_raw(ptr)
+    }
+
+    pub fn new_full(file_name: impl AsRef<str>, mode: impl AsRef<str>) -> Self {
+        let file_name_wx = WxStr::new(file_name.as_ref());
+        let mode_wx = WxStr::new(mode.as_ref());
+        let ptr = unsafe { sys::wxFFileInputStream_Create(file_name_wx.as_ptr(), mode_wx.as_ptr()) };
+        assert!(!ptr.is_null(), "wxFFileInputStream_Create returned null");
+        Self::from_raw(ptr)
+    }
+
+    pub fn get_file(&self) -> Option<FFile> {
+        let ptr = unsafe { sys::wxFFileInputStream_GetFile(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(FFile::from_raw(ptr))
+        }
+    }
+
+    pub fn ok(&self) -> bool {
+        unsafe { sys::wxFFileInputStream_Ok(self.as_ptr()) != 0 }
+    }
+
+}
+

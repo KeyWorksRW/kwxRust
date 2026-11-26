@@ -47,7 +47,9 @@ impl WxWindow for VScrolledWindow {}
 impl WxEvtHandler for VScrolledWindow {}
 impl WxVScrolledWindow for VScrolledWindow {}
 
+use crate::support::Rect;
 use crate::support::WxStr;
+use crate::window::Window;
 
 impl VScrolledWindow {
     pub fn create(&self, parent: &impl WxWindow, id: i32, x: i32, y: i32, width: i32, height: i32, style: i32, name: impl AsRef<str>) -> bool {
@@ -93,6 +95,89 @@ impl VScrolledWindow {
 
     pub fn set_row_count(&self, row_count: usize) {
         unsafe { sys::wxVScrolledWindow_SetRowCount(self.as_ptr(), row_count) }
+    }
+
+    pub fn create_with_hooks(p_object: *mut c_void, parent: &impl WxWindow, id: i32, rect: Rect, style: i32) -> Self {
+        let ptr = unsafe { sys::wxVScrolledWindow_CreateWithHooks(p_object, parent.as_ptr(), id as c_int, rect.x as c_int, rect.y as c_int, rect.width as c_int, rect.height as c_int, style as c_long) };
+        assert!(!ptr.is_null(), "wxVScrolledWindow_CreateWithHooks returned null");
+        Self::from_raw(ptr)
+    }
+
+    pub fn set_on_on_get_row_height(&self, p_function: *mut c_void) {
+        unsafe { sys::wxVScrolledWindow_SetOnOnGetRowHeight(self.as_ptr(), p_function) }
+    }
+
+    pub fn set_on_on_get_row_height_with_data(&self, p_function: *mut c_void, data: *mut c_void) {
+        unsafe { sys::wxVScrolledWindow_SetOnOnGetRowHeightWithData(self.as_ptr(), p_function, data) }
+    }
+
+    pub fn set_on_get_row_height_result(&self, result: i32) {
+        unsafe { sys::wxVScrolledWindow_SetOnGetRowHeightResult(self.as_ptr(), result as c_int) }
+    }
+
+    pub fn get_pending_row(&self) -> u32 {
+        unsafe { sys::wxVScrolledWindow_GetPendingRow(self.as_ptr()) as u32 }
+    }
+
+    pub fn get_visible_begin(&self) -> usize {
+        unsafe { sys::wxVScrolledWindow_GetVisibleBegin(self.as_ptr()) as usize }
+    }
+
+    pub fn get_visible_end(&self) -> usize {
+        unsafe { sys::wxVScrolledWindow_GetVisibleEnd(self.as_ptr()) as usize }
+    }
+
+    pub fn calc_scrolled_position(&self, coord: i32) -> i32 {
+        unsafe { sys::wxVScrolledWindow_CalcScrolledPosition(self.as_ptr(), coord as c_int) as i32 }
+    }
+
+    pub fn calc_unscrolled_position(&self, coord: i32) -> i32 {
+        unsafe { sys::wxVScrolledWindow_CalcUnscrolledPosition(self.as_ptr(), coord as c_int) as i32 }
+    }
+
+    pub fn disable_keyboard_scrolling(&self) {
+        unsafe { sys::wxVScrolledWindow_DisableKeyboardScrolling(self.as_ptr()) }
+    }
+
+    pub fn enable_physical_scrolling(&self, scrolling: bool) {
+        unsafe { sys::wxVScrolledWindow_EnablePhysicalScrolling(self.as_ptr(), scrolling as c_int) }
+    }
+
+    pub fn get_target_window(&self) -> Option<Window> {
+        let ptr = unsafe { sys::wxVScrolledWindow_GetTargetWindow(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Window::from_raw(ptr))
+        }
+    }
+
+    pub fn is_visible(&self, unit: usize) -> bool {
+        unsafe { sys::wxVScrolledWindow_IsVisible(self.as_ptr(), unit) != 0 }
+    }
+
+    pub fn remove_scrollbar(&self) {
+        unsafe { sys::wxVScrolledWindow_RemoveScrollbar(self.as_ptr()) }
+    }
+
+    pub fn get_orientation_target_size(&self) -> i32 {
+        unsafe { sys::wxVScrolledWindow_GetOrientationTargetSize(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_non_orientation_target_size(&self) -> i32 {
+        unsafe { sys::wxVScrolledWindow_GetNonOrientationTargetSize(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_orientation(&self) -> i32 {
+        unsafe { sys::wxVScrolledWindow_GetOrientation(self.as_ptr()) as i32 }
+    }
+
+    pub fn refresh_all(&self) {
+        unsafe { sys::wxVScrolledWindow_RefreshAll(self.as_ptr()) }
+    }
+
+    pub fn update_scrollbar(&self) {
+        unsafe { sys::wxVScrolledWindow_UpdateScrollbar(self.as_ptr()) }
     }
 
 }

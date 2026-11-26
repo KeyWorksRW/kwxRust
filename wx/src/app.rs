@@ -45,12 +45,137 @@ impl WxObject for App {
 impl WxEvtHandler for App {}
 impl WxApp for App {}
 
+use crate::app_console::AppConsole;
 use crate::app_traits::AppTraits;
+use crate::event_loop_base::EventLoopBase;
 use crate::support::WxStr;
+use crate::support::take_cstring;
 use crate::support::take_string;
 use crate::window::Window;
 
 impl App {
+    pub fn check_build_options(options_signature: impl AsRef<str>, component_name: impl AsRef<str>) -> bool {
+        let options_signature_c = std::ffi::CString::new(options_signature.as_ref()).unwrap_or_else(|_| std::ffi::CString::new("").unwrap());
+        let component_name_c = std::ffi::CString::new(component_name.as_ref()).unwrap_or_else(|_| std::ffi::CString::new("").unwrap());
+        unsafe { sys::wxApp_CheckBuildOptions(options_signature_c.as_ptr(), component_name_c.as_ptr()) != 0 }
+    }
+
+    pub fn get_instance() -> Option<AppConsole> {
+        let ptr = unsafe { sys::wxApp_GetInstance() };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(AppConsole::from_raw(ptr))
+        }
+    }
+
+    pub fn get_class_name(&self) -> String {
+        take_cstring(unsafe { sys::wxApp_GetClassName(self.as_ptr()) })
+    }
+
+    pub fn get_vendor_display_name(&self) -> String {
+        take_cstring(unsafe { sys::wxApp_GetVendorDisplayName(self.as_ptr()) })
+    }
+
+    pub fn set_class_name(&self, name: impl AsRef<str>) {
+        let name_wx = WxStr::new(name.as_ref());
+        unsafe { sys::wxApp_SetClassName(self.as_ptr(), name_wx.as_ptr()) }
+    }
+
+    pub fn set_vendor_display_name(&self, name: impl AsRef<str>) {
+        let name_wx = WxStr::new(name.as_ref());
+        unsafe { sys::wxApp_SetVendorDisplayName(self.as_ptr(), name_wx.as_ptr()) }
+    }
+
+    pub fn get_error_exit_code(&self) -> i32 {
+        unsafe { sys::wxApp_GetErrorExitCode(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_main_loop(&self) -> Option<EventLoopBase> {
+        let ptr = unsafe { sys::wxApp_GetMainLoop(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(EventLoopBase::from_raw(ptr))
+        }
+    }
+
+    pub fn has_pending_events(&self) -> bool {
+        unsafe { sys::wxApp_HasPendingEvents(self.as_ptr()) != 0 }
+    }
+
+    pub fn suspend_processing_of_pending_events(&self) {
+        unsafe { sys::wxApp_SuspendProcessingOfPendingEvents(self.as_ptr()) }
+    }
+
+    pub fn resume_processing_of_pending_events(&self) {
+        unsafe { sys::wxApp_ResumeProcessingOfPendingEvents(self.as_ptr()) }
+    }
+
+    pub fn call_on_exit(&self) -> i32 {
+        unsafe { sys::wxApp_CallOnExit(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_fatal_error_exit_code() -> i32 {
+        unsafe { sys::wxApp_GetFatalErrorExitCode() as i32 }
+    }
+
+    pub fn set_fatal_error_exit_code(code: i32) {
+        unsafe { sys::wxApp_SetFatalErrorExitCode(code as c_int) }
+    }
+
+    pub fn get_traits_if_exists() -> Option<AppTraits> {
+        let ptr = unsafe { sys::wxApp_GetTraitsIfExists() };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(AppTraits::from_raw(ptr))
+        }
+    }
+
+    pub fn is_main_loop_running() -> bool {
+        unsafe { sys::wxApp_IsMainLoopRunning() != 0 }
+    }
+
+    pub fn get_use_best_visual(&self) -> bool {
+        unsafe { sys::wxApp_GetUseBestVisual(self.as_ptr()) != 0 }
+    }
+
+    pub fn set_use_best_visual(&self, flag: bool, force_true_colour: bool) {
+        unsafe { sys::wxApp_SetUseBestVisual(self.as_ptr(), flag as c_int, force_true_colour as c_int) }
+    }
+
+    pub fn msw_process_pending_events_if_needed(&self) {
+        unsafe { sys::wxApp_MSWProcessPendingEventsIfNeeded(self.as_ptr()) }
+    }
+
+    pub fn get_gui_instance() -> Option<App> {
+        let ptr = unsafe { sys::wxApp_GetGUIInstance() };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(App::from_raw(ptr))
+        }
+    }
+
+    pub fn get_main_top_window() -> Option<Window> {
+        let ptr = unsafe { sys::wxApp_GetMainTopWindow() };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Window::from_raw(ptr))
+        }
+    }
+
+    pub fn is_registered_class_name(name: impl AsRef<str>) -> bool {
+        let name_wx = WxStr::new(name.as_ref());
+        unsafe { sys::wxApp_IsRegisteredClassName(name_wx.as_ptr()) != 0 }
+    }
+
+    pub fn unregister_window_classes() {
+        unsafe { sys::wxApp_UnregisterWindowClasses() }
+    }
+
     pub fn get_app() -> Option<App> {
         let ptr = unsafe { sys::wxApp_GetApp() };
         if ptr.is_null() {
@@ -131,6 +256,46 @@ impl App {
 
     pub fn exit_main_loop(&self) {
         unsafe { sys::wxApp_ExitMainLoop(self.as_ptr()) }
+    }
+
+    pub fn on_init(&self) -> bool {
+        unsafe { sys::wxApp_OnInit(self.as_ptr()) != 0 }
+    }
+
+    pub fn on_exit(&self) -> i32 {
+        unsafe { sys::wxApp_OnExit(self.as_ptr()) as i32 }
+    }
+
+    pub fn on_run(&self) -> i32 {
+        unsafe { sys::wxApp_OnRun(self.as_ptr()) as i32 }
+    }
+
+    pub fn on_cmd_line_parsed(&self, parser: &impl WxCmdLineParser) -> bool {
+        unsafe { sys::wxApp_OnCmdLineParsed(self.as_ptr(), parser.as_ptr()) != 0 }
+    }
+
+    pub fn on_init_cmd_line(&self, parser: &impl WxCmdLineParser) {
+        unsafe { sys::wxApp_OnInitCmdLine(self.as_ptr(), parser.as_ptr()) }
+    }
+
+    pub fn filter_event(&self, event: &impl WxEvent) -> i32 {
+        unsafe { sys::wxApp_FilterEvent(self.as_ptr(), event.as_ptr()) as i32 }
+    }
+
+    pub fn on_assert_failure(&self, file: impl AsRef<str>, line: i32, func: impl AsRef<str>, cond: impl AsRef<str>, msg: impl AsRef<str>) {
+        let file_c = std::ffi::CString::new(file.as_ref()).unwrap_or_else(|_| std::ffi::CString::new("").unwrap());
+        let func_c = std::ffi::CString::new(func.as_ref()).unwrap_or_else(|_| std::ffi::CString::new("").unwrap());
+        let cond_c = std::ffi::CString::new(cond.as_ref()).unwrap_or_else(|_| std::ffi::CString::new("").unwrap());
+        let msg_c = std::ffi::CString::new(msg.as_ref()).unwrap_or_else(|_| std::ffi::CString::new("").unwrap());
+        unsafe { sys::wxApp_OnAssertFailure(self.as_ptr(), file_c.as_ptr(), line as c_int, func_c.as_ptr(), cond_c.as_ptr(), msg_c.as_ptr()) }
+    }
+
+    pub fn set_on_on_init(&self, p_function: *mut c_void) {
+        unsafe { sys::wxApp_SetOnOnInit(self.as_ptr(), p_function) }
+    }
+
+    pub fn set_on_on_run(&self, p_function: *mut c_void) {
+        unsafe { sys::wxApp_SetOnOnRun(self.as_ptr(), p_function) }
     }
 
     pub fn set_on_on_cmd_line_parsed(&self, p_function: *mut c_void) {

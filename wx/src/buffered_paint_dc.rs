@@ -73,5 +73,17 @@ impl BufferedPaintDC {
         unsafe { sys::wxBufferedPaintDC_Delete(self.as_ptr()) }
     }
 
+    pub fn get_style(&self) -> i32 {
+        unsafe { sys::wxBufferedPaintDC_GetStyle(self.as_ptr()) as i32 }
+    }
+
+    pub fn set_style(&self, style: i32) {
+        unsafe { sys::wxBufferedPaintDC_SetStyle(self.as_ptr(), style as c_int) }
+    }
+
+    pub fn un_mask(&self) {
+        unsafe { sys::wxBufferedPaintDC_UnMask(self.as_ptr()) }
+    }
+
 }
 

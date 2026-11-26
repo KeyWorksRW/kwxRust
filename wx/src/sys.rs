@@ -45,6 +45,7 @@ extern "C" {
     pub fn exp_wxEVT_AUX2_UP() -> c_int;
     pub fn exp_wxEVT_BACKSTAGE_CLICKED() -> c_int;
     pub fn exp_wxEVT_BACKSTAGE_ITEM_CLICKED() -> c_int;
+    pub fn exp_wxEVT_BOOKCTRL_PAGE_CHANGED() -> c_int;
     pub fn exp_wxEVT_BUTTON() -> c_int;
     pub fn exp_wxEVT_CALCULATE_LAYOUT() -> c_int;
     pub fn exp_wxEVT_CALENDAR_DAY_CHANGED() -> c_int;
@@ -74,6 +75,8 @@ extern "C" {
     pub fn exp_wxEVT_COMBOBOX() -> c_int;
     pub fn exp_wxEVT_COMBOBOX_CLOSEUP() -> c_int;
     pub fn exp_wxEVT_COMBOBOX_DROPDOWN() -> c_int;
+    pub fn exp_wxEVT_COMMAND_MENU_SELECTED() -> c_int;
+    pub fn exp_wxEVT_COMMAND_WIDGETS_PAGE_CHANGED() -> c_int;
     pub fn exp_wxEVT_CONTEXT_MENU() -> c_int;
     pub fn exp_wxEVT_CREATE() -> c_int;
     pub fn exp_wxEVT_DATAVIEW_COLUMN_HEADER_CLICK() -> c_int;
@@ -322,6 +325,9 @@ extern "C" {
     pub fn exp_wxEVT_STC_CHANGE() -> c_int;
     pub fn exp_wxEVT_STC_CHARADDED() -> c_int;
     pub fn exp_wxEVT_STC_MARGINCLICK() -> c_int;
+    pub fn exp_wxEVT_STYLUS_DOWN() -> c_int;
+    pub fn exp_wxEVT_STYLUS_UP() -> c_int;
+    pub fn exp_wxEVT_STYLUS_UPDATE() -> c_int;
     pub fn exp_wxEVT_SYS_COLOUR_CHANGED() -> c_int;
     pub fn exp_wxEVT_SYS_METRIC_CHANGED() -> c_int;
     pub fn exp_wxEVT_TASKBAR_BALLOON_CLICK() -> c_int;
@@ -419,8 +425,20 @@ extern "C" {
     pub fn expK_ADD() -> c_int;
     pub fn expK_ALT() -> c_int;
     pub fn expK_BACK() -> c_int;
+    pub fn expK_BROWSER_BACK() -> c_int;
+    pub fn expK_BROWSER_FAVORITES() -> c_int;
+    pub fn expK_BROWSER_FORWARD() -> c_int;
+    pub fn expK_BROWSER_HOME() -> c_int;
+    pub fn expK_BROWSER_REFRESH() -> c_int;
+    pub fn expK_BROWSER_SEARCH() -> c_int;
+    pub fn expK_BROWSER_STOP() -> c_int;
     pub fn expK_CANCEL() -> c_int;
     pub fn expK_CAPITAL() -> c_int;
+    pub fn expK_CATEGORY_ARROW() -> c_int;
+    pub fn expK_CATEGORY_CUT() -> c_int;
+    pub fn expK_CATEGORY_JUMP() -> c_int;
+    pub fn expK_CATEGORY_PAGING() -> c_int;
+    pub fn expK_CATEGORY_TAB() -> c_int;
     pub fn expK_CLEAR() -> c_int;
     pub fn expK_CONTROL() -> c_int;
     pub fn expK_DECIMAL() -> c_int;
@@ -457,11 +475,19 @@ extern "C" {
     pub fn expK_HELP() -> c_int;
     pub fn expK_HOME() -> c_int;
     pub fn expK_INSERT() -> c_int;
+    pub fn expK_LAUNCH_APP1() -> c_int;
+    pub fn expK_LAUNCH_APP2() -> c_int;
+    pub fn expK_LAUNCH_MAIL() -> c_int;
     pub fn expK_LBUTTON() -> c_int;
     pub fn expK_LEFT() -> c_int;
     pub fn expK_MBUTTON() -> c_int;
+    pub fn expK_MEDIA_NEXT_TRACK() -> c_int;
+    pub fn expK_MEDIA_PLAY_PAUSE() -> c_int;
+    pub fn expK_MEDIA_PREV_TRACK() -> c_int;
+    pub fn expK_MEDIA_STOP() -> c_int;
     pub fn expK_MENU() -> c_int;
     pub fn expK_MULTIPLY() -> c_int;
+    pub fn expK_NONE() -> c_int;
     pub fn expK_NUMLOCK() -> c_int;
     pub fn expK_NUMPAD0() -> c_int;
     pub fn expK_NUMPAD1() -> c_int;
@@ -515,6 +541,9 @@ extern "C" {
     pub fn expK_SUBTRACT() -> c_int;
     pub fn expK_TAB() -> c_int;
     pub fn expK_UP() -> c_int;
+    pub fn expK_VOLUME_DOWN() -> c_int;
+    pub fn expK_VOLUME_MUTE() -> c_int;
+    pub fn expK_VOLUME_UP() -> c_int;
 
     // Constants
     pub fn expCP_DEFAULT_STYLE() -> c_int;
@@ -656,6 +685,8 @@ extern "C" {
     pub fn expwxALIGN_TOP() -> c_int;
     pub fn expwxALL() -> c_int;
     pub fn expwxALPHA_OPAQUE() -> c_int;
+    pub fn expwxALPHA_TRANSPARENT() -> c_int;
+    pub fn expwxALWAYS_NATIVE_DOUBLE_BUFFER() -> c_int;
     pub fn expwxALWAYS_SHOW_SB() -> c_int;
     pub fn expwxAND() -> c_int;
     pub fn expwxAND_INVERT() -> c_int;
@@ -856,11 +887,13 @@ extern "C" {
     pub fn expwxBITMAP_TYPE_ICON() -> c_int;
     pub fn expwxBITMAP_TYPE_ICON_RESOURCE() -> c_int;
     pub fn expwxBITMAP_TYPE_ICO_RESOURCE() -> c_int;
+    pub fn expwxBITMAP_TYPE_IFF() -> c_int;
     pub fn expwxBITMAP_TYPE_INVALID() -> c_int;
     pub fn expwxBITMAP_TYPE_JPEG() -> c_int;
     pub fn expwxBITMAP_TYPE_JPEG_RESOURCE() -> c_int;
     pub fn expwxBITMAP_TYPE_MACCURSOR() -> c_int;
     pub fn expwxBITMAP_TYPE_MACCURSOR_RESOURCE() -> c_int;
+    pub fn expwxBITMAP_TYPE_MAX() -> c_int;
     pub fn expwxBITMAP_TYPE_PCX() -> c_int;
     pub fn expwxBITMAP_TYPE_PCX_RESOURCE() -> c_int;
     pub fn expwxBITMAP_TYPE_PICT() -> c_int;
@@ -873,12 +906,18 @@ extern "C" {
     pub fn expwxBITMAP_TYPE_TGA() -> c_int;
     pub fn expwxBITMAP_TYPE_TIF() -> c_int;
     pub fn expwxBITMAP_TYPE_TIFF() -> c_int;
+    pub fn expwxBITMAP_TYPE_TIFF_RESOURCE() -> c_int;
     pub fn expwxBITMAP_TYPE_TIF_RESOURCE() -> c_int;
     pub fn expwxBITMAP_TYPE_WEBP() -> c_int;
+    pub fn expwxBITMAP_TYPE_WEBP_RESOURCE() -> c_int;
     pub fn expwxBITMAP_TYPE_XBM() -> c_int;
     pub fn expwxBITMAP_TYPE_XBM_DATA() -> c_int;
     pub fn expwxBITMAP_TYPE_XPM() -> c_int;
     pub fn expwxBITMAP_TYPE_XPM_DATA() -> c_int;
+    pub fn expwxBITNESS_32() -> c_int;
+    pub fn expwxBITNESS_64() -> c_int;
+    pub fn expwxBITNESS_INVALID() -> c_int;
+    pub fn expwxBITNESS_MAX() -> c_int;
     pub fn expwxBK_BOTTOM() -> c_int;
     pub fn expwxBK_DEFAULT() -> c_int;
     pub fn expwxBK_HITTEST_NOWHERE() -> c_int;
@@ -901,9 +940,15 @@ extern "C" {
     pub fn expwxBMP_24BPP() -> c_int;
     pub fn expwxBMP_4BPP() -> c_int;
     pub fn expwxBMP_8BPP() -> c_int;
+    pub fn expwxBMP_8BPP_GRAY() -> c_int;
     pub fn expwxBMP_8BPP_GREY() -> c_int;
     pub fn expwxBMP_8BPP_PALETTE() -> c_int;
     pub fn expwxBMP_8BPP_RED() -> c_int;
+    pub fn expwxBOM_UTF16BE() -> c_int;
+    pub fn expwxBOM_UTF16LE() -> c_int;
+    pub fn expwxBOM_UTF32BE() -> c_int;
+    pub fn expwxBOM_UTF32LE() -> c_int;
+    pub fn expwxBOM_UTF8() -> c_int;
     pub fn expwxBORDER() -> c_int;
     pub fn expwxBORDER_DEFAULT() -> c_int;
     pub fn expwxBORDER_DOUBLE() -> c_int;
@@ -922,8 +967,10 @@ extern "C" {
     pub fn expwxBRUSHSTYLE_CROSSDIAG_HATCH() -> c_int;
     pub fn expwxBRUSHSTYLE_CROSS_HATCH() -> c_int;
     pub fn expwxBRUSHSTYLE_FDIAGONAL_HATCH() -> c_int;
+    pub fn expwxBRUSHSTYLE_FIRST_HATCH() -> c_int;
     pub fn expwxBRUSHSTYLE_HORIZONTAL_HATCH() -> c_int;
     pub fn expwxBRUSHSTYLE_INVALID() -> c_int;
+    pub fn expwxBRUSHSTYLE_LAST_HATCH() -> c_int;
     pub fn expwxBRUSHSTYLE_SOLID() -> c_int;
     pub fn expwxBRUSHSTYLE_STIPPLE() -> c_int;
     pub fn expwxBRUSHSTYLE_STIPPLE_MASK() -> c_int;
@@ -947,8 +994,10 @@ extern "C" {
     pub fn expwxBU_NOAUTODRAW() -> c_int;
     pub fn expwxBU_RIGHT() -> c_int;
     pub fn expwxBU_TOP() -> c_int;
+    pub fn expwxBYTE_ORDER() -> c_int;
     pub fn expwxC2S_CSS_SYNTAX() -> c_int;
     pub fn expwxC2S_HTML_SYNTAX() -> c_int;
+    pub fn expwxC2S_NAME() -> c_int;
     pub fn expwxCAL_BORDER_NONE() -> c_int;
     pub fn expwxCAL_BORDER_ROUND() -> c_int;
     pub fn expwxCAL_BORDER_SQUARE() -> c_int;
@@ -970,6 +1019,7 @@ extern "C" {
     pub fn expwxCANCEL_DEFAULT() -> c_int;
     pub fn expwxCAPTION() -> c_int;
     pub fn expwxCAP_BUTT() -> c_int;
+    pub fn expwxCAP_INVALID() -> c_int;
     pub fn expwxCAP_PROJECTING() -> c_int;
     pub fn expwxCAP_ROUND() -> c_int;
     pub fn expwxCB_DROPDOWN() -> c_int;
@@ -980,8 +1030,10 @@ extern "C" {
     pub fn expwxCC_STD_BUTTON() -> c_int;
     pub fn expwxCENTER() -> c_int;
     pub fn expwxCENTER_FRAME() -> c_int;
+    pub fn expwxCENTER_ON_SCREEN() -> c_int;
     pub fn expwxCENTRE() -> c_int;
     pub fn expwxCENTRE_ON_SCREEN() -> c_int;
+    pub fn expwxCHB_DEFAULT() -> c_int;
     pub fn expwxCHK_2STATE() -> c_int;
     pub fn expwxCHK_3STATE() -> c_int;
     pub fn expwxCHK_ALLOW_3RD_STATE_FOR_USER() -> c_int;
@@ -1003,6 +1055,8 @@ extern "C" {
     pub fn expwxCMD_LINE_OPTION_HELP() -> c_int;
     pub fn expwxCMD_LINE_PARAM_MULTIPLE() -> c_int;
     pub fn expwxCMD_LINE_PARAM_OPTIONAL() -> c_int;
+    pub fn expwxCMD_LINE_SPLIT_DOS() -> c_int;
+    pub fn expwxCMD_LINE_SPLIT_UNIX() -> c_int;
     pub fn expwxCMD_LINE_SWITCH() -> c_int;
     pub fn expwxCMD_LINE_VAL_NONE() -> c_int;
     pub fn expwxCMD_LINE_VAL_NUMBER() -> c_int;
@@ -1030,6 +1084,7 @@ extern "C" {
     pub fn expwxCONFIG_USE_LOCAL_FILE() -> c_int;
     pub fn expwxCONFIG_USE_NO_ESCAPE_CHARACTERS() -> c_int;
     pub fn expwxCONFIG_USE_RELATIVE_PATH() -> c_int;
+    pub fn expwxCONFIG_USE_XDG() -> c_int;
     pub fn expwxCONTENT_PROTECTION_ENABLED() -> c_int;
     pub fn expwxCONTENT_PROTECTION_NONE() -> c_int;
     pub fn expwxCONTROL_CELL() -> c_int;
@@ -1050,7 +1105,10 @@ extern "C" {
     pub fn expwxCONTROL_SIZEGRIP() -> c_int;
     pub fn expwxCONTROL_SPECIAL() -> c_int;
     pub fn expwxCONTROL_UNDETERMINED() -> c_int;
+    pub fn expwxCONVERT_STRICT() -> c_int;
+    pub fn expwxCONVERT_SUBSTITUTE() -> c_int;
     pub fn expwxCOPY() -> c_int;
+    pub fn expwxCROSS_CURSOR() -> *mut c_void;
     pub fn expwxCURSOR_ARROW() -> c_int;
     pub fn expwxCURSOR_ARROWWAIT() -> c_int;
     pub fn expwxCURSOR_BLANK() -> c_int;
@@ -1061,6 +1119,7 @@ extern "C" {
     pub fn expwxCURSOR_IBEAM() -> c_int;
     pub fn expwxCURSOR_LEFT_BUTTON() -> c_int;
     pub fn expwxCURSOR_MAGNIFIER() -> c_int;
+    pub fn expwxCURSOR_MAX() -> c_int;
     pub fn expwxCURSOR_MIDDLE_BUTTON() -> c_int;
     pub fn expwxCURSOR_NONE() -> c_int;
     pub fn expwxCURSOR_NO_ENTRY() -> c_int;
@@ -1087,7 +1146,11 @@ extern "C" {
     pub fn expwxColourDatabase_Traditional() -> c_int;
     pub fn expwxDATAVIEW_CELL_ACTIVATABLE() -> c_int;
     pub fn expwxDATAVIEW_CELL_EDITABLE() -> c_int;
+    pub fn expwxDATAVIEW_CELL_FOCUSED() -> c_int;
     pub fn expwxDATAVIEW_CELL_INERT() -> c_int;
+    pub fn expwxDATAVIEW_CELL_INSENSITIVE() -> c_int;
+    pub fn expwxDATAVIEW_CELL_PRELIT() -> c_int;
+    pub fn expwxDATAVIEW_CELL_SELECTED() -> c_int;
     pub fn expwxDATAVIEW_COL_REORDERABLE() -> c_int;
     pub fn expwxDATAVIEW_COL_RESIZABLE() -> c_int;
     pub fn expwxDATAVIEW_COL_SORTABLE() -> c_int;
@@ -1118,8 +1181,11 @@ extern "C" {
     pub fn expwxDF_TIFF() -> c_int;
     pub fn expwxDF_UNICODETEXT() -> c_int;
     pub fn expwxDF_WAVE() -> c_int;
+    pub fn expwxDIALOG_ADAPTATION_MODE_DEFAULT() -> c_int;
+    pub fn expwxDIALOG_ADAPTATION_MODE_DISABLED() -> c_int;
     pub fn expwxDIALOG_ADAPTATION_MODE_ENABLED() -> c_int;
     pub fn expwxDIALOG_EX_CONTEXTHELP() -> c_int;
+    pub fn expwxDIALOG_UNIT_COMPATIBILITY() -> c_int;
     pub fn expwxDIRCTRL_3D_INTERNAL() -> c_int;
     pub fn expwxDIRCTRL_DIR_ONLY() -> c_int;
     pub fn expwxDIRCTRL_EDIT_LABELS() -> c_int;
@@ -1202,6 +1268,10 @@ extern "C" {
     pub fn expwxDrag_DefaultMove() -> c_int;
     pub fn expwxEAST() -> c_int;
     pub fn expwxELLIPSIZE_END() -> c_int;
+    pub fn expwxELLIPSIZE_FLAGS_DEFAULT() -> c_int;
+    pub fn expwxELLIPSIZE_FLAGS_EXPAND_TABS() -> c_int;
+    pub fn expwxELLIPSIZE_FLAGS_NONE() -> c_int;
+    pub fn expwxELLIPSIZE_FLAGS_PROCESS_MNEMONICS() -> c_int;
     pub fn expwxELLIPSIZE_MIDDLE() -> c_int;
     pub fn expwxELLIPSIZE_NONE() -> c_int;
     pub fn expwxELLIPSIZE_START() -> c_int;
@@ -1210,7 +1280,14 @@ extern "C" {
     pub fn expwxEL_ALLOW_NEW() -> c_int;
     pub fn expwxEL_DEFAULT_STYLE() -> c_int;
     pub fn expwxEL_NO_REORDER() -> c_int;
+    pub fn expwxENDIAN_BIG() -> c_int;
+    pub fn expwxENDIAN_INVALID() -> c_int;
+    pub fn expwxENDIAN_LITTLE() -> c_int;
+    pub fn expwxENDIAN_MAX() -> c_int;
+    pub fn expwxENDIAN_PDP() -> c_int;
     pub fn expwxEQUIV() -> c_int;
+    pub fn expwxEVENT_PROPAGATE_MAX() -> c_int;
+    pub fn expwxEVENT_PROPAGATE_NONE() -> c_int;
     pub fn expwxEXEC_ASYNC() -> c_int;
     pub fn expwxEXEC_BLOCK() -> c_int;
     pub fn expwxEXEC_HIDE_CONSOLE() -> c_int;
@@ -1221,6 +1298,13 @@ extern "C" {
     pub fn expwxEXEC_SHOW_CONSOLE() -> c_int;
     pub fn expwxEXEC_SYNC() -> c_int;
     pub fn expwxEXPAND() -> c_int;
+    pub fn expwxEXTEND_LAST_ON_EACH_LINE() -> c_int;
+    pub fn expwxEventFilter_Event_Ignore() -> c_int;
+    pub fn expwxEventFilter_Event_Processed() -> c_int;
+    pub fn expwxEventFilter_Event_Skip() -> c_int;
+    pub fn expwxEvent_Ignore() -> c_int;
+    pub fn expwxEvent_Processed() -> c_int;
+    pub fn expwxEvent_Skip() -> c_int;
     pub fn expwxFC_DEFAULT_STYLE() -> c_int;
     pub fn expwxFC_MULTIPLE() -> c_int;
     pub fn expwxFC_NOSHOWHIDDEN() -> c_int;
@@ -1248,6 +1332,10 @@ extern "C" {
     pub fn expwxFILE_EXISTS_REGULAR() -> c_int;
     pub fn expwxFILE_EXISTS_SOCKET() -> c_int;
     pub fn expwxFILE_EXISTS_SYMLINK() -> c_int;
+    pub fn expwxFILE_KIND_DISK() -> c_int;
+    pub fn expwxFILE_KIND_PIPE() -> c_int;
+    pub fn expwxFILE_KIND_TERMINAL() -> c_int;
+    pub fn expwxFILE_KIND_UNKNOWN() -> c_int;
     pub fn expwxFILTER_ALPHA() -> c_int;
     pub fn expwxFILTER_ALPHANUMERIC() -> c_int;
     pub fn expwxFILTER_ASCII() -> c_int;
@@ -1264,6 +1352,7 @@ extern "C" {
     pub fn expwxFIXED_LENGTH() -> c_int;
     pub fn expwxFLEX_GROWMODE_ALL() -> c_int;
     pub fn expwxFLEX_GROWMODE_NONE() -> c_int;
+    pub fn expwxFLEX_GROWMODE_SPECIFIED() -> c_int;
     pub fn expwxFLOOD_BORDER() -> c_int;
     pub fn expwxFLOOD_SURFACE() -> c_int;
     pub fn expwxFLP_CHANGE_DIR() -> c_int;
@@ -1279,6 +1368,7 @@ extern "C" {
     pub fn expwxFNTP_USEFONT_FOR_LABEL() -> c_int;
     pub fn expwxFNTP_USE_TEXTCTRL() -> c_int;
     pub fn expwxFONTENCODING_ALTERNATIVE() -> c_int;
+    pub fn expwxFONTENCODING_BIG5() -> c_int;
     pub fn expwxFONTENCODING_BULGARIAN() -> c_int;
     pub fn expwxFONTENCODING_CP1250() -> c_int;
     pub fn expwxFONTENCODING_CP1251() -> c_int;
@@ -1288,14 +1378,24 @@ extern "C" {
     pub fn expwxFONTENCODING_CP1255() -> c_int;
     pub fn expwxFONTENCODING_CP1256() -> c_int;
     pub fn expwxFONTENCODING_CP1257() -> c_int;
+    pub fn expwxFONTENCODING_CP1258() -> c_int;
     pub fn expwxFONTENCODING_CP12_MAX() -> c_int;
+    pub fn expwxFONTENCODING_CP1361() -> c_int;
     pub fn expwxFONTENCODING_CP437() -> c_int;
     pub fn expwxFONTENCODING_CP850() -> c_int;
     pub fn expwxFONTENCODING_CP852() -> c_int;
     pub fn expwxFONTENCODING_CP855() -> c_int;
     pub fn expwxFONTENCODING_CP866() -> c_int;
     pub fn expwxFONTENCODING_CP874() -> c_int;
+    pub fn expwxFONTENCODING_CP932() -> c_int;
+    pub fn expwxFONTENCODING_CP936() -> c_int;
+    pub fn expwxFONTENCODING_CP949() -> c_int;
+    pub fn expwxFONTENCODING_CP950() -> c_int;
     pub fn expwxFONTENCODING_DEFAULT() -> c_int;
+    pub fn expwxFONTENCODING_EUC_JP() -> c_int;
+    pub fn expwxFONTENCODING_EUC_KR() -> c_int;
+    pub fn expwxFONTENCODING_GB2312() -> c_int;
+    pub fn expwxFONTENCODING_ISO2022_JP() -> c_int;
     pub fn expwxFONTENCODING_ISO8859_1() -> c_int;
     pub fn expwxFONTENCODING_ISO8859_10() -> c_int;
     pub fn expwxFONTENCODING_ISO8859_11() -> c_int;
@@ -1312,19 +1412,92 @@ extern "C" {
     pub fn expwxFONTENCODING_ISO8859_8() -> c_int;
     pub fn expwxFONTENCODING_ISO8859_9() -> c_int;
     pub fn expwxFONTENCODING_ISO8859_MAX() -> c_int;
+    pub fn expwxFONTENCODING_JOHAB() -> c_int;
     pub fn expwxFONTENCODING_KOI8() -> c_int;
+    pub fn expwxFONTENCODING_KOI8_U() -> c_int;
+    pub fn expwxFONTENCODING_MACARABIC() -> c_int;
+    pub fn expwxFONTENCODING_MACARABICEXT() -> c_int;
+    pub fn expwxFONTENCODING_MACARMENIAN() -> c_int;
+    pub fn expwxFONTENCODING_MACBENGALI() -> c_int;
+    pub fn expwxFONTENCODING_MACBURMESE() -> c_int;
+    pub fn expwxFONTENCODING_MACCELTIC() -> c_int;
+    pub fn expwxFONTENCODING_MACCENTRALEUR() -> c_int;
+    pub fn expwxFONTENCODING_MACCHINESESIMP() -> c_int;
+    pub fn expwxFONTENCODING_MACCHINESETRAD() -> c_int;
+    pub fn expwxFONTENCODING_MACCROATIAN() -> c_int;
+    pub fn expwxFONTENCODING_MACCYRILLIC() -> c_int;
+    pub fn expwxFONTENCODING_MACDEVANAGARI() -> c_int;
+    pub fn expwxFONTENCODING_MACDINGBATS() -> c_int;
+    pub fn expwxFONTENCODING_MACETHIOPIC() -> c_int;
+    pub fn expwxFONTENCODING_MACGAELIC() -> c_int;
+    pub fn expwxFONTENCODING_MACGEORGIAN() -> c_int;
+    pub fn expwxFONTENCODING_MACGREEK() -> c_int;
+    pub fn expwxFONTENCODING_MACGUJARATI() -> c_int;
+    pub fn expwxFONTENCODING_MACGURMUKHI() -> c_int;
+    pub fn expwxFONTENCODING_MACHEBREW() -> c_int;
+    pub fn expwxFONTENCODING_MACICELANDIC() -> c_int;
+    pub fn expwxFONTENCODING_MACJAPANESE() -> c_int;
+    pub fn expwxFONTENCODING_MACKANNADA() -> c_int;
+    pub fn expwxFONTENCODING_MACKEYBOARD() -> c_int;
+    pub fn expwxFONTENCODING_MACKHMER() -> c_int;
+    pub fn expwxFONTENCODING_MACKOREAN() -> c_int;
+    pub fn expwxFONTENCODING_MACLAOTIAN() -> c_int;
+    pub fn expwxFONTENCODING_MACMALAJALAM() -> c_int;
+    pub fn expwxFONTENCODING_MACMAX() -> c_int;
+    pub fn expwxFONTENCODING_MACMIN() -> c_int;
+    pub fn expwxFONTENCODING_MACMONGOLIAN() -> c_int;
+    pub fn expwxFONTENCODING_MACORIYA() -> c_int;
+    pub fn expwxFONTENCODING_MACROMAN() -> c_int;
+    pub fn expwxFONTENCODING_MACROMANIAN() -> c_int;
+    pub fn expwxFONTENCODING_MACSINHALESE() -> c_int;
+    pub fn expwxFONTENCODING_MACSYMBOL() -> c_int;
+    pub fn expwxFONTENCODING_MACTAMIL() -> c_int;
+    pub fn expwxFONTENCODING_MACTELUGU() -> c_int;
+    pub fn expwxFONTENCODING_MACTHAI() -> c_int;
+    pub fn expwxFONTENCODING_MACTIBETAN() -> c_int;
+    pub fn expwxFONTENCODING_MACTURKISH() -> c_int;
+    pub fn expwxFONTENCODING_MACVIATNAMESE() -> c_int;
+    pub fn expwxFONTENCODING_MACVIETNAMESE() -> c_int;
     pub fn expwxFONTENCODING_MAX() -> c_int;
+    pub fn expwxFONTENCODING_SHIFT_JIS() -> c_int;
     pub fn expwxFONTENCODING_SYSTEM() -> c_int;
     pub fn expwxFONTENCODING_UNICODE() -> c_int;
+    pub fn expwxFONTENCODING_UTF16BE() -> c_int;
+    pub fn expwxFONTENCODING_UTF16LE() -> c_int;
+    pub fn expwxFONTENCODING_UTF32BE() -> c_int;
+    pub fn expwxFONTENCODING_UTF32LE() -> c_int;
+    pub fn expwxFONTENCODING_UTF7() -> c_int;
     pub fn expwxFONTENCODING_UTF8() -> c_int;
+    pub fn expwxFONTENCODING_VIETNAMESE() -> c_int;
     pub fn expwxFONTFAMILY_DECORATIVE() -> c_int;
     pub fn expwxFONTFAMILY_DEFAULT() -> c_int;
+    pub fn expwxFONTFAMILY_MAX() -> c_int;
     pub fn expwxFONTFAMILY_MODERN() -> c_int;
     pub fn expwxFONTFAMILY_ROMAN() -> c_int;
     pub fn expwxFONTFAMILY_SCRIPT() -> c_int;
     pub fn expwxFONTFAMILY_SWISS() -> c_int;
     pub fn expwxFONTFAMILY_TELETYPE() -> c_int;
     pub fn expwxFONTFAMILY_UNKNOWN() -> c_int;
+    pub fn expwxFONTFLAG_ANTIALIASED() -> c_int;
+    pub fn expwxFONTFLAG_BOLD() -> c_int;
+    pub fn expwxFONTFLAG_DEFAULT() -> c_int;
+    pub fn expwxFONTFLAG_ITALIC() -> c_int;
+    pub fn expwxFONTFLAG_LIGHT() -> c_int;
+    pub fn expwxFONTFLAG_MASK() -> c_int;
+    pub fn expwxFONTFLAG_NOT_ANTIALIASED() -> c_int;
+    pub fn expwxFONTFLAG_SLANT() -> c_int;
+    pub fn expwxFONTFLAG_STRIKETHROUGH() -> c_int;
+    pub fn expwxFONTFLAG_UNDERLINED() -> c_int;
+    pub fn expwxFONTRESTRICT_FIXEDPITCH() -> c_int;
+    pub fn expwxFONTRESTRICT_NONE() -> c_int;
+    pub fn expwxFONTRESTRICT_SCALABLE() -> c_int;
+    pub fn expwxFONTSIZE_LARGE() -> c_int;
+    pub fn expwxFONTSIZE_MEDIUM() -> c_int;
+    pub fn expwxFONTSIZE_SMALL() -> c_int;
+    pub fn expwxFONTSIZE_XX_LARGE() -> c_int;
+    pub fn expwxFONTSIZE_XX_SMALL() -> c_int;
+    pub fn expwxFONTSIZE_X_LARGE() -> c_int;
+    pub fn expwxFONTSIZE_X_SMALL() -> c_int;
     pub fn expwxFONTSTYLE_ITALIC() -> c_int;
     pub fn expwxFONTSTYLE_MAX() -> c_int;
     pub fn expwxFONTSTYLE_NORMAL() -> c_int;
@@ -1368,6 +1541,7 @@ extern "C" {
     pub fn expwxFSW_EVENT_ERROR() -> c_int;
     pub fn expwxFSW_EVENT_MODIFY() -> c_int;
     pub fn expwxFSW_EVENT_RENAME() -> c_int;
+    pub fn expwxFSW_EVENT_UNMOUNT() -> c_int;
     pub fn expwxFSW_EVENT_WARNING() -> c_int;
     pub fn expwxFULLSCREEN_ALL() -> c_int;
     pub fn expwxFULLSCREEN_NOBORDER() -> c_int;
@@ -1377,11 +1551,19 @@ extern "C" {
     pub fn expwxFULLSCREEN_NOTOOLBAR() -> c_int;
     pub fn expwxFULL_REPAINT_ON_RESIZE() -> c_int;
     pub fn expwxFileSelectorDefaultWildcardStr() -> *mut c_void;
+    pub fn expwxFile_read() -> c_int;
+    pub fn expwxFile_read_write() -> c_int;
+    pub fn expwxFile_write() -> c_int;
+    pub fn expwxFile_write_append() -> c_int;
+    pub fn expwxFile_write_excl() -> c_int;
+    pub fn expwxFromCurrent() -> c_int;
     pub fn expwxFromEnd() -> c_int;
+    pub fn expwxFromStart() -> c_int;
     pub fn expwxGA_HORIZONTAL() -> c_int;
     pub fn expwxGA_PROGRESS() -> c_int;
     pub fn expwxGA_SMOOTH() -> c_int;
     pub fn expwxGA_VERTICAL() -> c_int;
+    pub fn expwxGENERIC_BITMAPCOMBOBOX() -> c_int;
     pub fn expwxGREEN() -> *mut c_void;
     pub fn expwxGREEN_BRUSH() -> *mut c_void;
     pub fn expwxGREEN_PEN() -> *mut c_void;
@@ -1401,6 +1583,11 @@ extern "C" {
     pub fn expwxGRID_DRAW_ROWS_HEADER() -> c_int;
     pub fn expwxGRID_DRAW_SELECTION() -> c_int;
     pub fn expwxGRID_ROW() -> c_int;
+    pub fn expwxGRID_VALUE_BOOL() -> *mut c_void;
+    pub fn expwxGRID_VALUE_CHOICE() -> *mut c_void;
+    pub fn expwxGRID_VALUE_FLOAT() -> *mut c_void;
+    pub fn expwxGRID_VALUE_NUMBER() -> *mut c_void;
+    pub fn expwxGRID_VALUE_STRING() -> *mut c_void;
     pub fn expwxGROW() -> c_int;
     pub fn expwxGridSelectCells() -> c_int;
     pub fn expwxGridSelectColumns() -> c_int;
@@ -1414,6 +1601,7 @@ extern "C" {
     pub fn expwxHATCHSTYLE_FDIAGONAL() -> c_int;
     pub fn expwxHATCHSTYLE_HORIZONTAL() -> c_int;
     pub fn expwxHATCHSTYLE_VERTICAL() -> c_int;
+    pub fn expwxHDR_SORT_ICON_DOWN() -> c_int;
     pub fn expwxHDR_SORT_ICON_NONE() -> c_int;
     pub fn expwxHDR_SORT_ICON_UP() -> c_int;
     pub fn expwxHD_ALLOW_HIDE() -> c_int;
@@ -1421,13 +1609,16 @@ extern "C" {
     pub fn expwxHD_BITMAP_ON_RIGHT() -> c_int;
     pub fn expwxHD_DEFAULT_STYLE() -> c_int;
     pub fn expwxHELP() -> c_int;
+    pub fn expwxHELP_NETSCAPE() -> c_int;
     pub fn expwxHF_BOOKMARKS() -> c_int;
     pub fn expwxHF_CONTENTS() -> c_int;
     pub fn expwxHF_DEFAULTSTYLE() -> c_int;
     pub fn expwxHF_DEFAULT_STYLE() -> c_int;
+    pub fn expwxHF_EMBEDDED() -> c_int;
     pub fn expwxHF_FLATTOOLBAR() -> c_int;
     pub fn expwxHF_INDEX() -> c_int;
     pub fn expwxHF_OPENFILES() -> c_int;
+    pub fn expwxHF_OPEN_FILES() -> c_int;
     pub fn expwxHF_PRINT() -> c_int;
     pub fn expwxHF_SEARCH() -> c_int;
     pub fn expwxHF_TOOLBAR() -> c_int;
@@ -1449,6 +1640,8 @@ extern "C" {
     pub fn expwxICON_NONE() -> c_int;
     pub fn expwxICON_QUESTION() -> c_int;
     pub fn expwxICON_WARNING() -> c_int;
+    pub fn expwxIDLE_PROCESS_ALL() -> c_int;
+    pub fn expwxIDLE_PROCESS_SPECIFIED() -> c_int;
     pub fn expwxID_ABORT() -> c_int;
     pub fn expwxID_ABOUT() -> c_int;
     pub fn expwxID_ADD() -> c_int;
@@ -1563,12 +1756,54 @@ extern "C" {
     pub fn expwxID_ZOOM_FIT() -> c_int;
     pub fn expwxID_ZOOM_IN() -> c_int;
     pub fn expwxID_ZOOM_OUT() -> c_int;
+    pub fn expwxIMAGE_ALPHA_BLEND_COMPOSE() -> c_int;
+    pub fn expwxIMAGE_ALPHA_BLEND_OVER() -> c_int;
+    pub fn expwxIMAGE_ALPHA_OPAQUE() -> c_int;
+    pub fn expwxIMAGE_ALPHA_THRESHOLD() -> c_int;
+    pub fn expwxIMAGE_ALPHA_TRANSPARENT() -> c_int;
     pub fn expwxIMAGE_LIST_NORMAL() -> c_int;
     pub fn expwxIMAGE_LIST_SMALL() -> c_int;
     pub fn expwxIMAGE_LIST_STATE() -> c_int;
+    pub fn expwxIMAGE_OPTION_BITSPERSAMPLE() -> *mut c_void;
+    pub fn expwxIMAGE_OPTION_BMP_FORMAT() -> *mut c_void;
+    pub fn expwxIMAGE_OPTION_COMPRESSION() -> *mut c_void;
+    pub fn expwxIMAGE_OPTION_CUR_HOTSPOT_X() -> *mut c_void;
+    pub fn expwxIMAGE_OPTION_CUR_HOTSPOT_Y() -> *mut c_void;
+    pub fn expwxIMAGE_OPTION_FILENAME() -> *mut c_void;
+    pub fn expwxIMAGE_OPTION_GIF_COMMENT() -> *mut c_void;
+    pub fn expwxIMAGE_OPTION_GIF_TRANSPARENCY() -> *mut c_void;
+    pub fn expwxIMAGE_OPTION_GIF_TRANSPARENCY_HIGHLIGHT() -> *mut c_void;
+    pub fn expwxIMAGE_OPTION_GIF_TRANSPARENCY_UNCHANGED() -> *mut c_void;
+    pub fn expwxIMAGE_OPTION_IMAGEDESCRIPTOR() -> *mut c_void;
+    pub fn expwxIMAGE_OPTION_MAX_HEIGHT() -> *mut c_void;
+    pub fn expwxIMAGE_OPTION_MAX_WIDTH() -> *mut c_void;
+    pub fn expwxIMAGE_OPTION_ORIGINAL_HEIGHT() -> *mut c_void;
+    pub fn expwxIMAGE_OPTION_ORIGINAL_WIDTH() -> *mut c_void;
+    pub fn expwxIMAGE_OPTION_PNG_BITDEPTH() -> *mut c_void;
+    pub fn expwxIMAGE_OPTION_PNG_COMPRESSION_BUFFER_SIZE() -> *mut c_void;
+    pub fn expwxIMAGE_OPTION_PNG_COMPRESSION_LEVEL() -> *mut c_void;
+    pub fn expwxIMAGE_OPTION_PNG_COMPRESSION_MEM_LEVEL() -> *mut c_void;
+    pub fn expwxIMAGE_OPTION_PNG_COMPRESSION_STRATEGY() -> *mut c_void;
+    pub fn expwxIMAGE_OPTION_PNG_DESCRIPTION() -> *mut c_void;
+    pub fn expwxIMAGE_OPTION_PNG_FILTER() -> *mut c_void;
+    pub fn expwxIMAGE_OPTION_PNG_FORMAT() -> *mut c_void;
+    pub fn expwxIMAGE_OPTION_QUALITY() -> *mut c_void;
+    pub fn expwxIMAGE_OPTION_RESOLUTION() -> *mut c_void;
+    pub fn expwxIMAGE_OPTION_RESOLUTIONUNIT() -> *mut c_void;
+    pub fn expwxIMAGE_OPTION_RESOLUTIONX() -> *mut c_void;
+    pub fn expwxIMAGE_OPTION_RESOLUTIONY() -> *mut c_void;
+    pub fn expwxIMAGE_OPTION_SAMPLESPERPIXEL() -> *mut c_void;
+    pub fn expwxIMAGE_OPTION_TIFF_BITSPERSAMPLE() -> *mut c_void;
+    pub fn expwxIMAGE_OPTION_TIFF_COMPRESSION() -> *mut c_void;
+    pub fn expwxIMAGE_OPTION_TIFF_IMAGEDESCRIPTOR() -> *mut c_void;
+    pub fn expwxIMAGE_OPTION_TIFF_PHOTOMETRIC() -> *mut c_void;
+    pub fn expwxIMAGE_OPTION_TIFF_SAMPLESPERPIXEL() -> *mut c_void;
+    pub fn expwxIMAGE_OPTION_WEBP_FORMAT() -> *mut c_void;
+    pub fn expwxIMAGE_OPTION_WEBP_QUALITY() -> *mut c_void;
     pub fn expwxIMAGE_QUALITY_BICUBIC() -> c_int;
     pub fn expwxIMAGE_QUALITY_BILINEAR() -> c_int;
     pub fn expwxIMAGE_QUALITY_BOX_AVERAGE() -> c_int;
+    pub fn expwxIMAGE_QUALITY_FAST() -> c_int;
     pub fn expwxIMAGE_QUALITY_HIGH() -> c_int;
     pub fn expwxIMAGE_QUALITY_NEAREST() -> c_int;
     pub fn expwxIMAGE_QUALITY_NORMAL() -> c_int;
@@ -1577,11 +1812,27 @@ extern "C" {
     pub fn expwxIMAGE_RESOLUTION_NONE() -> c_int;
     pub fn expwxINFOBAR_CHECKBOX() -> c_int;
     pub fn expwxINVERT() -> c_int;
+    pub fn expwxIPC_BITMAP() -> c_int;
+    pub fn expwxIPC_DIB() -> c_int;
+    pub fn expwxIPC_DIF() -> c_int;
+    pub fn expwxIPC_ENHMETAFILE() -> c_int;
+    pub fn expwxIPC_FILENAME() -> c_int;
     pub fn expwxIPC_INVALID() -> c_int;
+    pub fn expwxIPC_LOCALE() -> c_int;
+    pub fn expwxIPC_METAFILE() -> c_int;
+    pub fn expwxIPC_OEMTEXT() -> c_int;
+    pub fn expwxIPC_PALETTE() -> c_int;
+    pub fn expwxIPC_PENDATA() -> c_int;
     pub fn expwxIPC_PRIVATE() -> c_int;
+    pub fn expwxIPC_RIFF() -> c_int;
+    pub fn expwxIPC_SYLK() -> c_int;
     pub fn expwxIPC_TEXT() -> c_int;
+    pub fn expwxIPC_TIFF() -> c_int;
     pub fn expwxIPC_UNICODETEXT() -> c_int;
+    pub fn expwxIPC_UTF16TEXT() -> c_int;
+    pub fn expwxIPC_UTF32TEXT() -> c_int;
     pub fn expwxIPC_UTF8TEXT() -> c_int;
+    pub fn expwxIPC_WAVE() -> c_int;
     pub fn expwxITALIC_FONT() -> *mut c_void;
     pub fn expwxITEM_CHECK() -> c_int;
     pub fn expwxITEM_DROPDOWN() -> c_int;
@@ -1589,9 +1840,13 @@ extern "C" {
     pub fn expwxITEM_NORMAL() -> c_int;
     pub fn expwxITEM_RADIO() -> c_int;
     pub fn expwxITEM_SEPARATOR() -> c_int;
+    pub fn expwxIconBundle_FALLBACK_NEAREST_LARGER() -> c_int;
+    pub fn expwxIconBundle_FALLBACK_NONE() -> c_int;
+    pub fn expwxIconBundle_FALLBACK_SYSTEM() -> c_int;
     pub fn expwxInfoBar_Timeout_Auto() -> c_int;
     pub fn expwxInfoBar_Timeout_Never() -> c_int;
     pub fn expwxJOIN_BEVEL() -> c_int;
+    pub fn expwxJOIN_INVALID() -> c_int;
     pub fn expwxJOIN_MITER() -> c_int;
     pub fn expwxJOIN_ROUND() -> c_int;
     pub fn expwxJOYSTICK1() -> c_int;
@@ -1870,17 +2125,35 @@ extern "C" {
     pub fn expwxLC_SORT_ASCENDING() -> c_int;
     pub fn expwxLC_SORT_DESCENDING() -> c_int;
     pub fn expwxLC_USER_TEXT() -> c_int;
+    pub fn expwxLC_VIRTUAL() -> c_int;
     pub fn expwxLC_VRULES() -> c_int;
     pub fn expwxLEFT() -> c_int;
     pub fn expwxLIGHT_GREY() -> *mut c_void;
     pub fn expwxLIGHT_GREY_BRUSH() -> *mut c_void;
     pub fn expwxLIGHT_GREY_PEN() -> *mut c_void;
+    pub fn expwxLIST_ALIGN_DEFAULT() -> c_int;
+    pub fn expwxLIST_ALIGN_LEFT() -> c_int;
+    pub fn expwxLIST_ALIGN_SNAP_TO_GRID() -> c_int;
+    pub fn expwxLIST_ALIGN_TOP() -> c_int;
     pub fn expwxLIST_AUTOSIZE() -> c_int;
     pub fn expwxLIST_AUTOSIZE_USEHEADER() -> c_int;
+    pub fn expwxLIST_DEFAULT_COL_WIDTH() -> c_int;
+    pub fn expwxLIST_FIND_DOWN() -> c_int;
+    pub fn expwxLIST_FIND_LEFT() -> c_int;
+    pub fn expwxLIST_FIND_RIGHT() -> c_int;
+    pub fn expwxLIST_FIND_UP() -> c_int;
     pub fn expwxLIST_FORMAT_CENTER() -> c_int;
     pub fn expwxLIST_FORMAT_CENTRE() -> c_int;
     pub fn expwxLIST_FORMAT_LEFT() -> c_int;
     pub fn expwxLIST_FORMAT_RIGHT() -> c_int;
+    pub fn expwxLIST_HITTEST_ABOVE() -> c_int;
+    pub fn expwxLIST_HITTEST_BELOW() -> c_int;
+    pub fn expwxLIST_HITTEST_NOWHERE() -> c_int;
+    pub fn expwxLIST_HITTEST_ONITEMICON() -> c_int;
+    pub fn expwxLIST_HITTEST_ONITEMLABEL() -> c_int;
+    pub fn expwxLIST_HITTEST_ONITEMSTATEICON() -> c_int;
+    pub fn expwxLIST_HITTEST_TOLEFT() -> c_int;
+    pub fn expwxLIST_HITTEST_TORIGHT() -> c_int;
     pub fn expwxLIST_MASK_DATA() -> c_int;
     pub fn expwxLIST_MASK_FORMAT() -> c_int;
     pub fn expwxLIST_MASK_IMAGE() -> c_int;
@@ -1915,6 +2188,7 @@ extern "C" {
     pub fn expwxMAXIMIZE() -> c_int;
     pub fn expwxMAXIMIZE_BOX() -> c_int;
     pub fn expwxMB_DOCKABLE() -> c_int;
+    pub fn expwxMC_NO_AUTORESIZE() -> c_int;
     pub fn expwxMEDIACTRLPLAYERCONTROLS_DEFAULT() -> c_int;
     pub fn expwxMEDIACTRLPLAYERCONTROLS_NONE() -> c_int;
     pub fn expwxMEDIASTATE_PLAYING() -> c_int;
@@ -1922,6 +2196,7 @@ extern "C" {
     pub fn expwxMEDIUM_GREY_BRUSH() -> *mut c_void;
     pub fn expwxMEDIUM_GREY_PEN() -> *mut c_void;
     pub fn expwxMENU_TEAROFF() -> c_int;
+    pub fn expwxMINIMIZE() -> c_int;
     pub fn expwxMINIMIZE_BOX() -> c_int;
     pub fn expwxMINOR_VERSION() -> c_int;
     pub fn expwxMM_LOMETRIC() -> c_int;
@@ -1938,8 +2213,17 @@ extern "C" {
     pub fn expwxMOD_SHIFT() -> c_int;
     pub fn expwxMOD_WIN() -> c_int;
     pub fn expwxMORE() -> c_int;
+    pub fn expwxMOUSE_BTN_ANY() -> c_int;
+    pub fn expwxMOUSE_BTN_AUX1() -> c_int;
+    pub fn expwxMOUSE_BTN_AUX2() -> c_int;
     pub fn expwxMOUSE_BTN_LEFT() -> c_int;
+    pub fn expwxMOUSE_BTN_MAX() -> c_int;
+    pub fn expwxMOUSE_BTN_MIDDLE() -> c_int;
+    pub fn expwxMOUSE_BTN_NONE() -> c_int;
+    pub fn expwxMOUSE_BTN_RIGHT() -> c_int;
     pub fn expwxMOUSE_WHEEL_VERTICAL() -> c_int;
+    pub fn expwxMSGOUT_PREFER_MSGBOX() -> c_int;
+    pub fn expwxMSGOUT_PREFER_STDERR() -> c_int;
     pub fn expwxNAND() -> c_int;
     pub fn expwxNAVDIR_DOWN() -> c_int;
     pub fn expwxNAVDIR_FIRSTCHILD() -> c_int;
@@ -1964,7 +2248,9 @@ extern "C" {
     pub fn expwxNO_BORDER() -> c_int;
     pub fn expwxNO_DEFAULT() -> c_int;
     pub fn expwxNO_FULL_REPAINT_ON_RESIZE() -> c_int;
+    pub fn expwxNO_LEN() -> c_int;
     pub fn expwxNO_OP() -> c_int;
+    pub fn expwxNUM_VAL_DEFAULT() -> c_int;
     pub fn expwxNUM_VAL_NO_TRAILING_ZEROES() -> c_int;
     pub fn expwxNUM_VAL_SIGN_PLUS() -> c_int;
     pub fn expwxNUM_VAL_SIGN_SPACE() -> c_int;
@@ -1972,6 +2258,14 @@ extern "C" {
     pub fn expwxNUM_VAL_ZERO_AS_BLANK() -> c_int;
     pub fn expwxNotificationMessage_Timeout_Auto() -> c_int;
     pub fn expwxNotificationMessage_Timeout_Never() -> c_int;
+    pub fn expwxNumberFormatter_Style_Currency() -> c_int;
+    pub fn expwxNumberFormatter_Style_CurrencyCode() -> c_int;
+    pub fn expwxNumberFormatter_Style_CurrencySymbol() -> c_int;
+    pub fn expwxNumberFormatter_Style_NoTrailingZeroes() -> c_int;
+    pub fn expwxNumberFormatter_Style_None() -> c_int;
+    pub fn expwxNumberFormatter_Style_SignPlus() -> c_int;
+    pub fn expwxNumberFormatter_Style_SignSpace() -> c_int;
+    pub fn expwxNumberFormatter_Style_WithThousandsSep() -> c_int;
     pub fn expwxOBJID_ALERT() -> c_int;
     pub fn expwxOBJID_CARET() -> c_int;
     pub fn expwxOBJID_CLIENT() -> c_int;
@@ -1993,7 +2287,28 @@ extern "C" {
     pub fn expwxOR() -> c_int;
     pub fn expwxOR_INVERT() -> c_int;
     pub fn expwxOR_REVERSE() -> c_int;
+    pub fn expwxOSX_FILEDIALOG_ALWAYS_SHOW_TYPES() -> *mut c_void;
+    pub fn expwxOSX_USE_COCOA() -> c_int;
+    pub fn expwxOSX_USE_IPHONE() -> c_int;
+    pub fn expwxOS_DOS() -> c_int;
+    pub fn expwxOS_MAC() -> c_int;
+    pub fn expwxOS_MAC_OS() -> c_int;
+    pub fn expwxOS_MAC_OSX_DARWIN() -> c_int;
+    pub fn expwxOS_OS2() -> c_int;
+    pub fn expwxOS_UNIX() -> c_int;
+    pub fn expwxOS_UNIX_AIX() -> c_int;
+    pub fn expwxOS_UNIX_FREEBSD() -> c_int;
+    pub fn expwxOS_UNIX_HPUX() -> c_int;
+    pub fn expwxOS_UNIX_LINUX() -> c_int;
+    pub fn expwxOS_UNIX_NETBSD() -> c_int;
+    pub fn expwxOS_UNIX_OPENBSD() -> c_int;
+    pub fn expwxOS_UNIX_SOLARIS() -> c_int;
+    pub fn expwxOS_UNKNOWN() -> c_int;
     pub fn expwxOS_WINDOWS() -> c_int;
+    pub fn expwxOS_WINDOWS_9X() -> c_int;
+    pub fn expwxOS_WINDOWS_CE() -> c_int;
+    pub fn expwxOS_WINDOWS_MICRO() -> c_int;
+    pub fn expwxOS_WINDOWS_NT() -> c_int;
     pub fn expwxPAGE_ALL() -> c_int;
     pub fn expwxPAPER_10X11() -> c_int;
     pub fn expwxPAPER_10X14() -> c_int;
@@ -2062,15 +2377,31 @@ extern "C" {
     pub fn expwxPAPER_STATEMENT() -> c_int;
     pub fn expwxPAPER_TABLOID() -> c_int;
     pub fn expwxPAPER_TABLOID_EXTRA() -> c_int;
+    pub fn expwxPATH_BEOS() -> c_int;
+    pub fn expwxPATH_DOS() -> c_int;
     pub fn expwxPATH_GET_SEPARATOR() -> c_int;
     pub fn expwxPATH_GET_VOLUME() -> c_int;
+    pub fn expwxPATH_MAC() -> c_int;
+    pub fn expwxPATH_MAX() -> c_int;
     pub fn expwxPATH_MKDIR_FULL() -> c_int;
     pub fn expwxPATH_NATIVE() -> c_int;
+    pub fn expwxPATH_NORM_ABSOLUTE() -> c_int;
+    pub fn expwxPATH_NORM_ALL() -> c_int;
+    pub fn expwxPATH_NORM_CASE() -> c_int;
+    pub fn expwxPATH_NORM_DEPR_OLD_DEFAULT() -> c_int;
+    pub fn expwxPATH_NORM_DOTS() -> c_int;
+    pub fn expwxPATH_NORM_ENV_VARS() -> c_int;
+    pub fn expwxPATH_NORM_LONG() -> c_int;
+    pub fn expwxPATH_NORM_SHORTCUT() -> c_int;
+    pub fn expwxPATH_NORM_TILDE() -> c_int;
     pub fn expwxPATH_NO_SEPARATOR() -> c_int;
+    pub fn expwxPATH_OS2() -> c_int;
     pub fn expwxPATH_RMDIR_FULL() -> c_int;
     pub fn expwxPATH_RMDIR_PARENTS() -> c_int;
     pub fn expwxPATH_RMDIR_RECURSIVE() -> c_int;
     pub fn expwxPATH_UNIX() -> c_int;
+    pub fn expwxPATH_VMS() -> c_int;
+    pub fn expwxPATH_WIN() -> c_int;
     pub fn expwxPDP_ENDIAN() -> c_int;
     pub fn expwxPD_APP_MODAL() -> c_int;
     pub fn expwxPD_AUTO_HIDE() -> c_int;
@@ -2099,6 +2430,9 @@ extern "C" {
     pub fn expwxPENSTYLE_TRANSPARENT() -> c_int;
     pub fn expwxPENSTYLE_USER_DASH() -> c_int;
     pub fn expwxPENSTYLE_VERTICAL_HATCH() -> c_int;
+    pub fn expwxPEN_QUALITY_DEFAULT() -> c_int;
+    pub fn expwxPEN_QUALITY_HIGH() -> c_int;
+    pub fn expwxPEN_QUALITY_LOW() -> c_int;
     pub fn expwxPEN_STOCK_BLACK() -> c_int;
     pub fn expwxPEN_STOCK_BLACK_DASHED() -> c_int;
     pub fn expwxPEN_STOCK_CYAN() -> c_int;
@@ -2121,6 +2455,7 @@ extern "C" {
     pub fn expwxPG_ATTR_SPINCTRL_WRAP() -> *mut c_void;
     pub fn expwxPG_ATTR_UNITS() -> *mut c_void;
     pub fn expwxPG_AUTO_SORT() -> c_int;
+    pub fn expwxPG_BASE_HEX() -> c_int;
     pub fn expwxPG_BOLD_MODIFIED() -> c_int;
     pub fn expwxPG_BOOL_USE_CHECKBOX() -> *mut c_void;
     pub fn expwxPG_BOOL_USE_DOUBLE_CLICK_CYCLING() -> *mut c_void;
@@ -2158,6 +2493,7 @@ extern "C" {
     pub fn expwxPG_LABEL() -> *mut c_void;
     pub fn expwxPG_LIMITED_EDITING() -> c_int;
     pub fn expwxPG_NO_INTERNAL_BORDER() -> c_int;
+    pub fn expwxPG_PREFIX_NONE() -> c_int;
     pub fn expwxPG_SPLITTER_AUTO_CENTER() -> c_int;
     pub fn expwxPG_STATIC_LAYOUT() -> c_int;
     pub fn expwxPG_STATIC_SPLITTER() -> c_int;
@@ -2184,9 +2520,33 @@ extern "C" {
     pub fn expwxPNG_TYPE_GREY_RED() -> c_int;
     pub fn expwxPOPUP_WINDOW() -> c_int;
     pub fn expwxPORTRAIT() -> c_int;
+    pub fn expwxPORT_BASE() -> c_int;
+    pub fn expwxPORT_COCOA() -> c_int;
+    pub fn expwxPORT_DFB() -> c_int;
+    pub fn expwxPORT_GTK() -> c_int;
     pub fn expwxPORT_MAC() -> c_int;
+    pub fn expwxPORT_MOTIF() -> c_int;
+    pub fn expwxPORT_MSW() -> c_int;
+    pub fn expwxPORT_OS2() -> c_int;
+    pub fn expwxPORT_OSX() -> c_int;
+    pub fn expwxPORT_PM() -> c_int;
+    pub fn expwxPORT_QT() -> c_int;
+    pub fn expwxPORT_UNKNOWN() -> c_int;
+    pub fn expwxPORT_WINCE() -> c_int;
+    pub fn expwxPORT_X11() -> c_int;
+    pub fn expwxPOSIX_GROUP_EXECUTE() -> c_int;
+    pub fn expwxPOSIX_GROUP_READ() -> c_int;
+    pub fn expwxPOSIX_GROUP_WRITE() -> c_int;
+    pub fn expwxPOSIX_OTHERS_EXECUTE() -> c_int;
+    pub fn expwxPOSIX_OTHERS_READ() -> c_int;
+    pub fn expwxPOSIX_OTHERS_WRITE() -> c_int;
+    pub fn expwxPOSIX_USER_EXECUTE() -> c_int;
+    pub fn expwxPOSIX_USER_READ() -> c_int;
+    pub fn expwxPOSIX_USER_WRITE() -> c_int;
     pub fn expwxPOWER_BATTERY() -> c_int;
     pub fn expwxPOWER_DELAY() -> c_int;
+    pub fn expwxPOWER_PREVENT() -> c_int;
+    pub fn expwxPOWER_RESOURCE_SCREEN() -> c_int;
     pub fn expwxPOWER_RESOURCE_SYSTEM() -> c_int;
     pub fn expwxPOWER_SOCKET() -> c_int;
     pub fn expwxPOWER_UNKNOWN() -> c_int;
@@ -2205,6 +2565,8 @@ extern "C" {
     pub fn expwxPRINT_MODE_NONE() -> c_int;
     pub fn expwxPRINT_MODE_PREVIEW() -> c_int;
     pub fn expwxPRINT_MODE_PRINTER() -> c_int;
+    pub fn expwxPRINT_POSTSCRIPT() -> c_int;
+    pub fn expwxPRINT_WINDOWS() -> c_int;
     pub fn expwxPRIORITY_DEFAULT() -> c_int;
     pub fn expwxPRIORITY_MAX() -> c_int;
     pub fn expwxPRIORITY_MIN() -> c_int;
@@ -2224,6 +2586,12 @@ extern "C" {
     pub fn expwxRESET() -> c_int;
     pub fn expwxRESIZE_BORDER() -> c_int;
     pub fn expwxRETAINED() -> c_int;
+    pub fn expwxRE_MULTILINE() -> c_int;
+    pub fn expwxRGN_AND() -> c_int;
+    pub fn expwxRGN_COPY() -> c_int;
+    pub fn expwxRGN_DIFF() -> c_int;
+    pub fn expwxRGN_OR() -> c_int;
+    pub fn expwxRGN_XOR() -> c_int;
     pub fn expwxRIBBON_ART_BUTTON_BAR_LABEL_COLOUR() -> c_int;
     pub fn expwxRIBBON_ART_BUTTON_BAR_LABEL_DISABLED_COLOUR() -> c_int;
     pub fn expwxRIBBON_ART_GALLERY_HOVER_BACKGROUND_COLOUR() -> c_int;
@@ -2360,6 +2728,19 @@ extern "C" {
     pub fn expwxROLE_SYSTEM_WHITESPACE() -> c_int;
     pub fn expwxROLE_SYSTEM_WINDOW() -> c_int;
     pub fn expwxRichTextFormattingDialog_Option_AllowPixelFontSize() -> c_int;
+    pub fn expwxRichTextStyleOrganiserDialog_ID_RICHTEXTSTYLEORGANISERDIALOG() -> c_int;
+    pub fn expwxRichTextStyleOrganiserDialog_ID_RICHTEXTSTYLEORGANISERDIALOG_APPLY() -> c_int;
+    pub fn expwxRichTextStyleOrganiserDialog_ID_RICHTEXTSTYLEORGANISERDIALOG_CURRENT_STYLE() -> c_int;
+    pub fn expwxRichTextStyleOrganiserDialog_ID_RICHTEXTSTYLEORGANISERDIALOG_DELETE() -> c_int;
+    pub fn expwxRichTextStyleOrganiserDialog_ID_RICHTEXTSTYLEORGANISERDIALOG_EDIT() -> c_int;
+    pub fn expwxRichTextStyleOrganiserDialog_ID_RICHTEXTSTYLEORGANISERDIALOG_NEW_BOX() -> c_int;
+    pub fn expwxRichTextStyleOrganiserDialog_ID_RICHTEXTSTYLEORGANISERDIALOG_NEW_CHAR() -> c_int;
+    pub fn expwxRichTextStyleOrganiserDialog_ID_RICHTEXTSTYLEORGANISERDIALOG_NEW_LIST() -> c_int;
+    pub fn expwxRichTextStyleOrganiserDialog_ID_RICHTEXTSTYLEORGANISERDIALOG_NEW_PARA() -> c_int;
+    pub fn expwxRichTextStyleOrganiserDialog_ID_RICHTEXTSTYLEORGANISERDIALOG_PREVIEW() -> c_int;
+    pub fn expwxRichTextStyleOrganiserDialog_ID_RICHTEXTSTYLEORGANISERDIALOG_RENAME() -> c_int;
+    pub fn expwxRichTextStyleOrganiserDialog_ID_RICHTEXTSTYLEORGANISERDIALOG_RESTART_NUMBERING() -> c_int;
+    pub fn expwxRichTextStyleOrganiserDialog_ID_RICHTEXTSTYLEORGANISERDIALOG_STYLES() -> c_int;
     pub fn expwxSASH_BOTTOM() -> c_int;
     pub fn expwxSASH_DRAG_DRAGGING() -> c_int;
     pub fn expwxSASH_DRAG_LEFT_DOWN() -> c_int;
@@ -2370,6 +2751,11 @@ extern "C" {
     pub fn expwxSASH_STATUS_OK() -> c_int;
     pub fn expwxSASH_STATUS_OUT_OF_RANGE() -> c_int;
     pub fn expwxSASH_TOP() -> c_int;
+    pub fn expwxSB_FLAT() -> c_int;
+    pub fn expwxSB_NORMAL() -> c_int;
+    pub fn expwxSB_RAISED() -> c_int;
+    pub fn expwxSB_SUNKEN() -> c_int;
+    pub fn expwxSEND_EVENT_POST() -> c_int;
     pub fn expwxSET() -> c_int;
     pub fn expwxSETUP() -> c_int;
     pub fn expwxSHAPED() -> c_int;
@@ -2385,6 +2771,7 @@ extern "C" {
     pub fn expwxSHOW_EFFECT_SLIDE_TO_LEFT() -> c_int;
     pub fn expwxSHOW_EFFECT_SLIDE_TO_RIGHT() -> c_int;
     pub fn expwxSHOW_EFFECT_SLIDE_TO_TOP() -> c_int;
+    pub fn expwxSHOW_SB_ALWAYS() -> c_int;
     pub fn expwxSHOW_SB_DEFAULT() -> c_int;
     pub fn expwxSHOW_SB_NEVER() -> c_int;
     pub fn expwxSHRINK() -> c_int;
@@ -2400,6 +2787,7 @@ extern "C" {
     pub fn expwxSIGHUP() -> c_int;
     pub fn expwxSIGILL() -> c_int;
     pub fn expwxSIGINT() -> c_int;
+    pub fn expwxSIGIOT() -> c_int;
     pub fn expwxSIGKILL() -> c_int;
     pub fn expwxSIGNONE() -> c_int;
     pub fn expwxSIGPIPE() -> c_int;
@@ -2413,7 +2801,12 @@ extern "C" {
     pub fn expwxSIZE_AUTO() -> c_int;
     pub fn expwxSIZE_AUTO_HEIGHT() -> c_int;
     pub fn expwxSIZE_AUTO_WIDTH() -> c_int;
+    pub fn expwxSIZE_CONV_IEC() -> c_int;
+    pub fn expwxSIZE_CONV_SI() -> c_int;
+    pub fn expwxSIZE_CONV_TRADITIONAL() -> c_int;
     pub fn expwxSIZE_NO_ADJUSTMENTS() -> c_int;
+    pub fn expwxSIZE_SET_CURRENT() -> c_int;
+    pub fn expwxSIZE_SET_MIN() -> c_int;
     pub fn expwxSIZE_USE_EXISTING() -> c_int;
     pub fn expwxSL_AUTOTICKS() -> c_int;
     pub fn expwxSL_BOTH() -> c_int;
@@ -2454,6 +2847,10 @@ extern "C" {
     pub fn expwxSOUND_LOOP() -> c_int;
     pub fn expwxSOUND_SYNC() -> c_int;
     pub fn expwxSOUTH() -> c_int;
+    pub fn expwxSPLASH_CENTRE_ON_PARENT() -> c_int;
+    pub fn expwxSPLASH_CENTRE_ON_SCREEN() -> c_int;
+    pub fn expwxSPLASH_NO_TIMEOUT() -> c_int;
+    pub fn expwxSPLASH_TIMEOUT() -> c_int;
     pub fn expwxSPLIT_HORIZONTAL() -> c_int;
     pub fn expwxSPLIT_VERTICAL() -> c_int;
     pub fn expwxSP_3D() -> c_int;
@@ -2465,6 +2862,7 @@ extern "C" {
     pub fn expwxSP_LIVE_UPDATE() -> c_int;
     pub fn expwxSP_NOBORDER() -> c_int;
     pub fn expwxSP_NOSASH() -> c_int;
+    pub fn expwxSP_NO_XP_THEME() -> c_int;
     pub fn expwxSP_PERMIT_UNSPLIT() -> c_int;
     pub fn expwxSP_VERTICAL() -> c_int;
     pub fn expwxSP_WRAP() -> c_int;
@@ -2478,6 +2876,88 @@ extern "C" {
     pub fn expwxSTB_ELLIPSIZE_START() -> c_int;
     pub fn expwxSTB_SHOW_TIPS() -> c_int;
     pub fn expwxSTB_SIZEGRIP() -> c_int;
+    pub fn expwxSTC_ANNOTATION_BOXED() -> c_int;
+    pub fn expwxSTC_ANNOTATION_HIDDEN() -> c_int;
+    pub fn expwxSTC_ANNOTATION_STANDARD() -> c_int;
+    pub fn expwxSTC_CACHE_PAGE() -> c_int;
+    pub fn expwxSTC_CARET_EVEN() -> c_int;
+    pub fn expwxSTC_CARET_SLOP() -> c_int;
+    pub fn expwxSTC_CHARSET_ANSI() -> c_int;
+    pub fn expwxSTC_CMD_DELETEBACK() -> c_int;
+    pub fn expwxSTC_CMD_LOWERCASE() -> c_int;
+    pub fn expwxSTC_CMD_TAB() -> c_int;
+    pub fn expwxSTC_CMD_UPPERCASE() -> c_int;
+    pub fn expwxSTC_EDGE_LINE() -> c_int;
+    pub fn expwxSTC_EDGE_NONE() -> c_int;
+    pub fn expwxSTC_EOL_CR() -> c_int;
+    pub fn expwxSTC_EOL_CRLF() -> c_int;
+    pub fn expwxSTC_EOL_LF() -> c_int;
+    pub fn expwxSTC_FOLDFLAG_LINEAFTER_CONTRACTED() -> c_int;
+    pub fn expwxSTC_FOLDFLAG_LINEBEFORE_CONTRACTED() -> c_int;
+    pub fn expwxSTC_FOLDLEVELHEADERFLAG() -> c_int;
+    pub fn expwxSTC_H_ATTRIBUTE() -> c_int;
+    pub fn expwxSTC_H_ATTRIBUTEUNKNOWN() -> c_int;
+    pub fn expwxSTC_H_CDATA() -> c_int;
+    pub fn expwxSTC_H_COMMENT() -> c_int;
+    pub fn expwxSTC_H_DOUBLESTRING() -> c_int;
+    pub fn expwxSTC_H_ENTITY() -> c_int;
+    pub fn expwxSTC_H_OTHER() -> c_int;
+    pub fn expwxSTC_H_SINGLESTRING() -> c_int;
+    pub fn expwxSTC_H_TAG() -> c_int;
+    pub fn expwxSTC_H_TAGEND() -> c_int;
+    pub fn expwxSTC_H_TAGUNKNOWN() -> c_int;
+    pub fn expwxSTC_H_XMLEND() -> c_int;
+    pub fn expwxSTC_H_XMLSTART() -> c_int;
+    pub fn expwxSTC_KEY_TAB() -> c_int;
+    pub fn expwxSTC_LEX_CPP() -> c_int;
+    pub fn expwxSTC_LEX_HTML() -> c_int;
+    pub fn expwxSTC_LEX_PROPERTIES() -> c_int;
+    pub fn expwxSTC_LEX_PYTHON() -> c_int;
+    pub fn expwxSTC_LEX_XML() -> c_int;
+    pub fn expwxSTC_MARGIN_NUMBER() -> c_int;
+    pub fn expwxSTC_MARGIN_SYMBOL() -> c_int;
+    pub fn expwxSTC_MARKNUM_FOLDER() -> c_int;
+    pub fn expwxSTC_MARKNUM_FOLDEREND() -> c_int;
+    pub fn expwxSTC_MARKNUM_FOLDERMIDTAIL() -> c_int;
+    pub fn expwxSTC_MARKNUM_FOLDEROPEN() -> c_int;
+    pub fn expwxSTC_MARKNUM_FOLDEROPENMID() -> c_int;
+    pub fn expwxSTC_MARKNUM_FOLDERSUB() -> c_int;
+    pub fn expwxSTC_MARKNUM_FOLDERTAIL() -> c_int;
+    pub fn expwxSTC_MARK_ARROWDOWN() -> c_int;
+    pub fn expwxSTC_MARK_BOXMINUS() -> c_int;
+    pub fn expwxSTC_MARK_BOXMINUSCONNECTED() -> c_int;
+    pub fn expwxSTC_MARK_BOXPLUS() -> c_int;
+    pub fn expwxSTC_MARK_BOXPLUSCONNECTED() -> c_int;
+    pub fn expwxSTC_MARK_DOTDOTDOT() -> c_int;
+    pub fn expwxSTC_MARK_EMPTY() -> c_int;
+    pub fn expwxSTC_MARK_LCORNER() -> c_int;
+    pub fn expwxSTC_MARK_ROUNDRECT() -> c_int;
+    pub fn expwxSTC_MARK_TCORNER() -> c_int;
+    pub fn expwxSTC_MARK_VLINE() -> c_int;
+    pub fn expwxSTC_MASK_FOLDERS() -> c_int;
+    pub fn expwxSTC_MULTIPASTE_EACH() -> c_int;
+    pub fn expwxSTC_MULTIPASTE_ONCE() -> c_int;
+    pub fn expwxSTC_POPUP_ALL() -> c_int;
+    pub fn expwxSTC_POPUP_NEVER() -> c_int;
+    pub fn expwxSTC_STYLE_DEFAULT() -> c_int;
+    pub fn expwxSTC_STYLE_INDENTGUIDE() -> c_int;
+    pub fn expwxSTC_STYLE_LASTPREDEFINED() -> c_int;
+    pub fn expwxSTC_STYLE_LINENUMBER() -> c_int;
+    pub fn expwxSTC_TECHNOLOGY_DEFAULT() -> c_int;
+    pub fn expwxSTC_TECHNOLOGY_DIRECTWRITE() -> c_int;
+    pub fn expwxSTC_VISIBLE_SLOP() -> c_int;
+    pub fn expwxSTC_VISIBLE_STRICT() -> c_int;
+    pub fn expwxSTC_WRAPVISUALFLAG_END() -> c_int;
+    pub fn expwxSTC_WRAP_NONE() -> c_int;
+    pub fn expwxSTC_WRAP_WORD() -> c_int;
+    pub fn expwxSTC_WS_INVISIBLE() -> c_int;
+    pub fn expwxSTC_WS_VISIBLEALWAYS() -> c_int;
+    pub fn expwxSTOCK_FOR_BUTTON() -> c_int;
+    pub fn expwxSTOCK_MENU() -> c_int;
+    pub fn expwxSTOCK_NOFLAGS() -> c_int;
+    pub fn expwxSTOCK_WITHOUT_ELLIPSIS() -> c_int;
+    pub fn expwxSTOCK_WITH_ACCELERATOR() -> c_int;
+    pub fn expwxSTOCK_WITH_MNEMONIC() -> c_int;
     pub fn expwxSTREAM_EOF() -> c_int;
     pub fn expwxSTREAM_FILEEXT() -> c_int;
     pub fn expwxSTREAM_NO_ERROR() -> c_int;
@@ -2503,7 +2983,12 @@ extern "C" {
     pub fn expwxSYS_ANSI_VAR_FONT() -> c_int;
     pub fn expwxSYS_BORDER_X() -> c_int;
     pub fn expwxSYS_BORDER_Y() -> c_int;
+    pub fn expwxSYS_CAN_DRAW_FRAME_DECORATIONS() -> c_int;
+    pub fn expwxSYS_CAN_ICONIZE_FRAME() -> c_int;
     pub fn expwxSYS_CAPTION_Y() -> c_int;
+    pub fn expwxSYS_CARET_OFF_MSEC() -> c_int;
+    pub fn expwxSYS_CARET_ON_MSEC() -> c_int;
+    pub fn expwxSYS_CARET_TIMEOUT_MSEC() -> c_int;
     pub fn expwxSYS_COLOUR_3DDKSHADOW() -> c_int;
     pub fn expwxSYS_COLOUR_3DFACE() -> c_int;
     pub fn expwxSYS_COLOUR_3DHIGHLIGHT() -> c_int;
@@ -2521,6 +3006,7 @@ extern "C" {
     pub fn expwxSYS_COLOUR_BTNTEXT() -> c_int;
     pub fn expwxSYS_COLOUR_CAPTIONTEXT() -> c_int;
     pub fn expwxSYS_COLOUR_DESKTOP() -> c_int;
+    pub fn expwxSYS_COLOUR_FRAMEBK() -> c_int;
     pub fn expwxSYS_COLOUR_GRADIENTACTIVECAPTION() -> c_int;
     pub fn expwxSYS_COLOUR_GRADIENTINACTIVECAPTION() -> c_int;
     pub fn expwxSYS_COLOUR_GRAYTEXT() -> c_int;
@@ -2546,8 +3032,10 @@ extern "C" {
     pub fn expwxSYS_COLOUR_WINDOW() -> c_int;
     pub fn expwxSYS_COLOUR_WINDOWFRAME() -> c_int;
     pub fn expwxSYS_COLOUR_WINDOWTEXT() -> c_int;
+    pub fn expwxSYS_CURSOR_SIZE() -> c_int;
     pub fn expwxSYS_CURSOR_X() -> c_int;
     pub fn expwxSYS_CURSOR_Y() -> c_int;
+    pub fn expwxSYS_DCLICK_MSEC() -> c_int;
     pub fn expwxSYS_DCLICK_X() -> c_int;
     pub fn expwxSYS_DCLICK_Y() -> c_int;
     pub fn expwxSYS_DEFAULT_GUI_FONT() -> c_int;
@@ -2565,6 +3053,7 @@ extern "C" {
     pub fn expwxSYS_HTHUMB_X() -> c_int;
     pub fn expwxSYS_ICONSPACING_X() -> c_int;
     pub fn expwxSYS_ICONSPACING_Y() -> c_int;
+    pub fn expwxSYS_ICONTITLE_FONT() -> c_int;
     pub fn expwxSYS_ICON_X() -> c_int;
     pub fn expwxSYS_ICON_Y() -> c_int;
     pub fn expwxSYS_MENU_Y() -> c_int;
@@ -2585,17 +3074,51 @@ extern "C" {
     pub fn expwxSYS_SWAP_BUTTONS() -> c_int;
     pub fn expwxSYS_SYSTEM_FIXED_FONT() -> c_int;
     pub fn expwxSYS_SYSTEM_FONT() -> c_int;
+    pub fn expwxSYS_TABLET_PRESENT() -> c_int;
     pub fn expwxSYS_VSCROLL_ARROW_X() -> c_int;
     pub fn expwxSYS_VSCROLL_ARROW_Y() -> c_int;
     pub fn expwxSYS_VSCROLL_X() -> c_int;
     pub fn expwxSYS_VTHUMB_Y() -> c_int;
     pub fn expwxSYS_WINDOWMIN_X() -> c_int;
     pub fn expwxSYS_WINDOWMIN_Y() -> c_int;
+    pub fn expwxS_DEFAULT() -> c_int;
     pub fn expwxS_DIR_DEFAULT() -> c_int;
+    pub fn expwxS_IRGRP() -> c_int;
+    pub fn expwxS_IROTH() -> c_int;
+    pub fn expwxS_IRUSR() -> c_int;
+    pub fn expwxS_IWGRP() -> c_int;
+    pub fn expwxS_IWOTH() -> c_int;
+    pub fn expwxS_IWUSR() -> c_int;
+    pub fn expwxS_IXGRP() -> c_int;
+    pub fn expwxS_IXOTH() -> c_int;
+    pub fn expwxS_IXUSR() -> c_int;
+    pub fn expwxStandardPathsBase_AppInfo_AppName() -> c_int;
+    pub fn expwxStandardPathsBase_AppInfo_None() -> c_int;
+    pub fn expwxStandardPathsBase_AppInfo_VendorName() -> c_int;
+    pub fn expwxStandardPathsBase_ConfigFileConv_Dot() -> c_int;
+    pub fn expwxStandardPathsBase_ConfigFileConv_Ext() -> c_int;
+    pub fn expwxStandardPathsBase_Dir_Cache() -> c_int;
+    pub fn expwxStandardPathsBase_Dir_Config() -> c_int;
+    pub fn expwxStandardPathsBase_Dir_Desktop() -> c_int;
+    pub fn expwxStandardPathsBase_Dir_Documents() -> c_int;
+    pub fn expwxStandardPathsBase_Dir_Downloads() -> c_int;
+    pub fn expwxStandardPathsBase_Dir_Music() -> c_int;
+    pub fn expwxStandardPathsBase_Dir_Pictures() -> c_int;
+    pub fn expwxStandardPathsBase_Dir_Videos() -> c_int;
+    pub fn expwxStandardPathsBase_FileLayout_Classic() -> c_int;
+    pub fn expwxStandardPathsBase_FileLayout_XDG() -> c_int;
+    pub fn expwxStandardPathsBase_ResourceCat_Max() -> c_int;
+    pub fn expwxStandardPathsBase_ResourceCat_Messages() -> c_int;
+    pub fn expwxStandardPathsBase_ResourceCat_None() -> c_int;
     pub fn expwxStaticBitmapBase_Scale_AspectFill() -> c_int;
     pub fn expwxStaticBitmapBase_Scale_AspectFit() -> c_int;
     pub fn expwxStaticBitmapBase_Scale_Fill() -> c_int;
     pub fn expwxStaticBitmapBase_Scale_None() -> c_int;
+    pub fn expwxString_both() -> c_int;
+    pub fn expwxString_exact() -> c_int;
+    pub fn expwxString_ignoreCase() -> c_int;
+    pub fn expwxString_leading() -> c_int;
+    pub fn expwxString_trailing() -> c_int;
     pub fn expwxStrip_Accel() -> c_int;
     pub fn expwxStrip_All() -> c_int;
     pub fn expwxStrip_CJKMnemonics() -> c_int;
@@ -2609,6 +3132,12 @@ extern "C" {
     pub fn expwxStyle_SignPlus() -> c_int;
     pub fn expwxStyle_SignSpace() -> c_int;
     pub fn expwxStyle_WithThousandsSep() -> c_int;
+    pub fn expwxSymbolPickerDialog_ID_SYMBOLPICKERDIALOG() -> c_int;
+    pub fn expwxSymbolPickerDialog_ID_SYMBOLPICKERDIALOG_CHARACTERCODE() -> c_int;
+    pub fn expwxSymbolPickerDialog_ID_SYMBOLPICKERDIALOG_FONT() -> c_int;
+    pub fn expwxSymbolPickerDialog_ID_SYMBOLPICKERDIALOG_FROM() -> c_int;
+    pub fn expwxSymbolPickerDialog_ID_SYMBOLPICKERDIALOG_LISTCTRL() -> c_int;
+    pub fn expwxSymbolPickerDialog_ID_SYMBOLPICKERDIALOG_SUBSET() -> c_int;
     pub fn expwxSysMetric_CursorSize() -> c_int;
     pub fn expwxSysMetric_Other() -> c_int;
     pub fn expwxTAB_TRAVERSAL() -> c_int;
@@ -2620,9 +3149,12 @@ extern "C" {
     pub fn expwxTASKBAR_JUMP_LIST_DESTINATION() -> c_int;
     pub fn expwxTASKBAR_JUMP_LIST_SEPARATOR() -> c_int;
     pub fn expwxTASKBAR_JUMP_LIST_TASK() -> c_int;
+    pub fn expwxTBI_DEFAULT_TYPE() -> c_int;
+    pub fn expwxTBI_DOCK() -> c_int;
     pub fn expwxTBK_BUTTONBAR() -> c_int;
     pub fn expwxTBK_HORZ_LAYOUT() -> c_int;
     pub fn expwxTB_BOTTOM() -> c_int;
+    pub fn expwxTB_DEFAULT_STYLE() -> c_int;
     pub fn expwxTB_DOCKABLE() -> c_int;
     pub fn expwxTB_FLAT() -> c_int;
     pub fn expwxTB_HORIZONTAL() -> c_int;
@@ -2740,6 +3272,7 @@ extern "C" {
     pub fn expwxTEXT_TYPE_RTF() -> c_int;
     pub fn expwxTE_AUTO_URL() -> c_int;
     pub fn expwxTE_BESTWRAP() -> c_int;
+    pub fn expwxTE_CENTER() -> c_int;
     pub fn expwxTE_CENTRE() -> c_int;
     pub fn expwxTE_CHARWRAP() -> c_int;
     pub fn expwxTE_DONTWRAP() -> c_int;
@@ -2773,14 +3306,27 @@ extern "C" {
     pub fn expwxTL_DEFAULT_STYLE() -> c_int;
     pub fn expwxTL_MULTIPLE() -> c_int;
     pub fn expwxTL_USER_3STATE() -> c_int;
+    pub fn expwxTOKEN_DEFAULT() -> c_int;
+    pub fn expwxTOKEN_INVALID() -> c_int;
+    pub fn expwxTOKEN_RET_DELIMS() -> c_int;
     pub fn expwxTOKEN_RET_EMPTY() -> c_int;
+    pub fn expwxTOKEN_RET_EMPTY_ALL() -> c_int;
+    pub fn expwxTOKEN_STRTOK() -> c_int;
     pub fn expwxTOOL_BOTTOM() -> c_int;
     pub fn expwxTOOL_LEFT() -> c_int;
     pub fn expwxTOOL_RIGHT() -> c_int;
     pub fn expwxTOOL_TOP() -> c_int;
     pub fn expwxTOP() -> c_int;
     pub fn expwxTOUCH_ALL_GESTURES() -> c_int;
+    pub fn expwxTOUCH_HORIZONTAL_PAN_GESTURE() -> c_int;
+    pub fn expwxTOUCH_NONE() -> c_int;
+    pub fn expwxTOUCH_PAN_GESTURES() -> c_int;
+    pub fn expwxTOUCH_PRESS_GESTURES() -> c_int;
     pub fn expwxTOUCH_RAW_EVENTS() -> c_int;
+    pub fn expwxTOUCH_ROTATE_GESTURE() -> c_int;
+    pub fn expwxTOUCH_VERTICAL_PAN_GESTURE() -> c_int;
+    pub fn expwxTOUCH_ZOOM_GESTURE() -> c_int;
+    pub fn expwxTP_DEFAULT() -> c_int;
     pub fn expwxTRACE_OleCalls() -> *mut c_void;
     pub fn expwxTRANSPARENT() -> c_int;
     pub fn expwxTRANSPARENT_BRUSH() -> *mut c_void;
@@ -2799,6 +3345,8 @@ extern "C" {
     pub fn expwxTREE_HITTEST_ONITEMUPPERPART() -> c_int;
     pub fn expwxTREE_HITTEST_TOLEFT() -> c_int;
     pub fn expwxTREE_HITTEST_TORIGHT() -> c_int;
+    pub fn expwxTREE_ITEMSTATE_NEXT() -> c_int;
+    pub fn expwxTREE_ITEMSTATE_NONE() -> c_int;
     pub fn expwxTR_DEFAULT_STYLE() -> c_int;
     pub fn expwxTR_EDIT_LABELS() -> c_int;
     pub fn expwxTR_FULL_ROW_HIGHLIGHT() -> c_int;
@@ -2820,9 +3368,23 @@ extern "C" {
     pub fn expwxTreeItemIcon_Selected() -> c_int;
     pub fn expwxTreeItemIcon_SelectedExpanded() -> c_int;
     pub fn expwxUP() -> c_int;
+    pub fn expwxURI_FRAGMENT() -> c_int;
+    pub fn expwxURI_IPV4ADDRESS() -> c_int;
+    pub fn expwxURI_IPV6ADDRESS() -> c_int;
+    pub fn expwxURI_IPVFUTURE() -> c_int;
+    pub fn expwxURI_PATH() -> c_int;
+    pub fn expwxURI_PORT() -> c_int;
+    pub fn expwxURI_QUERY() -> c_int;
+    pub fn expwxURI_REGNAME() -> c_int;
+    pub fn expwxURI_SCHEME() -> c_int;
+    pub fn expwxURI_SERVER() -> c_int;
+    pub fn expwxURI_STRICT() -> c_int;
+    pub fn expwxURI_USERINFO() -> c_int;
     pub fn expwxURL_NOERR() -> c_int;
     pub fn expwxUSER_ATTENTION_ERROR() -> c_int;
+    pub fn expwxUSER_ATTENTION_INFO() -> c_int;
     pub fn expwxVERSION_NUM_DOT_STRING() -> *mut c_void;
+    pub fn expwxVERSION_STRING() -> *mut c_void;
     pub fn expwxVERTICAL() -> c_int;
     pub fn expwxVSCROLL() -> c_int;
     pub fn expwxWANTS_CHARS() -> c_int;
@@ -2861,6 +3423,7 @@ extern "C" {
     pub fn expwxWHITE_PEN() -> *mut c_void;
     pub fn expwxWINDING_RULE() -> c_int;
     pub fn expwxWINDOW_VARIANT_LARGE() -> c_int;
+    pub fn expwxWINDOW_VARIANT_MAX() -> c_int;
     pub fn expwxWINDOW_VARIANT_MINI() -> c_int;
     pub fn expwxWINDOW_VARIANT_NORMAL() -> c_int;
     pub fn expwxWINDOW_VARIANT_SMALL() -> c_int;
@@ -2872,10 +3435,14 @@ extern "C" {
     pub fn expwxWIZARD_VALIGN_BOTTOM() -> c_int;
     pub fn expwxWIZARD_VALIGN_CENTRE() -> c_int;
     pub fn expwxWIZARD_VALIGN_TOP() -> c_int;
+    pub fn expwxWRAPSIZER_DEFAULT_FLAGS() -> c_int;
+    pub fn expwxWS_EX_BLOCK_EVENTS() -> c_int;
     pub fn expwxWS_EX_VALIDATE_RECURSIVELY() -> c_int;
     pub fn expwxXML_ELEMENT_NODE() -> c_int;
     pub fn expwxXML_TEXT_NODE() -> c_int;
     pub fn expwxXOR() -> c_int;
+    pub fn expwxXRC_NO_RELOADING() -> c_int;
+    pub fn expwxXRC_NO_SUBCLASSING() -> c_int;
     pub fn expwxXRC_USE_ENVVARS() -> c_int;
     pub fn expwxXRC_USE_LOCALE() -> c_int;
     pub fn expwxYELLOW() -> *mut c_void;
@@ -3005,7 +3572,7 @@ extern "C" {
     pub fn wxGetApp() -> *mut c_void;
     pub fn wxInitAllImageHandlers();
     pub fn wxUnusedVar(value: *mut c_void);
-    pub fn wxGetSingleChoiceIndex(message: *mut c_void, caption: *mut c_void, choices: *mut c_void, count: c_int, parent: *mut c_void) -> c_int;
+    pub fn wxGetSingleChoiceIndex(message: *mut c_void, caption: *mut c_void, count: c_int, choices: *mut c_void, parent: *mut c_void) -> c_int;
     pub fn wxGetSingleChoiceIndexArray(message: *mut c_void, caption: *mut c_void, choices: *mut c_void, parent: *mut c_void) -> c_int;
     pub fn wxGetSingleChoiceIndexEx(message: *mut c_void, caption: *mut c_void, n: c_int, choices: *mut c_void, parent: *mut c_void, x: c_int, y: c_int, centre: c_int, width: c_int, height: c_int, initialSelection: c_int) -> c_int;
     pub fn wxBeginBusyCursor();
@@ -3044,6 +3611,9 @@ extern "C" {
     pub fn wxGetSingleChoiceData(message: *mut c_void, caption: *mut c_void, count: c_int, choices: *mut c_void, client_data: *mut c_void, parent: *mut c_void) -> *mut c_void;
     pub fn wxGetSingleChoiceDataEx(message: *mut c_void, caption: *mut c_void, n: c_int, choices: *mut c_void, client_data: *mut c_void, parent: *mut c_void, x: c_int, y: c_int, centre: c_int, width: c_int, height: c_int, initialSelection: c_int) -> *mut c_void;
     pub fn wxGetTranslation(str: *mut c_void) -> *mut c_void;
+    pub fn wxGetTranslationInContext(str: *mut c_void, domain: *mut c_void, context: *mut c_void) -> *mut c_void;
+    pub fn wxGetTranslationPlural(str1: *mut c_void, str2: *mut c_void, n: c_int, domain: *mut c_void, context: *mut c_void) -> *mut c_void;
+    pub fn kwxGetCLocaleName() -> *mut c_void;
     pub fn wxGetZlibVersionInfo() -> *mut c_void;
     pub fn wxGet_wxConvLibc() -> *mut c_void;
     pub fn wxGet_wxConvLocal() -> *mut c_void;
@@ -3136,6 +3706,8 @@ extern "C" {
     pub fn kwxStdout() -> *mut c_void;
     pub fn kwxStderr() -> *mut c_void;
     pub fn kwxConsoleCheckBuildOptions(componentName: *const c_char) -> c_int;
+    pub fn kwxPanelScrollWindowBase(pObject: *mut c_void);
+    pub fn kwxScrolledWindowScrollWindowBase(pObject: *mut c_void);
     pub fn kwxDialogOnTransferDataFromWindowBase(pObject: *mut c_void) -> c_int;
     pub fn kwxDialogOnTransferDataToWindowBase(pObject: *mut c_void) -> c_int;
     pub fn wxPrintf(text: *mut c_void) -> c_int;
@@ -3144,6 +3716,21 @@ extern "C" {
     pub fn kwxMessageOutputUseStdout();
     pub fn kwxMessageOutputReset();
     pub fn kwxLogUseStderr();
+    pub fn expSetAssertMode(mode: c_int);
+    pub fn expTakeAssertReport() -> *mut c_void;
+    pub fn expTriggerAssertForTest();
+    pub fn kwxLogRedirectToTextCtrl(text: *mut c_void) -> *mut c_void;
+    pub fn kwxLogRestoreActiveTarget(previous: *mut c_void);
+    pub fn wxLogError(msg: *mut c_void);
+    pub fn wxLogWarning(msg: *mut c_void);
+    pub fn wxLogMessage(msg: *mut c_void);
+    pub fn wxLogInfo(msg: *mut c_void);
+    pub fn wxLogVerbose(msg: *mut c_void);
+    pub fn wxLogSysError(msg: *mut c_void);
+    pub fn wxLogSysErrorCode(error_code: c_ulong, msg: *mut c_void);
+    pub fn wxLogStatus(msg: *mut c_void);
+    pub fn wxLogStatusFrame(frame: *mut c_void, msg: *mut c_void);
+    pub fn wxLogFatalError(msg: *mut c_void);
     pub fn wxBase64EncodeBuffer(source: *mut c_void, src_length: usize) -> *mut c_void;
     pub fn wxBase64DecodeBuffer(text: *mut c_void, mode: c_int, decoded_length: *mut usize) -> *mut c_void;
     pub fn wxBase64EncodedSizeOf(src_length: usize) -> usize;
@@ -3215,6 +3802,1696 @@ extern "C" {
     pub fn expWEBVIEW_NAV_ERR_OTHER() -> c_int;
     pub fn expWEBVIEW_NAV_ACTION_USER() -> c_int;
 
+    // wxAcceleratorKeyEvent
+    pub fn wxAcceleratorKeyEvent_GetCommand(pObject: *mut c_void) -> c_int;
+    pub fn wxAcceleratorKeyEvent_GetMenuItem(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxAcceleratorKeyEvent_UseAccelerator(pObject: *mut c_void);
+    pub fn wxAcceleratorKeyEvent_ShouldUseAccelerator(pObject: *mut c_void) -> c_int;
+    pub fn wxAcceleratorKeyEvent_Clone(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxAcceleratorKeyEvent_CreateDefault() -> *mut c_void;
+
+    // wxAddRemoveAdaptor
+    pub fn wxAddRemoveAdaptor_Delete(pObject: *mut c_void);
+    pub fn wxAddRemoveAdaptor_GetItemsCtrl(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxAddRemoveAdaptor_CanAdd(pObject: *mut c_void) -> c_int;
+    pub fn wxAddRemoveAdaptor_CanRemove(pObject: *mut c_void) -> c_int;
+    pub fn wxAddRemoveAdaptor_OnAdd(pObject: *mut c_void);
+    pub fn wxAddRemoveAdaptor_OnRemove(pObject: *mut c_void);
+
+    // wxAnimationCtrlBase
+    pub fn wxAnimationCtrlBase_LoadFile(pObject: *mut c_void, filename: *mut c_void, type_: c_int) -> c_int;
+    pub fn wxAnimationCtrlBase_Load(pObject: *mut c_void, stream: *mut c_void, type_: c_int) -> c_int;
+    pub fn wxAnimationCtrlBase_SetAnimation(pObject: *mut c_void, animations: *mut c_void);
+    pub fn wxAnimationCtrlBase_GetAnimation(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxAnimationCtrlBase_Play(pObject: *mut c_void) -> c_int;
+    pub fn wxAnimationCtrlBase_Stop(pObject: *mut c_void);
+    pub fn wxAnimationCtrlBase_IsPlaying(pObject: *mut c_void) -> c_int;
+    pub fn wxAnimationCtrlBase_SetInactiveBitmap(pObject: *mut c_void, bmp: *mut c_void);
+    pub fn wxAnimationCtrlBase_GetInactiveBitmap(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxAnimationCtrlBase_CreateAnimation(pObject: *mut c_void) -> *mut c_void;
+
+    // wxAny
+    pub fn wxAny_CreateDefault() -> *mut c_void;
+    pub fn wxAny_Delete(pObject: *mut c_void);
+    pub fn wxAny_Create2(value: *const c_char) -> *mut c_void;
+    pub fn wxAny_Create3(value: *mut c_void) -> *mut c_void;
+    pub fn wxAny_Create4(any: *mut c_void) -> *mut c_void;
+    pub fn wxAny_Create5(variant: *mut c_void) -> *mut c_void;
+    pub fn wxAny_GetType(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxAny_HasSameType(pObject: *mut c_void, other: *mut c_void) -> c_int;
+    pub fn wxAny_IsNull(pObject: *mut c_void) -> c_int;
+    pub fn wxAny_MakeNull(pObject: *mut c_void);
+    pub fn wxAny_GetAs2(pObject: *mut c_void, value: *mut c_void) -> c_int;
+    pub fn wxAny_CreateFromString(value: *mut c_void) -> *mut c_void;
+    pub fn wxAny_GetAsBool(pObject: *mut c_void, value: *mut c_int) -> c_int;
+    pub fn wxAny_SetBool(pObject: *mut c_void, value: c_int);
+    pub fn wxAny_GetAsInt(pObject: *mut c_void, value: *mut c_int) -> c_int;
+    pub fn wxAny_SetInt(pObject: *mut c_void, value: c_int);
+    pub fn wxAny_GetAsLong(pObject: *mut c_void, value: *mut c_long) -> c_int;
+    pub fn wxAny_SetLong(pObject: *mut c_void, value: c_long);
+    pub fn wxAny_GetAsDouble(pObject: *mut c_void, value: *mut c_double) -> c_int;
+    pub fn wxAny_SetDouble(pObject: *mut c_void, value: c_double);
+    pub fn wxAny_GetAsString(pObject: *mut c_void, value: *mut c_void) -> c_int;
+    pub fn wxAny_SetString(pObject: *mut c_void, value: *mut c_void);
+    pub fn wxAny_GetAsDateTime(pObject: *mut c_void, value: *mut c_void) -> c_int;
+    pub fn wxAny_SetDateTime(pObject: *mut c_void, value: *mut c_void);
+    pub fn wxAny_GetAsArrayString(pObject: *mut c_void, value: *mut c_void) -> c_int;
+    pub fn wxAny_SetArrayString(pObject: *mut c_void, value: *mut c_void);
+    pub fn wxAny_GetAsVariant(pObject: *mut c_void, value: *mut c_void) -> c_int;
+    pub fn wxAny_SetVariant(pObject: *mut c_void, value: *mut c_void);
+
+    // wxArchiveFSHandler
+    pub fn wxArchiveFSHandler_CanOpen(pObject: *mut c_void, location: *mut c_void) -> c_int;
+    pub fn wxArchiveFSHandler_OpenFile(pObject: *mut c_void, fs: *mut c_void, location: *mut c_void) -> *mut c_void;
+    pub fn wxArchiveFSHandler_FindFirst(pObject: *mut c_void, spec: *mut c_void, flags: c_int) -> *mut c_void;
+    pub fn wxArchiveFSHandler_FindNext(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxArchiveFSHandler_Cleanup(pObject: *mut c_void);
+    pub fn wxArchiveFSHandler_CreateDefault() -> *mut c_void;
+
+    // wxArrayTreeItemIds
+    pub fn wxArrayTreeItemIds_Add(pObject: *mut c_void, id: *mut c_void);
+    pub fn wxArrayTreeItemIds_Insert(pObject: *mut c_void, id: *mut c_void, pos: usize);
+    pub fn wxArrayTreeItemIds_Item(pObject: *mut c_void, i: usize) -> *mut c_void;
+    pub fn wxArrayTreeItemIds_Count(pObject: *mut c_void) -> usize;
+
+    // wxAuiDeserializer
+    pub fn wxAuiDeserializer_BeforeLoad(pObject: *mut c_void);
+    pub fn wxAuiDeserializer_CreatePaneWindow(pObject: *mut c_void, pane: *mut c_void) -> *mut c_void;
+    pub fn wxAuiDeserializer_AfterLoad(pObject: *mut c_void);
+
+    // wxAuiSerializer
+    pub fn wxAuiSerializer_BeforeSave(pObject: *mut c_void);
+    pub fn wxAuiSerializer_BeforeSavePanes(pObject: *mut c_void);
+    pub fn wxAuiSerializer_SavePane(pObject: *mut c_void, pane: *mut c_void);
+    pub fn wxAuiSerializer_AfterSavePanes(pObject: *mut c_void);
+    pub fn wxAuiSerializer_BeforeSaveNotebooks(pObject: *mut c_void);
+    pub fn wxAuiSerializer_AfterSaveNotebooks(pObject: *mut c_void);
+    pub fn wxAuiSerializer_AfterSave(pObject: *mut c_void);
+    pub fn wxAuiSerializer_AfterSaveNotebook(pObject: *mut c_void);
+
+    // wxAutomationObject
+    pub fn wxAutomationObject_CreateDefault(dispatchPtr: *mut c_void) -> *mut c_void;
+    pub fn wxAutomationObject_SetDispatchPtr(pObject: *mut c_void, dispatchPtr: *mut c_void);
+    pub fn wxAutomationObject_GetDispatchPtr(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxAutomationObject_IsOk(pObject: *mut c_void) -> c_int;
+    pub fn wxAutomationObject_GetInstance(pObject: *mut c_void, progId: *mut c_void, flags: c_int) -> c_int;
+    pub fn wxAutomationObject_CreateInstance(pObject: *mut c_void, progId: *mut c_void) -> c_int;
+    pub fn wxAutomationObject_CallMethod(pObject: *mut c_void, method: *mut c_void, noArgs: c_int, args: *mut c_void) -> *mut c_void;
+    pub fn wxAutomationObject_CallMethod2(pObject: *mut c_void, method: *mut c_void, arg1: *mut c_void, arg2: *mut c_void, arg3: *mut c_void, arg4: *mut c_void, arg5: *mut c_void, arg6: *mut c_void) -> *mut c_void;
+    pub fn wxAutomationObject_PutProperty(pObject: *mut c_void, property: *mut c_void, noArgs: c_int, args: *mut c_void) -> c_int;
+    pub fn wxAutomationObject_PutProperty2(pObject: *mut c_void, property: *mut c_void, arg1: *mut c_void, arg2: *mut c_void, arg3: *mut c_void, arg4: *mut c_void, arg5: *mut c_void, arg6: *mut c_void) -> c_int;
+    pub fn wxAutomationObject_GetDispatchProperty(pObject: *mut c_void, property: *mut c_void, noArgs: c_int, args: *mut c_void) -> *mut c_void;
+    pub fn wxAutomationObject_GetDispatchProperty2(pObject: *mut c_void, property: *mut c_void, noArgs: c_int, args: *mut c_void) -> *mut c_void;
+    pub fn wxAutomationObject_GetObject(pObject: *mut c_void, obj: *mut c_void, property: *mut c_void, noArgs: c_int, args: *mut c_void) -> c_int;
+    pub fn wxAutomationObject_GetObject2(pObject: *mut c_void, obj: *mut c_void, property: *mut c_void, noArgs: c_int, args: *mut c_void) -> c_int;
+    pub fn wxAutomationObject_GetLCID(pObject: *mut c_void) -> c_int;
+    pub fn wxAutomationObject_SetLCID(pObject: *mut c_void, lcid: c_int);
+    pub fn wxAutomationObject_GetConvertVariantFlags(pObject: *mut c_void) -> c_long;
+    pub fn wxAutomationObject_SetConvertVariantFlags(pObject: *mut c_void, flags: c_long);
+
+    // wxBackstage
+    pub fn wxBackstage_Create(pObject: *mut c_void, parent: *mut c_void, id: c_int) -> c_int;
+    pub fn wxBackstage_AddButton(pObject: *mut c_void, id: c_int, label: *mut c_void, icon: *mut c_void) -> c_int;
+    pub fn wxBackstage_AddSeparator(pObject: *mut c_void);
+    pub fn wxBackstage_AddFlexibleSpace(pObject: *mut c_void);
+    pub fn wxBackstage_EnableButton(pObject: *mut c_void, id: c_int, enable: c_int);
+    pub fn wxBackstage_IsButtonEnabled(pObject: *mut c_void, id: c_int) -> c_int;
+    pub fn wxBackstage_SetButtonLabel(pObject: *mut c_void, id: c_int, label: *mut c_void);
+    pub fn wxBackstage_AddPage(pObject: *mut c_void, buttonId: c_int) -> *mut c_void;
+    pub fn wxBackstage_SetPage(pObject: *mut c_void, buttonId: c_int, page: *mut c_void) -> c_int;
+    pub fn wxBackstage_RemovePage(pObject: *mut c_void, buttonId: c_int) -> c_int;
+    pub fn wxBackstage_GetPage(pObject: *mut c_void, buttonId: c_int) -> *mut c_void;
+    pub fn wxBackstage_ShowPage(pObject: *mut c_void, buttonId: c_int) -> c_int;
+    pub fn wxBackstage_GetCurrentPageId(pObject: *mut c_void) -> c_int;
+    pub fn wxBackstage_GetNavBackgroundColour(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxBackstage_SetNavBackgroundColour(pObject: *mut c_void, colour: *mut c_void);
+    pub fn wxBackstage_GetHighlightColour(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxBackstage_SetHighlightColour(pObject: *mut c_void, colour: *mut c_void);
+    pub fn wxBackstage_GetHighlightStyle(pObject: *mut c_void) -> c_int;
+    pub fn wxBackstage_SetHighlightStyle(pObject: *mut c_void, style: c_int);
+    pub fn wxBackstage_GetPageBackgroundColour(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxBackstage_SetPageBackgroundColour(pObject: *mut c_void, colour: *mut c_void);
+    pub fn wxBackstage_GetPageForegroundColour(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxBackstage_KeepWindowColours(pObject: *mut c_void, window: *mut c_void);
+
+    // wxBackstageButton
+    pub fn wxBackstageButton_Create(pObject: *mut c_void, parent: *mut c_void, id: c_int, label: *mut c_void, icon: *mut c_void, style: c_int, description: *mut c_void) -> c_int;
+    pub fn wxBackstageButton_SetDescription(pObject: *mut c_void, description: *mut c_void);
+    pub fn wxBackstageButton_GetDescription(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxBackstageButton_SetIcon(pObject: *mut c_void, icon: *mut c_void);
+    pub fn wxBackstageButton_SetIconSize(pObject: *mut c_void, width: c_int, height: c_int);
+    pub fn wxBackstageButton_ShowDropDownArrow(pObject: *mut c_void, show: c_int);
+    pub fn wxBackstageButton_SetCalloutColour(pObject: *mut c_void, colour: *mut c_void);
+    pub fn wxBackstageButton_SetLabel(pObject: *mut c_void, label: *mut c_void);
+    pub fn wxBackstageButton_AcceptsFocus(pObject: *mut c_void) -> c_int;
+
+    // wxBackstageCallout
+    pub fn wxBackstageCallout_Create(parent: *mut c_void, id: c_int, title: *mut c_void, message: *mut c_void) -> *mut c_void;
+    pub fn wxBackstageCallout_CreateDefault() -> *mut c_void;
+    pub fn wxBackstageCallout_CreateOnExisting(pObject: *mut c_void, parent: *mut c_void, id: c_int, title: *mut c_void, message: *mut c_void) -> c_int;
+    pub fn wxBackstageCallout_SetTile(pObject: *mut c_void, tile: *mut c_void);
+    pub fn wxBackstageCallout_SetAction(pObject: *mut c_void, action: *mut c_void);
+
+    // wxBackstageHeading
+    pub fn wxBackstageHeading_Create(pObject: *mut c_void, parent: *mut c_void, id: c_int, label: *mut c_void, style: c_int) -> c_int;
+
+    // wxBackstageItemList
+    pub fn wxBackstageItemList_Create(parent: *mut c_void, id: c_int) -> *mut c_void;
+    pub fn wxBackstageItemList_CreateDefault() -> *mut c_void;
+    pub fn wxBackstageItemList_CreateOnExisting(pObject: *mut c_void, parent: *mut c_void, id: c_int) -> c_int;
+    pub fn wxBackstageItemList_AddHeader(pObject: *mut c_void, text: *mut c_void);
+    pub fn wxBackstageItemList_AddItem(pObject: *mut c_void, title: *mut c_void, subtitle: *mut c_void, rightText: *mut c_void, icon: *mut c_void, userString: *mut c_void) -> usize;
+    pub fn wxBackstageItemList_Clear(pObject: *mut c_void);
+    pub fn wxBackstageItemList_GetItemCount(pObject: *mut c_void) -> usize;
+    pub fn wxBackstageItemList_GetItemString(pObject: *mut c_void, index: usize) -> *mut c_void;
+    pub fn wxBackstageItemList_SetFont(pObject: *mut c_void, font: *mut c_void) -> c_int;
+    pub fn wxBackstageItemList_SetEmptyText(pObject: *mut c_void, text: *mut c_void);
+
+    // wxBackstageMRUList
+    pub fn wxBackstageMRUList_Create(parent: *mut c_void, id: c_int) -> *mut c_void;
+    pub fn wxBackstageMRUList_CreateDefault() -> *mut c_void;
+    pub fn wxBackstageMRUList_CreateOnExisting(pObject: *mut c_void, parent: *mut c_void, id: c_int) -> c_int;
+    pub fn wxBackstageMRUList_SetFiles(pObject: *mut c_void, paths: *mut c_void);
+    pub fn wxBackstageMRUList_SetFiles2(pObject: *mut c_void, history: *mut c_void);
+    pub fn wxBackstageMRUList_AddFile(pObject: *mut c_void, path: *mut c_void, modified: *mut c_void);
+    pub fn wxBackstageMRUList_ClearFiles(pObject: *mut c_void);
+    pub fn wxBackstageMRUList_GetFileCount(pObject: *mut c_void) -> usize;
+    pub fn wxBackstageMRUList_ShowSectionHeaders(pObject: *mut c_void, show: c_int);
+    pub fn wxBackstageMRUList_SetMaxFiles(pObject: *mut c_void, maxFiles: usize);
+    pub fn wxBackstageMRUList_FormatModifiedDate(pObject: *mut c_void, modified: *mut c_void, now: *mut c_void) -> *mut c_void;
+
+    // wxBestHelpController
+    pub fn wxBestHelpController_Initialize(pObject: *mut c_void, file: *mut c_void) -> c_int;
+    pub fn wxBestHelpController_Initialize2(pObject: *mut c_void, file: *mut c_void, server: c_int) -> c_int;
+    pub fn wxBestHelpController_LoadFile(pObject: *mut c_void, file: *mut c_void) -> c_int;
+    pub fn wxBestHelpController_DisplayContents(pObject: *mut c_void) -> c_int;
+    pub fn wxBestHelpController_DisplaySection(pObject: *mut c_void, sectionNo: c_int) -> c_int;
+    pub fn wxBestHelpController_DisplaySection2(pObject: *mut c_void, section: *mut c_void) -> c_int;
+    pub fn wxBestHelpController_DisplayBlock(pObject: *mut c_void, blockNo: c_long) -> c_int;
+    pub fn wxBestHelpController_DisplayContextPopup(pObject: *mut c_void, contextId: c_int) -> c_int;
+    pub fn wxBestHelpController_DisplayTextPopup(pObject: *mut c_void, text: *mut c_void, x: c_int, y: c_int) -> c_int;
+    pub fn wxBestHelpController_KeywordSearch(pObject: *mut c_void, k: *mut c_void, mode: c_int) -> c_int;
+    pub fn wxBestHelpController_Quit(pObject: *mut c_void) -> c_int;
+    pub fn wxBestHelpController_SetFrameParameters(pObject: *mut c_void, title: *mut c_void, width: c_int, height: c_int, x: c_int, y: c_int, newFrameEachTime: c_int);
+    pub fn wxBestHelpController_SetParentWindow(pObject: *mut c_void, win: *mut c_void);
+    pub fn wxBestHelpController_GetParentWindow(pObject: *mut c_void) -> *mut c_void;
+
+    // wxBitmapBundleImpl
+    pub fn wxBitmapBundleImpl_GetDefaultSize(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxBitmapBundleImpl_GetPreferredBitmapSizeAtScale(pObject: *mut c_void, scale: c_double) -> *mut c_void;
+    pub fn wxBitmapBundleImpl_GetBitmap(pObject: *mut c_void, width: c_int, height: c_int) -> *mut c_void;
+    pub fn wxBitmapBundleImpl_DecRef(pObject: *mut c_void);
+    pub fn wxBitmapBundleImpl_GetRefCount(pObject: *mut c_void) -> c_int;
+    pub fn wxBitmapBundleImpl_IncRef(pObject: *mut c_void);
+
+    // wxCHMHelpController
+    pub fn wxCHMHelpController_Initialize(pObject: *mut c_void, file: *mut c_void) -> c_int;
+    pub fn wxCHMHelpController_Initialize2(pObject: *mut c_void, file: *mut c_void, server: c_int) -> c_int;
+    pub fn wxCHMHelpController_LoadFile(pObject: *mut c_void, file: *mut c_void) -> c_int;
+    pub fn wxCHMHelpController_DisplayContents(pObject: *mut c_void) -> c_int;
+    pub fn wxCHMHelpController_DisplaySection(pObject: *mut c_void, sectionNo: c_int) -> c_int;
+    pub fn wxCHMHelpController_DisplaySection2(pObject: *mut c_void, section: *mut c_void) -> c_int;
+    pub fn wxCHMHelpController_DisplayBlock(pObject: *mut c_void, blockNo: c_long) -> c_int;
+    pub fn wxCHMHelpController_DisplayContextPopup(pObject: *mut c_void, contextId: c_int) -> c_int;
+    pub fn wxCHMHelpController_DisplayTextPopup(pObject: *mut c_void, text: *mut c_void, x: c_int, y: c_int) -> c_int;
+    pub fn wxCHMHelpController_KeywordSearch(pObject: *mut c_void, k: *mut c_void, mode: c_int) -> c_int;
+    pub fn wxCHMHelpController_Quit(pObject: *mut c_void) -> c_int;
+    pub fn wxCHMHelpController_GetHelpFile(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxCHMHelpController_ShowContextHelpPopup(text: *mut c_void, x: c_int, y: c_int, window: *mut c_void) -> c_int;
+
+    // wxCharBuffer
+    pub fn wxCharBuffer_data(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxCharBuffer_extend(pObject: *mut c_void, len: usize) -> c_int;
+    pub fn wxCharBuffer_length(pObject: *mut c_void) -> usize;
+    pub fn wxCharBuffer_release(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxCharBuffer_reset(pObject: *mut c_void);
+    pub fn wxCharBuffer_shrink(pObject: *mut c_void, len: usize);
+
+    // wxChildFocusEvent
+    pub fn wxChildFocusEvent_GetWindow(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxChildFocusEvent_Clone(pObject: *mut c_void) -> *mut c_void;
+
+    // wxClipboardLocker
+    pub fn wxClipboardLocker_CreateDefault(clipboard: *mut c_void) -> *mut c_void;
+    pub fn wxClipboardLocker_Delete(pObject: *mut c_void);
+
+    // wxClipboardTextEvent
+    pub fn wxClipboardTextEvent_Clone(pObject: *mut c_void) -> *mut c_void;
+
+    // wxColourPickerCtrl
+    pub fn wxColourPickerCtrl_Create(pObject: *mut c_void, parent: *mut c_void, id: c_int, col: *mut c_void, x: c_int, y: c_int, width: c_int, height: c_int, style: c_long, validator: *mut c_void, name: *mut c_void) -> c_int;
+    pub fn wxColourPickerCtrl_GetColour(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxColourPickerCtrl_SetColour(pObject: *mut c_void, col: *mut c_void);
+    pub fn wxColourPickerCtrl_SetColour2(pObject: *mut c_void, text: *mut c_void) -> c_int;
+    pub fn wxColourPickerCtrl_UpdatePickerFromTextCtrl(pObject: *mut c_void);
+    pub fn wxColourPickerCtrl_UpdateTextCtrlFromPicker(pObject: *mut c_void);
+    pub fn wxColourPickerCtrl_OnColourChange(pObject: *mut c_void, value: *mut c_void);
+    pub fn wxColourPickerCtrl_SetFocusIgnoringChildren(pObject: *mut c_void);
+
+    // wxDatagramSocket
+    pub fn wxDatagramSocket_Create(addr: *mut c_void, flags: c_int) -> *mut c_void;
+    pub fn wxDatagramSocket_RecvFrom(pObject: *mut c_void, addr: *mut c_void, buf: *mut c_void, nBytes: c_int) -> *mut c_void;
+    pub fn wxDatagramSocket_SendTo(pObject: *mut c_void, addr: *mut c_void, buf: *mut c_void, nBytes: c_int) -> *mut c_void;
+
+    // wxDatePickerCtrlGeneric
+    pub fn wxDatePickerCtrlGeneric_CreateDefault() -> *mut c_void;
+    pub fn wxDatePickerCtrlGeneric_Create(parent: *mut c_void, id: c_int, date: *mut c_void, x: c_int, y: c_int, width: c_int, height: c_int, style: c_long, validator: *mut c_void, name: *mut c_void) -> *mut c_void;
+    pub fn wxDatePickerCtrlGeneric_CreateOnExisting(pObject: *mut c_void, parent: *mut c_void, id: c_int, date: *mut c_void, x: c_int, y: c_int, width: c_int, height: c_int, style: c_long, validator: *mut c_void, name: *mut c_void) -> c_int;
+    pub fn wxDatePickerCtrlGeneric_SetValue(pObject: *mut c_void, date: *mut c_void);
+    pub fn wxDatePickerCtrlGeneric_GetValue(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxDatePickerCtrlGeneric_GetRange(pObject: *mut c_void, dt1: *mut c_void, dt2: *mut c_void) -> c_int;
+    pub fn wxDatePickerCtrlGeneric_SetRange(pObject: *mut c_void, dt1: *mut c_void, dt2: *mut c_void);
+    pub fn wxDatePickerCtrlGeneric_SetDateRange(pObject: *mut c_void, lowerdate: *mut c_void, upperdate: *mut c_void) -> c_int;
+    pub fn wxDatePickerCtrlGeneric_GetCalendar(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxDatePickerCtrlGeneric_Destroy(pObject: *mut c_void) -> c_int;
+    pub fn wxDatePickerCtrlGeneric_Delete(pObject: *mut c_void);
+    pub fn wxDatePickerCtrlGeneric_SetFocus(pObject: *mut c_void);
+
+    // wxDelegateRendererNative
+    pub fn wxDelegateRendererNative_DrawHeaderButton(pObject: *mut c_void, win: *mut c_void, dc: *mut c_void, left: c_int, top: c_int, width: c_int, height: c_int, flags: c_int, sortArrow: c_int, params: *mut c_void) -> c_int;
+    pub fn wxDelegateRendererNative_DrawHeaderButtonContents(pObject: *mut c_void, win: *mut c_void, dc: *mut c_void, left: c_int, top: c_int, width: c_int, height: c_int, flags: c_int, sortArrow: c_int, params: *mut c_void) -> c_int;
+    pub fn wxDelegateRendererNative_GetHeaderButtonHeight(pObject: *mut c_void, win: *mut c_void) -> c_int;
+    pub fn wxDelegateRendererNative_GetHeaderButtonMargin(pObject: *mut c_void, win: *mut c_void) -> c_int;
+    pub fn wxDelegateRendererNative_DrawTreeItemButton(pObject: *mut c_void, win: *mut c_void, dc: *mut c_void, left: c_int, top: c_int, width: c_int, height: c_int, flags: c_int);
+    pub fn wxDelegateRendererNative_DrawSplitterBorder(pObject: *mut c_void, win: *mut c_void, dc: *mut c_void, left: c_int, top: c_int, width: c_int, height: c_int, flags: c_int);
+    pub fn wxDelegateRendererNative_DrawSplitterSash(pObject: *mut c_void, win: *mut c_void, dc: *mut c_void, width: c_int, height: c_int, position: c_int, orient: c_int, flags: c_int);
+    pub fn wxDelegateRendererNative_DrawComboBoxDropButton(pObject: *mut c_void, win: *mut c_void, dc: *mut c_void, left: c_int, top: c_int, width: c_int, height: c_int, flags: c_int);
+    pub fn wxDelegateRendererNative_DrawDropArrow(pObject: *mut c_void, win: *mut c_void, dc: *mut c_void, left: c_int, top: c_int, width: c_int, height: c_int, flags: c_int);
+    pub fn wxDelegateRendererNative_DrawCheckBox(pObject: *mut c_void, win: *mut c_void, dc: *mut c_void, left: c_int, top: c_int, width: c_int, height: c_int, flags: c_int);
+    pub fn wxDelegateRendererNative_DrawCheckMark(pObject: *mut c_void, win: *mut c_void, dc: *mut c_void, left: c_int, top: c_int, width: c_int, height: c_int, flags: c_int);
+    pub fn wxDelegateRendererNative_GetCheckBoxSize(pObject: *mut c_void, win: *mut c_void, flags: c_int) -> *mut c_void;
+    pub fn wxDelegateRendererNative_GetCheckMarkSize(pObject: *mut c_void, win: *mut c_void) -> *mut c_void;
+    pub fn wxDelegateRendererNative_GetExpanderSize(pObject: *mut c_void, win: *mut c_void) -> *mut c_void;
+    pub fn wxDelegateRendererNative_DrawPushButton(pObject: *mut c_void, win: *mut c_void, dc: *mut c_void, left: c_int, top: c_int, width: c_int, height: c_int, flags: c_int);
+    pub fn wxDelegateRendererNative_DrawCollapseButton(pObject: *mut c_void, win: *mut c_void, dc: *mut c_void, left: c_int, top: c_int, width: c_int, height: c_int, flags: c_int);
+    pub fn wxDelegateRendererNative_GetCollapseButtonSize(pObject: *mut c_void, win: *mut c_void, dc: *mut c_void) -> *mut c_void;
+    pub fn wxDelegateRendererNative_DrawItemSelectionRect(pObject: *mut c_void, win: *mut c_void, dc: *mut c_void, left: c_int, top: c_int, width: c_int, height: c_int, flags: c_int);
+    pub fn wxDelegateRendererNative_DrawFocusRect(pObject: *mut c_void, win: *mut c_void, dc: *mut c_void, left: c_int, top: c_int, width: c_int, height: c_int, flags: c_int);
+    pub fn wxDelegateRendererNative_DrawChoice(pObject: *mut c_void, win: *mut c_void, dc: *mut c_void, left: c_int, top: c_int, width: c_int, height: c_int, flags: c_int);
+    pub fn wxDelegateRendererNative_DrawComboBox(pObject: *mut c_void, win: *mut c_void, dc: *mut c_void, left: c_int, top: c_int, width: c_int, height: c_int, flags: c_int);
+    pub fn wxDelegateRendererNative_DrawTextCtrl(pObject: *mut c_void, win: *mut c_void, dc: *mut c_void, left: c_int, top: c_int, width: c_int, height: c_int, flags: c_int);
+    pub fn wxDelegateRendererNative_DrawRadioBitmap(pObject: *mut c_void, win: *mut c_void, dc: *mut c_void, left: c_int, top: c_int, width: c_int, height: c_int, flags: c_int);
+    pub fn wxDelegateRendererNative_DrawTitleBarBitmap(pObject: *mut c_void, win: *mut c_void, dc: *mut c_void, left: c_int, top: c_int, width: c_int, height: c_int, button: c_int, flags: c_int);
+    pub fn wxDelegateRendererNative_DrawGauge(pObject: *mut c_void, win: *mut c_void, dc: *mut c_void, left: c_int, top: c_int, width: c_int, height: c_int, value: c_int, max: c_int, flags: c_int);
+    pub fn wxDelegateRendererNative_DrawItemText(pObject: *mut c_void, win: *mut c_void, dc: *mut c_void, text: *mut c_void, left: c_int, top: c_int, width: c_int, height: c_int, align: c_int, flags: c_int, ellipsizeMode: c_int);
+    pub fn wxDelegateRendererNative_GetSplitterParams(pObject: *mut c_void, win: *mut c_void) -> *mut c_void;
+    pub fn wxDelegateRendererNative_GetVersion(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxDelegateRendererNative_Create() -> *mut c_void;
+
+    // wxDialUpEvent
+    pub fn wxDialUpEvent_IsConnectedEvent(pObject: *mut c_void) -> c_int;
+    pub fn wxDialUpEvent_IsOwnEvent(pObject: *mut c_void) -> c_int;
+    pub fn wxDialUpEvent_Clone(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxDialUpEvent_Create(isConnected: c_int, isOwnEvent: c_int) -> *mut c_void;
+    pub fn wxDialUpEvent_Delete(pObject: *mut c_void);
+
+    // wxDialUpManager
+    pub fn wxDialUpManager_Create() -> *mut c_void;
+    pub fn wxDialUpManager_IsOk(pObject: *mut c_void) -> c_int;
+    pub fn wxDialUpManager_Delete(pObject: *mut c_void);
+    pub fn wxDialUpManager_GetISPNames(pObject: *mut c_void, names: *mut c_void) -> usize;
+    pub fn wxDialUpManager_Dial(pObject: *mut c_void, nameOfISP: *mut c_void, username: *mut c_void, password: *mut c_void, async_: c_int) -> c_int;
+    pub fn wxDialUpManager_IsDialing(pObject: *mut c_void) -> c_int;
+    pub fn wxDialUpManager_CancelDialing(pObject: *mut c_void) -> c_int;
+    pub fn wxDialUpManager_HangUp(pObject: *mut c_void) -> c_int;
+    pub fn wxDialUpManager_IsAlwaysOnline(pObject: *mut c_void) -> c_int;
+    pub fn wxDialUpManager_IsOnline(pObject: *mut c_void) -> c_int;
+    pub fn wxDialUpManager_SetOnlineStatus(pObject: *mut c_void, isOnline: c_int);
+    pub fn wxDialUpManager_EnableAutoCheckOnlineStatus(pObject: *mut c_void, nSeconds: usize) -> c_int;
+    pub fn wxDialUpManager_DisableAutoCheckOnlineStatus(pObject: *mut c_void);
+    pub fn wxDialUpManager_SetWellKnownHost(pObject: *mut c_void, hostname: *mut c_void, portno: c_int);
+    pub fn wxDialUpManager_SetConnectCommand(pObject: *mut c_void, commandDial: *mut c_void, commandHangup: *mut c_void);
+
+    // wxEditorDialogProperty
+    pub fn wxEditorDialogProperty_GetEditorDialog(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxEditorDialogProperty_DoSetAttribute(pObject: *mut c_void, name: *mut c_void, value: *mut c_void) -> c_int;
+
+    // wxEventLoopBase
+    pub fn wxEventLoopBase_Delete(pObject: *mut c_void);
+    pub fn wxEventLoopBase_IsOk(pObject: *mut c_void) -> c_int;
+    pub fn wxEventLoopBase_IsMain(pObject: *mut c_void) -> c_int;
+    pub fn wxEventLoopBase_Run(pObject: *mut c_void) -> c_int;
+    pub fn wxEventLoopBase_IsRunning(pObject: *mut c_void) -> c_int;
+    pub fn wxEventLoopBase_Exit(pObject: *mut c_void, rc: c_int);
+    pub fn wxEventLoopBase_ScheduleExit(pObject: *mut c_void, rc: c_int);
+    pub fn wxEventLoopBase_Pending(pObject: *mut c_void) -> c_int;
+    pub fn wxEventLoopBase_Dispatch(pObject: *mut c_void) -> c_int;
+    pub fn wxEventLoopBase_DispatchTimeout(pObject: *mut c_void, timeout: c_ulong) -> c_int;
+    pub fn wxEventLoopBase_WakeUp(pObject: *mut c_void);
+    pub fn wxEventLoopBase_WakeUpIdle(pObject: *mut c_void);
+    pub fn wxEventLoopBase_ProcessIdle(pObject: *mut c_void) -> c_int;
+    pub fn wxEventLoopBase_Yield(pObject: *mut c_void, onlyIfNeeded: c_int) -> c_int;
+    pub fn wxEventLoopBase_YieldFor(pObject: *mut c_void, eventsToProcess: c_long) -> c_int;
+    pub fn wxEventLoopBase_IsYielding(pObject: *mut c_void) -> c_int;
+    pub fn wxEventLoopBase_IsEventAllowedInsideYield(pObject: *mut c_void, cat: c_int) -> c_int;
+    pub fn wxEventLoopBase_GetActive() -> *mut c_void;
+    pub fn wxEventLoopBase_SetActive(loop_: *mut c_void);
+
+    // wxFileDialogBase
+    pub fn wxFileDialogBase_Create(pObject: *mut c_void, parent: *mut c_void, message: *mut c_void, defaultDir: *mut c_void, defaultFile: *mut c_void, wildCard: *mut c_void, style: c_long, x: c_int, y: c_int, width: c_int, height: c_int, name: *mut c_void) -> c_int;
+    pub fn wxFileDialogBase_HasFdFlag(pObject: *mut c_void, flag: c_int) -> c_int;
+    pub fn wxFileDialogBase_SetMessage(pObject: *mut c_void, message: *mut c_void);
+    pub fn wxFileDialogBase_SetPath(pObject: *mut c_void, path: *mut c_void);
+    pub fn wxFileDialogBase_SetDirectory(pObject: *mut c_void, dir: *mut c_void);
+    pub fn wxFileDialogBase_SetFilename(pObject: *mut c_void, name: *mut c_void);
+    pub fn wxFileDialogBase_SetWildcard(pObject: *mut c_void, wildCard: *mut c_void);
+    pub fn wxFileDialogBase_SetFilterIndex(pObject: *mut c_void, filterIndex: c_int);
+    pub fn wxFileDialogBase_GetMessage(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxFileDialogBase_GetPath(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxFileDialogBase_GetPaths(pObject: *mut c_void, paths: *mut c_void);
+    pub fn wxFileDialogBase_GetDirectory(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxFileDialogBase_GetFilename(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxFileDialogBase_GetFilenames(pObject: *mut c_void, files: *mut c_void);
+    pub fn wxFileDialogBase_GetWildcard(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxFileDialogBase_GetFilterIndex(pObject: *mut c_void) -> c_int;
+    pub fn wxFileDialogBase_GetCurrentlySelectedFilename(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxFileDialogBase_GetCurrentlySelectedFilterIndex(pObject: *mut c_void) -> c_int;
+    pub fn wxFileDialogBase_AddShortcut(pObject: *mut c_void, directory: *mut c_void, flags: c_int) -> c_int;
+    pub fn wxFileDialogBase_SetCustomizeHook(pObject: *mut c_void, customizeHook: *mut c_void) -> c_int;
+    pub fn wxFileDialogBase_SupportsExtraControl(pObject: *mut c_void) -> c_int;
+    pub fn wxFileDialogBase_GetExtraControl(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxFileDialogBase_AppendExtension(filePath: *mut c_void, extensionList: *mut c_void) -> *mut c_void;
+    pub fn wxFileDialogBase_SetFilterIndexFromExt(pObject: *mut c_void, ext: *mut c_void);
+
+    // wxFileDialogButton
+    pub fn wxFileDialogButton_Create(impl_: *mut c_void) -> *mut c_void;
+
+    // wxFileDialogCheckBox
+    pub fn wxFileDialogCheckBox_GetValue(pObject: *mut c_void) -> c_int;
+    pub fn wxFileDialogCheckBox_SetValue(pObject: *mut c_void, value: c_int);
+    pub fn wxFileDialogCheckBox_Create(impl_: *mut c_void) -> *mut c_void;
+
+    // wxFileDialogChoice
+    pub fn wxFileDialogChoice_GetSelection(pObject: *mut c_void) -> c_int;
+    pub fn wxFileDialogChoice_SetSelection(pObject: *mut c_void, n: c_int);
+    pub fn wxFileDialogChoice_Create(impl_: *mut c_void) -> *mut c_void;
+
+    // wxFileDialogRadioButton
+    pub fn wxFileDialogRadioButton_GetValue(pObject: *mut c_void) -> c_int;
+    pub fn wxFileDialogRadioButton_SetValue(pObject: *mut c_void, value: c_int);
+    pub fn wxFileDialogRadioButton_Create(impl_: *mut c_void) -> *mut c_void;
+
+    // wxFileDialogStaticText
+    pub fn wxFileDialogStaticText_SetLabelText(pObject: *mut c_void, text: *mut c_void);
+    pub fn wxFileDialogStaticText_Create(impl_: *mut c_void) -> *mut c_void;
+
+    // wxFileDialogTextCtrl
+    pub fn wxFileDialogTextCtrl_GetValueText(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxFileDialogTextCtrl_SetValueText(pObject: *mut c_void, text: *mut c_void);
+    pub fn wxFileDialogTextCtrl_Create(impl_: *mut c_void) -> *mut c_void;
+
+    // wxFileSystemWatcherEvent
+    pub fn wxFileSystemWatcherEvent_GetPath(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxFileSystemWatcherEvent_SetPath(pObject: *mut c_void, path: *mut c_void);
+    pub fn wxFileSystemWatcherEvent_GetNewPath(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxFileSystemWatcherEvent_SetNewPath(pObject: *mut c_void, path: *mut c_void);
+    pub fn wxFileSystemWatcherEvent_GetChangeType(pObject: *mut c_void) -> c_int;
+    pub fn wxFileSystemWatcherEvent_Clone(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxFileSystemWatcherEvent_GetEventCategory(pObject: *mut c_void) -> c_int;
+    pub fn wxFileSystemWatcherEvent_IsError(pObject: *mut c_void) -> c_int;
+    pub fn wxFileSystemWatcherEvent_GetErrorDescription(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxFileSystemWatcherEvent_GetWarningType(pObject: *mut c_void) -> c_int;
+    pub fn wxFileSystemWatcherEvent_ToString(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxFileSystemWatcherEvent_Create(changeType: c_int, watchid: c_int) -> *mut c_void;
+    pub fn wxFileSystemWatcherEvent_Delete(pObject: *mut c_void);
+
+    // wxFileTypeInfo
+    pub fn wxFileTypeInfo_Create(mimeType: *mut c_void) -> *mut c_void;
+    pub fn wxFileTypeInfo_Create2(sArray: *mut c_void) -> *mut c_void;
+    pub fn wxFileTypeInfo_CreateDefault() -> *mut c_void;
+    pub fn wxFileTypeInfo_IsValid(pObject: *mut c_void) -> c_int;
+    pub fn wxFileTypeInfo_SetOpenCommand(pObject: *mut c_void, command: *mut c_void);
+    pub fn wxFileTypeInfo_SetPrintCommand(pObject: *mut c_void, command: *mut c_void);
+    pub fn wxFileTypeInfo_SetDescription(pObject: *mut c_void, desc: *mut c_void);
+    pub fn wxFileTypeInfo_AddExtension(pObject: *mut c_void, ext: *mut c_void);
+    pub fn wxFileTypeInfo_SetIcon(pObject: *mut c_void, iconFile: *mut c_void, iconIndex: c_int);
+    pub fn wxFileTypeInfo_SetShortDesc(pObject: *mut c_void, shortDesc: *mut c_void);
+    pub fn wxFileTypeInfo_GetMimeType(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxFileTypeInfo_GetOpenCommand(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxFileTypeInfo_GetPrintCommand(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxFileTypeInfo_GetShortDesc(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxFileTypeInfo_GetDescription(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxFileTypeInfo_GetExtensions(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxFileTypeInfo_GetExtensionsCount(pObject: *mut c_void) -> usize;
+    pub fn wxFileTypeInfo_GetIconFile(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxFileTypeInfo_GetIconIndex(pObject: *mut c_void) -> c_int;
+
+    // wxGBPosition
+    pub fn wxGBPosition_CreateDefault() -> *mut c_void;
+    pub fn wxGBPosition_Create(row: c_int, col: c_int) -> *mut c_void;
+    pub fn wxGBPosition_GetRow(pObject: *mut c_void) -> c_int;
+    pub fn wxGBPosition_GetCol(pObject: *mut c_void) -> c_int;
+    pub fn wxGBPosition_SetRow(pObject: *mut c_void, row: c_int);
+    pub fn wxGBPosition_SetCol(pObject: *mut c_void, col: c_int);
+
+    // wxGBSpan
+    pub fn wxGBSpan_CreateDefault() -> *mut c_void;
+    pub fn wxGBSpan_Create(rowspan: c_int, colspan: c_int) -> *mut c_void;
+    pub fn wxGBSpan_Invalid() -> *mut c_void;
+    pub fn wxGBSpan_GetRowspan(pObject: *mut c_void) -> c_int;
+    pub fn wxGBSpan_GetColspan(pObject: *mut c_void) -> c_int;
+    pub fn wxGBSpan_SetRowspan(pObject: *mut c_void, rowspan: c_int);
+    pub fn wxGBSpan_SetColspan(pObject: *mut c_void, colspan: c_int);
+
+    // wxGLAttributes
+    pub fn wxGLAttributes_RGBA(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxGLAttributes_BufferSize(pObject: *mut c_void, val: c_int) -> *mut c_void;
+    pub fn wxGLAttributes_Level(pObject: *mut c_void, val: c_int) -> *mut c_void;
+    pub fn wxGLAttributes_DoubleBuffer(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxGLAttributes_Stereo(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxGLAttributes_AuxBuffers(pObject: *mut c_void, val: c_int) -> *mut c_void;
+    pub fn wxGLAttributes_MinRGBA(pObject: *mut c_void, mRed: c_int, mGreen: c_int, mBlue: c_int, mAlpha: c_int) -> *mut c_void;
+    pub fn wxGLAttributes_Depth(pObject: *mut c_void, val: c_int) -> *mut c_void;
+    pub fn wxGLAttributes_Stencil(pObject: *mut c_void, val: c_int) -> *mut c_void;
+    pub fn wxGLAttributes_MinAcumRGBA(pObject: *mut c_void, mRed: c_int, mGreen: c_int, mBlue: c_int, mAlpha: c_int) -> *mut c_void;
+    pub fn wxGLAttributes_PlatformDefaults(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxGLAttributes_SampleBuffers(pObject: *mut c_void, val: c_int) -> *mut c_void;
+    pub fn wxGLAttributes_Samplers(pObject: *mut c_void, val: c_int) -> *mut c_void;
+    pub fn wxGLAttributes_FrameBuffersRGB(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxGLAttributes_EndList(pObject: *mut c_void);
+    pub fn wxGLAttributes_Defaults(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxGLAttributes_AddAttribBits(pObject: *mut c_void, searchVal: c_int, combineVal: c_int);
+    pub fn wxGLAttributes_AddAttribute(pObject: *mut c_void, attribute: c_int);
+    pub fn wxGLAttributes_GetGLAttrs(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxGLAttributes_GetSize(pObject: *mut c_void) -> c_int;
+    pub fn wxGLAttributes_NeedsARB(pObject: *mut c_void) -> c_int;
+    pub fn wxGLAttributes_Reset(pObject: *mut c_void);
+    pub fn wxGLAttributes_SetNeedsARB(pObject: *mut c_void, needsARB: c_int);
+
+    // wxGLContextAttrs
+    pub fn wxGLContextAttrs_CoreProfile(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxGLContextAttrs_MajorVersion(pObject: *mut c_void, val: c_int) -> *mut c_void;
+    pub fn wxGLContextAttrs_MinorVersion(pObject: *mut c_void, val: c_int) -> *mut c_void;
+    pub fn wxGLContextAttrs_OGLVersion(pObject: *mut c_void, vmayor: c_int, vminor: c_int) -> *mut c_void;
+    pub fn wxGLContextAttrs_CompatibilityProfile(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxGLContextAttrs_ForwardCompatible(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxGLContextAttrs_ES2(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxGLContextAttrs_DebugCtx(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxGLContextAttrs_Robust(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxGLContextAttrs_NoResetNotify(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxGLContextAttrs_LoseOnReset(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxGLContextAttrs_ResetIsolation(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxGLContextAttrs_ReleaseFlush(pObject: *mut c_void, val: c_int) -> *mut c_void;
+    pub fn wxGLContextAttrs_PlatformDefaults(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxGLContextAttrs_EndList(pObject: *mut c_void);
+    pub fn wxGLContextAttrs_AddAttribBits(pObject: *mut c_void, searchVal: c_int, combineVal: c_int);
+    pub fn wxGLContextAttrs_AddAttribute(pObject: *mut c_void, attribute: c_int);
+    pub fn wxGLContextAttrs_GetGLAttrs(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxGLContextAttrs_GetSize(pObject: *mut c_void) -> c_int;
+    pub fn wxGLContextAttrs_NeedsARB(pObject: *mut c_void) -> c_int;
+    pub fn wxGLContextAttrs_Reset(pObject: *mut c_void);
+    pub fn wxGLContextAttrs_SetNeedsARB(pObject: *mut c_void, needsARB: c_int);
+
+    // wxGenericAnimationCtrl
+    pub fn wxGenericAnimationCtrl_Init(pObject: *mut c_void);
+    pub fn wxGenericAnimationCtrl_Create(pObject: *mut c_void, parent: *mut c_void, id: c_int, anim: *mut c_void, x: c_int, y: c_int, width: c_int, height: c_int, style: c_long, name: *mut c_void) -> c_int;
+    pub fn wxGenericAnimationCtrl_LoadFile(pObject: *mut c_void, filename: *mut c_void, type_: c_int) -> c_int;
+    pub fn wxGenericAnimationCtrl_Load(pObject: *mut c_void, stream: *mut c_void, type_: c_int) -> c_int;
+    pub fn wxGenericAnimationCtrl_Stop(pObject: *mut c_void);
+    pub fn wxGenericAnimationCtrl_Play(pObject: *mut c_void) -> c_int;
+    pub fn wxGenericAnimationCtrl_IsPlaying(pObject: *mut c_void) -> c_int;
+    pub fn wxGenericAnimationCtrl_SetAnimation(pObject: *mut c_void, animations: *mut c_void);
+    pub fn wxGenericAnimationCtrl_SetInactiveBitmap(pObject: *mut c_void, bmp: *mut c_void);
+    pub fn wxGenericAnimationCtrl_SetBackgroundColour(pObject: *mut c_void, col: *mut c_void) -> c_int;
+    pub fn wxGenericAnimationCtrl_CreateCompatibleAnimation() -> *mut c_void;
+    pub fn wxGenericAnimationCtrl_OnPaint(pObject: *mut c_void, event: *mut c_void);
+    pub fn wxGenericAnimationCtrl_OnTimer(pObject: *mut c_void, event: *mut c_void);
+    pub fn wxGenericAnimationCtrl_OnSize(pObject: *mut c_void, event: *mut c_void);
+    pub fn wxGenericAnimationCtrl_SetUseWindowBackgroundColour(pObject: *mut c_void, useWinBackground: c_int);
+    pub fn wxGenericAnimationCtrl_IsUsingWindowBackgroundColour(pObject: *mut c_void) -> c_int;
+    pub fn wxGenericAnimationCtrl_Play2(pObject: *mut c_void, looped: c_int) -> c_int;
+    pub fn wxGenericAnimationCtrl_DrawCurrentFrame(pObject: *mut c_void, dc: *mut c_void);
+    pub fn wxGenericAnimationCtrl_GetBackingStore(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxGenericAnimationCtrl_CreateWithAnimation(parent: *mut c_void, id: c_int, anim: *mut c_void, x: c_int, y: c_int, width: c_int, height: c_int, style: c_long, name: *mut c_void) -> *mut c_void;
+
+    // wxGenericPageSetupDialog
+    pub fn wxGenericPageSetupDialog_TransferDataFromWindow(pObject: *mut c_void) -> c_int;
+    pub fn wxGenericPageSetupDialog_TransferDataToWindow(pObject: *mut c_void) -> c_int;
+    pub fn wxGenericPageSetupDialog_GetPageSetupDialogData(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxGenericPageSetupDialog_OnPrinter(pObject: *mut c_void, event: *mut c_void);
+    pub fn wxGenericPageSetupDialog_CreatePaperTypeChoice(pObject: *mut c_void, x: *mut c_int, y: *mut c_int) -> *mut c_void;
+
+    // wxGenericTreeCtrl
+    pub fn wxGenericTreeCtrl_Create(pObject: *mut c_void, parent: *mut c_void, id: c_int, x: c_int, y: c_int, width: c_int, height: c_int, style: c_long, validator: *mut c_void, name: *mut c_void) -> c_int;
+    pub fn wxGenericTreeCtrl_GetCount(pObject: *mut c_void) -> c_uint;
+    pub fn wxGenericTreeCtrl_GetIndent(pObject: *mut c_void) -> c_uint;
+    pub fn wxGenericTreeCtrl_SetIndent(pObject: *mut c_void, indent: c_uint);
+    pub fn wxGenericTreeCtrl_SetImageList(pObject: *mut c_void, imageList: *mut c_void);
+    pub fn wxGenericTreeCtrl_SetStateImageList(pObject: *mut c_void, imageList: *mut c_void);
+    pub fn wxGenericTreeCtrl_GetItemText(pObject: *mut c_void, item: *mut c_void) -> *mut c_void;
+    pub fn wxGenericTreeCtrl_GetItemImage(pObject: *mut c_void, item: *mut c_void, which: c_int) -> c_int;
+    pub fn wxGenericTreeCtrl_GetItemData(pObject: *mut c_void, item: *mut c_void) -> *mut c_void;
+    pub fn wxGenericTreeCtrl_GetItemTextColour(pObject: *mut c_void, item: *mut c_void) -> *mut c_void;
+    pub fn wxGenericTreeCtrl_GetItemBackgroundColour(pObject: *mut c_void, item: *mut c_void) -> *mut c_void;
+    pub fn wxGenericTreeCtrl_GetItemFont(pObject: *mut c_void, item: *mut c_void) -> *mut c_void;
+    pub fn wxGenericTreeCtrl_SetItemText(pObject: *mut c_void, item: *mut c_void, text: *mut c_void);
+    pub fn wxGenericTreeCtrl_SetItemImage(pObject: *mut c_void, item: *mut c_void, image: c_int, which: c_int);
+    pub fn wxGenericTreeCtrl_SetItemData(pObject: *mut c_void, item: *mut c_void, data: *mut c_void);
+    pub fn wxGenericTreeCtrl_SetItemHasChildren(pObject: *mut c_void, item: *mut c_void, has: c_int);
+    pub fn wxGenericTreeCtrl_SetItemBold(pObject: *mut c_void, item: *mut c_void, bold: c_int);
+    pub fn wxGenericTreeCtrl_SetItemDropHighlight(pObject: *mut c_void, item: *mut c_void, highlight: c_int);
+    pub fn wxGenericTreeCtrl_SetItemTextColour(pObject: *mut c_void, item: *mut c_void, col: *mut c_void);
+    pub fn wxGenericTreeCtrl_SetItemBackgroundColour(pObject: *mut c_void, item: *mut c_void, col: *mut c_void);
+    pub fn wxGenericTreeCtrl_SetItemFont(pObject: *mut c_void, item: *mut c_void, font: *mut c_void);
+    pub fn wxGenericTreeCtrl_IsVisible(pObject: *mut c_void, item: *mut c_void) -> c_int;
+    pub fn wxGenericTreeCtrl_ItemHasChildren(pObject: *mut c_void, item: *mut c_void) -> c_int;
+    pub fn wxGenericTreeCtrl_IsExpanded(pObject: *mut c_void, item: *mut c_void) -> c_int;
+    pub fn wxGenericTreeCtrl_IsSelected(pObject: *mut c_void, item: *mut c_void) -> c_int;
+    pub fn wxGenericTreeCtrl_IsBold(pObject: *mut c_void, item: *mut c_void) -> c_int;
+    pub fn wxGenericTreeCtrl_GetChildrenCount(pObject: *mut c_void, item: *mut c_void, recursively: c_int) -> usize;
+    pub fn wxGenericTreeCtrl_GetRootItem(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxGenericTreeCtrl_GetSelection(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxGenericTreeCtrl_GetSelections(pObject: *mut c_void, value: *mut c_void) -> usize;
+    pub fn wxGenericTreeCtrl_GetFocusedItem(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxGenericTreeCtrl_ClearFocusedItem(pObject: *mut c_void);
+    pub fn wxGenericTreeCtrl_SetFocusedItem(pObject: *mut c_void, item: *mut c_void);
+    pub fn wxGenericTreeCtrl_GetItemParent(pObject: *mut c_void, item: *mut c_void) -> *mut c_void;
+    pub fn wxGenericTreeCtrl_GetFirstChild(pObject: *mut c_void, item: *mut c_void, cookie: *mut c_void) -> *mut c_void;
+    pub fn wxGenericTreeCtrl_GetNextChild(pObject: *mut c_void, item: *mut c_void, cookie: *mut c_void) -> *mut c_void;
+    pub fn wxGenericTreeCtrl_GetLastChild(pObject: *mut c_void, item: *mut c_void) -> *mut c_void;
+    pub fn wxGenericTreeCtrl_GetNextSibling(pObject: *mut c_void, item: *mut c_void) -> *mut c_void;
+    pub fn wxGenericTreeCtrl_GetPrevSibling(pObject: *mut c_void, item: *mut c_void) -> *mut c_void;
+    pub fn wxGenericTreeCtrl_GetFirstVisibleItem(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxGenericTreeCtrl_GetNextVisible(pObject: *mut c_void, item: *mut c_void) -> *mut c_void;
+    pub fn wxGenericTreeCtrl_GetPrevVisible(pObject: *mut c_void, item: *mut c_void) -> *mut c_void;
+    pub fn wxGenericTreeCtrl_AddRoot(pObject: *mut c_void, text: *mut c_void, image: c_int, selectedImage: c_int, data: *mut c_void) -> *mut c_void;
+    pub fn wxGenericTreeCtrl_Delete(pObject: *mut c_void, item: *mut c_void);
+    pub fn wxGenericTreeCtrl_DeleteChildren(pObject: *mut c_void, item: *mut c_void);
+    pub fn wxGenericTreeCtrl_DeleteAllItems(pObject: *mut c_void);
+    pub fn wxGenericTreeCtrl_Expand(pObject: *mut c_void, item: *mut c_void);
+    pub fn wxGenericTreeCtrl_Collapse(pObject: *mut c_void, item: *mut c_void);
+    pub fn wxGenericTreeCtrl_CollapseAndReset(pObject: *mut c_void, item: *mut c_void);
+    pub fn wxGenericTreeCtrl_Toggle(pObject: *mut c_void, item: *mut c_void);
+    pub fn wxGenericTreeCtrl_Unselect(pObject: *mut c_void);
+    pub fn wxGenericTreeCtrl_UnselectAll(pObject: *mut c_void);
+    pub fn wxGenericTreeCtrl_SelectItem(pObject: *mut c_void, item: *mut c_void, select: c_int);
+    pub fn wxGenericTreeCtrl_SelectChildren(pObject: *mut c_void, parent: *mut c_void);
+    pub fn wxGenericTreeCtrl_EnsureVisible(pObject: *mut c_void, item: *mut c_void);
+    pub fn wxGenericTreeCtrl_ScrollTo(pObject: *mut c_void, item: *mut c_void);
+    pub fn wxGenericTreeCtrl_EditLabel(pObject: *mut c_void, item: *mut c_void, textCtrlClass: *mut c_void) -> *mut c_void;
+    pub fn wxGenericTreeCtrl_GetEditControl(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxGenericTreeCtrl_EndEditLabel(pObject: *mut c_void, item: *mut c_void, discardChanges: c_int);
+    pub fn wxGenericTreeCtrl_EnableBellOnNoMatch(pObject: *mut c_void, on: c_int);
+    pub fn wxGenericTreeCtrl_SortChildren(pObject: *mut c_void, item: *mut c_void);
+    pub fn wxGenericTreeCtrl_GetBoundingRect(pObject: *mut c_void, item: *mut c_void, rect: *mut c_void, textOnly: c_int) -> c_int;
+    pub fn wxGenericTreeCtrl_GetButtonsImageList(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxGenericTreeCtrl_SetButtonsImageList(pObject: *mut c_void, imageList: *mut c_void);
+    pub fn wxGenericTreeCtrl_AssignButtonsImageList(pObject: *mut c_void, imageList: *mut c_void);
+    pub fn wxGenericTreeCtrl_SetDropEffectAboveItem(pObject: *mut c_void, above: c_int);
+    pub fn wxGenericTreeCtrl_GetDropEffectAboveItem(pObject: *mut c_void) -> c_int;
+    pub fn wxGenericTreeCtrl_GetNext(pObject: *mut c_void, item: *mut c_void) -> *mut c_void;
+    pub fn wxGenericTreeCtrl_SetBackgroundColour(pObject: *mut c_void, colour: *mut c_void) -> c_int;
+    pub fn wxGenericTreeCtrl_SetForegroundColour(pObject: *mut c_void, colour: *mut c_void) -> c_int;
+    pub fn wxGenericTreeCtrl_Refresh(pObject: *mut c_void, eraseBackground: c_int, rect: *mut c_void);
+    pub fn wxGenericTreeCtrl_SetFont(pObject: *mut c_void, font: *mut c_void) -> c_int;
+    pub fn wxGenericTreeCtrl_SetWindowStyleFlag(pObject: *mut c_void, styles: c_long);
+    pub fn wxGenericTreeCtrl_OnPaint(pObject: *mut c_void, event: *mut c_void);
+    pub fn wxGenericTreeCtrl_OnSetFocus(pObject: *mut c_void, event: *mut c_void);
+    pub fn wxGenericTreeCtrl_OnKillFocus(pObject: *mut c_void, event: *mut c_void);
+    pub fn wxGenericTreeCtrl_OnKeyDown(pObject: *mut c_void, event: *mut c_void);
+    pub fn wxGenericTreeCtrl_OnChar(pObject: *mut c_void, event: *mut c_void);
+    pub fn wxGenericTreeCtrl_OnMouse(pObject: *mut c_void, event: *mut c_void);
+    pub fn wxGenericTreeCtrl_OnGetToolTip(pObject: *mut c_void, event: *mut c_void);
+    pub fn wxGenericTreeCtrl_OnSize(pObject: *mut c_void, event: *mut c_void);
+    pub fn wxGenericTreeCtrl_OnInternalIdle(pObject: *mut c_void);
+    pub fn wxGenericTreeCtrl_GetDefaultAttributes(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxGenericTreeCtrl_GetClassDefaultAttributes(variant: c_int) -> *mut c_void;
+    pub fn wxGenericTreeCtrl_AdjustMyScrollbars(pObject: *mut c_void);
+    pub fn wxGenericTreeCtrl_CalcScrolledPosition(pObject: *mut c_void, x: c_int, y: c_int, xx: *mut c_int, yy: *mut c_int);
+    pub fn wxGenericTreeCtrl_CalcUnscrolledPosition(pObject: *mut c_void, x: c_int, y: c_int, xx: *mut c_int, yy: *mut c_int);
+    pub fn wxGenericTreeCtrl_DisableAutoScrollOutside(pObject: *mut c_void);
+    pub fn wxGenericTreeCtrl_DisableAutoscrollWithoutCapture(pObject: *mut c_void);
+    pub fn wxGenericTreeCtrl_EnableAutoscrollWithoutCapture(pObject: *mut c_void);
+    pub fn wxGenericTreeCtrl_DisableKeyboardScrolling(pObject: *mut c_void);
+    pub fn wxGenericTreeCtrl_EnableSystemTheme(pObject: *mut c_void, enable: c_int);
+    pub fn wxGenericTreeCtrl_GetScrollLines(pObject: *mut c_void, orient: c_int) -> c_int;
+    pub fn wxGenericTreeCtrl_GetScrollPageSize(pObject: *mut c_void, orient: c_int) -> c_int;
+    pub fn wxGenericTreeCtrl_SetScrollPageSize(pObject: *mut c_void, orient: c_int, pageSize: c_int);
+    pub fn wxGenericTreeCtrl_GetScrollPixelsPerUnit(pObject: *mut c_void, pixelsPerUnitX: *mut c_int, pixelsPerUnitY: *mut c_int);
+    pub fn wxGenericTreeCtrl_GetViewStart(pObject: *mut c_void, x: *mut c_int, y: *mut c_int);
+    pub fn wxGenericTreeCtrl_GetViewStartValue(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxGenericTreeCtrl_GetTargetRect(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxGenericTreeCtrl_GetTargetWindow(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxGenericTreeCtrl_GetScaleX(pObject: *mut c_void) -> c_double;
+    pub fn wxGenericTreeCtrl_GetScaleY(pObject: *mut c_void) -> c_double;
+    pub fn wxGenericTreeCtrl_SetScale(pObject: *mut c_void, xs: c_double, ys: c_double);
+    pub fn wxGenericTreeCtrl_SetScrollRate(pObject: *mut c_void, xstep: c_int, ystep: c_int);
+    pub fn wxGenericTreeCtrl_SetScrollbars(pObject: *mut c_void, pixelsPerUnitX: c_int, pixelsPerUnitY: c_int, noUnitsX: c_int, noUnitsY: c_int, xPos: c_int, yPos: c_int, noRefresh: c_int);
+    pub fn wxGenericTreeCtrl_EnableScrolling(pObject: *mut c_void, x_scrolling: c_int, y_scrolling: c_int);
+    pub fn wxGenericTreeCtrl_Scroll(pObject: *mut c_void, x: c_int, y: c_int);
+    pub fn wxGenericTreeCtrl_AdjustScrollbars(pObject: *mut c_void);
+    pub fn wxGenericTreeCtrl_IsScrollbarShown(pObject: *mut c_void, orient: c_int) -> c_int;
+    pub fn wxGenericTreeCtrl_IsAutoScrolling(pObject: *mut c_void) -> c_int;
+    pub fn wxGenericTreeCtrl_StopAutoScrolling(pObject: *mut c_void);
+    pub fn wxGenericTreeCtrl_IsSystemThemeDisabled(pObject: *mut c_void) -> c_int;
+
+    // wxGridActivationResult
+    pub fn wxGridActivationResult_DoNothing() -> *mut c_void;
+    pub fn wxGridActivationResult_DoChange(newval: *mut c_void) -> *mut c_void;
+    pub fn wxGridActivationResult_DoEdit() -> *mut c_void;
+    pub fn wxGridActivationResult_GetAction(pObject: *mut c_void) -> c_int;
+    pub fn wxGridActivationResult_GetNewValue(pObject: *mut c_void) -> *mut c_void;
+
+    // wxGridActivationSource
+    pub fn wxGridActivationSource_FromProgram() -> *mut c_void;
+    pub fn wxGridActivationSource_From(event: *mut c_void) -> *mut c_void;
+    pub fn wxGridActivationSource_From2(event: *mut c_void) -> *mut c_void;
+    pub fn wxGridActivationSource_GetOrigin(pObject: *mut c_void) -> c_int;
+    pub fn wxGridActivationSource_GetKeyEvent(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxGridActivationSource_GetMouseEvent(pObject: *mut c_void) -> *mut c_void;
+
+    // wxGridBlockCoords
+    pub fn wxGridBlockCoords_CreateDefault() -> *mut c_void;
+    pub fn wxGridBlockCoords_Create(topRow: c_int, leftCol: c_int, bottomRow: c_int, rightCol: c_int) -> *mut c_void;
+    pub fn wxGridBlockCoords_GetTopRow(pObject: *mut c_void) -> c_int;
+    pub fn wxGridBlockCoords_SetTopRow(pObject: *mut c_void, row: c_int);
+    pub fn wxGridBlockCoords_GetLeftCol(pObject: *mut c_void) -> c_int;
+    pub fn wxGridBlockCoords_SetLeftCol(pObject: *mut c_void, col: c_int);
+    pub fn wxGridBlockCoords_GetBottomRow(pObject: *mut c_void) -> c_int;
+    pub fn wxGridBlockCoords_SetBottomRow(pObject: *mut c_void, row: c_int);
+    pub fn wxGridBlockCoords_GetRightCol(pObject: *mut c_void) -> c_int;
+    pub fn wxGridBlockCoords_SetRightCol(pObject: *mut c_void, col: c_int);
+    pub fn wxGridBlockCoords_GetTopLeft(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxGridBlockCoords_GetBottomRight(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxGridBlockCoords_Canonicalize(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxGridBlockCoords_Intersects(pObject: *mut c_void, other: *mut c_void) -> c_int;
+    pub fn wxGridBlockCoords_Contains(pObject: *mut c_void, cell: *mut c_void) -> c_int;
+    pub fn wxGridBlockCoords_Contains2(pObject: *mut c_void, other: *mut c_void) -> c_int;
+    pub fn wxGridBlockCoords_Difference(pObject: *mut c_void, other: *mut c_void, splitOrientation: c_int) -> *mut c_void;
+    pub fn wxGridBlockCoords_SymDifference(pObject: *mut c_void, other: *mut c_void) -> *mut c_void;
+
+    // wxGridCellCoords
+    pub fn wxGridCellCoords_CreateDefault() -> *mut c_void;
+    pub fn wxGridCellCoords_Create(r: c_int, c: c_int) -> *mut c_void;
+    pub fn wxGridCellCoords_GetRow(pObject: *mut c_void) -> c_int;
+    pub fn wxGridCellCoords_SetRow(pObject: *mut c_void, n: c_int);
+    pub fn wxGridCellCoords_GetCol(pObject: *mut c_void) -> c_int;
+    pub fn wxGridCellCoords_SetCol(pObject: *mut c_void, n: c_int);
+    pub fn wxGridCellCoords_Set(pObject: *mut c_void, row: c_int, col: c_int);
+    pub fn wxGridCellCoords_IsFullySpecified(pObject: *mut c_void) -> c_int;
+    pub fn wxGridCellCoords_Delete(pObject: *mut c_void);
+
+    // wxGridSizesInfo
+    pub fn wxGridSizesInfo_CreateDefault() -> *mut c_void;
+    pub fn wxGridSizesInfo_Delete(pObject: *mut c_void);
+    pub fn wxGridSizesInfo_GetSize(pObject: *mut c_void, pos: c_int) -> c_int;
+    pub fn wxGridSizesInfo_GetDefaultSize(pObject: *mut c_void) -> c_int;
+
+    // wxGridUpdateLocker
+    pub fn wxGridUpdateLocker_CreateDefault(grid: *mut c_void) -> *mut c_void;
+    pub fn wxGridUpdateLocker_Create(pObject: *mut c_void, grid: *mut c_void);
+    pub fn wxGridUpdateLocker_Delete(pObject: *mut c_void);
+
+    // wxHtmlModalHelp
+    pub fn wxHtmlModalHelp_Create(parent: *mut c_void, helpFile: *mut c_void, topic: *mut c_void, style: c_int) -> *mut c_void;
+
+    // wxHtmlProcessor
+    pub fn wxHtmlProcessor_Process(pObject: *mut c_void, text: *mut c_void) -> *mut c_void;
+    pub fn wxHtmlProcessor_GetPriority(pObject: *mut c_void) -> c_int;
+    pub fn wxHtmlProcessor_Enable(pObject: *mut c_void, enable: c_int);
+    pub fn wxHtmlProcessor_IsEnabled(pObject: *mut c_void) -> c_int;
+
+    // wxIPV6address
+    pub fn wxIPV6address_Type(pObject: *mut c_void) -> c_int;
+    pub fn wxIPV6address_Clone(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxIPV6address_IsLocalHost(pObject: *mut c_void) -> c_int;
+    pub fn wxIPV6address_IPAddress(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxIPV6address_Hostname(pObject: *mut c_void, addr: *mut c_void) -> c_int;
+
+    // wxInfoDC
+    pub fn wxInfoDC_Create(win: *mut c_void) -> *mut c_void;
+    pub fn wxInfoDC_GetWindow(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxInfoDC_IsOk(pObject: *mut c_void) -> c_int;
+    pub fn wxInfoDC_CanDrawBitmap(pObject: *mut c_void) -> c_int;
+    pub fn wxInfoDC_CanGetTextExtent(pObject: *mut c_void) -> c_int;
+    pub fn wxInfoDC_GetSize(pObject: *mut c_void, width: *mut c_int, height: *mut c_int);
+    pub fn wxInfoDC_GetSizeValue(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxInfoDC_GetSizeMM(pObject: *mut c_void, width: *mut c_int, height: *mut c_int);
+    pub fn wxInfoDC_GetSizeMMValue(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxInfoDC_GetDepth(pObject: *mut c_void) -> c_int;
+    pub fn wxInfoDC_GetPPI(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxInfoDC_GetResolution(pObject: *mut c_void) -> c_int;
+    pub fn wxInfoDC_GetContentScaleFactor(pObject: *mut c_void) -> c_double;
+    pub fn wxInfoDC_FromDIP(pObject: *mut c_void, width: c_int, height: c_int) -> *mut c_void;
+    pub fn wxInfoDC_FromDIP2(pObject: *mut c_void, x: c_int, y: c_int) -> *mut c_void;
+    pub fn wxInfoDC_FromDIP3(pObject: *mut c_void, d: c_int) -> c_int;
+    pub fn wxInfoDC_ToDIP(pObject: *mut c_void, width: c_int, height: c_int) -> *mut c_void;
+    pub fn wxInfoDC_ToDIP2(pObject: *mut c_void, x: c_int, y: c_int) -> *mut c_void;
+    pub fn wxInfoDC_ToDIP3(pObject: *mut c_void, d: c_int) -> c_int;
+    pub fn wxInfoDC_SetLayoutDirection(pObject: *mut c_void, dir: c_int);
+    pub fn wxInfoDC_GetLayoutDirection(pObject: *mut c_void) -> c_int;
+    pub fn wxInfoDC_SetFont(pObject: *mut c_void, font: *mut c_void);
+    pub fn wxInfoDC_GetFont(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxInfoDC_GetCharHeight(pObject: *mut c_void) -> c_int;
+    pub fn wxInfoDC_GetCharWidth(pObject: *mut c_void) -> c_int;
+    pub fn wxInfoDC_GetFontMetrics(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxInfoDC_GetTextExtent(pObject: *mut c_void, string: *mut c_void, x: *mut c_void, y: *mut c_void, descent: *mut c_void, externalLeading: *mut c_void, theFont: *mut c_void);
+    pub fn wxInfoDC_GetTextExtent2(pObject: *mut c_void, string: *mut c_void) -> *mut c_void;
+    pub fn wxInfoDC_GetMultiLineTextExtent(pObject: *mut c_void, string: *mut c_void, width: *mut c_void, height: *mut c_void, heightLine: *mut c_void, font: *mut c_void);
+    pub fn wxInfoDC_GetMultiLineTextExtent2(pObject: *mut c_void, string: *mut c_void) -> *mut c_void;
+    pub fn wxInfoDC_GetPartialTextExtents(pObject: *mut c_void, text: *mut c_void, widths: *mut c_void) -> c_int;
+    pub fn wxInfoDC_DeviceToLogicalX(pObject: *mut c_void, x: c_int) -> c_int;
+    pub fn wxInfoDC_DeviceToLogicalY(pObject: *mut c_void, y: c_int) -> c_int;
+    pub fn wxInfoDC_DeviceToLogicalXRel(pObject: *mut c_void, x: c_int) -> c_int;
+    pub fn wxInfoDC_DeviceToLogicalYRel(pObject: *mut c_void, y: c_int) -> c_int;
+    pub fn wxInfoDC_DeviceToLogical(pObject: *mut c_void, x: c_int, y: c_int) -> *mut c_void;
+    pub fn wxInfoDC_DeviceToLogical2(pObject: *mut c_void, x: c_int, y: c_int) -> *mut c_void;
+    pub fn wxInfoDC_DeviceToLogicalRel(pObject: *mut c_void, width: c_int, height: c_int) -> *mut c_void;
+    pub fn wxInfoDC_DeviceToLogicalRel2(pObject: *mut c_void, x: c_int, y: c_int) -> *mut c_void;
+    pub fn wxInfoDC_LogicalToDeviceX(pObject: *mut c_void, x: c_int) -> c_int;
+    pub fn wxInfoDC_LogicalToDeviceY(pObject: *mut c_void, y: c_int) -> c_int;
+    pub fn wxInfoDC_LogicalToDeviceXRel(pObject: *mut c_void, x: c_int) -> c_int;
+    pub fn wxInfoDC_LogicalToDeviceYRel(pObject: *mut c_void, y: c_int) -> c_int;
+    pub fn wxInfoDC_LogicalToDevice(pObject: *mut c_void, x: c_int, y: c_int) -> *mut c_void;
+    pub fn wxInfoDC_LogicalToDevice2(pObject: *mut c_void, x: c_int, y: c_int) -> *mut c_void;
+    pub fn wxInfoDC_LogicalToDeviceRel(pObject: *mut c_void, width: c_int, height: c_int) -> *mut c_void;
+    pub fn wxInfoDC_LogicalToDeviceRel2(pObject: *mut c_void, x: c_int, y: c_int) -> *mut c_void;
+    pub fn wxInfoDC_SetMapMode(pObject: *mut c_void, mode: c_int);
+    pub fn wxInfoDC_GetMapMode(pObject: *mut c_void) -> c_int;
+    pub fn wxInfoDC_SetUserScale(pObject: *mut c_void, x: c_double, y: c_double);
+    pub fn wxInfoDC_GetUserScale(pObject: *mut c_void, x: *mut c_double, y: *mut c_double);
+    pub fn wxInfoDC_SetLogicalScale(pObject: *mut c_void, x: c_double, y: c_double);
+    pub fn wxInfoDC_GetLogicalScale(pObject: *mut c_void, x: *mut c_double, y: *mut c_double);
+    pub fn wxInfoDC_SetLogicalOrigin(pObject: *mut c_void, x: c_int, y: c_int);
+    pub fn wxInfoDC_GetLogicalOrigin(pObject: *mut c_void, x: *mut c_void, y: *mut c_void);
+    pub fn wxInfoDC_GetLogicalOrigin2(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxInfoDC_SetDeviceOrigin(pObject: *mut c_void, x: c_int, y: c_int);
+    pub fn wxInfoDC_GetDeviceOrigin(pObject: *mut c_void, x: *mut c_void, y: *mut c_void);
+    pub fn wxInfoDC_GetDeviceOrigin2(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxInfoDC_SetAxisOrientation(pObject: *mut c_void, xLeftRight: c_int, yBottomUp: c_int);
+    pub fn wxInfoDC_CanUseTransformMatrix(pObject: *mut c_void) -> c_int;
+    pub fn wxInfoDC_SetTransformMatrix(pObject: *mut c_void, matrix: *mut c_void) -> c_int;
+    pub fn wxInfoDC_GetTransformMatrix(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxInfoDC_ResetTransformMatrix(pObject: *mut c_void);
+    pub fn wxInfoDC_SetDeviceLocalOrigin(pObject: *mut c_void, x: c_int, y: c_int);
+
+    // wxInitializer
+    pub fn wxInitializer_IsOk(pObject: *mut c_void) -> c_int;
+    pub fn wxInitializer_Delete(pObject: *mut c_void);
+    pub fn wxInitializer_Create() -> *mut c_void;
+
+    // wxInternetFSHandler
+    pub fn wxInternetFSHandler_CanOpen(pObject: *mut c_void, location: *mut c_void) -> c_int;
+    pub fn wxInternetFSHandler_OpenFile(pObject: *mut c_void, fs: *mut c_void, location: *mut c_void) -> *mut c_void;
+
+    // wxLongLong
+    pub fn wxLongLong_CreateDefault() -> *mut c_void;
+    pub fn wxLongLong_Create(ll: c_int) -> *mut c_void;
+    pub fn wxLongLong_Create2(hi: c_int, lo: c_int) -> *mut c_void;
+    pub fn wxLongLong_Assign(pObject: *mut c_void, d: c_double) -> i64;
+    pub fn wxLongLong_GetHi(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxLongLong_GetLo(pObject: *mut c_void) -> c_int;
+    pub fn wxLongLong_Abs(pObject: *mut c_void) -> i64;
+    pub fn wxLongLong_Abs2(pObject: *mut c_void) -> i64;
+    pub fn wxLongLong_GetValue(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxLongLong_ToLong(pObject: *mut c_void) -> c_long;
+    pub fn wxLongLong_ToDouble(pObject: *mut c_void) -> c_double;
+    pub fn wxLongLong_Negate(pObject: *mut c_void) -> i64;
+    pub fn wxLongLong_ToString(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxLongLong_asArray(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxLongLong_CreateFromInt64(value: i64) -> *mut c_void;
+    pub fn wxLongLong_Delete(pObject: *mut c_void);
+    pub fn wxLongLong_GetValue64(pObject: *mut c_void) -> i64;
+
+    // wxMessageDialogBase
+    pub fn wxMessageDialogBase_GetCaption(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxMessageDialogBase_SetTitle(pObject: *mut c_void, title: *mut c_void);
+    pub fn wxMessageDialogBase_GetTitle(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxMessageDialogBase_SetMessage(pObject: *mut c_void, message: *mut c_void);
+    pub fn wxMessageDialogBase_GetMessage(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxMessageDialogBase_SetExtendedMessage(pObject: *mut c_void, extendedMessage: *mut c_void);
+    pub fn wxMessageDialogBase_GetExtendedMessage(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxMessageDialogBase_SetMessageDialogStyle(pObject: *mut c_void, style: c_long);
+    pub fn wxMessageDialogBase_GetMessageDialogStyle(pObject: *mut c_void) -> c_long;
+    pub fn wxMessageDialogBase_HasCustomLabels(pObject: *mut c_void) -> c_int;
+    pub fn wxMessageDialogBase_GetYesLabel(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxMessageDialogBase_GetNoLabel(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxMessageDialogBase_GetOKLabel(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxMessageDialogBase_GetCancelLabel(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxMessageDialogBase_GetHelpLabel(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxMessageDialogBase_GetEffectiveIcon(pObject: *mut c_void) -> c_long;
+
+    // wxMouseCaptureLostEvent
+    pub fn wxMouseCaptureLostEvent_Clone(pObject: *mut c_void) -> *mut c_void;
+
+    // wxMultiTouchEvent
+    pub fn wxMultiTouchEvent_GetPosition(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxMultiTouchEvent_SetPosition(pObject: *mut c_void, pos: *mut c_void);
+    pub fn wxMultiTouchEvent_IsPrimary(pObject: *mut c_void) -> c_int;
+    pub fn wxMultiTouchEvent_SetPrimary(pObject: *mut c_void, primary: c_int);
+    pub fn wxMultiTouchEvent_GetSequenceId(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxMultiTouchEvent_SetSequenceId(pObject: *mut c_void, sequence: *mut c_void);
+    pub fn wxMultiTouchEvent_Clone(pObject: *mut c_void) -> *mut c_void;
+
+    // wxNativeContainerWindow
+    pub fn wxNativeContainerWindow_SetTitle(pObject: *mut c_void, title: *mut c_void);
+    pub fn wxNativeContainerWindow_GetTitle(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxNativeContainerWindow_Maximize(pObject: *mut c_void, maximize: c_int);
+    pub fn wxNativeContainerWindow_IsMaximized(pObject: *mut c_void) -> c_int;
+    pub fn wxNativeContainerWindow_IconizeNoResult(pObject: *mut c_void, iconize: c_int);
+    pub fn wxNativeContainerWindow_IsIconized(pObject: *mut c_void) -> c_int;
+    pub fn wxNativeContainerWindow_Restore(pObject: *mut c_void);
+    pub fn wxNativeContainerWindow_ShowFullScreen(pObject: *mut c_void, show: c_int, style: c_long) -> c_int;
+    pub fn wxNativeContainerWindow_IsFullScreen(pObject: *mut c_void) -> c_int;
+    pub fn wxNativeContainerWindow_IsShown(pObject: *mut c_void) -> c_int;
+    pub fn wxNativeContainerWindow_OnNativeDestroyed(pObject: *mut c_void);
+
+    // wxNotificationMessageBase
+    pub fn wxNotificationMessageBase_CreateDefault() -> *mut c_void;
+    pub fn wxNotificationMessageBase_Create(title: *mut c_void, message: *mut c_void, parent: *mut c_void, flags: c_int) -> *mut c_void;
+    pub fn wxNotificationMessageBase_SetTitle(pObject: *mut c_void, title: *mut c_void);
+    pub fn wxNotificationMessageBase_SetMessage(pObject: *mut c_void, message: *mut c_void);
+    pub fn wxNotificationMessageBase_SetParent(pObject: *mut c_void, parent: *mut c_void);
+    pub fn wxNotificationMessageBase_SetFlags(pObject: *mut c_void, flags: c_int);
+    pub fn wxNotificationMessageBase_SetIcon(pObject: *mut c_void, icon: *mut c_void);
+    pub fn wxNotificationMessageBase_AddAction(pObject: *mut c_void, actionid: c_int, label: *mut c_void) -> c_int;
+    pub fn wxNotificationMessageBase_Show(pObject: *mut c_void, timeout: c_int) -> c_int;
+    pub fn wxNotificationMessageBase_Close(pObject: *mut c_void) -> c_int;
+
+    // wxPGEditorDialogAdapter
+    pub fn wxPGEditorDialogAdapter_ShowDialog(pObject: *mut c_void, propGrid: *mut c_void, property: *mut c_void) -> c_int;
+    pub fn wxPGEditorDialogAdapter_DoShowDialog(pObject: *mut c_void, propGrid: *mut c_void, property: *mut c_void) -> c_int;
+    pub fn wxPGEditorDialogAdapter_SetValue(pObject: *mut c_void, value: *mut c_void);
+    pub fn wxPGEditorDialogAdapter_GetValue(pObject: *mut c_void) -> *mut c_void;
+
+    // wxPGVIterator
+    pub fn wxPGVIterator_CreateDefault() -> *mut c_void;
+    pub fn wxPGVIterator_Create(obj: *mut c_void) -> *mut c_void;
+    pub fn wxPGVIterator_Delete(pObject: *mut c_void);
+    pub fn wxPGVIterator_UnRef(pObject: *mut c_void);
+    pub fn wxPGVIterator_Create2(it: *mut c_void) -> *mut c_void;
+    pub fn wxPGVIterator_Next(pObject: *mut c_void);
+    pub fn wxPGVIterator_AtEnd(pObject: *mut c_void) -> c_int;
+    pub fn wxPGVIterator_GetProperty(pObject: *mut c_void) -> *mut c_void;
+
+    // wxPGWindowList
+    pub fn wxPGWindowList_Create(primary: *mut c_void, secondary: *mut c_void) -> *mut c_void;
+    pub fn wxPGWindowList_SetSecondary(pObject: *mut c_void, secondary: *mut c_void);
+    pub fn wxPGWindowList_GetPrimary(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxPGWindowList_GetSecondary(pObject: *mut c_void) -> *mut c_void;
+
+    // wxPenInfo
+    pub fn wxPenInfo_CreateDefault(colour: *mut c_void, width: c_int, style: c_int) -> *mut c_void;
+    pub fn wxPenInfo_Width(pObject: *mut c_void, width: c_int) -> *mut c_void;
+    pub fn wxPenInfo_Quality(pObject: *mut c_void, quality: c_int) -> *mut c_void;
+    pub fn wxPenInfo_LowQuality(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxPenInfo_HighQuality(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxPenInfo_GetWidth(pObject: *mut c_void) -> c_int;
+    pub fn wxPenInfo_GetQuality(pObject: *mut c_void) -> c_int;
+    pub fn wxPenInfo_GetCap(pObject: *mut c_void) -> c_int;
+    pub fn wxPenInfo_GetColour(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxPenInfo_GetDashCount(pObject: *mut c_void) -> c_int;
+    pub fn wxPenInfo_GetJoin(pObject: *mut c_void) -> c_int;
+    pub fn wxPenInfo_GetStipple(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxPenInfo_GetStyle(pObject: *mut c_void) -> c_int;
+    pub fn wxPenInfo_IsTransparent(pObject: *mut c_void) -> c_int;
+
+    // wxPlatform
+    pub fn wxPlatform_CreateDefault() -> *mut c_void;
+    pub fn wxPlatform_Create(platform: *mut c_void) -> *mut c_void;
+    pub fn wxPlatform_Copy(pObject: *mut c_void, platform: *mut c_void);
+    pub fn wxPlatform_Create2(defValue: c_int) -> *mut c_void;
+    pub fn wxPlatform_Create3(defValue: c_long) -> *mut c_void;
+    pub fn wxPlatform_Create4(defValue: *mut c_void) -> *mut c_void;
+    pub fn wxPlatform_Create5(defValue: c_double) -> *mut c_void;
+    pub fn wxPlatform_If(platform: c_int, value: c_long) -> *mut c_void;
+    pub fn wxPlatform_IfNot(platform: c_int, value: c_long) -> *mut c_void;
+    pub fn wxPlatform_ElseIf(pObject: *mut c_void, platform: c_int, value: c_long) -> *mut c_void;
+    pub fn wxPlatform_ElseIfNot(pObject: *mut c_void, platform: c_int, value: c_long) -> *mut c_void;
+    pub fn wxPlatform_Else(pObject: *mut c_void, value: c_long) -> *mut c_void;
+    pub fn wxPlatform_If2(platform: c_int, value: c_int) -> *mut c_void;
+    pub fn wxPlatform_IfNot2(platform: c_int, value: c_int) -> *mut c_void;
+    pub fn wxPlatform_ElseIf2(pObject: *mut c_void, platform: c_int, value: c_int) -> *mut c_void;
+    pub fn wxPlatform_ElseIfNot2(pObject: *mut c_void, platform: c_int, value: c_int) -> *mut c_void;
+    pub fn wxPlatform_Else2(pObject: *mut c_void, value: c_int) -> *mut c_void;
+    pub fn wxPlatform_If3(platform: c_int, value: c_double) -> *mut c_void;
+    pub fn wxPlatform_IfNot3(platform: c_int, value: c_double) -> *mut c_void;
+    pub fn wxPlatform_ElseIf3(pObject: *mut c_void, platform: c_int, value: c_double) -> *mut c_void;
+    pub fn wxPlatform_ElseIfNot3(pObject: *mut c_void, platform: c_int, value: c_double) -> *mut c_void;
+    pub fn wxPlatform_Else3(pObject: *mut c_void, value: c_double) -> *mut c_void;
+    pub fn wxPlatform_If4(platform: c_int, value: *mut c_void) -> *mut c_void;
+    pub fn wxPlatform_IfNot4(platform: c_int, value: *mut c_void) -> *mut c_void;
+    pub fn wxPlatform_ElseIf4(pObject: *mut c_void, platform: c_int, value: *mut c_void) -> *mut c_void;
+    pub fn wxPlatform_ElseIfNot4(pObject: *mut c_void, platform: c_int, value: *mut c_void) -> *mut c_void;
+    pub fn wxPlatform_Else4(pObject: *mut c_void, value: *mut c_void) -> *mut c_void;
+    pub fn wxPlatform_GetInteger(pObject: *mut c_void) -> c_long;
+    pub fn wxPlatform_GetString(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxPlatform_GetDouble(pObject: *mut c_void) -> c_double;
+    pub fn wxPlatform_AddPlatform(platform: c_int);
+    pub fn wxPlatform_Is(platform: c_int) -> c_int;
+    pub fn wxPlatform_ClearPlatforms();
+    pub fn wxPlatform_IfNotInt(platform: c_int, value: c_int) -> *mut c_void;
+    pub fn wxPlatform_IfNotDouble(platform: c_int, value: c_double) -> *mut c_void;
+    pub fn wxPlatform_IfNotStr(platform: c_int, value: *mut c_void) -> *mut c_void;
+    pub fn wxPlatform_ElseIfNotInt(pObject: *mut c_void, platform: c_int, value: c_int) -> *mut c_void;
+    pub fn wxPlatform_ElseIfNotDouble(pObject: *mut c_void, platform: c_int, value: c_double) -> *mut c_void;
+    pub fn wxPlatform_ElseIfNotStr(pObject: *mut c_void, platform: c_int, value: *mut c_void) -> *mut c_void;
+
+    // wxPostScriptPrinter
+    pub fn wxPostScriptPrinter_Print(pObject: *mut c_void, parent: *mut c_void, printout: *mut c_void, prompt: c_int) -> c_int;
+    pub fn wxPostScriptPrinter_PrintDialog(pObject: *mut c_void, parent: *mut c_void) -> *mut c_void;
+    pub fn wxPostScriptPrinter_Setup(pObject: *mut c_void, parent: *mut c_void) -> c_int;
+
+    // wxPowerEvent
+    pub fn wxPowerEvent_Veto(pObject: *mut c_void);
+    pub fn wxPowerEvent_IsVetoed(pObject: *mut c_void) -> c_int;
+    pub fn wxPowerEvent_Clone(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxPowerEvent_CreateDefault() -> *mut c_void;
+
+    // wxPowerResourceBlocker
+    pub fn wxPowerResourceBlocker_Create(kind: c_int, reason: *mut c_void, blockKind: c_int) -> *mut c_void;
+    pub fn wxPowerResourceBlocker_IsInEffect(pObject: *mut c_void) -> c_int;
+    pub fn wxPowerResourceBlocker_Delete(pObject: *mut c_void);
+
+    // wxPrintPageRange
+    pub fn wxPrintPageRange_CreateDefault() -> *mut c_void;
+    pub fn wxPrintPageRange_Create(from: c_int, to: c_int) -> *mut c_void;
+    pub fn wxPrintPageRange_IsValid(pObject: *mut c_void) -> c_int;
+    pub fn wxPrintPageRange_GetNumberOfPages(pObject: *mut c_void) -> c_int;
+    pub fn wxPrintPageRange_GetFromPage(pObject: *mut c_void) -> c_int;
+    pub fn wxPrintPageRange_GetToPage(pObject: *mut c_void) -> c_int;
+
+    // wxPrintPaperType
+    pub fn wxPrintPaperType_CreateDefault() -> *mut c_void;
+    pub fn wxPrintPaperType_Create(paperId: c_int, platformId: c_int, name: *mut c_void, w: c_int, h: c_int) -> *mut c_void;
+    pub fn wxPrintPaperType_GetName(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxPrintPaperType_GetId(pObject: *mut c_void) -> c_int;
+    pub fn wxPrintPaperType_GetPlatformId(pObject: *mut c_void) -> c_int;
+    pub fn wxPrintPaperType_GetWidth(pObject: *mut c_void) -> c_int;
+    pub fn wxPrintPaperType_GetHeight(pObject: *mut c_void) -> c_int;
+    pub fn wxPrintPaperType_GetSize(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxPrintPaperType_GetSizeMM(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxPrintPaperType_GetSizeDeviceUnits(pObject: *mut c_void) -> *mut c_void;
+
+    // wxPropagationDisabler
+    pub fn wxPropagationDisabler_Create(event: *mut c_void) -> *mut c_void;
+    pub fn wxPropagationDisabler_Delete(pObject: *mut c_void);
+
+    // wxRegKey
+    pub fn wxRegKey_GetStdKeyName(key: usize) -> *mut c_void;
+    pub fn wxRegKey_GetStdKeyShortName(key: usize) -> *mut c_void;
+    pub fn wxRegKey_GetStdKeyFromHkey(hkey: *mut c_void) -> c_int;
+    pub fn wxRegKey_ExtractKeyName(str: *mut c_void) -> c_int;
+    pub fn wxRegKey_CreateDefault(viewMode: c_int) -> *mut c_void;
+    pub fn wxRegKey_Create(strKey: *mut c_void, viewMode: c_int) -> *mut c_void;
+    pub fn wxRegKey_Create2(keyParent: c_int, strKey: *mut c_void, viewMode: c_int) -> *mut c_void;
+    pub fn wxRegKey_Create3(keyParent: *mut c_void, strKey: *mut c_void) -> *mut c_void;
+    pub fn wxRegKey_Delete(pObject: *mut c_void);
+    pub fn wxRegKey_SetName(pObject: *mut c_void, strKey: *mut c_void);
+    pub fn wxRegKey_SetName2(pObject: *mut c_void, keyParent: c_int, strKey: *mut c_void);
+    pub fn wxRegKey_SetName3(pObject: *mut c_void, keyParent: *mut c_void, strKey: *mut c_void);
+    pub fn wxRegKey_SetHkey(pObject: *mut c_void, hKey: *mut c_void);
+    pub fn wxRegKey_GetName(pObject: *mut c_void, bShortPrefix: c_int) -> *mut c_void;
+    pub fn wxRegKey_GetView(pObject: *mut c_void) -> c_int;
+    pub fn wxRegKey_Exists(pObject: *mut c_void) -> c_int;
+    pub fn wxRegKey_GetKeyInfo(pObject: *mut c_void, pnSubKeys: *mut usize, pnMaxKeyLen: *mut usize, pnValues: *mut usize, pnMaxValueLen: *mut usize) -> c_int;
+    pub fn wxRegKey_IsOpened(pObject: *mut c_void) -> c_int;
+    pub fn wxRegKey_GetHkey(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxRegKey_Open(pObject: *mut c_void, mode: c_int) -> c_int;
+    pub fn wxRegKey_CreateOnExisting(pObject: *mut c_void, bOkIfExists: c_int) -> c_int;
+    pub fn wxRegKey_RenameValue(pObject: *mut c_void, szValueOld: *mut c_void, szValueNew: *mut c_void) -> c_int;
+    pub fn wxRegKey_Rename(pObject: *mut c_void, szNewName: *mut c_void) -> c_int;
+    pub fn wxRegKey_CopyValue(pObject: *mut c_void, szValue: *mut c_void, keyDst: *mut c_void, szNewName: *mut c_void) -> c_int;
+    pub fn wxRegKey_Copy(pObject: *mut c_void, szNewName: *mut c_void) -> c_int;
+    pub fn wxRegKey_Copy2(pObject: *mut c_void, keyDst: *mut c_void) -> c_int;
+    pub fn wxRegKey_Close(pObject: *mut c_void) -> c_int;
+    pub fn wxRegKey_DeleteSelf(pObject: *mut c_void) -> c_int;
+    pub fn wxRegKey_DeleteKey(pObject: *mut c_void, szKey: *mut c_void) -> c_int;
+    pub fn wxRegKey_DeleteValue(pObject: *mut c_void, szValue: *mut c_void) -> c_int;
+    pub fn wxRegKey_GetValueType(pObject: *mut c_void, szValue: *mut c_void) -> c_int;
+    pub fn wxRegKey_IsNumericValue(pObject: *mut c_void, szValue: *mut c_void) -> c_int;
+    pub fn wxRegKey_QueryDefaultValue(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxRegKey_SetValue(pObject: *mut c_void, szValue: *mut c_void, strValue: *mut c_void) -> c_int;
+    pub fn wxRegKey_QueryValue(pObject: *mut c_void, szValue: *mut c_void, strValue: *mut c_void) -> c_int;
+    pub fn wxRegKey_QueryRawValue(pObject: *mut c_void, szValue: *mut c_void, strValue: *mut c_void) -> c_int;
+    pub fn wxRegKey_QueryValue2(pObject: *mut c_void, szValue: *mut c_void, strValue: *mut c_void, raw: c_int) -> c_int;
+    pub fn wxRegKey_SetValue2(pObject: *mut c_void, szValue: *mut c_void, lValue: c_long) -> c_int;
+    pub fn wxRegKey_QueryValue3(pObject: *mut c_void, szValue: *mut c_void, plValue: *mut c_long) -> c_int;
+    pub fn wxRegKey_SetValue64(pObject: *mut c_void, szValue: *mut c_void, llValue: c_int) -> c_int;
+    pub fn wxRegKey_QueryValue64(pObject: *mut c_void, szValue: *mut c_void, pllValue: *mut c_void) -> c_int;
+    pub fn wxRegKey_SetValue3(pObject: *mut c_void, szValue: *mut c_void, buf: *mut c_void) -> c_int;
+    pub fn wxRegKey_QueryValue4(pObject: *mut c_void, szValue: *mut c_void, buf: *mut c_void) -> c_int;
+    pub fn wxRegKey_HasValue(pObject: *mut c_void, szKey: *mut c_void) -> c_int;
+    pub fn wxRegKey_HasSubKey(pObject: *mut c_void, szKey: *mut c_void) -> c_int;
+    pub fn wxRegKey_HasSubkeys(pObject: *mut c_void) -> c_int;
+    pub fn wxRegKey_HasValues(pObject: *mut c_void) -> c_int;
+    pub fn wxRegKey_IsEmpty(pObject: *mut c_void) -> c_int;
+    pub fn wxRegKey_GetFirstValue(pObject: *mut c_void, strValueName: *mut c_void, lIndex: *mut c_long) -> c_int;
+    pub fn wxRegKey_GetNextValue(pObject: *mut c_void, strValueName: *mut c_void, lIndex: *mut c_long) -> c_int;
+    pub fn wxRegKey_GetFirstKey(pObject: *mut c_void, strKeyName: *mut c_void, lIndex: *mut c_long) -> c_int;
+    pub fn wxRegKey_GetNextKey(pObject: *mut c_void, strKeyName: *mut c_void, lIndex: *mut c_long) -> c_int;
+    pub fn wxRegKey_Export(pObject: *mut c_void, filename: *mut c_void) -> c_int;
+    pub fn wxRegKey_Export2(pObject: *mut c_void, ostr: *mut c_void) -> c_int;
+    pub fn wxRegKey_ReserveMemoryForName(pObject: *mut c_void, bytes: usize);
+    pub fn wxRegKey_QueryValueRawString(pObject: *mut c_void, szValue: *mut c_void, strValue: *mut c_void, rawValue: c_int) -> c_int;
+    pub fn wxRegKey_QueryValueSigned(pObject: *mut c_void, szValue: *mut c_void, plValue: *mut c_long) -> c_int;
+    pub fn wxRegKey_SetValueLong(pObject: *mut c_void, szValue: *mut c_void, lValue: c_long) -> c_int;
+
+    // wxRibbonAUIArtProvider
+    pub fn wxRibbonAUIArtProvider_Clone(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxRibbonAUIArtProvider_GetColour(pObject: *mut c_void, id: c_int) -> *mut c_void;
+    pub fn wxRibbonAUIArtProvider_SetColour(pObject: *mut c_void, id: c_int, colour: *mut c_void);
+    pub fn wxRibbonAUIArtProvider_SetColourScheme(pObject: *mut c_void, primary: *mut c_void, secondary: *mut c_void, tertiary: *mut c_void);
+    pub fn wxRibbonAUIArtProvider_SetFont(pObject: *mut c_void, id: c_int, font: *mut c_void);
+    pub fn wxRibbonAUIArtProvider_GetScrollButtonMinimumSize(pObject: *mut c_void, dc: *mut c_void, wnd: *mut c_void, style: c_long) -> *mut c_void;
+    pub fn wxRibbonAUIArtProvider_DrawScrollButton(pObject: *mut c_void, dc: *mut c_void, wnd: *mut c_void, left: c_int, top: c_int, width: c_int, height: c_int, style: c_long);
+    pub fn wxRibbonAUIArtProvider_GetPanelSize(pObject: *mut c_void, dc: *mut c_void, wnd: *mut c_void, width: c_int, height: c_int, client_offset: *mut c_void) -> *mut c_void;
+    pub fn wxRibbonAUIArtProvider_GetPanelClientSize(pObject: *mut c_void, dc: *mut c_void, wnd: *mut c_void, width: c_int, height: c_int, client_offset: *mut c_void) -> *mut c_void;
+    pub fn wxRibbonAUIArtProvider_GetPanelExtButtonArea(pObject: *mut c_void, dc: *mut c_void, wnd: *mut c_void, left: c_int, top: c_int, width: c_int, height: c_int) -> *mut c_void;
+    pub fn wxRibbonAUIArtProvider_DrawTabCtrlBackground(pObject: *mut c_void, dc: *mut c_void, wnd: *mut c_void, left: c_int, top: c_int, width: c_int, height: c_int);
+    pub fn wxRibbonAUIArtProvider_GetTabCtrlHeight(pObject: *mut c_void, dc: *mut c_void, wnd: *mut c_void, pages: *mut c_void) -> c_int;
+    pub fn wxRibbonAUIArtProvider_GetBarTabWidth(pObject: *mut c_void, dc: *mut c_void, wnd: *mut c_void, label: *mut c_void, bitmap: *mut c_void, ideal: *mut c_int, small_begin_need_separator: *mut c_int, small_must_have_separator: *mut c_int, minimum: *mut c_int);
+    pub fn wxRibbonAUIArtProvider_DrawTab(pObject: *mut c_void, dc: *mut c_void, wnd: *mut c_void, tab: *mut c_void);
+    pub fn wxRibbonAUIArtProvider_DrawTabSeparator(pObject: *mut c_void, dc: *mut c_void, wnd: *mut c_void, left: c_int, top: c_int, width: c_int, height: c_int, visibility: c_double);
+    pub fn wxRibbonAUIArtProvider_DrawPageBackground(pObject: *mut c_void, dc: *mut c_void, wnd: *mut c_void, left: c_int, top: c_int, width: c_int, height: c_int);
+    pub fn wxRibbonAUIArtProvider_DrawPanelBackground(pObject: *mut c_void, dc: *mut c_void, wnd: *mut c_void, left: c_int, top: c_int, width: c_int, height: c_int);
+    pub fn wxRibbonAUIArtProvider_DrawMinimisedPanel(pObject: *mut c_void, dc: *mut c_void, wnd: *mut c_void, left: c_int, top: c_int, width: c_int, height: c_int, bitmap: *mut c_void);
+    pub fn wxRibbonAUIArtProvider_DrawGalleryBackground(pObject: *mut c_void, dc: *mut c_void, wnd: *mut c_void, left: c_int, top: c_int, width: c_int, height: c_int);
+    pub fn wxRibbonAUIArtProvider_DrawGalleryItemBackground(pObject: *mut c_void, dc: *mut c_void, wnd: *mut c_void, left: c_int, top: c_int, width: c_int, height: c_int, item: *mut c_void);
+    pub fn wxRibbonAUIArtProvider_DrawButtonBarBackground(pObject: *mut c_void, dc: *mut c_void, wnd: *mut c_void, left: c_int, top: c_int, width: c_int, height: c_int);
+    pub fn wxRibbonAUIArtProvider_DrawButtonBarButton(pObject: *mut c_void, dc: *mut c_void, wnd: *mut c_void, left: c_int, top: c_int, width: c_int, height: c_int, kind: c_int, state: c_long, label: *mut c_void, bitmap_large: *mut c_void, bitmap_small: *mut c_void);
+    pub fn wxRibbonAUIArtProvider_DrawToolBarBackground(pObject: *mut c_void, dc: *mut c_void, wnd: *mut c_void, left: c_int, top: c_int, width: c_int, height: c_int);
+    pub fn wxRibbonAUIArtProvider_DrawToolGroupBackground(pObject: *mut c_void, dc: *mut c_void, wnd: *mut c_void, left: c_int, top: c_int, width: c_int, height: c_int);
+    pub fn wxRibbonAUIArtProvider_DrawTool(pObject: *mut c_void, dc: *mut c_void, wnd: *mut c_void, left: c_int, top: c_int, width: c_int, height: c_int, bitmap: *mut c_void, kind: c_int, state: c_long);
+
+    // wxRibbonMSWArtProvider
+    pub fn wxRibbonMSWArtProvider_Clone(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxRibbonMSWArtProvider_SetFlags(pObject: *mut c_void, flags: c_long);
+    pub fn wxRibbonMSWArtProvider_GetFlags(pObject: *mut c_void) -> c_long;
+    pub fn wxRibbonMSWArtProvider_GetMetric(pObject: *mut c_void, id: c_int) -> c_int;
+    pub fn wxRibbonMSWArtProvider_SetMetric(pObject: *mut c_void, id: c_int, new_val: c_int);
+    pub fn wxRibbonMSWArtProvider_SetFont(pObject: *mut c_void, id: c_int, font: *mut c_void);
+    pub fn wxRibbonMSWArtProvider_GetFont(pObject: *mut c_void, id: c_int) -> *mut c_void;
+    pub fn wxRibbonMSWArtProvider_GetColour(pObject: *mut c_void, id: c_int) -> *mut c_void;
+    pub fn wxRibbonMSWArtProvider_SetColour(pObject: *mut c_void, id: c_int, colour: *mut c_void);
+    pub fn wxRibbonMSWArtProvider_GetColourScheme(pObject: *mut c_void, primary: *mut c_void, secondary: *mut c_void, tertiary: *mut c_void);
+    pub fn wxRibbonMSWArtProvider_SetColourScheme(pObject: *mut c_void, primary: *mut c_void, secondary: *mut c_void, tertiary: *mut c_void);
+    pub fn wxRibbonMSWArtProvider_UpdateColoursFromSystem(pObject: *mut c_void);
+    pub fn wxRibbonMSWArtProvider_GetTabCtrlHeight(pObject: *mut c_void, dc: *mut c_void, wnd: *mut c_void, pages: *mut c_void) -> c_int;
+    pub fn wxRibbonMSWArtProvider_DrawTabCtrlBackground(pObject: *mut c_void, dc: *mut c_void, wnd: *mut c_void, left: c_int, top: c_int, width: c_int, height: c_int);
+    pub fn wxRibbonMSWArtProvider_DrawTab(pObject: *mut c_void, dc: *mut c_void, wnd: *mut c_void, tab: *mut c_void);
+    pub fn wxRibbonMSWArtProvider_DrawTabSeparator(pObject: *mut c_void, dc: *mut c_void, wnd: *mut c_void, left: c_int, top: c_int, width: c_int, height: c_int, visibility: c_double);
+    pub fn wxRibbonMSWArtProvider_DrawPageBackground(pObject: *mut c_void, dc: *mut c_void, wnd: *mut c_void, left: c_int, top: c_int, width: c_int, height: c_int);
+    pub fn wxRibbonMSWArtProvider_DrawScrollButton(pObject: *mut c_void, dc: *mut c_void, wnd: *mut c_void, left: c_int, top: c_int, width: c_int, height: c_int, style: c_long);
+    pub fn wxRibbonMSWArtProvider_DrawPanelBackground(pObject: *mut c_void, dc: *mut c_void, wnd: *mut c_void, left: c_int, top: c_int, width: c_int, height: c_int);
+    pub fn wxRibbonMSWArtProvider_DrawGalleryBackground(pObject: *mut c_void, dc: *mut c_void, wnd: *mut c_void, left: c_int, top: c_int, width: c_int, height: c_int);
+    pub fn wxRibbonMSWArtProvider_DrawGalleryItemBackground(pObject: *mut c_void, dc: *mut c_void, wnd: *mut c_void, left: c_int, top: c_int, width: c_int, height: c_int, item: *mut c_void);
+    pub fn wxRibbonMSWArtProvider_DrawMinimisedPanel(pObject: *mut c_void, dc: *mut c_void, wnd: *mut c_void, left: c_int, top: c_int, width: c_int, height: c_int, bitmap: *mut c_void);
+    pub fn wxRibbonMSWArtProvider_DrawButtonBarBackground(pObject: *mut c_void, dc: *mut c_void, wnd: *mut c_void, left: c_int, top: c_int, width: c_int, height: c_int);
+    pub fn wxRibbonMSWArtProvider_DrawButtonBarButton(pObject: *mut c_void, dc: *mut c_void, wnd: *mut c_void, left: c_int, top: c_int, width: c_int, height: c_int, kind: c_int, state: c_long, label: *mut c_void, bitmap_large: *mut c_void, bitmap_small: *mut c_void);
+    pub fn wxRibbonMSWArtProvider_DrawToolBarBackground(pObject: *mut c_void, dc: *mut c_void, wnd: *mut c_void, left: c_int, top: c_int, width: c_int, height: c_int);
+    pub fn wxRibbonMSWArtProvider_DrawToolGroupBackground(pObject: *mut c_void, dc: *mut c_void, wnd: *mut c_void, left: c_int, top: c_int, width: c_int, height: c_int);
+    pub fn wxRibbonMSWArtProvider_DrawTool(pObject: *mut c_void, dc: *mut c_void, wnd: *mut c_void, left: c_int, top: c_int, width: c_int, height: c_int, bitmap: *mut c_void, kind: c_int, state: c_long);
+    pub fn wxRibbonMSWArtProvider_DrawToggleButton(pObject: *mut c_void, dc: *mut c_void, wnd: *mut c_void, left: c_int, top: c_int, width: c_int, height: c_int, mode: c_int);
+    pub fn wxRibbonMSWArtProvider_DrawHelpButton(pObject: *mut c_void, dc: *mut c_void, wnd: *mut c_void, left: c_int, top: c_int, width: c_int, height: c_int);
+    pub fn wxRibbonMSWArtProvider_DrawKeyTip(pObject: *mut c_void, dc: *mut c_void, wnd: *mut c_void, left: c_int, top: c_int, width: c_int, height: c_int, keytip: *mut c_void) -> c_int;
+    pub fn wxRibbonMSWArtProvider_GetBarTabWidth(pObject: *mut c_void, dc: *mut c_void, wnd: *mut c_void, label: *mut c_void, bitmap: *mut c_void, ideal: *mut c_int, small_begin_need_separator: *mut c_int, small_must_have_separator: *mut c_int, minimum: *mut c_int);
+    pub fn wxRibbonMSWArtProvider_GetScrollButtonMinimumSize(pObject: *mut c_void, dc: *mut c_void, wnd: *mut c_void, style: c_long) -> *mut c_void;
+    pub fn wxRibbonMSWArtProvider_GetPanelSize(pObject: *mut c_void, dc: *mut c_void, wnd: *mut c_void, width: c_int, height: c_int, client_offset: *mut c_void) -> *mut c_void;
+    pub fn wxRibbonMSWArtProvider_GetPanelClientSize(pObject: *mut c_void, dc: *mut c_void, wnd: *mut c_void, width: c_int, height: c_int, client_offset: *mut c_void) -> *mut c_void;
+    pub fn wxRibbonMSWArtProvider_GetPanelExtButtonArea(pObject: *mut c_void, dc: *mut c_void, wnd: *mut c_void, left: c_int, top: c_int, width: c_int, height: c_int) -> *mut c_void;
+    pub fn wxRibbonMSWArtProvider_GetGallerySize(pObject: *mut c_void, dc: *mut c_void, wnd: *mut c_void, width: c_int, height: c_int) -> *mut c_void;
+    pub fn wxRibbonMSWArtProvider_GetGalleryClientSize(pObject: *mut c_void, dc: *mut c_void, wnd: *mut c_void, width: c_int, height: c_int, client_offset: *mut c_void, scroll_up_button: *mut c_void, scroll_down_button: *mut c_void, extension_button: *mut c_void) -> *mut c_void;
+    pub fn wxRibbonMSWArtProvider_GetPageBackgroundRedrawArea(pObject: *mut c_void, dc: *mut c_void, wnd: *mut c_void, width: c_int, height: c_int, width2: c_int, height2: c_int) -> *mut c_void;
+    pub fn wxRibbonMSWArtProvider_GetButtonBarButtonSize(pObject: *mut c_void, dc: *mut c_void, wnd: *mut c_void, kind: c_int, size: c_int, label: *mut c_void, text_min_width: c_int, width: c_int, height: c_int, width2: c_int, height2: c_int, button_size: *mut c_void, normal_region: *mut c_void, dropdown_region: *mut c_void) -> c_int;
+    pub fn wxRibbonMSWArtProvider_GetButtonBarButtonTextWidth(pObject: *mut c_void, dc: *mut c_void, label: *mut c_void, kind: c_int, size: c_int) -> c_int;
+    pub fn wxRibbonMSWArtProvider_GetMinimisedPanelMinimumSize(pObject: *mut c_void, dc: *mut c_void, wnd: *mut c_void, desired_bitmap_size: *mut c_void, expanded_panel_direction: *mut c_void) -> *mut c_void;
+    pub fn wxRibbonMSWArtProvider_GetToolSize(pObject: *mut c_void, dc: *mut c_void, wnd: *mut c_void, width: c_int, height: c_int, kind: c_int, is_first: c_int, is_last: c_int, dropdown_region: *mut c_void) -> *mut c_void;
+    pub fn wxRibbonMSWArtProvider_GetBarToggleButtonArea(pObject: *mut c_void, left: c_int, top: c_int, width: c_int, height: c_int) -> *mut c_void;
+    pub fn wxRibbonMSWArtProvider_GetRibbonHelpButtonArea(pObject: *mut c_void, left: c_int, top: c_int, width: c_int, height: c_int) -> *mut c_void;
+
+    // wxRibbonMSWFlatArtProvider
+    pub fn wxRibbonMSWFlatArtProvider_Clone(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxRibbonMSWFlatArtProvider_DrawTab(pObject: *mut c_void, dc: *mut c_void, wnd: *mut c_void, tab: *mut c_void);
+    pub fn wxRibbonMSWFlatArtProvider_DrawTabSeparator(pObject: *mut c_void, dc: *mut c_void, wnd: *mut c_void, left: c_int, top: c_int, width: c_int, height: c_int, visibility: c_double);
+    pub fn wxRibbonMSWFlatArtProvider_DrawPageBackground(pObject: *mut c_void, dc: *mut c_void, wnd: *mut c_void, left: c_int, top: c_int, width: c_int, height: c_int);
+    pub fn wxRibbonMSWFlatArtProvider_DrawScrollButton(pObject: *mut c_void, dc: *mut c_void, wnd: *mut c_void, left: c_int, top: c_int, width: c_int, height: c_int, style: c_long);
+    pub fn wxRibbonMSWFlatArtProvider_DrawPanelBackground(pObject: *mut c_void, dc: *mut c_void, wnd: *mut c_void, left: c_int, top: c_int, width: c_int, height: c_int);
+    pub fn wxRibbonMSWFlatArtProvider_DrawGalleryBackground(pObject: *mut c_void, dc: *mut c_void, wnd: *mut c_void, left: c_int, top: c_int, width: c_int, height: c_int);
+    pub fn wxRibbonMSWFlatArtProvider_DrawGalleryItemBackground(pObject: *mut c_void, dc: *mut c_void, wnd: *mut c_void, left: c_int, top: c_int, width: c_int, height: c_int, item: *mut c_void);
+    pub fn wxRibbonMSWFlatArtProvider_DrawMinimisedPanel(pObject: *mut c_void, dc: *mut c_void, wnd: *mut c_void, left: c_int, top: c_int, width: c_int, height: c_int, bitmap: *mut c_void);
+    pub fn wxRibbonMSWFlatArtProvider_DrawButtonBarBackground(pObject: *mut c_void, dc: *mut c_void, wnd: *mut c_void, left: c_int, top: c_int, width: c_int, height: c_int);
+    pub fn wxRibbonMSWFlatArtProvider_DrawButtonBarButton(pObject: *mut c_void, dc: *mut c_void, wnd: *mut c_void, left: c_int, top: c_int, width: c_int, height: c_int, kind: c_int, state: c_long, label: *mut c_void, bitmap_large: *mut c_void, bitmap_small: *mut c_void);
+    pub fn wxRibbonMSWFlatArtProvider_DrawToolBarBackground(pObject: *mut c_void, dc: *mut c_void, wnd: *mut c_void, left: c_int, top: c_int, width: c_int, height: c_int);
+    pub fn wxRibbonMSWFlatArtProvider_DrawTool(pObject: *mut c_void, dc: *mut c_void, wnd: *mut c_void, left: c_int, top: c_int, width: c_int, height: c_int, bitmap: *mut c_void, kind: c_int, state: c_long);
+    pub fn wxRibbonMSWFlatArtProvider_DrawToggleButton(pObject: *mut c_void, dc: *mut c_void, wnd: *mut c_void, left: c_int, top: c_int, width: c_int, height: c_int, mode: c_int);
+    pub fn wxRibbonMSWFlatArtProvider_DrawHelpButton(pObject: *mut c_void, dc: *mut c_void, wnd: *mut c_void, left: c_int, top: c_int, width: c_int, height: c_int);
+
+    // wxSVGAccessibleGroup
+    pub fn wxSVGAccessibleGroup_Create(dc: *mut c_void, attributes: *mut c_void, title: *mut c_void, desc: *mut c_void) -> *mut c_void;
+    pub fn wxSVGAccessibleGroup_Delete(pObject: *mut c_void);
+
+    // wxSVGBitmapEmbedHandler
+    pub fn wxSVGBitmapEmbedHandler_ProcessBitmap(pObject: *mut c_void, bitmap: *mut c_void, x: c_int, y: c_int, stream: *mut c_void) -> c_int;
+
+    // wxSecretString
+    pub fn wxSecretString_CreateDefault() -> *mut c_void;
+    pub fn wxSecretString_Create(value: *mut c_void) -> *mut c_void;
+    pub fn wxSecretString_Create2(value: *mut c_void) -> *mut c_void;
+
+    // wxSelectionStore
+    pub fn wxSelectionStore_CreateDefault() -> *mut c_void;
+    pub fn wxSelectionStore_SetItemCount(pObject: *mut c_void, count: c_uint);
+    pub fn wxSelectionStore_Clear(pObject: *mut c_void);
+    pub fn wxSelectionStore_OnItemsInserted(pObject: *mut c_void, item: c_uint, numItems: c_uint);
+    pub fn wxSelectionStore_OnItemDelete(pObject: *mut c_void, item: c_uint);
+    pub fn wxSelectionStore_OnItemsDeleted(pObject: *mut c_void, item: c_uint, numItems: c_uint) -> c_int;
+    pub fn wxSelectionStore_SelectItem(pObject: *mut c_void, item: c_uint, select: c_int) -> c_int;
+    pub fn wxSelectionStore_SelectRange(pObject: *mut c_void, itemFrom: c_uint, itemTo: c_uint, select: c_int, itemsChanged: *mut c_void) -> c_int;
+    pub fn wxSelectionStore_IsSelected(pObject: *mut c_void, item: c_uint) -> c_int;
+    pub fn wxSelectionStore_IsEmpty(pObject: *mut c_void) -> c_int;
+    pub fn wxSelectionStore_GetSelectedCount(pObject: *mut c_void) -> c_uint;
+
+    // wxSortedArrayString
+    pub fn wxSortedArrayString_CreateDefault() -> *mut c_void;
+    pub fn wxSortedArrayString_Create(src: *mut c_void) -> *mut c_void;
+    pub fn wxSortedArrayString_Index(pObject: *mut c_void, str: *mut c_void, bCase: c_int, bFromEnd: c_int) -> c_int;
+
+    // wxStandardPathsBase
+    pub fn wxStandardPathsBase_Get() -> *mut c_void;
+    pub fn wxStandardPathsBase_GetExecutablePath(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxStandardPathsBase_GetConfigDir(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxStandardPathsBase_GetUserConfigDir(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxStandardPathsBase_GetDataDir(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxStandardPathsBase_GetLocalDataDir(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxStandardPathsBase_GetUserDataDir(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxStandardPathsBase_GetUserLocalDataDir(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxStandardPathsBase_GetPluginsDir(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxStandardPathsBase_GetSharedLibrariesDir(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxStandardPathsBase_GetResourcesDir(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxStandardPathsBase_GetLocalizedResourcesDir(pObject: *mut c_void, lang: *mut c_void, category: c_int) -> *mut c_void;
+    pub fn wxStandardPathsBase_GetDocumentsDir(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxStandardPathsBase_GetAppDocumentsDir(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxStandardPathsBase_GetTempDir(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxStandardPathsBase_GetUserDir(pObject: *mut c_void, userDir: c_int) -> *mut c_void;
+    pub fn wxStandardPathsBase_MakeConfigFileName(pObject: *mut c_void, basename: *mut c_void, conv: c_int) -> *mut c_void;
+    pub fn wxStandardPathsBase_Delete(pObject: *mut c_void);
+    pub fn wxStandardPathsBase_UseAppInfo(pObject: *mut c_void, info: c_int);
+    pub fn wxStandardPathsBase_UsesAppInfo(pObject: *mut c_void, info: c_int) -> c_int;
+    pub fn wxStandardPathsBase_AppendAppInfo(pObject: *mut c_void, dir: *mut c_void) -> *mut c_void;
+    pub fn wxStandardPathsBase_SetFileLayout(pObject: *mut c_void, layout: c_int);
+    pub fn wxStandardPathsBase_GetFileLayout(pObject: *mut c_void) -> c_int;
+
+    // wxStaticBitmapBase
+    pub fn wxStaticBitmapBase_SetBitmap(pObject: *mut c_void, bitmap: *mut c_void);
+    pub fn wxStaticBitmapBase_GetBitmap(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxStaticBitmapBase_SetIcon(pObject: *mut c_void, icon: *mut c_void);
+    pub fn wxStaticBitmapBase_GetIcon(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxStaticBitmapBase_SetScaleMode(pObject: *mut c_void, scaleMode: c_int);
+    pub fn wxStaticBitmapBase_GetScaleMode(pObject: *mut c_void) -> c_int;
+    pub fn wxStaticBitmapBase_AcceptsFocus(pObject: *mut c_void) -> c_int;
+    pub fn wxStaticBitmapBase_HasTransparentBackground(pObject: *mut c_void) -> c_int;
+
+    // wxStaticTextBase
+    pub fn wxStaticTextBase_Wrap(pObject: *mut c_void, width: c_int);
+    pub fn wxStaticTextBase_GetMinSizeFromKnownDirection(pObject: *mut c_void, direction: c_int, size: c_int, availableOtherDir: c_int) -> *mut c_void;
+    pub fn wxStaticTextBase_AcceptsFocus(pObject: *mut c_void) -> c_int;
+    pub fn wxStaticTextBase_HasTransparentBackground(pObject: *mut c_void) -> c_int;
+    pub fn wxStaticTextBase_SetWindowStyleFlag(pObject: *mut c_void, style: c_long);
+    pub fn wxStaticTextBase_IsEllipsized(pObject: *mut c_void) -> c_int;
+
+    // wxStyledTextCtrlMiniMap
+    pub fn wxStyledTextCtrlMiniMap_Create(pObject: *mut c_void, parent: *mut c_void, edit: *mut c_void) -> c_int;
+    pub fn wxStyledTextCtrlMiniMap_SetEdit(pObject: *mut c_void, edit: *mut c_void);
+    pub fn wxStyledTextCtrlMiniMap_SetThumbColours(pObject: *mut c_void, colNormal: *mut c_void, colDragging: *mut c_void);
+    pub fn wxStyledTextCtrlMiniMap_CreateDefault(parent: *mut c_void, edit: *mut c_void) -> *mut c_void;
+
+    // wxStylusEvent
+    pub fn wxStylusEvent_GetPressure(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxStylusEvent_SetPressure(pObject: *mut c_void, p: c_int);
+    pub fn wxStylusEvent_GetTiltX(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxStylusEvent_SetTiltX(pObject: *mut c_void, t: c_int);
+    pub fn wxStylusEvent_GetTiltY(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxStylusEvent_SetTiltY(pObject: *mut c_void, t: c_int);
+    pub fn wxStylusEvent_GetRotation(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxStylusEvent_SetRotation(pObject: *mut c_void, r: c_int);
+    pub fn wxStylusEvent_GetPosition(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxStylusEvent_SetPosition(pObject: *mut c_void, x: c_int, y: c_int);
+    pub fn wxStylusEvent_IsUsingEraser(pObject: *mut c_void) -> c_int;
+    pub fn wxStylusEvent_SetUsingEraser(pObject: *mut c_void, eraser: c_int);
+    pub fn wxStylusEvent_Clone(pObject: *mut c_void) -> *mut c_void;
+
+    // wxTaskBarJumpList
+    pub fn wxTaskBarJumpList_CreateDefault(appID: *mut c_void) -> *mut c_void;
+    pub fn wxTaskBarJumpList_Delete(pObject: *mut c_void);
+    pub fn wxTaskBarJumpList_ShowRecentCategory(pObject: *mut c_void, shown: c_int);
+    pub fn wxTaskBarJumpList_HideRecentCategory(pObject: *mut c_void);
+    pub fn wxTaskBarJumpList_ShowFrequentCategory(pObject: *mut c_void, shown: c_int);
+    pub fn wxTaskBarJumpList_HideFrequentCategory(pObject: *mut c_void);
+    pub fn wxTaskBarJumpList_GetTasks(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxTaskBarJumpList_GetFrequentCategory(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxTaskBarJumpList_GetRecentCategory(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxTaskBarJumpList_GetCustomCategories(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxTaskBarJumpList_AddCustomCategory(pObject: *mut c_void, category: *mut c_void);
+    pub fn wxTaskBarJumpList_RemoveCustomCategory(pObject: *mut c_void, title: *mut c_void) -> *mut c_void;
+    pub fn wxTaskBarJumpList_DeleteCustomCategory(pObject: *mut c_void, title: *mut c_void);
+
+    // wxTaskBarJumpListCategory
+    pub fn wxTaskBarJumpListCategory_CreateDefault(parent: *mut c_void, title: *mut c_void) -> *mut c_void;
+    pub fn wxTaskBarJumpListCategory_Delete(pObject: *mut c_void);
+    pub fn wxTaskBarJumpListCategory_Append(pObject: *mut c_void, item: *mut c_void) -> *mut c_void;
+    pub fn wxTaskBarJumpListCategory_DeleteByItem(pObject: *mut c_void, item: *mut c_void);
+    pub fn wxTaskBarJumpListCategory_Remove(pObject: *mut c_void, item: *mut c_void) -> *mut c_void;
+    pub fn wxTaskBarJumpListCategory_FindItemByPosition(pObject: *mut c_void, pos: usize) -> *mut c_void;
+    pub fn wxTaskBarJumpListCategory_Insert(pObject: *mut c_void, pos: usize, item: *mut c_void) -> *mut c_void;
+    pub fn wxTaskBarJumpListCategory_Prepend(pObject: *mut c_void, item: *mut c_void) -> *mut c_void;
+    pub fn wxTaskBarJumpListCategory_SetTitle(pObject: *mut c_void, title: *mut c_void);
+    pub fn wxTaskBarJumpListCategory_GetTitle(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxTaskBarJumpListCategory_GetItems(pObject: *mut c_void) -> *mut c_void;
+
+    // wxTaskBarJumpListItem
+    pub fn wxTaskBarJumpListItem_CreateDefault(parentCategory: *mut c_void, type_: c_int, title: *mut c_void, filePath: *mut c_void, arguments: *mut c_void, tooltip: *mut c_void, iconPath: *mut c_void, iconIndex: c_int) -> *mut c_void;
+    pub fn wxTaskBarJumpListItem_GetType(pObject: *mut c_void) -> c_int;
+    pub fn wxTaskBarJumpListItem_SetType(pObject: *mut c_void, type_: c_int);
+    pub fn wxTaskBarJumpListItem_GetTitle(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxTaskBarJumpListItem_SetTitle(pObject: *mut c_void, title: *mut c_void);
+    pub fn wxTaskBarJumpListItem_GetFilePath(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxTaskBarJumpListItem_SetFilePath(pObject: *mut c_void, filePath: *mut c_void);
+    pub fn wxTaskBarJumpListItem_GetArguments(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxTaskBarJumpListItem_SetArguments(pObject: *mut c_void, arguments: *mut c_void);
+    pub fn wxTaskBarJumpListItem_GetTooltip(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxTaskBarJumpListItem_SetTooltip(pObject: *mut c_void, tooltip: *mut c_void);
+    pub fn wxTaskBarJumpListItem_GetIconPath(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxTaskBarJumpListItem_SetIconPath(pObject: *mut c_void, iconPath: *mut c_void);
+    pub fn wxTaskBarJumpListItem_GetIconIndex(pObject: *mut c_void) -> c_int;
+    pub fn wxTaskBarJumpListItem_SetIconIndex(pObject: *mut c_void, iconIndex: c_int);
+    pub fn wxTaskBarJumpListItem_GetCategory(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxTaskBarJumpListItem_SetCategory(pObject: *mut c_void, category: *mut c_void);
+
+    // wxTextEntryBase
+    pub fn wxTextEntryBase_Delete(pObject: *mut c_void);
+    pub fn wxTextEntryBase_SetValue(pObject: *mut c_void, value: *mut c_void);
+    pub fn wxTextEntryBase_ChangeValue(pObject: *mut c_void, value: *mut c_void);
+    pub fn wxTextEntryBase_WriteText(pObject: *mut c_void, text: *mut c_void);
+    pub fn wxTextEntryBase_AppendText(pObject: *mut c_void, text: *mut c_void);
+    pub fn wxTextEntryBase_GetValue(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxTextEntryBase_GetRange(pObject: *mut c_void, from: c_long, to: c_long) -> *mut c_void;
+    pub fn wxTextEntryBase_IsEmpty(pObject: *mut c_void) -> c_int;
+    pub fn wxTextEntryBase_Replace(pObject: *mut c_void, from: c_long, to: c_long, value: *mut c_void);
+    pub fn wxTextEntryBase_Remove(pObject: *mut c_void, from: c_long, to: c_long);
+    pub fn wxTextEntryBase_Clear(pObject: *mut c_void);
+    pub fn wxTextEntryBase_RemoveSelection(pObject: *mut c_void);
+    pub fn wxTextEntryBase_Copy(pObject: *mut c_void);
+    pub fn wxTextEntryBase_Cut(pObject: *mut c_void);
+    pub fn wxTextEntryBase_Paste(pObject: *mut c_void);
+    pub fn wxTextEntryBase_CanCopy(pObject: *mut c_void) -> c_int;
+    pub fn wxTextEntryBase_CanCut(pObject: *mut c_void) -> c_int;
+    pub fn wxTextEntryBase_CanPaste(pObject: *mut c_void) -> c_int;
+    pub fn wxTextEntryBase_Undo(pObject: *mut c_void);
+    pub fn wxTextEntryBase_Redo(pObject: *mut c_void);
+    pub fn wxTextEntryBase_CanUndo(pObject: *mut c_void) -> c_int;
+    pub fn wxTextEntryBase_CanRedo(pObject: *mut c_void) -> c_int;
+    pub fn wxTextEntryBase_SetInsertionPoint(pObject: *mut c_void, pos: c_long);
+    pub fn wxTextEntryBase_SetInsertionPointEnd(pObject: *mut c_void);
+    pub fn wxTextEntryBase_GetInsertionPoint(pObject: *mut c_void) -> c_long;
+    pub fn wxTextEntryBase_GetLastPosition(pObject: *mut c_void) -> c_long;
+    pub fn wxTextEntryBase_SetSelection(pObject: *mut c_void, from: c_long, to: c_long);
+    pub fn wxTextEntryBase_SelectAll(pObject: *mut c_void);
+    pub fn wxTextEntryBase_SelectNone(pObject: *mut c_void);
+    pub fn wxTextEntryBase_GetSelection(pObject: *mut c_void, from: *mut c_long, to: *mut c_long);
+    pub fn wxTextEntryBase_HasSelection(pObject: *mut c_void) -> c_int;
+    pub fn wxTextEntryBase_GetStringSelection(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxTextEntryBase_AutoComplete(pObject: *mut c_void, choices: *mut c_void) -> c_int;
+    pub fn wxTextEntryBase_AutoCompleteFileNames(pObject: *mut c_void) -> c_int;
+    pub fn wxTextEntryBase_AutoCompleteDirectories(pObject: *mut c_void) -> c_int;
+    pub fn wxTextEntryBase_AutoComplete2(pObject: *mut c_void, completer: *mut c_void) -> c_int;
+    pub fn wxTextEntryBase_IsEditable(pObject: *mut c_void) -> c_int;
+    pub fn wxTextEntryBase_SetEditable(pObject: *mut c_void, editable: c_int);
+    pub fn wxTextEntryBase_SetMaxLength(pObject: *mut c_void, len: c_ulong);
+    pub fn wxTextEntryBase_ForceUpper(pObject: *mut c_void);
+    pub fn wxTextEntryBase_SetHint(pObject: *mut c_void, hint: *mut c_void) -> c_int;
+    pub fn wxTextEntryBase_GetHint(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxTextEntryBase_SetMargins(pObject: *mut c_void, x: c_int, y: c_int) -> c_int;
+    pub fn wxTextEntryBase_SetMargins2(pObject: *mut c_void, left: c_int, top: c_int) -> c_int;
+    pub fn wxTextEntryBase_GetMargins(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxTextEntryBase_SendTextUpdatedEvent(win: *mut c_void) -> c_int;
+    pub fn wxTextEntryBase_IsUsedForEditing(event: *mut c_void) -> c_int;
+    pub fn wxTextEntryBase_SendTextUpdatedEvent2(pObject: *mut c_void) -> c_int;
+    pub fn wxTextEntryBase_SendTextUpdatedEventIfAllowed(pObject: *mut c_void);
+    pub fn wxTextEntryBase_ForwardEnableTextChangedEvents(pObject: *mut c_void, enable: c_int);
+    pub fn wxTextEntryBase_ConvertToUpperCase(pObject: *mut c_void);
+
+    // wxTextProofOptions
+    pub fn wxTextProofOptions_Default() -> *mut c_void;
+    pub fn wxTextProofOptions_Disable() -> *mut c_void;
+    pub fn wxTextProofOptions_SpellCheck(pObject: *mut c_void, enable: c_int) -> *mut c_void;
+    pub fn wxTextProofOptions_GrammarCheck(pObject: *mut c_void, enable: c_int) -> *mut c_void;
+    pub fn wxTextProofOptions_Language(pObject: *mut c_void, lang: *mut c_void) -> *mut c_void;
+    pub fn wxTextProofOptions_IsSpellCheckEnabled(pObject: *mut c_void) -> c_int;
+    pub fn wxTextProofOptions_IsGrammarCheckEnabled(pObject: *mut c_void) -> c_int;
+    pub fn wxTextProofOptions_GetLang(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxTextProofOptions_AnyChecksEnabled(pObject: *mut c_void) -> c_int;
+
+    // wxThumbBarButton
+    pub fn wxThumbBarButton_CreateDefault() -> *mut c_void;
+    pub fn wxThumbBarButton_Create(id: c_int, icon: *mut c_void, tooltip: *mut c_void, enable: c_int, dismissOnClick: c_int, hasBackground: c_int, shown: c_int, interactive: c_int) -> *mut c_void;
+    pub fn wxThumbBarButton_CreateOnExisting(pObject: *mut c_void, id: c_int, icon: *mut c_void, tooltip: *mut c_void, enable: c_int, dismissOnClick: c_int, hasBackground: c_int, shown: c_int, interactive: c_int) -> c_int;
+    pub fn wxThumbBarButton_GetID(pObject: *mut c_void) -> c_int;
+    pub fn wxThumbBarButton_GetIcon(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxThumbBarButton_GetTooltip(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxThumbBarButton_IsEnable(pObject: *mut c_void) -> c_int;
+    pub fn wxThumbBarButton_Enable(pObject: *mut c_void, enable: c_int);
+    pub fn wxThumbBarButton_Disable(pObject: *mut c_void);
+    pub fn wxThumbBarButton_IsDismissOnClick(pObject: *mut c_void) -> c_int;
+    pub fn wxThumbBarButton_EnableDismissOnClick(pObject: *mut c_void, enable: c_int);
+    pub fn wxThumbBarButton_DisableDimissOnClick(pObject: *mut c_void);
+    pub fn wxThumbBarButton_HasBackground(pObject: *mut c_void) -> c_int;
+    pub fn wxThumbBarButton_SetHasBackground(pObject: *mut c_void, has: c_int);
+    pub fn wxThumbBarButton_IsShown(pObject: *mut c_void) -> c_int;
+    pub fn wxThumbBarButton_Show(pObject: *mut c_void, shown: c_int);
+    pub fn wxThumbBarButton_Hide(pObject: *mut c_void);
+    pub fn wxThumbBarButton_IsInteractive(pObject: *mut c_void) -> c_int;
+    pub fn wxThumbBarButton_SetInteractive(pObject: *mut c_void, interactive: c_int);
+    pub fn wxThumbBarButton_SetParent(pObject: *mut c_void, parent: *mut c_void);
+    pub fn wxThumbBarButton_GetParent(pObject: *mut c_void) -> *mut c_void;
+
+    // wxTouchSequenceId
+    pub fn wxTouchSequenceId_Unset(pObject: *mut c_void);
+    pub fn wxTouchSequenceId_GetID(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxTouchSequenceId_IsOk(pObject: *mut c_void) -> c_int;
+
+    // wxTreeCtrlBase
+    pub fn wxTreeCtrlBase_GetCount(pObject: *mut c_void) -> c_uint;
+    pub fn wxTreeCtrlBase_GetIndent(pObject: *mut c_void) -> c_uint;
+    pub fn wxTreeCtrlBase_SetIndent(pObject: *mut c_void, indent: c_uint);
+    pub fn wxTreeCtrlBase_GetSpacing(pObject: *mut c_void) -> c_uint;
+    pub fn wxTreeCtrlBase_SetSpacing(pObject: *mut c_void, spacing: c_uint);
+    pub fn wxTreeCtrlBase_HasStateImages(pObject: *mut c_void) -> c_int;
+    pub fn wxTreeCtrlBase_GetStateImageCount(pObject: *mut c_void) -> c_int;
+    pub fn wxTreeCtrlBase_GetStateImageList(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxTreeCtrlBase_SetStateImageList(pObject: *mut c_void, imageList: *mut c_void);
+    pub fn wxTreeCtrlBase_AssignStateImageList(pObject: *mut c_void, imageList: *mut c_void);
+    pub fn wxTreeCtrlBase_GetItemText(pObject: *mut c_void, item: *mut c_void) -> *mut c_void;
+    pub fn wxTreeCtrlBase_GetItemImage(pObject: *mut c_void, item: *mut c_void, which: c_int) -> c_int;
+    pub fn wxTreeCtrlBase_GetItemData(pObject: *mut c_void, item: *mut c_void) -> *mut c_void;
+    pub fn wxTreeCtrlBase_GetItemTextColour(pObject: *mut c_void, item: *mut c_void) -> *mut c_void;
+    pub fn wxTreeCtrlBase_GetItemBackgroundColour(pObject: *mut c_void, item: *mut c_void) -> *mut c_void;
+    pub fn wxTreeCtrlBase_GetItemFont(pObject: *mut c_void, item: *mut c_void) -> *mut c_void;
+    pub fn wxTreeCtrlBase_GetItemState(pObject: *mut c_void, item: *mut c_void) -> c_int;
+    pub fn wxTreeCtrlBase_SetItemText(pObject: *mut c_void, item: *mut c_void, text: *mut c_void);
+    pub fn wxTreeCtrlBase_SetItemImage(pObject: *mut c_void, item: *mut c_void, image: c_int, which: c_int);
+    pub fn wxTreeCtrlBase_SetItemData(pObject: *mut c_void, item: *mut c_void, data: *mut c_void);
+    pub fn wxTreeCtrlBase_SetItemHasChildren(pObject: *mut c_void, item: *mut c_void, has: c_int);
+    pub fn wxTreeCtrlBase_SetItemBold(pObject: *mut c_void, item: *mut c_void, bold: c_int);
+    pub fn wxTreeCtrlBase_SetItemDropHighlight(pObject: *mut c_void, item: *mut c_void, highlight: c_int);
+    pub fn wxTreeCtrlBase_SetItemTextColour(pObject: *mut c_void, item: *mut c_void, col: *mut c_void);
+    pub fn wxTreeCtrlBase_SetItemBackgroundColour(pObject: *mut c_void, item: *mut c_void, col: *mut c_void);
+    pub fn wxTreeCtrlBase_SetItemFont(pObject: *mut c_void, item: *mut c_void, font: *mut c_void);
+    pub fn wxTreeCtrlBase_SetItemState(pObject: *mut c_void, item: *mut c_void, state: c_int);
+    pub fn wxTreeCtrlBase_IsVisible(pObject: *mut c_void, item: *mut c_void) -> c_int;
+    pub fn wxTreeCtrlBase_ItemHasChildren(pObject: *mut c_void, item: *mut c_void) -> c_int;
+    pub fn wxTreeCtrlBase_HasChildren(pObject: *mut c_void, item: *mut c_void) -> c_int;
+    pub fn wxTreeCtrlBase_IsExpanded(pObject: *mut c_void, item: *mut c_void) -> c_int;
+    pub fn wxTreeCtrlBase_IsSelected(pObject: *mut c_void, item: *mut c_void) -> c_int;
+    pub fn wxTreeCtrlBase_IsBold(pObject: *mut c_void, item: *mut c_void) -> c_int;
+    pub fn wxTreeCtrlBase_IsEmpty(pObject: *mut c_void) -> c_int;
+    pub fn wxTreeCtrlBase_GetChildrenCount(pObject: *mut c_void, item: *mut c_void, recursively: c_int) -> usize;
+    pub fn wxTreeCtrlBase_GetRootItem(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxTreeCtrlBase_GetSelection(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxTreeCtrlBase_GetSelections(pObject: *mut c_void, selections: *mut c_void) -> usize;
+    pub fn wxTreeCtrlBase_GetFocusedItem(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxTreeCtrlBase_ClearFocusedItem(pObject: *mut c_void);
+    pub fn wxTreeCtrlBase_SetFocusedItem(pObject: *mut c_void, item: *mut c_void);
+    pub fn wxTreeCtrlBase_GetItemParent(pObject: *mut c_void, item: *mut c_void) -> *mut c_void;
+    pub fn wxTreeCtrlBase_GetFirstChild(pObject: *mut c_void, item: *mut c_void, cookie: *mut c_void) -> *mut c_void;
+    pub fn wxTreeCtrlBase_GetNextChild(pObject: *mut c_void, item: *mut c_void, cookie: *mut c_void) -> *mut c_void;
+    pub fn wxTreeCtrlBase_GetLastChild(pObject: *mut c_void, item: *mut c_void) -> *mut c_void;
+    pub fn wxTreeCtrlBase_GetNextSibling(pObject: *mut c_void, item: *mut c_void) -> *mut c_void;
+    pub fn wxTreeCtrlBase_GetPrevSibling(pObject: *mut c_void, item: *mut c_void) -> *mut c_void;
+    pub fn wxTreeCtrlBase_GetFirstVisibleItem(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxTreeCtrlBase_GetNextVisible(pObject: *mut c_void, item: *mut c_void) -> *mut c_void;
+    pub fn wxTreeCtrlBase_GetPrevVisible(pObject: *mut c_void, item: *mut c_void) -> *mut c_void;
+    pub fn wxTreeCtrlBase_AddRoot(pObject: *mut c_void, text: *mut c_void, image: c_int, selImage: c_int, data: *mut c_void) -> *mut c_void;
+    pub fn wxTreeCtrlBase_PrependItem(pObject: *mut c_void, parent: *mut c_void, text: *mut c_void, image: c_int, selImage: c_int, data: *mut c_void) -> *mut c_void;
+    pub fn wxTreeCtrlBase_InsertItem(pObject: *mut c_void, parent: *mut c_void, idPrevious: *mut c_void, text: *mut c_void, image: c_int, selImage: c_int, data: *mut c_void) -> *mut c_void;
+    pub fn wxTreeCtrlBase_InsertItem2(pObject: *mut c_void, parent: *mut c_void, pos: usize, text: *mut c_void, image: c_int, selImage: c_int, data: *mut c_void) -> *mut c_void;
+    pub fn wxTreeCtrlBase_AppendItem(pObject: *mut c_void, parent: *mut c_void, text: *mut c_void, image: c_int, selImage: c_int, data: *mut c_void) -> *mut c_void;
+    pub fn wxTreeCtrlBase_Delete(pObject: *mut c_void, item: *mut c_void);
+    pub fn wxTreeCtrlBase_DeleteChildren(pObject: *mut c_void, item: *mut c_void);
+    pub fn wxTreeCtrlBase_DeleteAllItems(pObject: *mut c_void);
+    pub fn wxTreeCtrlBase_Expand(pObject: *mut c_void, item: *mut c_void);
+    pub fn wxTreeCtrlBase_ExpandAllChildren(pObject: *mut c_void, item: *mut c_void);
+    pub fn wxTreeCtrlBase_ExpandAll(pObject: *mut c_void);
+    pub fn wxTreeCtrlBase_Collapse(pObject: *mut c_void, item: *mut c_void);
+    pub fn wxTreeCtrlBase_CollapseAllChildren(pObject: *mut c_void, item: *mut c_void);
+    pub fn wxTreeCtrlBase_CollapseAll(pObject: *mut c_void);
+    pub fn wxTreeCtrlBase_CollapseAndReset(pObject: *mut c_void, item: *mut c_void);
+    pub fn wxTreeCtrlBase_Toggle(pObject: *mut c_void, item: *mut c_void);
+    pub fn wxTreeCtrlBase_Unselect(pObject: *mut c_void);
+    pub fn wxTreeCtrlBase_UnselectAll(pObject: *mut c_void);
+    pub fn wxTreeCtrlBase_SelectItem(pObject: *mut c_void, item: *mut c_void, select: c_int);
+    pub fn wxTreeCtrlBase_SelectChildren(pObject: *mut c_void, parent: *mut c_void);
+    pub fn wxTreeCtrlBase_UnselectItem(pObject: *mut c_void, item: *mut c_void);
+    pub fn wxTreeCtrlBase_ToggleItemSelection(pObject: *mut c_void, item: *mut c_void);
+    pub fn wxTreeCtrlBase_EnsureVisible(pObject: *mut c_void, item: *mut c_void);
+    pub fn wxTreeCtrlBase_ScrollTo(pObject: *mut c_void, item: *mut c_void);
+    pub fn wxTreeCtrlBase_EditLabel(pObject: *mut c_void, item: *mut c_void, textCtrlClass: *mut c_void) -> *mut c_void;
+    pub fn wxTreeCtrlBase_GetEditControl(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxTreeCtrlBase_EndEditLabel(pObject: *mut c_void, item: *mut c_void, discardChanges: c_int);
+    pub fn wxTreeCtrlBase_EnableBellOnNoMatch(pObject: *mut c_void, on: c_int);
+    pub fn wxTreeCtrlBase_OnCompareItems(pObject: *mut c_void, item1: *mut c_void, item2: *mut c_void) -> c_int;
+    pub fn wxTreeCtrlBase_SortChildren(pObject: *mut c_void, item: *mut c_void);
+    pub fn wxTreeCtrlBase_HitTest(pObject: *mut c_void, x: c_int, y: c_int) -> *mut c_void;
+    pub fn wxTreeCtrlBase_HitTest2(pObject: *mut c_void, x: c_int, y: c_int, flags: *mut c_int) -> *mut c_void;
+    pub fn wxTreeCtrlBase_GetBoundingRect(pObject: *mut c_void, item: *mut c_void, rect: *mut c_void, textOnly: c_int) -> c_int;
+    pub fn wxTreeCtrlBase_ShouldInheritColours(pObject: *mut c_void) -> c_int;
+    pub fn wxTreeCtrlBase_SetQuickBestSize(pObject: *mut c_void, q: c_int);
+    pub fn wxTreeCtrlBase_GetQuickBestSize(pObject: *mut c_void) -> c_int;
+    pub fn wxTreeCtrlBase_EnableSystemTheme(pObject: *mut c_void, enable: c_int);
+    pub fn wxTreeCtrlBase_GetImageCount(pObject: *mut c_void) -> c_int;
+    pub fn wxTreeCtrlBase_GetImageList(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxTreeCtrlBase_HasImages(pObject: *mut c_void) -> c_int;
+    pub fn wxTreeCtrlBase_IsSystemThemeDisabled(pObject: *mut c_void) -> c_int;
+    pub fn wxTreeCtrlBase_TakeOwnership(pObject: *mut c_void);
+
+    // wxTreeListItemComparator
+    pub fn wxTreeListItemComparator_Compare(pObject: *mut c_void, treelist: *mut c_void, column: c_uint, first: *mut c_void, second: *mut c_void) -> c_int;
+    pub fn wxTreeListItemComparator_Delete(pObject: *mut c_void);
+
+    // wxULongLong
+    pub fn wxULongLong_CreateDefault() -> *mut c_void;
+    pub fn wxULongLong_Create(ll: c_int) -> *mut c_void;
+    pub fn wxULongLong_Create2(hi: c_int, lo: c_int) -> *mut c_void;
+    pub fn wxULongLong_GetHi(pObject: *mut c_void) -> c_int;
+    pub fn wxULongLong_GetLo(pObject: *mut c_void) -> c_int;
+    pub fn wxULongLong_GetValue(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxULongLong_ToULong(pObject: *mut c_void) -> c_ulong;
+    pub fn wxULongLong_ToDouble(pObject: *mut c_void) -> c_double;
+    pub fn wxULongLong_ToString(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxULongLong_asArray(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxULongLong_CreateFromInt64(value: i64) -> *mut c_void;
+    pub fn wxULongLong_Delete(pObject: *mut c_void);
+    pub fn wxULongLong_GetValue64(pObject: *mut c_void) -> i64;
+
+    // wxUniChar
+    pub fn wxUniChar_CreateDefault() -> *mut c_void;
+    pub fn wxUniChar_Create2(c: u8) -> *mut c_void;
+    pub fn wxUniChar_GetValue(pObject: *mut c_void) -> c_int;
+    pub fn wxUniChar_IsAscii(pObject: *mut c_void) -> c_int;
+    pub fn wxUniChar_GetAsChar(pObject: *mut c_void, c: *mut c_char) -> c_int;
+    pub fn wxUniChar_IsBMP(value: c_int) -> c_int;
+    pub fn wxUniChar_IsSupplementary(value: c_int) -> c_int;
+    pub fn wxUniChar_HighSurrogate(value: c_int) -> c_int;
+    pub fn wxUniChar_LowSurrogate(value: c_int) -> c_int;
+    pub fn wxUniChar_IsBMP2(pObject: *mut c_void) -> c_int;
+    pub fn wxUniChar_IsSupplementary2(pObject: *mut c_void) -> c_int;
+    pub fn wxUniChar_HighSurrogate2(pObject: *mut c_void) -> c_int;
+    pub fn wxUniChar_LowSurrogate2(pObject: *mut c_void) -> c_int;
+
+    // wxWebAuthChallenge
+    pub fn wxWebAuthChallenge_CreateDefault() -> *mut c_void;
+    pub fn wxWebAuthChallenge_Create(other: *mut c_void) -> *mut c_void;
+    pub fn wxWebAuthChallenge_Delete(pObject: *mut c_void);
+    pub fn wxWebAuthChallenge_IsOk(pObject: *mut c_void) -> c_int;
+    pub fn wxWebAuthChallenge_GetSource(pObject: *mut c_void) -> c_int;
+    pub fn wxWebAuthChallenge_SetCredentials(pObject: *mut c_void, cred: *mut c_void);
+
+    // wxWebCredentials
+    pub fn wxWebCredentials_CreateDefault(user: *mut c_void, password: *mut c_void) -> *mut c_void;
+    pub fn wxWebCredentials_IsOk(pObject: *mut c_void) -> c_int;
+    pub fn wxWebCredentials_GetUser(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxWebCredentials_GetPassword(pObject: *mut c_void) -> *mut c_void;
+
+    // wxWebRequest
+    pub fn wxWebRequest_CreateDefault() -> *mut c_void;
+    pub fn wxWebRequest_Create(other: *mut c_void) -> *mut c_void;
+    pub fn wxWebRequest_Start(pObject: *mut c_void);
+    pub fn wxWebRequest_Cancel(pObject: *mut c_void);
+    pub fn wxWebRequest_GetAuthChallenge(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxWebRequest_GetId(pObject: *mut c_void) -> c_int;
+    pub fn wxWebRequest_GetSession(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxWebRequest_GetState(pObject: *mut c_void) -> c_int;
+    pub fn wxWebRequest_IsOk(pObject: *mut c_void) -> c_int;
+    pub fn wxWebRequest_SetStorage(pObject: *mut c_void, storage: c_int);
+    pub fn wxWebRequest_GetBytesReceived(pObject: *mut c_void) -> i64;
+    pub fn wxWebRequest_GetBytesExpectedToReceive(pObject: *mut c_void) -> i64;
+    pub fn wxWebRequest_DisablePeerVerify(pObject: *mut c_void, disable: c_int);
+    pub fn wxWebRequest_GetBytesExpectedToSend(pObject: *mut c_void) -> i64;
+    pub fn wxWebRequest_GetBytesSent(pObject: *mut c_void) -> i64;
+    pub fn wxWebRequest_GetSecurityFlags(pObject: *mut c_void) -> c_int;
+    pub fn wxWebRequest_GetStorage(pObject: *mut c_void) -> c_int;
+    pub fn wxWebRequest_IsPeerVerifyDisabled(pObject: *mut c_void) -> c_int;
+    pub fn wxWebRequest_MakeInsecure(pObject: *mut c_void, flags: c_int);
+    pub fn wxWebRequest_SetHeader(pObject: *mut c_void, name: *mut c_void, value: *mut c_void);
+    pub fn wxWebRequest_SetMethod(pObject: *mut c_void, method: *mut c_void);
+    pub fn wxWebRequest_SetTimeouts(pObject: *mut c_void, connectionTimeoutMs: c_long, dataTimeoutMs: c_long);
+
+    // wxWebRequestEvent
+    pub fn wxWebRequestEvent_GetRequest(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxWebRequestEvent_GetResponse(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxWebRequestEvent_GetErrorDescription(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxWebRequestEvent_GetDataFile(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxWebRequestEvent_SetDataFile(pObject: *mut c_void, dataFile: *mut c_void);
+    pub fn wxWebRequestEvent_GetDataBuffer(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxWebRequestEvent_GetDataSize(pObject: *mut c_void) -> usize;
+    pub fn wxWebRequestEvent_SetDataBuffer(pObject: *mut c_void, dataBuf: *mut c_void);
+    pub fn wxWebRequestEvent_Clone(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxWebRequestEvent_GetState(pObject: *mut c_void) -> c_int;
+
+    // wxWebSession
+    pub fn wxWebSession_CreateDefault() -> *mut c_void;
+    pub fn wxWebSession_Create(other: *mut c_void) -> *mut c_void;
+    pub fn wxWebSession_GetDefault() -> *mut c_void;
+    pub fn wxWebSession_New(backend: *mut c_void) -> *mut c_void;
+    pub fn wxWebSession_CreateRequest(pObject: *mut c_void, handler: *mut c_void, url: *mut c_void, id: c_int) -> *mut c_void;
+    pub fn wxWebSession_EnablePersistentStorage(pObject: *mut c_void, enable: c_int) -> c_int;
+    pub fn wxWebSession_AddCommonHeader(pObject: *mut c_void, name: *mut c_void, value: *mut c_void);
+    pub fn wxWebSession_Close(pObject: *mut c_void);
+    pub fn wxWebSession_GetLibraryVersionInfo(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxWebSession_GetTempDir(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxWebSession_IsOpened(pObject: *mut c_void) -> c_int;
+    pub fn wxWebSession_SetBaseURL(pObject: *mut c_void, url: *mut c_void) -> c_int;
+    pub fn wxWebSession_SetTempDir(pObject: *mut c_void, dir: *mut c_void);
+    pub fn wxWebSession_IsBackendAvailable(backend: *mut c_void) -> c_int;
+
+    // wxWebViewArchiveHandler
+    pub fn wxWebViewArchiveHandler_Create(scheme: *mut c_void) -> *mut c_void;
+    pub fn wxWebViewArchiveHandler_GetFile(pObject: *mut c_void, uri: *mut c_void) -> *mut c_void;
+
+    // wxWebViewFSHandler
+    pub fn wxWebViewFSHandler_Create(scheme: *mut c_void) -> *mut c_void;
+    pub fn wxWebViewFSHandler_GetFile(pObject: *mut c_void, uri: *mut c_void) -> *mut c_void;
+
+    // wxWebViewHandlerRequest
+    pub fn wxWebViewHandlerRequest_Delete(pObject: *mut c_void);
+    pub fn wxWebViewHandlerRequest_GetRawURI(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxWebViewHandlerRequest_GetURI(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxWebViewHandlerRequest_GetData(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxWebViewHandlerRequest_GetDataString(pObject: *mut c_void, conv: *mut c_void) -> *mut c_void;
+    pub fn wxWebViewHandlerRequest_GetMethod(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxWebViewHandlerRequest_GetHeader(pObject: *mut c_void, name: *mut c_void) -> *mut c_void;
+
+    // wxWebViewHandlerResponse
+    pub fn wxWebViewHandlerResponse_Delete(pObject: *mut c_void);
+    pub fn wxWebViewHandlerResponse_SetStatus(pObject: *mut c_void, status: c_int);
+    pub fn wxWebViewHandlerResponse_SetContentType(pObject: *mut c_void, contentType: *mut c_void);
+    pub fn wxWebViewHandlerResponse_SetHeader(pObject: *mut c_void, name: *mut c_void, value: *mut c_void);
+    pub fn wxWebViewHandlerResponse_Finish2(pObject: *mut c_void, text: *mut c_void, conv: *mut c_void);
+    pub fn wxWebViewHandlerResponse_FinishWithError(pObject: *mut c_void);
+    pub fn wxWebViewHandlerResponse_Finish(pObject: *mut c_void, text: *mut c_void);
+
+    // wxWebViewHistoryItem
+    pub fn wxWebViewHistoryItem_Create(url: *mut c_void, title: *mut c_void) -> *mut c_void;
+    pub fn wxWebViewHistoryItem_GetUrl(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxWebViewHistoryItem_GetTitle(pObject: *mut c_void) -> *mut c_void;
+
+    // wxWebViewIE
+    pub fn wxWebViewIE_Create(pObject: *mut c_void, parent: *mut c_void, id: c_int, url: *mut c_void, x: c_int, y: c_int, width: c_int, height: c_int, style: c_long, name: *mut c_void) -> c_int;
+    pub fn wxWebViewIE_LoadURL(pObject: *mut c_void, url: *mut c_void);
+    pub fn wxWebViewIE_CanGoForward(pObject: *mut c_void) -> c_int;
+    pub fn wxWebViewIE_CanGoBack(pObject: *mut c_void) -> c_int;
+    pub fn wxWebViewIE_GoBack(pObject: *mut c_void);
+    pub fn wxWebViewIE_GoForward(pObject: *mut c_void);
+    pub fn wxWebViewIE_ClearHistory(pObject: *mut c_void);
+    pub fn wxWebViewIE_EnableHistory(pObject: *mut c_void, enable: c_int);
+    pub fn wxWebViewIE_Stop(pObject: *mut c_void);
+    pub fn wxWebViewIE_Reload(pObject: *mut c_void, flags: c_int);
+    pub fn wxWebViewIE_GetPageSource(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxWebViewIE_GetPageText(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxWebViewIE_IsBusy(pObject: *mut c_void) -> c_int;
+    pub fn wxWebViewIE_GetCurrentURL(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxWebViewIE_GetCurrentTitle(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxWebViewIE_SetZoomType(pObject: *mut c_void, value: c_int);
+    pub fn wxWebViewIE_GetZoomType(pObject: *mut c_void) -> c_int;
+    pub fn wxWebViewIE_CanSetZoomType(pObject: *mut c_void, value: c_int) -> c_int;
+    pub fn wxWebViewIE_Print(pObject: *mut c_void);
+    pub fn wxWebViewIE_GetZoom(pObject: *mut c_void) -> c_int;
+    pub fn wxWebViewIE_GetZoomFactor(pObject: *mut c_void) -> c_float;
+    pub fn wxWebViewIE_SetZoom(pObject: *mut c_void, zoom: c_int);
+    pub fn wxWebViewIE_SetZoomFactor(pObject: *mut c_void, zoom: c_float);
+    pub fn wxWebViewIE_CanCut(pObject: *mut c_void) -> c_int;
+    pub fn wxWebViewIE_CanCopy(pObject: *mut c_void) -> c_int;
+    pub fn wxWebViewIE_CanPaste(pObject: *mut c_void) -> c_int;
+    pub fn wxWebViewIE_Cut(pObject: *mut c_void);
+    pub fn wxWebViewIE_Copy(pObject: *mut c_void);
+    pub fn wxWebViewIE_Paste(pObject: *mut c_void);
+    pub fn wxWebViewIE_CanUndo(pObject: *mut c_void) -> c_int;
+    pub fn wxWebViewIE_CanRedo(pObject: *mut c_void) -> c_int;
+    pub fn wxWebViewIE_Undo(pObject: *mut c_void);
+    pub fn wxWebViewIE_Redo(pObject: *mut c_void);
+    pub fn wxWebViewIE_Find(pObject: *mut c_void, text: *mut c_void, flags: c_int) -> c_long;
+    pub fn wxWebViewIE_SetEditable(pObject: *mut c_void, enable: c_int);
+    pub fn wxWebViewIE_IsEditable(pObject: *mut c_void) -> c_int;
+    pub fn wxWebViewIE_SelectAll(pObject: *mut c_void);
+    pub fn wxWebViewIE_HasSelection(pObject: *mut c_void) -> c_int;
+    pub fn wxWebViewIE_DeleteSelection(pObject: *mut c_void);
+    pub fn wxWebViewIE_GetSelectedText(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxWebViewIE_GetSelectedSource(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxWebViewIE_ClearSelection(pObject: *mut c_void);
+    pub fn wxWebViewIE_RunScript(pObject: *mut c_void, javascript: *mut c_void, output: *mut c_void) -> c_int;
+    pub fn wxWebViewIE_GetNativeBackend(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxWebViewIE_IsOfflineMode(pObject: *mut c_void) -> c_int;
+    pub fn wxWebViewIE_SetOfflineMode(pObject: *mut c_void, offline: c_int);
+    pub fn wxWebViewIE_GetIETextZoom(pObject: *mut c_void) -> c_int;
+    pub fn wxWebViewIE_SetIETextZoom(pObject: *mut c_void, level: c_int);
+    pub fn wxWebViewIE_GetIEOpticalZoom(pObject: *mut c_void) -> c_int;
+    pub fn wxWebViewIE_GetIEOpticalZoomFactor(pObject: *mut c_void) -> c_int;
+    pub fn wxWebViewIE_SetIEOpticalZoom(pObject: *mut c_void, level: c_int);
+    pub fn wxWebViewIE_SetIEOpticalZoomFactor(pObject: *mut c_void, zoom: c_int);
+    pub fn wxWebViewIE_onActiveXEvent(pObject: *mut c_void, evt: *mut c_void);
+    pub fn wxWebViewIE_onEraseBg(pObject: *mut c_void, value: *mut c_void);
+    pub fn wxWebViewIE_MSWSetEmulationLevel(level: c_int) -> c_int;
+    pub fn wxWebViewIE_MSWSetModernEmulationLevel(modernLevel: c_int) -> c_int;
+
+    // wxWebViewWindowFeatures
+    pub fn wxWebViewWindowFeatures_Delete(pObject: *mut c_void);
+    pub fn wxWebViewWindowFeatures_GetChildWebView(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxWebViewWindowFeatures_GetPosition(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxWebViewWindowFeatures_GetSize(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxWebViewWindowFeatures_ShouldDisplayMenuBar(pObject: *mut c_void) -> c_int;
+    pub fn wxWebViewWindowFeatures_ShouldDisplayStatusBar(pObject: *mut c_void) -> c_int;
+    pub fn wxWebViewWindowFeatures_ShouldDisplayToolBar(pObject: *mut c_void) -> c_int;
+    pub fn wxWebViewWindowFeatures_ShouldDisplayScrollBars(pObject: *mut c_void) -> c_int;
+
+    // wxWindowAccessible
+    pub fn wxWindowAccessible_Create(win: *mut c_void) -> *mut c_void;
+    pub fn wxWindowAccessible_GetLocation(pObject: *mut c_void, rect: *mut c_void, elementId: c_int) -> c_int;
+    pub fn wxWindowAccessible_GetName(pObject: *mut c_void, childId: c_int, name: *mut c_void) -> c_int;
+    pub fn wxWindowAccessible_GetChildCount(pObject: *mut c_void, childCount: *mut c_int) -> c_int;
+    pub fn wxWindowAccessible_DoDefaultAction(pObject: *mut c_void, childId: c_int) -> c_int;
+    pub fn wxWindowAccessible_GetDefaultAction(pObject: *mut c_void, childId: c_int, actionName: *mut c_void) -> c_int;
+    pub fn wxWindowAccessible_GetDescription(pObject: *mut c_void, childId: c_int, description: *mut c_void) -> c_int;
+    pub fn wxWindowAccessible_GetHelpText(pObject: *mut c_void, childId: c_int, helpText: *mut c_void) -> c_int;
+    pub fn wxWindowAccessible_GetKeyboardShortcut(pObject: *mut c_void, childId: c_int, shortcut: *mut c_void) -> c_int;
+    pub fn wxWindowAccessible_GetRole(pObject: *mut c_void, childId: c_int, role: *mut c_void) -> c_int;
+    pub fn wxWindowAccessible_GetState(pObject: *mut c_void, childId: c_int, state: *mut c_long) -> c_int;
+    pub fn wxWindowAccessible_GetValue(pObject: *mut c_void, childId: c_int, strValue: *mut c_void) -> c_int;
+    pub fn wxWindowAccessible_Select(pObject: *mut c_void, childId: c_int, selectFlags: c_int) -> c_int;
+    pub fn wxWindowAccessible_GetSelections(pObject: *mut c_void, selections: *mut c_void) -> c_int;
+
+    // wxWindowIDRef
+    pub fn wxWindowIDRef_CreateDefault() -> *mut c_void;
+    pub fn wxWindowIDRef_Create(id: c_int) -> *mut c_void;
+    pub fn wxWindowIDRef_Create2(id: c_long) -> *mut c_void;
+    pub fn wxWindowIDRef_Create3(id: *mut c_void) -> *mut c_void;
+    pub fn wxWindowIDRef_Delete(pObject: *mut c_void);
+    pub fn wxWindowIDRef_GetValue(pObject: *mut c_void) -> c_int;
+
+    // wxXPMHandler
+    pub fn wxXPMHandler_CreateDefault() -> *mut c_void;
+    pub fn wxXPMHandler_LoadFile(pObject: *mut c_void, image: *mut c_void, stream: *mut c_void, verbose: c_int, index: c_int) -> c_int;
+    pub fn wxXPMHandler_SaveFile(pObject: *mut c_void, image: *mut c_void, stream: *mut c_void, verbose: c_int) -> c_int;
+
     // wxAccessible
     pub fn wxAccessible_Create(win: *mut c_void, pObject: *mut c_void) -> *mut c_void;
     pub fn wxAccessible_Delete(pObject: *mut c_void);
@@ -3267,6 +5544,8 @@ extern "C" {
     pub fn wxAccessible_SetGetRoleResult(pObject: *mut c_void, role: c_int);
     pub fn wxAccessible_SetGetStateResult(pObject: *mut c_void, state: c_int);
     pub fn wxAccessible_SetGetFocusResult(pObject: *mut c_void, childId: c_int, child: *mut c_void);
+    pub fn wxAccessible_GetNameOverride(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxAccessible_SetNameOverride(pObject: *mut c_void, name: *mut c_void);
 
     // kwxAccString
     pub fn kwxAccString_SetValue(name: *mut c_void, value: *const c_char);
@@ -3287,6 +5566,7 @@ extern "C" {
     pub fn wxWindow_GetContainingSizer(pObject: *mut c_void) -> *mut c_void;
     pub fn wxWindow_GetMinSizeFromKnownDirection(pObject: *mut c_void, direction: c_int, size: c_int, availableOtherDir: c_int) -> *mut c_void;
     pub fn wxWindow_IsTransparentBackgroundSupported(pObject: *mut c_void, reason: *mut c_void) -> c_int;
+    pub fn wxWindow_GetTransparentBackgroundReason(pObject: *mut c_void) -> *mut c_void;
     pub fn wxWindow_PostSizeEvent(pObject: *mut c_void);
     pub fn wxWindow_UnreserveControlId(id: c_int, count: c_int);
     pub fn wxWindow_GetWindowVariant(pObject: *mut c_void) -> c_int;
@@ -3424,6 +5704,32 @@ extern "C" {
     pub fn wxWindow_CanBeOutsideClientArea(pObject: *mut c_void) -> c_int;
     pub fn wxWindow_CanApplyThemeBorder(pObject: *mut c_void) -> c_int;
     pub fn wxWindow_IsTopNavigationDomain(pObject: *mut c_void, kind: c_int) -> c_int;
+    pub fn wxWindow_AsWindow(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxWindow_GetCapture() -> *mut c_void;
+    pub fn wxWindow_GetGrandParent(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxWindow_GetNextSibling(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxWindow_GetPrevSibling(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxWindow_GetAncestorWithCustomPalette(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxWindow_GetMainWindowOfCompositeControl(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxWindow_FindWindowForName(pObject: *mut c_void, name: *mut c_void) -> *mut c_void;
+    pub fn wxWindow_GetScrollHelper(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxWindow_GetClientObject(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxWindow_GetCursorBundle(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxWindow_GetBorderDefault(pObject: *mut c_void) -> c_int;
+    pub fn wxWindow_GetBestSizeWH(pObject: *mut c_void, width: *mut c_int, height: *mut c_int);
+    pub fn wxWindow_GetClientSizeWH(pObject: *mut c_void, width: *mut c_int, height: *mut c_int);
+    pub fn wxWindow_GetSizeWH(pObject: *mut c_void, width: *mut c_int, height: *mut c_int);
+    pub fn wxWindow_GetVirtualSizeWH(pObject: *mut c_void, width: *mut c_int, height: *mut c_int);
+    pub fn wxWindow_GetPositionXY(pObject: *mut c_void, x: *mut c_int, y: *mut c_int);
+    pub fn wxWindow_GetScreenPositionPoint(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxWindow_GetViewStartPixels(pObject: *mut c_void, x: *mut c_int, y: *mut c_int);
+    pub fn wxWindow_GetViewStartPixelsPoint(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxWindow_IsExposedArea(pObject: *mut c_void, x: c_int, y: c_int, width: c_int, height: c_int) -> c_int;
+    pub fn wxWindow_GetDefaultAttributes(pObject: *mut c_void, font: *mut c_void, foreground: *mut c_void, background: *mut c_void);
+    pub fn wxWindow_IsUnlinked(pObject: *mut c_void) -> c_int;
+    pub fn wxWindow_InformFirstDirection(pObject: *mut c_void, direction: c_int, size: c_int, availableOtherDir: c_int) -> c_int;
+    pub fn wxWindow_OnInternalIdle(pObject: *mut c_void);
+    pub fn wxWindow_PostSizeEventToParent(pObject: *mut c_void);
     pub fn wxWindow_AddChild(pObject: *mut c_void, child: *mut c_void);
     pub fn wxWindow_CaptureMouse(pObject: *mut c_void);
     pub fn wxWindow_Center(pObject: *mut c_void, direction: c_int);
@@ -3478,6 +5784,7 @@ extern "C" {
     pub fn wxWindow_GetSize(pObject: *mut c_void) -> *mut c_void;
     pub fn wxWindow_GetSizer(pObject: *mut c_void) -> *mut c_void;
     pub fn wxWindow_GetTextExtent(pObject: *mut c_void, string: *mut c_void, x: *mut c_int, y: *mut c_int, descent: *mut c_int, externalLeading: *mut c_int, theFont: *mut c_void);
+    pub fn wxWindow_GetTextExtentSize(pObject: *mut c_void, string: *mut c_void, theFont: *mut c_void) -> *mut c_void;
     pub fn wxWindow_GetToolTip(pObject: *mut c_void) -> *mut c_void;
     pub fn wxWindow_GetUpdateRegion(pObject: *mut c_void) -> *mut c_void;
     pub fn wxWindow_GetValidator(pObject: *mut c_void) -> *mut c_void;
@@ -3722,6 +6029,16 @@ extern "C" {
     pub fn wxAboutDialogInfo_SetName(pObject: *mut c_void, name: *mut c_void);
     pub fn wxAboutDialogInfo_SetVersion(pObject: *mut c_void, version: *mut c_void, longVersion: *mut c_void);
     pub fn wxAboutDialogInfo_SetWebSite(pObject: *mut c_void, url: *mut c_void, desc: *mut c_void);
+    pub fn wxAboutDialogInfo_GetArtists(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxAboutDialogInfo_GetCopyrightToDisplay(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxAboutDialogInfo_GetDescriptionAndCredits(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxAboutDialogInfo_GetDevelopers(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxAboutDialogInfo_GetDocWriters(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxAboutDialogInfo_GetTranslators(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxAboutDialogInfo_HasCopyright(pObject: *mut c_void) -> c_int;
+    pub fn wxAboutDialogInfo_HasDescription(pObject: *mut c_void) -> c_int;
+    pub fn wxAboutDialogInfo_HasVersion(pObject: *mut c_void) -> c_int;
+    pub fn wxAboutDialogInfo_IsSimple(pObject: *mut c_void) -> c_int;
 
     // wxBitmap
     pub fn wxBitmap_CreateFromImage(image: *mut c_void, depth: c_int) -> *mut c_void;
@@ -3743,6 +6060,8 @@ extern "C" {
     pub fn wxBitmap_ResetAlpha(pObject: *mut c_void);
     pub fn wxBitmap_CopyFromIcon(pObject: *mut c_void, icon: *mut c_void) -> c_int;
     pub fn wxBitmap_NewFromPNGData(data: *mut c_void, size: usize) -> *mut c_void;
+    pub fn wxBitmap_Rescale(pObject: *mut c_void, width: c_int, height: c_int);
+    pub fn wxBitmap_CreateWithLogicalSize(pObject: *mut c_void, width: c_int, height: c_int, scale: c_double) -> c_int;
     pub fn wxBitmap_AddHandler(handler: *mut c_void);
     pub fn wxBitmap_CreateWithDIPSize(pObject: *mut c_void, sz: *mut c_void, scale: c_double, depth: c_int) -> c_int;
     pub fn wxBitmap_CleanUpHandlers();
@@ -3754,6 +6073,8 @@ extern "C" {
     pub fn wxBitmap_CreateLoad(name: *mut c_void, type_: c_int) -> *mut c_void;
     pub fn wxBitmap_CreateFromData(data: *mut c_void, size: usize, bitmap_type: c_int) -> *mut c_void;
     pub fn wxBitmap_CreateFromBase64(base64: *mut c_void, len: usize, bitmap_type: c_int) -> *mut c_void;
+    pub fn wxBitmap_CreateFromIcon(icon: *mut c_void) -> *mut c_void;
+    pub fn wxBitmap_CreateFromXBMData(bits: *mut c_void, width: c_int, height: c_int) -> *mut c_void;
     pub fn wxBitmap_Delete(pObject: *mut c_void);
     pub fn wxBitmap_FindHandlerByExtension(extension: *mut c_void, type_: c_int) -> *mut c_void;
     pub fn wxBitmap_FindHandlerByName(name: *mut c_void) -> *mut c_void;
@@ -3770,6 +6091,11 @@ extern "C" {
     pub fn wxBitmap_RemoveHandler(name: *mut c_void) -> c_int;
     pub fn wxBitmap_SaveFile(pObject: *mut c_void, name: *mut c_void, type_: c_int, cmap: *mut c_void) -> c_int;
     pub fn wxBitmap_SetMask(pObject: *mut c_void, mask: *mut c_void);
+    pub fn wxBitmap_IsDIB(pObject: *mut c_void) -> c_int;
+    pub fn wxBitmap_GetScaledWidth(pObject: *mut c_void) -> c_double;
+    pub fn wxBitmap_GetScaledHeight(pObject: *mut c_void) -> c_double;
+    pub fn wxBitmap_GetScaledSize(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxBitmap_GetSelectedInto(pObject: *mut c_void) -> *mut c_void;
 
     // wxClassInfo
     pub fn wxClassInfo_FindClass(name: *mut c_void) -> *mut c_void;
@@ -3823,6 +6149,22 @@ extern "C" {
     pub fn wxColour_Set(pObject: *mut c_void, red: u8, green: u8, blue: u8, alpha: u8);
     pub fn wxColour_SetByName(pObject: *mut c_void, name: *mut c_void);
     pub fn wxColour_ValidName(name: *mut c_void) -> c_int;
+    pub fn wxColour_CreateUTF8(colourName: *const c_char) -> *mut c_void;
+    pub fn wxColour_ChangeLightness(pObject: *mut c_void, alpha: c_int) -> *mut c_void;
+    pub fn wxColour_GetRed(pObject: *mut c_void) -> c_int;
+    pub fn wxColour_GetGreen(pObject: *mut c_void) -> c_int;
+    pub fn wxColour_GetBlue(pObject: *mut c_void) -> c_int;
+    pub fn wxColour_GetAlpha(pObject: *mut c_void) -> c_int;
+    pub fn wxColour_GetLuminance(pObject: *mut c_void) -> c_double;
+    pub fn wxColour_GetRGB(pObject: *mut c_void) -> c_int;
+    pub fn wxColour_GetRGBA(pObject: *mut c_void) -> c_int;
+    pub fn wxColour_IsOpaque(pObject: *mut c_void) -> c_int;
+    pub fn wxColour_IsTranslucent(pObject: *mut c_void) -> c_int;
+    pub fn wxColour_IsTransparent(pObject: *mut c_void) -> c_int;
+    pub fn wxColour_IsSolid(pObject: *mut c_void) -> c_int;
+    pub fn wxColour_Ok(pObject: *mut c_void) -> c_int;
+    pub fn wxColour_MakeDisabledInPlace(pObject: *mut c_void, brightness: c_int);
+    pub fn wxColour_AlphaBlend(foreground: c_int, background: c_int, alpha: c_double) -> u8;
 
     // wxComboCtrl
     pub fn wxComboCtrl_Copy(pObject: *mut c_void);
@@ -3880,12 +6222,36 @@ extern "C" {
     pub fn wxComboCtrl_ShowPopup(pObject: *mut c_void);
     pub fn wxComboCtrl_Undo(pObject: *mut c_void);
     pub fn wxComboCtrl_UseAltPopupWindow(pObject: *mut c_void, enable: c_int);
+    pub fn wxComboCtrl_GetButton(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxComboCtrl_IsCreated(pObject: *mut c_void) -> c_int;
+    pub fn wxComboCtrl_OnPopupDestroy(pObject: *mut c_void);
+    pub fn wxComboCtrl_OnPopupDismiss(pObject: *mut c_void, generateEvent: c_int);
+    pub fn wxComboCtrl_OnButtonClick(pObject: *mut c_void);
 
     // wxConfigBase
     pub fn wxConfigBase_Get() -> *mut c_void;
     pub fn wxConfigBase_Set(pObject: *mut c_void);
+    pub fn wxConfigBase_SetCurrent(config: *mut c_void) -> *mut c_void;
+    pub fn wxConfigBase_DetachCurrent() -> *mut c_void;
     pub fn wxConfigBase_DontCreateOnDemand();
     pub fn wxConfigBase_ReadLong(pObject: *mut c_void, key: *mut c_void, def_val: c_long) -> c_long;
+    pub fn wxConfigBase_ReadAsBool(pObject: *mut c_void, key: *mut c_void, value: *mut c_int) -> c_int;
+    pub fn wxConfigBase_ReadAsBoolDefault(pObject: *mut c_void, key: *mut c_void, value: *mut c_int, def_val: c_int) -> c_int;
+    pub fn wxConfigBase_ReadAsInt(pObject: *mut c_void, key: *mut c_void, value: *mut c_int) -> c_int;
+    pub fn wxConfigBase_ReadAsIntDefault(pObject: *mut c_void, key: *mut c_void, value: *mut c_int, def_val: c_int) -> c_int;
+    pub fn wxConfigBase_ReadAsLongDefault(pObject: *mut c_void, key: *mut c_void, value: *mut c_long, def_val: c_long) -> c_int;
+    pub fn wxConfigBase_ReadAsLong(pObject: *mut c_void, key: *mut c_void, def_val: c_long) -> c_long;
+    pub fn wxConfigBase_ReadAsDouble(pObject: *mut c_void, key: *mut c_void, value: *mut c_double) -> c_int;
+    pub fn wxConfigBase_ReadAsDoubleDefault(pObject: *mut c_void, key: *mut c_void, value: *mut c_double, def_val: c_double) -> c_int;
+    pub fn wxConfigBase_ReadAsLongLong(pObject: *mut c_void, key: *mut c_void, value: *mut i64) -> c_int;
+    pub fn wxConfigBase_ReadAsLongLongDefault(pObject: *mut c_void, key: *mut c_void, value: *mut i64, def_val: i64) -> c_int;
+    pub fn wxConfigBase_ReadAsString(pObject: *mut c_void, key: *mut c_void, def_val: *const c_char) -> *mut c_void;
+    pub fn wxConfigBase_ReadWithDefault(pObject: *mut c_void, key: *mut c_void, def_val: *mut c_void) -> *mut c_void;
+    pub fn wxConfigBase_ReadLongLong(pObject: *mut c_void, key: *mut c_void, def_val: i64) -> i64;
+    pub fn wxConfigBase_WriteULong(pObject: *mut c_void, key: *mut c_void, value: c_ulong) -> c_int;
+    pub fn wxConfigBase_WriteLongLong(pObject: *mut c_void, key: *mut c_void, value: i64) -> c_int;
+    pub fn wxConfigBase_WriteULongLong(pObject: *mut c_void, key: *mut c_void, value: i64) -> c_int;
+    pub fn wxConfigBase_UnShare(pObject: *mut c_void);
     pub fn wxConfigBase_Create() -> *mut c_void;
     pub fn wxConfigBase_Read(pObject: *mut c_void, key: *mut c_void, pStr: *mut c_void) -> c_int;
     pub fn wxConfigBase_Write(pObject: *mut c_void, key: *mut c_void, value: *mut c_void) -> c_int;
@@ -3949,6 +6315,7 @@ extern "C" {
     pub fn Cursor_CreateFromImage(image: *mut c_void) -> *mut c_void;
     pub fn Cursor_CreateLoad(name: *mut c_void, type_: c_long, width: c_int, height: c_int) -> *mut c_void;
     pub fn Cursor_CreateFromXPMString(xpm: *const c_char) -> *mut c_void;
+    pub fn wxCursor_GetHotSpot(pObject: *mut c_void) -> *mut c_void;
 
     // wxDateTime
     pub fn wxDateTime_Delete(pObject: *mut c_void);
@@ -4070,6 +6437,14 @@ extern "C" {
     pub fn wxDateTime_Today(dateTime: *mut c_void);
     pub fn wxDateTime_UNow(dateTime: *mut c_void);
     pub fn wxDateTime_wxDateTime(hi_long: c_int, lo_long: c_int) -> *mut c_void;
+    pub fn wxDateTime_GetJDN(pObject: *mut c_void) -> c_double;
+    pub fn wxDateTime_GetMJD(pObject: *mut c_void) -> c_double;
+    pub fn wxDateTime_ParseDateStr(pObject: *mut c_void, date: *const c_char) -> *mut c_void;
+    pub fn wxDateTime_ParseDateTimeStr(pObject: *mut c_void, datetime: *const c_char) -> *mut c_void;
+    pub fn wxDateTime_ParseRfc822DateStr(pObject: *mut c_void, date: *const c_char) -> *mut c_void;
+    pub fn wxDateTime_ParseTimeStr(pObject: *mut c_void, time: *const c_char) -> *mut c_void;
+    pub fn wxDateTime_GetAmPmStrings(am_string: *mut c_void, pm_string: *mut c_void);
+    pub fn wxDateTime_SetToWeekOfYear(year: c_int, num_week: c_int, weekday: c_int) -> *mut c_void;
 
     // wxDC
     pub fn wxDC_GetPixel2(pObject: *mut c_void, x: c_int, y: c_int, col: *mut c_void);
@@ -4197,6 +6572,10 @@ extern "C" {
     pub fn wxDC_SetUserScale(pObject: *mut c_void, x: c_double, y: c_double);
     pub fn wxDC_StartDoc(pObject: *mut c_void, msg: *mut c_void) -> c_int;
     pub fn wxDC_StartPage(pObject: *mut c_void);
+    pub fn wxDC_GetSizeValue(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxDC_GetSizeMMValue(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxDC_GetTransformMatrix(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxDC_ResetTransformMatrix(pObject: *mut c_void);
 
     // wxArrayVideoModes
     pub fn wxArrayVideoModes_Create() -> *mut c_void;
@@ -4224,6 +6603,10 @@ extern "C" {
     pub fn wxDisplay_GetScaleFactor(pObject: *mut c_void) -> c_double;
     pub fn wxDisplay_IsOk(pObject: *mut c_void) -> c_int;
     pub fn wxDisplay_IsPrimary(pObject: *mut c_void) -> c_int;
+    pub fn wxDisplay_IsConnected(pObject: *mut c_void) -> c_int;
+    pub fn wxDisplay_GetStdPPI() -> *mut c_void;
+    pub fn wxDisplay_GetStdPPIValue() -> c_int;
+    pub fn wxDisplay_InvalidateCache();
 
     // wxDragImage
     pub fn wxDragImage_BeginDrag(pObject: *mut c_void, x: c_int, y: c_int, window: *mut c_void, boundingWindow: *mut c_void) -> c_int;
@@ -4236,6 +6619,8 @@ extern "C" {
     pub fn wxDragImage_Hide(pObject: *mut c_void) -> c_int;
     pub fn wxDragImage_Move(pObject: *mut c_void, x: c_int, y: c_int) -> c_int;
     pub fn wxDragImage_Show(pObject: *mut c_void) -> c_int;
+    pub fn wxDragImage_GetCursorHIMAGELIST(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxDragImage_GetHIMAGELIST(pObject: *mut c_void) -> *mut c_void;
 
     // wxEvent
     pub fn wxEvent_GetCallbackUserData(pObject: *mut c_void) -> *mut c_void;
@@ -4291,17 +6676,26 @@ extern "C" {
     pub fn wxFileConfig_Save(pObject: *mut c_void, stream: *mut c_void) -> c_int;
     pub fn wxFileConfig_EnableAutoSave(pObject: *mut c_void);
     pub fn wxFileConfig_DisableAutoSave(pObject: *mut c_void);
+    pub fn wxFileConfig_MigrateLocalFile(name: *mut c_void, new_style: c_int, old_style: c_int, old_path_out: *mut c_void, new_path_out: *mut c_void, error_out: *mut c_void);
+    pub fn wxFileConfig_GetGlobalFile(szFile: *mut c_void) -> *mut c_void;
+    pub fn wxFileConfig_GetLocalFile(szFile: *mut c_void, style: c_int) -> *mut c_void;
 
     // wxFileInputStream
     pub fn wxFileInputStream_Create(ofileName: *mut c_void) -> *mut c_void;
     pub fn wxFileInputStream_GetLength(pObject: *mut c_void) -> i64;
     pub fn wxFileInputStream_Delete(pObject: *mut c_void);
     pub fn wxFileInputStream_IsOk(pObject: *mut c_void) -> c_int;
+    pub fn wxFileInputStream_CreateFromFd(file_descriptor: c_int) -> *mut c_void;
+    pub fn wxFileInputStream_Ok(pObject: *mut c_void) -> c_int;
+    pub fn wxFileInputStream_GetFile(pObject: *mut c_void) -> *mut c_void;
 
     // wxFileOutputStream
     pub fn wxFileOutputStream_Create(ofileName: *mut c_void) -> *mut c_void;
     pub fn wxFileOutputStream_Delete(pObject: *mut c_void);
     pub fn wxFileOutputStream_IsOk(pObject: *mut c_void) -> c_int;
+    pub fn wxFileOutputStream_CreateFromFd(file_descriptor: c_int) -> *mut c_void;
+    pub fn wxFileOutputStream_Ok(pObject: *mut c_void) -> c_int;
+    pub fn wxFileOutputStream_GetFile(pObject: *mut c_void) -> *mut c_void;
 
     // wxStringOutputStream
     pub fn wxStringOutputStream_Create() -> *mut c_void;
@@ -4330,7 +6724,11 @@ extern "C" {
     pub fn wxFrame_ProcessCommandItem(pObject: *mut c_void, item: *mut c_void) -> c_int;
     pub fn wxFrame_DoMenuUpdates(pObject: *mut c_void, menu: *mut c_void);
     pub fn wxFrame_IsClientAreaChild(pObject: *mut c_void, child: *mut c_void) -> c_int;
+    pub fn wxFrame_DoGiveHelp(pObject: *mut c_void, text: *const c_char, show: c_int);
+    pub fn wxFrame_UseNativeStatusBar(useNative: c_int);
+    pub fn wxFrame_UsesNativeStatusBar() -> c_int;
     pub fn wxFrame_Create(parent: *mut c_void, id: c_int, text: *mut c_void, left: c_int, top: c_int, width: c_int, height: c_int, style: c_int) -> *mut c_void;
+    pub fn wxFrame_CreateWithBackgroundStyle(parent: *mut c_void, id: c_int, text: *mut c_void, left: c_int, top: c_int, width: c_int, height: c_int, style: c_int, backgroundStyle: c_int) -> *mut c_void;
     pub fn wxFrame_MSWGetTaskBarButton(pObject: *mut c_void) -> *mut c_void;
     pub fn wxFrame_MSWGetSystemMenu(pObject: *mut c_void) -> *mut c_void;
     pub fn wxFrame_CreateStatusBar(pObject: *mut c_void, number: c_int, style: c_int, id: c_int) -> *mut c_void;
@@ -4386,12 +6784,19 @@ extern "C" {
     pub fn wxGenericDirCtrl_ShowHidden(pObject: *mut c_void, show: c_int);
     pub fn wxGenericDirCtrl_UnselectAll(pObject: *mut c_void);
     pub fn wxGenericDirCtrl_GetPathForItem(pObject: *mut c_void, item: *mut c_void) -> *mut c_void;
+    pub fn wxGenericDirCtrl_GetRootId(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxGenericDirCtrl_GetShowHidden(pObject: *mut c_void) -> c_int;
+    pub fn wxGenericDirCtrl_Init(pObject: *mut c_void);
+    pub fn wxGenericDirCtrl_SetupSections(pObject: *mut c_void);
 
     // wxGenericDragImage
     pub fn wxGenericDragImage_Create(cursor: *mut c_void) -> *mut c_void;
     pub fn wxGenericDragImage_DoDrawImage(pObject: *mut c_void, dc: *mut c_void, x: c_int, y: c_int) -> c_int;
     pub fn wxGenericDragImage_GetImageRect(pObject: *mut c_void, x_pos: c_int, y_pos: c_int) -> *mut c_void;
     pub fn wxGenericDragImage_UpdateBackingFromWindow(pObject: *mut c_void, windowDC: *mut c_void, destDC: *mut c_void, x: c_int, y: c_int, width: c_int, height: c_int, xdest: c_int, ydest: c_int, destWidth: c_int, destHeight: c_int) -> c_int;
+    pub fn wxGenericDragImage_EndDrag(pObject: *mut c_void) -> c_int;
+    pub fn wxGenericDragImage_Hide(pObject: *mut c_void) -> c_int;
+    pub fn wxGenericDragImage_Show(pObject: *mut c_void) -> c_int;
 
     // wxGLCanvas
     pub fn wxGLCanvas_Create(parent: *mut c_void, windowID: c_int, attributes: *mut c_void, x: c_int, y: c_int, width: c_int, height: c_int, style: c_int, title: *mut c_void, palette: *mut c_void) -> *mut c_void;
@@ -4400,11 +6805,21 @@ extern "C" {
     pub fn wxGLCanvas_SetColour(pObject: *mut c_void, colour: *mut c_void) -> c_int;
     pub fn wxGLCanvas_SetCurrent(pObject: *mut c_void, ctxt: *mut c_void) -> c_int;
     pub fn wxGLCanvas_SwapBuffers(pObject: *mut c_void) -> c_int;
+    pub fn wxGLCanvas_GetSwapInterval(pObject: *mut c_void) -> c_int;
+    pub fn wxGLCanvas_SetSwapInterval(pObject: *mut c_void, interval: c_int) -> c_int;
+    pub fn wxGLCanvas_GetGLCTXAttrs(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxGLCanvas_GetHDC(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxGLCanvas_IsExtensionInList(list: *const c_char, extension: *const c_char) -> c_int;
 
     // wxGLContext
     pub fn wxGLContext_Create(win: *mut c_void, other: *mut c_void) -> *mut c_void;
     pub fn wxGLContext_CreateFromNull(win: *mut c_void) -> *mut c_void;
     pub fn wxGLContext_SetCurrent(pObject: *mut c_void, win: *mut c_void) -> c_int;
+    pub fn wxGLContext_IsOK(pObject: *mut c_void) -> c_int;
+    pub fn wxGLContext_Delete(pObject: *mut c_void);
+    pub fn wxGLContext_GetGLRC(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxGLContext_UnShare(pObject: *mut c_void);
+    pub fn wxGLContext_ClearCurrent();
 
     // wxGraphicsBrush
     pub fn wxGraphicsBrush_Create() -> *mut c_void;
@@ -4426,6 +6841,7 @@ extern "C" {
     pub fn wxGraphicsContext_CreateSubBitmap(pObject: *mut c_void, bitmap: *mut c_void, x: c_double, y: c_double, w: c_double, h: c_double) -> *mut c_void;
     pub fn wxGraphicsContext_EndLayer(pObject: *mut c_void);
     pub fn wxGraphicsContext_FromDIP(pObject: *mut c_void, sz: *mut c_void) -> *mut c_void;
+    pub fn wxGraphicsContext_FromDIPInt(pObject: *mut c_void, value: c_int) -> c_int;
     pub fn wxGraphicsContext_SetAntialiasMode(pObject: *mut c_void, antialias: c_int) -> c_int;
     pub fn wxGraphicsContext_SetCompositionMode(pObject: *mut c_void, op: c_int) -> c_int;
     pub fn wxGraphicsContext_ClipByRectangle(pObject: *mut c_void, x: c_double, y: c_double, width: c_double, height: c_double);
@@ -4471,6 +6887,21 @@ extern "C" {
     pub fn wxGraphicsContext_StrokeLinesStartAndEnd(pObject: *mut c_void, count: usize, beginPoints: *mut c_void, endPoints: *mut c_void);
     pub fn wxGraphicsContext_StrokePath(pObject: *mut c_void, path: *mut c_void);
     pub fn wxGraphicsContext_Translate(pObject: *mut c_void, dx: c_double, dy: c_double);
+    pub fn wxGraphicsContext_DisableOffset(pObject: *mut c_void);
+    pub fn wxGraphicsContext_EnableOffset(pObject: *mut c_void, enable: c_int);
+    pub fn wxGraphicsContext_OffsetEnabled(pObject: *mut c_void) -> c_int;
+    pub fn wxGraphicsContext_ShouldOffset(pObject: *mut c_void) -> c_int;
+    pub fn wxGraphicsContext_GetContentScaleFactor(pObject: *mut c_void) -> c_double;
+    pub fn wxGraphicsContext_SetContentScaleFactor(pObject: *mut c_void, factor: c_double);
+    pub fn wxGraphicsContext_GetWindow(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxGraphicsContext_ToDIP(pObject: *mut c_void, value: c_int) -> c_int;
+    pub fn wxGraphicsContext_EndDoc(pObject: *mut c_void);
+    pub fn wxGraphicsContext_EndPage(pObject: *mut c_void);
+    pub fn wxGraphicsContext_Flush(pObject: *mut c_void);
+    pub fn wxGraphicsContext_GetAntialiasMode(pObject: *mut c_void) -> c_int;
+    pub fn wxGraphicsContext_GetCompositionMode(pObject: *mut c_void) -> c_int;
+    pub fn wxGraphicsContext_GetInterpolationQuality(pObject: *mut c_void) -> c_int;
+    pub fn wxGraphicsContext_StartDoc(pObject: *mut c_void, message: *mut c_void) -> c_int;
 
     // wxGraphicsFont
     pub fn wxGraphicsFont_Create() -> *mut c_void;
@@ -4500,6 +6931,7 @@ extern "C" {
 
     // wxGraphicsBitmap
     pub fn wxGraphicsBitmap_Delete(pObject: *mut c_void);
+    pub fn wxGraphicsBitmap_ConvertToImage(pObject: *mut c_void) -> *mut c_void;
 
     // wxGraphicsPath
     pub fn wxGraphicsPath_AddArc(pObject: *mut c_void, x: c_double, y: c_double, r: c_double, startAngle: c_double, endAngle: c_double, clockwise: c_int);
@@ -4538,12 +6970,42 @@ extern "C" {
 
     // wxGraphicsPenInfo
     pub fn wxGraphicsPenInfo_Create(colour: *mut c_void, width: c_double, style: c_int) -> *mut c_void;
+    pub fn wxGraphicsPenInfo_CreateDefault() -> *mut c_void;
     pub fn wxGraphicsPenInfo_Delete(pObject: *mut c_void);
+    pub fn wxGraphicsPenInfo_SetColour(pObject: *mut c_void, colour: *mut c_void);
+    pub fn wxGraphicsPenInfo_SetStyle(pObject: *mut c_void, style: c_int);
+    pub fn wxGraphicsPenInfo_SetStipple(pObject: *mut c_void, stipple: *mut c_void);
+    pub fn wxGraphicsPenInfo_SetDashes(pObject: *mut c_void, nb_dashes: c_int, dash: *mut c_void);
+    pub fn wxGraphicsPenInfo_SetJoin(pObject: *mut c_void, join: c_int);
+    pub fn wxGraphicsPenInfo_SetCap(pObject: *mut c_void, cap: c_int);
     pub fn wxGraphicsPenInfo_SetWidth(pObject: *mut c_void, width: c_double);
     pub fn wxGraphicsPenInfo_SetLinearGradient(pObject: *mut c_void, x1: c_double, y1: c_double, x2: c_double, y2: c_double, c1: *mut c_void, c2: *mut c_void);
     pub fn wxGraphicsPenInfo_SetLinearGradientStops(pObject: *mut c_void, x1: c_double, y1: c_double, x2: c_double, y2: c_double, stops: *mut c_void);
     pub fn wxGraphicsPenInfo_SetRadialGradient(pObject: *mut c_void, startX: c_double, startY: c_double, endX: c_double, endY: c_double, radius: c_double, oColor: *mut c_void, cColor: *mut c_void);
     pub fn wxGraphicsPenInfo_SetRadialGradientStops(pObject: *mut c_void, startX: c_double, startY: c_double, endX: c_double, endY: c_double, radius: c_double, stops: *mut c_void);
+    pub fn wxGraphicsPenInfo_Join(pObject: *mut c_void, join: c_int);
+    pub fn wxGraphicsPenInfo_LinearGradient(pObject: *mut c_void, x_start: c_double, y_start: c_double, x_end: c_double, y_end: c_double, start_colour: *mut c_void, end_colour: *mut c_void);
+    pub fn wxGraphicsPenInfo_LinearGradientStops(pObject: *mut c_void, x_start: c_double, y_start: c_double, x_end: c_double, y_end: c_double, stops: *mut c_void);
+    pub fn wxGraphicsPenInfo_RadialGradient(pObject: *mut c_void, start_x: c_double, start_y: c_double, end_x: c_double, end_y: c_double, radius: c_double, outer_colour: *mut c_void, centre_colour: *mut c_void);
+    pub fn wxGraphicsPenInfo_RadialGradientStops(pObject: *mut c_void, start_x: c_double, start_y: c_double, end_x: c_double, end_y: c_double, radius: c_double, stops: *mut c_void);
+    pub fn wxGraphicsPenInfo_GetCap(pObject: *mut c_void) -> c_int;
+    pub fn wxGraphicsPenInfo_GetColour(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxGraphicsPenInfo_GetDashCount(pObject: *mut c_void) -> c_int;
+    pub fn wxGraphicsPenInfo_GetGradientType(pObject: *mut c_void) -> c_int;
+    pub fn wxGraphicsPenInfo_GetJoin(pObject: *mut c_void) -> c_int;
+    pub fn wxGraphicsPenInfo_GetStipple(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxGraphicsPenInfo_GetStyle(pObject: *mut c_void) -> c_int;
+    pub fn wxGraphicsPenInfo_IsTransparent(pObject: *mut c_void) -> c_int;
+    pub fn wxGraphicsPenInfo_GetWidth(pObject: *mut c_void) -> c_double;
+    pub fn wxGraphicsPenInfo_GetX1(pObject: *mut c_void) -> c_double;
+    pub fn wxGraphicsPenInfo_GetY1(pObject: *mut c_void) -> c_double;
+    pub fn wxGraphicsPenInfo_GetX2(pObject: *mut c_void) -> c_double;
+    pub fn wxGraphicsPenInfo_GetY2(pObject: *mut c_void) -> c_double;
+    pub fn wxGraphicsPenInfo_GetStartX(pObject: *mut c_void) -> c_double;
+    pub fn wxGraphicsPenInfo_GetStartY(pObject: *mut c_void) -> c_double;
+    pub fn wxGraphicsPenInfo_GetEndX(pObject: *mut c_void) -> c_double;
+    pub fn wxGraphicsPenInfo_GetEndY(pObject: *mut c_void) -> c_double;
+    pub fn wxGraphicsPenInfo_GetRadius(pObject: *mut c_void) -> c_double;
 
     // wxGraphicsRenderer
     pub fn wxGraphicsRenderer_CreateContext(pObject: *mut c_void, dc: *mut c_void) -> *mut c_void;
@@ -4560,6 +7022,10 @@ extern "C" {
     pub fn wxGraphicsRenderer_GetGDIPlusRenderer(pObject: *mut c_void) -> *mut c_void;
     pub fn wxGraphicsRenderer_GetName(pObject: *mut c_void) -> *mut c_void;
     pub fn wxGraphicsRenderer_GetVersion(pObject: *mut c_void, major: *mut c_int, minor: *mut c_int, micro: *mut c_int);
+    pub fn wxGraphicsRenderer_GetDefault() -> *mut c_void;
+    pub fn wxGraphicsRenderer_GetCairo() -> *mut c_void;
+    pub fn wxGraphicsRenderer_GetGDIPlus() -> *mut c_void;
+    pub fn wxGraphicsRenderer_GetDirect2D() -> *mut c_void;
 
     // wxGridCellTextEnterEditor
     pub fn wxGridCellTextEnterEditor_Ctor() -> *mut c_void;
@@ -4582,6 +7048,24 @@ extern "C" {
     pub fn wxHeaderColumnSimple_SetSortOrder(pObject: *mut c_void, ascending: c_int);
     pub fn wxHeaderColumnSimple_SetTitle(pObject: *mut c_void, title: *mut c_void);
     pub fn wxHeaderColumnSimple_SetWidth(pObject: *mut c_void, width: c_int);
+    pub fn wxHeaderColumnSimple_ChangeFlag(pObject: *mut c_void, flag: c_int, set: c_int);
+    pub fn wxHeaderColumnSimple_ClearFlag(pObject: *mut c_void, flag: c_int);
+    pub fn wxHeaderColumnSimple_GetBitmap(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxHeaderColumnSimple_GetBitmapBundle(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxHeaderColumnSimple_HasFlag(pObject: *mut c_void, flag: c_int) -> c_int;
+    pub fn wxHeaderColumnSimple_IsShown(pObject: *mut c_void) -> c_int;
+    pub fn wxHeaderColumnSimple_IsHidden(pObject: *mut c_void) -> c_int;
+    pub fn wxHeaderColumnSimple_IsReorderable(pObject: *mut c_void) -> c_int;
+    pub fn wxHeaderColumnSimple_IsResizeable(pObject: *mut c_void) -> c_int;
+    pub fn wxHeaderColumnSimple_IsSortable(pObject: *mut c_void) -> c_int;
+    pub fn wxHeaderColumnSimple_SetFlag(pObject: *mut c_void, flag: c_int);
+    pub fn wxHeaderColumnSimple_SetHidden(pObject: *mut c_void, hidden: c_int);
+    pub fn wxHeaderColumnSimple_SetReorderable(pObject: *mut c_void, reorderable: c_int);
+    pub fn wxHeaderColumnSimple_SetResizeable(pObject: *mut c_void, resizable: c_int);
+    pub fn wxHeaderColumnSimple_SetSortable(pObject: *mut c_void, sortable: c_int);
+    pub fn wxHeaderColumnSimple_ToggleFlag(pObject: *mut c_void, flag: c_int);
+    pub fn wxHeaderColumnSimple_ToggleSortOrder(pObject: *mut c_void);
+    pub fn wxHeaderColumnSimple_UnsetAsSortKey(pObject: *mut c_void);
 
     // wxHeaderCtrl
     pub fn wxHeaderCtrl_GetColumnAt(pObject: *mut c_void, pos: c_uint) -> c_uint;
@@ -4602,6 +7086,7 @@ extern "C" {
     pub fn wxHeaderCtrlSimple_RemoveSortIndicator(pObject: *mut c_void);
     pub fn wxHeaderCtrlSimple_ShowColumn(pObject: *mut c_void, idx: c_uint, show: c_int);
     pub fn wxHeaderCtrlSimple_ShowSortIndicator(pObject: *mut c_void, idx: c_uint, ascending: c_int);
+    pub fn wxHeaderCtrlSimple_DeleteAllColumns(pObject: *mut c_void);
 
     // wxHScrolledWindow
     pub fn wxHScrolledWindow_Create(pObject: *mut c_void, parent: *mut c_void, id: c_int, x: c_int, y: c_int, width: c_int, height: c_int, style: c_long, name: *mut c_void) -> c_int;
@@ -4615,6 +7100,25 @@ extern "C" {
     pub fn wxHScrolledWindow_ScrollColumns(pObject: *mut c_void, columns: c_int) -> c_int;
     pub fn wxHScrolledWindow_ScrollToColumn(pObject: *mut c_void, column: usize) -> c_int;
     pub fn wxHScrolledWindow_SetColumnCount(pObject: *mut c_void, columnCount: usize);
+    pub fn wxHScrolledWindow_CreateWithHooks(pObject: *mut c_void, parent: *mut c_void, id: c_int, x: c_int, y: c_int, width: c_int, height: c_int, style: c_long) -> *mut c_void;
+    pub fn wxHScrolledWindow_SetOnOnGetColumnWidth(pObject: *mut c_void, pFunction: *mut c_void);
+    pub fn wxHScrolledWindow_SetOnOnGetColumnWidthWithData(pObject: *mut c_void, pFunction: *mut c_void, data: *mut c_void);
+    pub fn wxHScrolledWindow_SetOnGetColumnWidthResult(pObject: *mut c_void, result: c_int);
+    pub fn wxHScrolledWindow_GetPendingColumn(pObject: *mut c_void) -> c_uint;
+    pub fn wxHScrolledWindow_GetVisibleBegin(pObject: *mut c_void) -> usize;
+    pub fn wxHScrolledWindow_GetVisibleEnd(pObject: *mut c_void) -> usize;
+    pub fn wxHScrolledWindow_CalcScrolledPosition(pObject: *mut c_void, coord: c_int) -> c_int;
+    pub fn wxHScrolledWindow_CalcUnscrolledPosition(pObject: *mut c_void, coord: c_int) -> c_int;
+    pub fn wxHScrolledWindow_DisableKeyboardScrolling(pObject: *mut c_void);
+    pub fn wxHScrolledWindow_EnablePhysicalScrolling(pObject: *mut c_void, scrolling: c_int);
+    pub fn wxHScrolledWindow_GetTargetWindow(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxHScrolledWindow_IsVisible(pObject: *mut c_void, unit: usize) -> c_int;
+    pub fn wxHScrolledWindow_RemoveScrollbar(pObject: *mut c_void);
+    pub fn wxHScrolledWindow_GetOrientationTargetSize(pObject: *mut c_void) -> c_int;
+    pub fn wxHScrolledWindow_GetNonOrientationTargetSize(pObject: *mut c_void) -> c_int;
+    pub fn wxHScrolledWindow_GetOrientation(pObject: *mut c_void) -> c_int;
+    pub fn wxHScrolledWindow_RefreshAll(pObject: *mut c_void);
+    pub fn wxHScrolledWindow_UpdateScrollbar(pObject: *mut c_void);
 
     // wxHtmlWindow
     pub fn wxHtmlWindow_AppendToPage(pObject: *mut c_void, source: *mut c_void) -> c_int;
@@ -4638,6 +7142,7 @@ extern "C" {
     pub fn wxHtmlWindow_SetRelatedStatusBar(pObject: *mut c_void, bar: c_int);
     pub fn wxHtmlWindow_WriteCustomization(pObject: *mut c_void, cfg: *mut c_void, path: *mut c_void);
     pub fn wxHtmlWindow_GetParser(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxHtmlWindow_AddTagHandler(pObject: *mut c_void, handler: *mut c_void);
     pub fn wxHtmlWindow_LoadFile(pObject: *mut c_void, filename: *mut c_void) -> c_int;
     pub fn wxHtmlWindow_SelectAll(pObject: *mut c_void);
     pub fn wxHtmlWindow_SelectLine(pObject: *mut c_void, x: c_int, y: c_int);
@@ -4647,12 +7152,65 @@ extern "C" {
     pub fn wxHtmlWindow_SetHTMLBackgroundImage(pObject: *mut c_void, bmpBg: *mut c_void);
     pub fn wxHtmlWindow_SetStandardFonts(pObject: *mut c_void, size: c_int, normal_face: *mut c_void, fixed_face: *mut c_void);
     pub fn wxHtmlWindow_ToText(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxHtmlWindow_GetHTMLWindow(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxHtmlWindow_GetHTMLBackgroundColour(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxHtmlWindow_SetHTMLStatusText(pObject: *mut c_void, text: *mut c_void);
+    pub fn wxHtmlWindow_SetHTMLWindowTitle(pObject: *mut c_void, title: *mut c_void);
+    pub fn wxHtmlWindow_AddProcessor(pObject: *mut c_void, processor: *mut c_void);
 
     // wxHVScrolledWindow
     pub fn wxHVScrolledWindow_Create(pObject: *mut c_void, parent: *mut c_void, id: c_int, x: c_int, y: c_int, width: c_int, height: c_int, style: c_long, name: *mut c_void) -> c_int;
     pub fn wxHVScrolledWindow_RefreshRowColumn(pObject: *mut c_void, row: usize, column: usize);
     pub fn wxHVScrolledWindow_RefreshRowsColumns(pObject: *mut c_void, fromRow: usize, toRow: usize, fromCol: usize, toCol: usize);
     pub fn wxHVScrolledWindow_ScrollToRowColumn(pObject: *mut c_void, row: usize, column: usize) -> c_int;
+    pub fn wxHVScrolledWindow_CreateWithHooks(pObject: *mut c_void, parent: *mut c_void, id: c_int, x: c_int, y: c_int, width: c_int, height: c_int, style: c_long) -> *mut c_void;
+    pub fn wxHVScrolledWindow_SetOnOnGetRowHeight(pObject: *mut c_void, pFunction: *mut c_void);
+    pub fn wxHVScrolledWindow_SetOnOnGetRowHeightWithData(pObject: *mut c_void, pFunction: *mut c_void, data: *mut c_void);
+    pub fn wxHVScrolledWindow_SetOnGetRowHeightResult(pObject: *mut c_void, result: c_int);
+    pub fn wxHVScrolledWindow_GetPendingRow(pObject: *mut c_void) -> c_uint;
+    pub fn wxHVScrolledWindow_SetOnOnGetColumnWidth(pObject: *mut c_void, pFunction: *mut c_void);
+    pub fn wxHVScrolledWindow_SetOnOnGetColumnWidthWithData(pObject: *mut c_void, pFunction: *mut c_void, data: *mut c_void);
+    pub fn wxHVScrolledWindow_SetOnGetColumnWidthResult(pObject: *mut c_void, result: c_int);
+    pub fn wxHVScrolledWindow_GetPendingColumn(pObject: *mut c_void) -> c_uint;
+    pub fn wxHVScrolledWindow_SetRowColumnCount(pObject: *mut c_void, rowCount: usize, columnCount: usize);
+    pub fn wxHVScrolledWindow_SetRowCount(pObject: *mut c_void, rowCount: usize);
+    pub fn wxHVScrolledWindow_SetColumnCount(pObject: *mut c_void, columnCount: usize);
+    pub fn wxHVScrolledWindow_GetRowCount(pObject: *mut c_void) -> usize;
+    pub fn wxHVScrolledWindow_GetColumnCount(pObject: *mut c_void) -> usize;
+    pub fn wxHVScrolledWindow_GetVisibleRowsBegin(pObject: *mut c_void) -> usize;
+    pub fn wxHVScrolledWindow_GetVisibleRowsEnd(pObject: *mut c_void) -> usize;
+    pub fn wxHVScrolledWindow_GetVisibleColumnsBegin(pObject: *mut c_void) -> usize;
+    pub fn wxHVScrolledWindow_GetVisibleColumnsEnd(pObject: *mut c_void) -> usize;
+    pub fn wxHVScrolledWindow_IsRowVisible(pObject: *mut c_void, row: usize) -> c_int;
+    pub fn wxHVScrolledWindow_IsColumnVisible(pObject: *mut c_void, column: usize) -> c_int;
+    pub fn wxHVScrolledWindow_RefreshRow(pObject: *mut c_void, row: usize);
+    pub fn wxHVScrolledWindow_RefreshColumn(pObject: *mut c_void, column: usize);
+    pub fn wxHVScrolledWindow_ScrollRows(pObject: *mut c_void, rows: c_int) -> c_int;
+    pub fn wxHVScrolledWindow_ScrollColumns(pObject: *mut c_void, columns: c_int) -> c_int;
+    pub fn wxHVScrolledWindow_ScrollToRow(pObject: *mut c_void, row: usize) -> c_int;
+    pub fn wxHVScrolledWindow_ScrollToColumn(pObject: *mut c_void, column: usize) -> c_int;
+    pub fn wxHVScrolledWindow_CalcScrolledPosition(pObject: *mut c_void, coord: c_int) -> c_int;
+    pub fn wxHVScrolledWindow_CalcUnscrolledPosition(pObject: *mut c_void, coord: c_int) -> c_int;
+    pub fn wxHVScrolledWindow_DisableKeyboardScrolling(pObject: *mut c_void);
+    pub fn wxHVScrolledWindow_EnablePhysicalScrolling(pObject: *mut c_void, scrolling: c_int);
+    pub fn wxHVScrolledWindow_EnablePhysicalScrollingBoth(pObject: *mut c_void, vscrolling: c_int, hscrolling: c_int);
+    pub fn wxHVScrolledWindow_GetRowColumnCount(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxHVScrolledWindow_GetTargetWindow(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxHVScrolledWindow_GetVisibleBegin(pObject: *mut c_void) -> usize;
+    pub fn wxHVScrolledWindow_GetVisibleEnd(pObject: *mut c_void) -> usize;
+    pub fn wxHVScrolledWindow_IsVisible(pObject: *mut c_void, unit: usize) -> c_int;
+    pub fn wxHVScrolledWindow_IsVisibleCell(pObject: *mut c_void, row: usize, column: usize) -> c_int;
+    pub fn wxHVScrolledWindow_RemoveScrollbar(pObject: *mut c_void);
+    pub fn wxHVScrolledWindow_ScrollLayout(pObject: *mut c_void) -> c_int;
+    pub fn wxHVScrolledWindow_GetOrientationTargetSize(pObject: *mut c_void) -> c_int;
+    pub fn wxHVScrolledWindow_GetNonOrientationTargetSize(pObject: *mut c_void) -> c_int;
+    pub fn wxHVScrolledWindow_GetOrientation(pObject: *mut c_void) -> c_int;
+    pub fn wxHVScrolledWindow_RefreshAll(pObject: *mut c_void);
+    pub fn wxHVScrolledWindow_RefreshColumns(pObject: *mut c_void, from: usize, to: usize);
+    pub fn wxHVScrolledWindow_RefreshRows(pObject: *mut c_void, from: usize, to: usize);
+    pub fn wxHVScrolledWindow_ScrollColumnPages(pObject: *mut c_void, pages: c_int) -> c_int;
+    pub fn wxHVScrolledWindow_ScrollRowPages(pObject: *mut c_void, pages: c_int) -> c_int;
+    pub fn wxHVScrolledWindow_UpdateScrollbar(pObject: *mut c_void);
 
     // wxHyperlinkCtrl
     pub fn wxHyperlinkCtrl_Create(parent: *mut c_void, id: c_int, label: *mut c_void, url: *mut c_void, x: c_int, y: c_int, width: c_int, height: c_int, style: c_int) -> *mut c_void;
@@ -4764,12 +7322,15 @@ extern "C" {
     pub fn wxImage_GetOption(pObject: *mut c_void, name: *mut c_void) -> *mut c_void;
     pub fn wxImage_GetOptionInt(pObject: *mut c_void, name: *mut c_void) -> c_int;
     pub fn wxImage_HasOption(pObject: *mut c_void, name: *mut c_void) -> c_int;
+    pub fn wxImage_HSVtoRGB(hue: c_double, saturation: c_double, value: c_double, red: *mut c_double, green: *mut c_double, blue: *mut c_double);
+    pub fn wxImage_RGBtoHSV(red: c_int, green: c_int, blue: c_int, hue: *mut c_double, saturation: *mut c_double, value: *mut c_double);
     pub fn wxImage_Initialize(pObject: *mut c_void, width: c_int, height: c_int, clear: c_int);
     pub fn wxImage_InitializeFromData(pObject: *mut c_void, width: c_int, height: c_int, data: *mut c_void);
     pub fn wxImage_LoadFile(pObject: *mut c_void, name: *mut c_void, type_: c_int, index: c_int) -> c_int;
     pub fn wxImage_LoadStream(pObject: *mut c_void, name: *mut c_void, type_: c_int, index: c_int) -> c_int;
     pub fn wxImage_Mirror(pObject: *mut c_void, horizontally: c_int, image: *mut c_void);
     pub fn wxImage_IsOk(pObject: *mut c_void) -> c_int;
+    pub fn wxImage_Ok(pObject: *mut c_void) -> c_int;
     pub fn wxImage_Paste(pObject: *mut c_void, image: *mut c_void, x: c_int, y: c_int, alphaBlend: c_int);
     pub fn wxImage_Replace(pObject: *mut c_void, r1: u8, g1: u8, b1: u8, r2: u8, g2: u8, b2: u8);
     pub fn wxImage_Rescale(pObject: *mut c_void, width: c_int, height: c_int);
@@ -4829,6 +7390,16 @@ extern "C" {
     pub fn wxIPV4address_Delete(pObject: *mut c_void);
     pub fn wxIPV4address_HostnameAddr(pObject: *mut c_void, address: c_int) -> c_int;
     pub fn wxIPV4address_BroadcastAddress(pObject: *mut c_void) -> c_int;
+    pub fn wxIPV4address_Hostname(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxIPV4address_HostnameSet(pObject: *mut c_void, hostname: *mut c_void) -> c_int;
+    pub fn wxIPV4address_Service(pObject: *mut c_void) -> c_int;
+    pub fn wxIPV4address_ServiceSetPort(pObject: *mut c_void, service: c_int) -> c_int;
+    pub fn wxIPV4address_IPAddress(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxIPV4address_AnyAddress(pObject: *mut c_void) -> c_int;
+    pub fn wxIPV4address_LocalHost(pObject: *mut c_void) -> c_int;
+    pub fn wxIPV4address_OrigHostname(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxIPV4address_IsLocalHost(pObject: *mut c_void) -> c_int;
+    pub fn wxIPV4address_Type(pObject: *mut c_void) -> c_int;
 
     // wxListCtrl
     pub fn wxListCtrl_AssignImageList(pObject: *mut c_void, images: *mut c_void, which: c_int);
@@ -4857,6 +7428,16 @@ extern "C" {
     pub fn wxListCtrl_ExtendRulesAndAlternateColour(pObject: *mut c_void, extend: c_int);
     pub fn wxListCtrl_RemoveSortIndicator(pObject: *mut c_void);
     pub fn wxListCtrl_GetUpdatedAscendingSortIndicator(pObject: *mut c_void, col: c_int) -> c_int;
+    pub fn wxListCtrl_EnableSystemTheme(pObject: *mut c_void, enable: c_int);
+    pub fn wxListCtrl_IsSystemThemeDisabled(pObject: *mut c_void) -> c_int;
+    pub fn wxListCtrl_GetColumnsOrder(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxListCtrl_OnGetItemText(pObject: *mut c_void, item: c_long, column: c_long) -> *mut c_void;
+    pub fn wxListCtrl_OnGetItemAttr(pObject: *mut c_void, item: c_long) -> *mut c_void;
+    pub fn wxListCtrl_OnGetItemIsChecked(pObject: *mut c_void, item: c_long) -> c_int;
+    pub fn wxListCtrl_OnGetItemColumnImage(pObject: *mut c_void, item: c_long, column: c_long) -> c_int;
+    pub fn wxListCtrl_SetNormalImages(pObject: *mut c_void, images: *mut c_void);
+    pub fn wxListCtrl_SetSmallImages(pObject: *mut c_void, images: *mut c_void);
+    pub fn wxListCtrl_SetColumnsOrder(pObject: *mut c_void, order: *mut c_void) -> c_int;
     pub fn wxListCtrl_Arrange(pObject: *mut c_void, flag: c_int) -> c_int;
     pub fn wxListCtrl_ClearAll(pObject: *mut c_void);
     pub fn wxListCtrl_Create(parent: *mut c_void, id: c_int, left: c_int, top: c_int, width: c_int, height: c_int, style: c_int) -> *mut c_void;
@@ -4944,6 +7525,12 @@ extern "C" {
     pub fn wxListEvent_GetMask(pObject: *mut c_void) -> c_int;
     pub fn wxListEvent_GetPoint(pObject: *mut c_void) -> *mut c_void;
     pub fn wxListEvent_GetText(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxListEvent_SetCacheFrom(pObject: *mut c_void, cacheFrom: c_long);
+    pub fn wxListEvent_SetCacheTo(pObject: *mut c_void, cacheTo: c_long);
+    pub fn wxListEvent_SetColumn(pObject: *mut c_void, col: c_int);
+    pub fn wxListEvent_SetEditCanceled(pObject: *mut c_void, editCancelled: c_int);
+    pub fn wxListEvent_SetIndex(pObject: *mut c_void, index: c_long);
+    pub fn wxListEvent_SetKeyCode(pObject: *mut c_void, code: c_int);
 
     // wxMediaCtrl
     pub fn wxMediaCtrl_Create(parent: *mut c_void, id: c_int, fileName: *mut c_void, x: c_int, y: c_int, width: c_int, height: c_int, style: c_long, szBackend: *mut c_void, name: *mut c_void) -> *mut c_void;
@@ -4970,6 +7557,7 @@ extern "C" {
     // wxMemoryInputStream
     pub fn wxMemoryInputStream_Create(data: *mut c_void, len: c_int) -> *mut c_void;
     pub fn wxMemoryInputStream_Delete(pObject: *mut c_void);
+    pub fn wxMemoryInputStream_GetInputStreamBuffer(pObject: *mut c_void) -> *mut c_void;
 
     // wxMenu
     pub fn wxMenu_GetMenuBar(pObject: *mut c_void) -> *mut c_void;
@@ -4979,6 +7567,16 @@ extern "C" {
     pub fn wxMenu_GetWindow(pObject: *mut c_void) -> *mut c_void;
     pub fn wxMenu_Detach(pObject: *mut c_void);
     pub fn wxMenu_LockAccels(locked: c_int);
+    pub fn wxMenu_FindAccel(pObject: *mut c_void, id: c_int) -> c_int;
+    pub fn wxMenu_GetAccelCount(pObject: *mut c_void) -> c_int;
+    pub fn wxMenu_GetClientObject(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxMenu_GetHMenu(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxMenu_GetMaxAccelWidth(pObject: *mut c_void) -> c_int;
+    pub fn wxMenu_HasAccels(pObject: *mut c_void) -> c_int;
+    pub fn wxMenu_IsUnlinked(pObject: *mut c_void) -> c_int;
+    pub fn wxMenu_ResetMaxAccelWidth(pObject: *mut c_void);
+    pub fn wxMenu_SendEvent(pObject: *mut c_void, itemid: c_int, checked: c_int) -> c_int;
+    pub fn wxMenu_New(title: *mut c_void, style: c_int) -> *mut c_void;
     pub fn wxMenu_Append(pObject: *mut c_void, id: c_int, text: *mut c_void, help: *mut c_void, isCheckable: c_int);
     pub fn wxMenu_AppendById(pObject: *mut c_void, id: c_int);
     pub fn wxMenu_Destroy(pObject: *mut c_void, itemid: c_int) -> c_int;
@@ -5041,6 +7639,8 @@ extern "C" {
     pub fn wxMenuBar_IsAttached(pObject: *mut c_void) -> c_int;
     pub fn wxMenuBar_Attach(pObject: *mut c_void, frame: *mut c_void);
     pub fn wxMenuBar_Detach(pObject: *mut c_void);
+    pub fn wxMenuBar_GetHMenu(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxMenuBar_RebuildAccelTable(pObject: *mut c_void);
     pub fn wxMenuBar_Append(pObject: *mut c_void, menu: *mut c_void, title: *mut c_void) -> c_int;
     pub fn wxMenuBar_Check(pObject: *mut c_void, id: c_int, check: c_int);
     pub fn wxMenuBar_Create(style: c_int) -> *mut c_void;
@@ -5073,6 +7673,25 @@ extern "C" {
     pub fn wxMenuItem_CreateEx(id: c_int, text: *mut c_void, helpstr: *mut c_void, itemkind: c_int, submenu: *mut c_void) -> *mut c_void;
     pub fn wxMenuItem_CreateExWithParent(parentMenu: *mut c_void, id: c_int, text: *mut c_void, helpstr: *mut c_void, itemkind: c_int, subMenu: *mut c_void) -> *mut c_void;
     pub fn wxMenuItem_CreateSeparator() -> *mut c_void;
+    pub fn wxMenuItem_GetBitmapChecked(pObject: *mut c_void, checked: c_int) -> *mut c_void;
+    pub fn wxMenuItem_GetBitmapBundle(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxMenuItem_GetBitmapBundleChecked(pObject: *mut c_void, checked: c_int) -> *mut c_void;
+    pub fn wxMenuItem_GetDisabledBitmap(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxMenuItem_GetDisabledBitmapBundle(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxMenuItem_GetFont(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxMenuItem_GetTextColour(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxMenuItem_GetBackgroundColour(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxMenuItem_GetMarginWidth(pObject: *mut c_void) -> c_int;
+    pub fn wxMenuItem_SetMarginWidth(pObject: *mut c_void, width: c_int);
+    pub fn wxMenuItem_GetDefaultMarginWidth() -> c_int;
+    pub fn wxMenuItem_MeasureAccelWidth(pObject: *mut c_void) -> c_int;
+    pub fn wxMenuItem_IsOwnerDrawn(pObject: *mut c_void) -> c_int;
+    pub fn wxMenuItem_SetOwnerDrawn(pObject: *mut c_void, ownerDrawn: c_int);
+    pub fn wxMenuItem_GetName(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxMenuItem_GetAccelFromString(label: *mut c_void) -> *mut c_void;
+    pub fn wxMenuItem_ClearExtraAccels(pObject: *mut c_void);
+    pub fn wxMenuItem_SetFont(pObject: *mut c_void, font: *mut c_void);
+    pub fn wxMenuItem_SetTextColour(pObject: *mut c_void, text_colour: *mut c_void);
     pub fn wxMenuItem_Check(pObject: *mut c_void, check: c_int);
     pub fn wxMenuItem_SetBitmaps(pObject: *mut c_void, bmpChecked: *mut c_void, bmpUnchecked: *mut c_void);
     pub fn wxMenuItem_SetDisabledBitmap(pObject: *mut c_void, bmpDisabled: *mut c_void);
@@ -5149,6 +7768,28 @@ extern "C" {
     pub fn wxMouseEvent_RightIsDown(pObject: *mut c_void) -> c_int;
     pub fn wxMouseEvent_RightUp(pObject: *mut c_void) -> c_int;
     pub fn wxMouseEvent_ShiftDown(pObject: *mut c_void) -> c_int;
+    pub fn wxMouseEvent_GetPositionLong(pObject: *mut c_void, x: *mut c_long, y: *mut c_long);
+    pub fn wxMouseEvent_CmdDown(pObject: *mut c_void) -> c_int;
+    pub fn wxMouseEvent_GetClickCount(pObject: *mut c_void) -> c_int;
+    pub fn wxMouseEvent_GetColumnsPerAction(pObject: *mut c_void) -> c_int;
+    pub fn wxMouseEvent_GetLinesPerAction(pObject: *mut c_void) -> c_int;
+    pub fn wxMouseEvent_GetMagnification(pObject: *mut c_void) -> c_float;
+    pub fn wxMouseEvent_HasAnyModifiers(pObject: *mut c_void) -> c_int;
+    pub fn wxMouseEvent_HasModifiers(pObject: *mut c_void) -> c_int;
+    pub fn wxMouseEvent_IsPageScroll(pObject: *mut c_void) -> c_int;
+    pub fn wxMouseEvent_IsSynthesized(pObject: *mut c_void) -> c_int;
+    pub fn wxMouseEvent_Magnify(pObject: *mut c_void) -> c_int;
+    pub fn wxMouseEvent_RawControlDown(pObject: *mut c_void) -> c_int;
+    pub fn wxMouseEvent_SetAltDown(pObject: *mut c_void, down: c_int);
+    pub fn wxMouseEvent_SetAux1Down(pObject: *mut c_void, down: c_int);
+    pub fn wxMouseEvent_SetAux2Down(pObject: *mut c_void, down: c_int);
+    pub fn wxMouseEvent_SetControlDown(pObject: *mut c_void, down: c_int);
+    pub fn wxMouseEvent_SetLeftDown(pObject: *mut c_void, down: c_int);
+    pub fn wxMouseEvent_SetMetaDown(pObject: *mut c_void, down: c_int);
+    pub fn wxMouseEvent_SetMiddleDown(pObject: *mut c_void, down: c_int);
+    pub fn wxMouseEvent_SetRawControlDown(pObject: *mut c_void, down: c_int);
+    pub fn wxMouseEvent_SetRightDown(pObject: *mut c_void, down: c_int);
+    pub fn wxMouseEvent_SetShiftDown(pObject: *mut c_void, down: c_int);
 
     // wxNotebook
     pub fn wxNotebook_AssignImageList(pObject: *mut c_void, imageList: *mut c_void);
@@ -5209,11 +7850,13 @@ extern "C" {
 
     // wxGenericNotificationMessage
     pub fn wxGenericNotificationMessage_Create(title: *mut c_void, message: *mut c_void, parent: *mut c_void) -> *mut c_void;
+    pub fn wxGenericNotificationMessage_SetDefaultTimeout(timeout: c_int);
 
     // wxObject
     pub fn wxObject_Delete(pObject: *mut c_void);
     pub fn wxObject_IsSameAs(pObject: *mut c_void, o: *mut c_void) -> c_int;
     pub fn wxObject_GetClassInfo(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxObject_UnShare(pObject: *mut c_void);
     pub fn wxObject_GetClientClosure(pObject: *mut c_void) -> *mut c_void;
     pub fn wxObject_IsKindOf(pObject: *mut c_void, classInfo: *mut c_void) -> c_int;
     pub fn wxObject_IsScrolledWindow(pObject: *mut c_void) -> c_int;
@@ -5242,6 +7885,9 @@ extern "C" {
     pub fn wxOwnerDrawnComboBox_SetSelection(pObject: *mut c_void, index: c_int);
     pub fn wxOwnerDrawnComboBox_SetString(pObject: *mut c_void, index: c_uint, str: *mut c_void);
     pub fn wxOwnerDrawnComboBox_SetStringSelection(pObject: *mut c_void, str: *mut c_void);
+    pub fn wxOwnerDrawnComboBox_GetWidestItem(pObject: *mut c_void) -> c_int;
+    pub fn wxOwnerDrawnComboBox_GetWidestItemWidth(pObject: *mut c_void) -> c_int;
+    pub fn wxOwnerDrawnComboBox_IsSorted(pObject: *mut c_void) -> c_int;
 
     // wxPanel
     pub fn wxPanel_GetDefaultItem(pObject: *mut c_void) -> *mut c_void;
@@ -5263,6 +7909,8 @@ extern "C" {
     pub fn wxPopupTransientWindow_SetOnShow(pObject: *mut c_void, pFunction: *mut c_void);
     pub fn wxPopupTransientWindow_SetOnProcessLeftDown(pObject: *mut c_void, pFunction: *mut c_void);
     pub fn wxPopupTransientWindow_SetOnOnDismiss(pObject: *mut c_void, pFunction: *mut c_void);
+    pub fn wxPopupTransientWindow_ProcessLeftDown(pObject: *mut c_void, event: *mut c_void) -> c_int;
+    pub fn wxPopupTransientWindow_CanDismiss(pObject: *mut c_void) -> c_int;
 
     // wxPopupWindow
     pub fn wxPopupWindow_Create(parent: *mut c_void, flags: c_int) -> *mut c_void;
@@ -5274,6 +7922,7 @@ extern "C" {
     pub fn wxPreviewFrame_InitializeWithModality(pObject: *mut c_void, kind: c_int);
     pub fn wxPreviewFrame_Delete(pObject: *mut c_void);
     pub fn wxPreviewFrame_Initialize(pObject: *mut c_void);
+    pub fn wxPreviewFrame_GetControlBar(pObject: *mut c_void) -> *mut c_void;
 
     // wxPrintout
     pub fn wxPrintout_GetDC(pObject: *mut c_void) -> *mut c_void;
@@ -5287,11 +7936,18 @@ extern "C" {
     pub fn wxPrintout_GetPPIScreen(pObject: *mut c_void, x: *mut c_int, y: *mut c_int);
     pub fn wxPrintout_GetTitle(pObject: *mut c_void) -> *mut c_void;
     pub fn wxPrintout_IsPreview(pObject: *mut c_void) -> c_int;
+    pub fn wxPrintout_OnBeginDocument(pObject: *mut c_void, startPage: c_int, endPage: c_int) -> c_int;
     pub fn wxPrintout_SetDC(pObject: *mut c_void, dc: *mut c_void);
     pub fn wxPrintout_SetPageSizeMM(pObject: *mut c_void, width: c_int, height: c_int);
     pub fn wxPrintout_SetPageSizePixels(pObject: *mut c_void, width: c_int, height: c_int);
     pub fn wxPrintout_SetPPIPrinter(pObject: *mut c_void, x: c_int, y: c_int);
     pub fn wxPrintout_SetPPIScreen(pObject: *mut c_void, x: c_int, y: c_int);
+    pub fn wxPrintout_GetLogicalPageRect(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxPrintout_GetLogicalPaperRect(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxPrintout_GetPaperRectPixels(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxPrintout_GetPreview(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxPrintout_MapScreenSizeToDevice(pObject: *mut c_void);
+    pub fn wxPrintout_MapScreenSizeToPaper(pObject: *mut c_void);
 
     // wxProgressDialog
     pub fn wxProgressDialog_Create(title: *mut c_void, message: *mut c_void, max: c_int, parent: *mut c_void, style: c_int) -> *mut c_void;
@@ -5302,6 +7958,12 @@ extern "C" {
     pub fn wxProgressDialog_UpdateWithMessage(pObject: *mut c_void, value: c_int, message: *mut c_void) -> c_int;
     pub fn wxProgressDialog_UpdateWithSkip(pObject: *mut c_void, value: c_int, message: *mut c_void, skip: *mut c_int) -> c_int;
     pub fn wxProgressDialog_Pulse(pObject: *mut c_void, message: *mut c_void, skip: *mut c_int) -> c_int;
+    pub fn wxProgressDialog_GetMessage(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxProgressDialog_GetRange(pObject: *mut c_void) -> c_int;
+    pub fn wxProgressDialog_GetValue(pObject: *mut c_void) -> c_int;
+    pub fn wxProgressDialog_SetRange(pObject: *mut c_void, maximum: c_int);
+    pub fn wxProgressDialog_WasCancelled(pObject: *mut c_void) -> c_int;
+    pub fn wxProgressDialog_WasSkipped(pObject: *mut c_void) -> c_int;
 
     // wxGenericProgressDialog
     pub fn wxGenericProgressDialog_Create(title: *mut c_void, message: *mut c_void, maximum: c_int, parent: *mut c_void, style: c_int) -> *mut c_void;
@@ -5309,6 +7971,12 @@ extern "C" {
     pub fn wxGenericProgressDialog_Pulse(pObject: *mut c_void, message: *mut c_void, skip: *mut c_int) -> c_int;
     pub fn wxGenericProgressDialog_Resume(pObject: *mut c_void);
     pub fn wxGenericProgressDialog_Delete(pObject: *mut c_void);
+    pub fn wxGenericProgressDialog_GetMessage(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxGenericProgressDialog_GetRange(pObject: *mut c_void) -> c_int;
+    pub fn wxGenericProgressDialog_GetValue(pObject: *mut c_void) -> c_int;
+    pub fn wxGenericProgressDialog_SetRange(pObject: *mut c_void, maximum: c_int);
+    pub fn wxGenericProgressDialog_WasCancelled(pObject: *mut c_void) -> c_int;
+    pub fn wxGenericProgressDialog_WasSkipped(pObject: *mut c_void) -> c_int;
 
     // wxRect
     pub fn wxRect_Create(x: c_int, y: c_int, width: c_int, height: c_int) -> *mut c_void;
@@ -5338,9 +8006,21 @@ extern "C" {
     pub fn wxRect_SetWidth(pObject: *mut c_void, width: c_int);
     pub fn wxRect_SetX(pObject: *mut c_void, x: c_int);
     pub fn wxRect_SetY(pObject: *mut c_void, y: c_int);
+    pub fn wxRect_CreateDefault() -> *mut c_void;
+    pub fn wxRect_GetBottomRight(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxRect_GetLeftBottom(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxRect_GetRightBottom(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxRect_GetRightTop(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxRect_IsEmpty(pObject: *mut c_void) -> c_int;
+    pub fn wxRect_SetBottom(pObject: *mut c_void, bottom: c_int);
+    pub fn wxRect_SetRight(pObject: *mut c_void, right: c_int);
+    pub fn wxRect_SetTop(pObject: *mut c_void, top: c_int);
 
     // wxScrolledWindow
     pub fn wxScrolledWindow_SetScrollRate(pObject: *mut c_void, xstep: c_int, ystep: c_int);
+    pub fn wxScrolledWindow_GetTargetRect(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxScrolledWindow_IsAutoScrolling(pObject: *mut c_void) -> c_int;
+    pub fn wxScrolledWindow_StopAutoScrolling(pObject: *mut c_void);
     pub fn wxScrolledWindow_AdjustScrollbars(pObject: *mut c_void);
     pub fn wxScrolledWindow_CalcScrolledPosition(pObject: *mut c_void, x: c_int, y: c_int, xx: *mut c_void, yy: *mut c_void);
     pub fn wxScrolledWindow_CalcUnscrolledPosition(pObject: *mut c_void, x: c_int, y: c_int, xx: *mut c_void, yy: *mut c_void);
@@ -5427,6 +8107,12 @@ extern "C" {
     pub fn wxSocketBase_Initialize() -> c_int;
     pub fn wxSocketBase_Shutdown();
     pub fn wxSocketBase_IsInitialized() -> c_int;
+    pub fn wxSocketBase_CreateDefault() -> *mut c_void;
+    pub fn wxSocketBase_GetType(pObject: *mut c_void) -> c_int;
+    pub fn wxSocketBase_Init(pObject: *mut c_void);
+    pub fn wxSocketBase_IsNoWait(pObject: *mut c_void) -> c_int;
+    pub fn wxSocketBase_Ok(pObject: *mut c_void) -> c_int;
+    pub fn wxSocketBase_GetBlockingFlagIfNeeded() -> c_int;
 
     // wxSocketClient
     pub fn wxSocketClient_Connect(pObject: *mut c_void, address: *mut c_void, wait: c_int) -> c_int;
@@ -5459,6 +8145,8 @@ extern "C" {
 
     // wxStreamBase
     pub fn wxStreamBase_Delete(pObject: *mut c_void);
+    pub fn wxStreamBase_GetLength(pObject: *mut c_void) -> i64;
+    pub fn wxStreamBase_IsSeekable(pObject: *mut c_void) -> c_int;
     pub fn wxStreamBase_GetLastError(pObject: *mut c_void) -> c_int;
     pub fn wxStreamBase_GetSize(pObject: *mut c_void) -> c_int;
     pub fn wxStreamBase_IsOk(pObject: *mut c_void) -> c_int;
@@ -5813,6 +8501,406 @@ extern "C" {
     pub fn wxStyledTextCtrl_WordPartRight(pObject: *mut c_void);
     pub fn wxStyledTextCtrl_WordPartRightExtend(pObject: *mut c_void);
     pub fn wxStyledTextCtrl_WordStartPosition(pObject: *mut c_void, pos: c_int, onlyWordCharacters: c_int) -> c_int;
+    pub fn wxStyledTextCtrl_AddSelection(pObject: *mut c_void, caret: c_int, anchor: c_int);
+    pub fn wxStyledTextCtrl_AddTabStop(pObject: *mut c_void, line: c_int, x: c_int);
+    pub fn wxStyledTextCtrl_AddTextRaw(pObject: *mut c_void, text: *const c_char, length: c_int);
+    pub fn wxStyledTextCtrl_AddUndoAction(pObject: *mut c_void, token: c_int, flags: c_int);
+    pub fn wxStyledTextCtrl_Allocate(pObject: *mut c_void, bytes: c_int);
+    pub fn wxStyledTextCtrl_AllocateExtendedStyles(pObject: *mut c_void, numberStyles: c_int) -> c_int;
+    pub fn wxStyledTextCtrl_AllocateSubStyles(pObject: *mut c_void, styleBase: c_int, numberStyles: c_int) -> c_int;
+    pub fn wxStyledTextCtrl_AnnotationClearLine(pObject: *mut c_void, line: c_int);
+    pub fn wxStyledTextCtrl_AnnotationGetLines(pObject: *mut c_void, line: c_int) -> c_int;
+    pub fn wxStyledTextCtrl_AnnotationGetStyle(pObject: *mut c_void, line: c_int) -> c_int;
+    pub fn wxStyledTextCtrl_AnnotationGetStyleOffset(pObject: *mut c_void) -> c_int;
+    pub fn wxStyledTextCtrl_AnnotationGetStyles(pObject: *mut c_void, line: c_int) -> *mut c_void;
+    pub fn wxStyledTextCtrl_AnnotationGetVisible(pObject: *mut c_void) -> c_int;
+    pub fn wxStyledTextCtrl_AnnotationSetStyleOffset(pObject: *mut c_void, style: c_int);
+    pub fn wxStyledTextCtrl_AnnotationSetStyles(pObject: *mut c_void, line: c_int, styles: *mut c_void);
+    pub fn wxStyledTextCtrl_AppendTextRaw(pObject: *mut c_void, text: *const c_char, length: c_int);
+    pub fn wxStyledTextCtrl_AutoCompGetCaseInsensitiveBehaviour(pObject: *mut c_void) -> c_int;
+    pub fn wxStyledTextCtrl_AutoCompGetCurrent(pObject: *mut c_void) -> c_int;
+    pub fn wxStyledTextCtrl_AutoCompGetCurrentText(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxStyledTextCtrl_AutoCompGetMaxHeight(pObject: *mut c_void) -> c_int;
+    pub fn wxStyledTextCtrl_AutoCompGetMaxWidth(pObject: *mut c_void) -> c_int;
+    pub fn wxStyledTextCtrl_AutoCompGetMulti(pObject: *mut c_void) -> c_int;
+    pub fn wxStyledTextCtrl_AutoCompGetOrder(pObject: *mut c_void) -> c_int;
+    pub fn wxStyledTextCtrl_AutoCompSetCaseInsensitiveBehaviour(pObject: *mut c_void, behaviour: c_int);
+    pub fn wxStyledTextCtrl_AutoCompSetMaxHeight(pObject: *mut c_void, rowCount: c_int);
+    pub fn wxStyledTextCtrl_AutoCompSetMaxWidth(pObject: *mut c_void, characterCount: c_int);
+    pub fn wxStyledTextCtrl_AutoCompSetMulti(pObject: *mut c_void, multi: c_int);
+    pub fn wxStyledTextCtrl_AutoCompSetOrder(pObject: *mut c_void, order: c_int);
+    pub fn wxStyledTextCtrl_BackTab(pObject: *mut c_void);
+    pub fn wxStyledTextCtrl_BraceBadLightIndicator(pObject: *mut c_void, useSetting: c_int, indicator: c_int);
+    pub fn wxStyledTextCtrl_BraceHighlightIndicator(pObject: *mut c_void, useSetting: c_int, indicator: c_int);
+    pub fn wxStyledTextCtrl_BraceMatchNext(pObject: *mut c_void, pos: c_int, startPos: c_int) -> c_int;
+    pub fn wxStyledTextCtrl_CallTipSetPosAtStart(pObject: *mut c_void, posStart: c_int);
+    pub fn wxStyledTextCtrl_CallTipSetPosition(pObject: *mut c_void, above: c_int);
+    pub fn wxStyledTextCtrl_CallTipUseStyle(pObject: *mut c_void, tabSize: c_int);
+    pub fn wxStyledTextCtrl_Cancel(pObject: *mut c_void);
+    pub fn wxStyledTextCtrl_ChangeInsertion(pObject: *mut c_void, length: c_int, text: *mut c_void);
+    pub fn wxStyledTextCtrl_ChangeLexerState(pObject: *mut c_void, start: c_int, end: c_int) -> c_int;
+    pub fn wxStyledTextCtrl_CharLeft(pObject: *mut c_void);
+    pub fn wxStyledTextCtrl_CharLeftExtend(pObject: *mut c_void);
+    pub fn wxStyledTextCtrl_CharLeftRectExtend(pObject: *mut c_void);
+    pub fn wxStyledTextCtrl_CharPositionFromPoint(pObject: *mut c_void, x: c_int, y: c_int) -> c_int;
+    pub fn wxStyledTextCtrl_CharPositionFromPointClose(pObject: *mut c_void, x: c_int, y: c_int) -> c_int;
+    pub fn wxStyledTextCtrl_CharRight(pObject: *mut c_void);
+    pub fn wxStyledTextCtrl_CharRightExtend(pObject: *mut c_void);
+    pub fn wxStyledTextCtrl_CharRightRectExtend(pObject: *mut c_void);
+    pub fn wxStyledTextCtrl_ClearRepresentation(pObject: *mut c_void, encodedCharacter: *mut c_void);
+    pub fn wxStyledTextCtrl_ClearSelections(pObject: *mut c_void);
+    pub fn wxStyledTextCtrl_ClearTabStops(pObject: *mut c_void, line: c_int);
+    pub fn wxStyledTextCtrl_ContractedFoldNext(pObject: *mut c_void, lineStart: c_int) -> c_int;
+    pub fn wxStyledTextCtrl_CopyAllowLine(pObject: *mut c_void);
+    pub fn wxStyledTextCtrl_CountCharacters(pObject: *mut c_void, start: c_int, end: c_int) -> c_int;
+    pub fn wxStyledTextCtrl_CountCodeUnits(pObject: *mut c_void, start: c_int, end: c_int) -> c_int;
+    pub fn wxStyledTextCtrl_DelWordLeft(pObject: *mut c_void);
+    pub fn wxStyledTextCtrl_DelWordRight(pObject: *mut c_void);
+    pub fn wxStyledTextCtrl_DelWordRightEnd(pObject: *mut c_void);
+    pub fn wxStyledTextCtrl_DeleteBack(pObject: *mut c_void);
+    pub fn wxStyledTextCtrl_DeleteBackNotLine(pObject: *mut c_void);
+    pub fn wxStyledTextCtrl_DeleteRange(pObject: *mut c_void, start: c_int, lengthDelete: c_int);
+    pub fn wxStyledTextCtrl_DescribeKeyWordSets(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxStyledTextCtrl_DescribeProperty(pObject: *mut c_void, name: *mut c_void) -> *mut c_void;
+    pub fn wxStyledTextCtrl_DescriptionOfStyle(pObject: *mut c_void, style: c_int) -> *mut c_void;
+    pub fn wxStyledTextCtrl_DistanceToSecondaryStyles(pObject: *mut c_void) -> c_int;
+    pub fn wxStyledTextCtrl_DoDragLeave(pObject: *mut c_void);
+    pub fn wxStyledTextCtrl_DoDropText(pObject: *mut c_void, x: c_long, y: c_long, data: *mut c_void) -> c_int;
+    pub fn wxStyledTextCtrl_DocumentEnd(pObject: *mut c_void);
+    pub fn wxStyledTextCtrl_DocumentEndExtend(pObject: *mut c_void);
+    pub fn wxStyledTextCtrl_DocumentStart(pObject: *mut c_void);
+    pub fn wxStyledTextCtrl_DocumentStartExtend(pObject: *mut c_void);
+    pub fn wxStyledTextCtrl_DropSelectionN(pObject: *mut c_void, selection: c_int);
+    pub fn wxStyledTextCtrl_EOLAnnotationClearAll(pObject: *mut c_void);
+    pub fn wxStyledTextCtrl_EOLAnnotationGetStyle(pObject: *mut c_void, line: c_int) -> c_int;
+    pub fn wxStyledTextCtrl_EOLAnnotationGetStyleOffset(pObject: *mut c_void) -> c_int;
+    pub fn wxStyledTextCtrl_EOLAnnotationGetText(pObject: *mut c_void, line: c_int) -> *mut c_void;
+    pub fn wxStyledTextCtrl_EOLAnnotationGetVisible(pObject: *mut c_void) -> c_int;
+    pub fn wxStyledTextCtrl_EOLAnnotationSetStyle(pObject: *mut c_void, line: c_int, style: c_int);
+    pub fn wxStyledTextCtrl_EOLAnnotationSetStyleOffset(pObject: *mut c_void, style: c_int);
+    pub fn wxStyledTextCtrl_EOLAnnotationSetText(pObject: *mut c_void, line: c_int, text: *mut c_void);
+    pub fn wxStyledTextCtrl_EOLAnnotationSetVisible(pObject: *mut c_void, visible: c_int);
+    pub fn wxStyledTextCtrl_EditToggleOvertype(pObject: *mut c_void);
+    pub fn wxStyledTextCtrl_ExpandChildren(pObject: *mut c_void, line: c_int, level: c_int);
+    pub fn wxStyledTextCtrl_FindColumn(pObject: *mut c_void, line: c_int, column: c_int) -> c_int;
+    pub fn wxStyledTextCtrl_FoldAll(pObject: *mut c_void, action: c_int);
+    pub fn wxStyledTextCtrl_FoldChildren(pObject: *mut c_void, line: c_int, action: c_int);
+    pub fn wxStyledTextCtrl_FoldDisplayTextGetStyle(pObject: *mut c_void) -> c_int;
+    pub fn wxStyledTextCtrl_FoldDisplayTextSetStyle(pObject: *mut c_void, style: c_int);
+    pub fn wxStyledTextCtrl_FoldLine(pObject: *mut c_void, line: c_int, action: c_int);
+    pub fn wxStyledTextCtrl_FormFeed(pObject: *mut c_void);
+    pub fn wxStyledTextCtrl_FreeSubStyles(pObject: *mut c_void);
+    pub fn wxStyledTextCtrl_GetAccessibility(pObject: *mut c_void) -> c_int;
+    pub fn wxStyledTextCtrl_GetAdditionalCaretForeground(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxStyledTextCtrl_GetAdditionalCaretsBlink(pObject: *mut c_void) -> c_int;
+    pub fn wxStyledTextCtrl_GetAdditionalCaretsVisible(pObject: *mut c_void) -> c_int;
+    pub fn wxStyledTextCtrl_GetAdditionalSelAlpha(pObject: *mut c_void) -> c_int;
+    pub fn wxStyledTextCtrl_GetAllLinesVisible(pObject: *mut c_void) -> c_int;
+    pub fn wxStyledTextCtrl_GetAutomaticFold(pObject: *mut c_void) -> c_int;
+    pub fn wxStyledTextCtrl_GetCaretLineBackAlpha(pObject: *mut c_void) -> c_int;
+    pub fn wxStyledTextCtrl_GetCaretLineFrame(pObject: *mut c_void) -> c_int;
+    pub fn wxStyledTextCtrl_GetCaretLineVisibleAlways(pObject: *mut c_void) -> c_int;
+    pub fn wxStyledTextCtrl_GetCaretSticky(pObject: *mut c_void) -> c_int;
+    pub fn wxStyledTextCtrl_GetCaretStyle(pObject: *mut c_void) -> c_int;
+    pub fn wxStyledTextCtrl_GetCharacterCategoryOptimization(pObject: *mut c_void) -> c_int;
+    pub fn wxStyledTextCtrl_GetCharacterPointer(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxStyledTextCtrl_GetCommandEvents(pObject: *mut c_void) -> c_int;
+    pub fn wxStyledTextCtrl_GetCurLine(pObject: *mut c_void, OUTPUT: *mut c_int) -> *mut c_void;
+    pub fn wxStyledTextCtrl_GetDefaultFoldDisplayText(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxStyledTextCtrl_GetDisplayLineCount(pObject: *mut c_void) -> c_int;
+    pub fn wxStyledTextCtrl_GetDocumentOptions(pObject: *mut c_void) -> c_int;
+    pub fn wxStyledTextCtrl_GetExtraAscent(pObject: *mut c_void) -> c_int;
+    pub fn wxStyledTextCtrl_GetExtraDescent(pObject: *mut c_void) -> c_int;
+    pub fn wxStyledTextCtrl_GetFontQuality(pObject: *mut c_void) -> c_int;
+    pub fn wxStyledTextCtrl_GetGapPosition(pObject: *mut c_void) -> c_int;
+    pub fn wxStyledTextCtrl_GetHotspotActiveBackground(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxStyledTextCtrl_GetHotspotActiveForeground(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxStyledTextCtrl_GetHotspotActiveUnderline(pObject: *mut c_void) -> c_int;
+    pub fn wxStyledTextCtrl_GetHotspotSingleLine(pObject: *mut c_void) -> c_int;
+    pub fn wxStyledTextCtrl_GetIMEInteraction(pObject: *mut c_void) -> c_int;
+    pub fn wxStyledTextCtrl_GetIdentifier(pObject: *mut c_void) -> c_int;
+    pub fn wxStyledTextCtrl_GetIdleStyling(pObject: *mut c_void) -> c_int;
+    pub fn wxStyledTextCtrl_GetIndicatorValue(pObject: *mut c_void) -> c_int;
+    pub fn wxStyledTextCtrl_GetLexerLanguage(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxStyledTextCtrl_GetLineEndTypesActive(pObject: *mut c_void) -> c_int;
+    pub fn wxStyledTextCtrl_GetLineEndTypesAllowed(pObject: *mut c_void) -> c_int;
+    pub fn wxStyledTextCtrl_GetLineEndTypesSupported(pObject: *mut c_void) -> c_int;
+    pub fn wxStyledTextCtrl_GetLineSelEndPosition(pObject: *mut c_void, line: c_int) -> c_int;
+    pub fn wxStyledTextCtrl_GetLineSelStartPosition(pObject: *mut c_void, line: c_int) -> c_int;
+    pub fn wxStyledTextCtrl_GetMainSelection(pObject: *mut c_void) -> c_int;
+    pub fn wxStyledTextCtrl_GetMarginBackground(pObject: *mut c_void, margin: c_int) -> *mut c_void;
+    pub fn wxStyledTextCtrl_GetMarginCount(pObject: *mut c_void) -> c_int;
+    pub fn wxStyledTextCtrl_GetMarginCursor(pObject: *mut c_void, margin: c_int) -> c_int;
+    pub fn wxStyledTextCtrl_GetMarginOptions(pObject: *mut c_void) -> c_int;
+    pub fn wxStyledTextCtrl_GetMarkerSymbolDefined(pObject: *mut c_void, markerNumber: c_int) -> c_int;
+    pub fn wxStyledTextCtrl_GetMouseSelectionRectangularSwitch(pObject: *mut c_void) -> c_int;
+    pub fn wxStyledTextCtrl_GetMouseWheelCaptures(pObject: *mut c_void) -> c_int;
+    pub fn wxStyledTextCtrl_GetMoveExtendsSelection(pObject: *mut c_void) -> c_int;
+    pub fn wxStyledTextCtrl_GetMultiEdgeColumn(pObject: *mut c_void, which: c_int) -> c_int;
+    pub fn wxStyledTextCtrl_GetNamedStyles(pObject: *mut c_void) -> c_int;
+    pub fn wxStyledTextCtrl_GetNextTabStop(pObject: *mut c_void, line: c_int, x: c_int) -> c_int;
+    pub fn wxStyledTextCtrl_GetPasteConvertEndings(pObject: *mut c_void) -> c_int;
+    pub fn wxStyledTextCtrl_GetPhasesDraw(pObject: *mut c_void) -> c_int;
+    pub fn wxStyledTextCtrl_GetPositionCacheSize(pObject: *mut c_void) -> c_int;
+    pub fn wxStyledTextCtrl_GetPrimaryStyleFromStyle(pObject: *mut c_void, style: c_int) -> c_int;
+    pub fn wxStyledTextCtrl_GetProperty(pObject: *mut c_void, key: *mut c_void) -> *mut c_void;
+    pub fn wxStyledTextCtrl_GetPropertyExpanded(pObject: *mut c_void, key: *mut c_void) -> *mut c_void;
+    pub fn wxStyledTextCtrl_GetPropertyInt(pObject: *mut c_void, key: *mut c_void, defaultValue: c_int) -> c_int;
+    pub fn wxStyledTextCtrl_GetPunctuationChars(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxStyledTextCtrl_GetRangePointer(pObject: *mut c_void, position: c_int, rangeLength: c_int) -> *mut c_void;
+    pub fn wxStyledTextCtrl_GetRectangularSelectionAnchor(pObject: *mut c_void) -> c_int;
+    pub fn wxStyledTextCtrl_GetRectangularSelectionAnchorVirtualSpace(pObject: *mut c_void) -> c_int;
+    pub fn wxStyledTextCtrl_GetRectangularSelectionCaret(pObject: *mut c_void) -> c_int;
+    pub fn wxStyledTextCtrl_GetRectangularSelectionCaretVirtualSpace(pObject: *mut c_void) -> c_int;
+    pub fn wxStyledTextCtrl_GetRectangularSelectionModifier(pObject: *mut c_void) -> c_int;
+    pub fn wxStyledTextCtrl_GetRepresentation(pObject: *mut c_void, encodedCharacter: *mut c_void) -> *mut c_void;
+    pub fn wxStyledTextCtrl_GetScrollWidthTracking(pObject: *mut c_void) -> c_int;
+    pub fn wxStyledTextCtrl_GetSelAlpha(pObject: *mut c_void) -> c_int;
+    pub fn wxStyledTextCtrl_GetSelEOLFilled(pObject: *mut c_void) -> c_int;
+    pub fn wxStyledTextCtrl_GetSelectionEmpty(pObject: *mut c_void) -> c_int;
+    pub fn wxStyledTextCtrl_GetSelectionMode(pObject: *mut c_void) -> c_int;
+    pub fn wxStyledTextCtrl_GetSelectionNAnchor(pObject: *mut c_void, selection: c_int) -> c_int;
+    pub fn wxStyledTextCtrl_GetSelectionNAnchorVirtualSpace(pObject: *mut c_void, selection: c_int) -> c_int;
+    pub fn wxStyledTextCtrl_GetSelectionNCaret(pObject: *mut c_void, selection: c_int) -> c_int;
+    pub fn wxStyledTextCtrl_GetSelectionNCaretVirtualSpace(pObject: *mut c_void, selection: c_int) -> c_int;
+    pub fn wxStyledTextCtrl_GetSelectionNEnd(pObject: *mut c_void, selection: c_int) -> c_int;
+    pub fn wxStyledTextCtrl_GetSelectionNEndVirtualSpace(pObject: *mut c_void, selection: c_int) -> c_int;
+    pub fn wxStyledTextCtrl_GetSelectionNStart(pObject: *mut c_void, selection: c_int) -> c_int;
+    pub fn wxStyledTextCtrl_GetSelectionNStartVirtualSpace(pObject: *mut c_void, selection: c_int) -> c_int;
+    pub fn wxStyledTextCtrl_GetSelections(pObject: *mut c_void) -> c_int;
+    pub fn wxStyledTextCtrl_GetStyleFromSubStyle(pObject: *mut c_void, subStyle: c_int) -> c_int;
+    pub fn wxStyledTextCtrl_GetStyledText(pObject: *mut c_void, startPos: c_int, endPos: c_int) -> *mut c_void;
+    pub fn wxStyledTextCtrl_GetSubStyleBases(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxStyledTextCtrl_GetSubStylesLength(pObject: *mut c_void, styleBase: c_int) -> c_int;
+    pub fn wxStyledTextCtrl_GetSubStylesStart(pObject: *mut c_void, styleBase: c_int) -> c_int;
+    pub fn wxStyledTextCtrl_GetTabDrawMode(pObject: *mut c_void) -> c_int;
+    pub fn wxStyledTextCtrl_GetTabMinimumWidth(pObject: *mut c_void) -> c_int;
+    pub fn wxStyledTextCtrl_GetTag(pObject: *mut c_void, tagNumber: c_int) -> *mut c_void;
+    pub fn wxStyledTextCtrl_GetTargetEndVirtualSpace(pObject: *mut c_void) -> c_int;
+    pub fn wxStyledTextCtrl_GetTargetStartVirtualSpace(pObject: *mut c_void) -> c_int;
+    pub fn wxStyledTextCtrl_GetTargetText(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxStyledTextCtrl_GetTechnology(pObject: *mut c_void) -> c_int;
+    pub fn wxStyledTextCtrl_GetUseAntiAliasing(pObject: *mut c_void) -> c_int;
+    pub fn wxStyledTextCtrl_GetVirtualSpaceOptions(pObject: *mut c_void) -> c_int;
+    pub fn wxStyledTextCtrl_GetWhitespaceChars(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxStyledTextCtrl_GetWhitespaceSize(pObject: *mut c_void) -> c_int;
+    pub fn wxStyledTextCtrl_GetWordChars(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxStyledTextCtrl_GetWrapIndentMode(pObject: *mut c_void) -> c_int;
+    pub fn wxStyledTextCtrl_GetWrapStartIndent(pObject: *mut c_void) -> c_int;
+    pub fn wxStyledTextCtrl_GetWrapVisualFlags(pObject: *mut c_void) -> c_int;
+    pub fn wxStyledTextCtrl_GetWrapVisualFlagsLocation(pObject: *mut c_void) -> c_int;
+    pub fn wxStyledTextCtrl_Home(pObject: *mut c_void);
+    pub fn wxStyledTextCtrl_HomeExtend(pObject: *mut c_void);
+    pub fn wxStyledTextCtrl_HomeRectExtend(pObject: *mut c_void);
+    pub fn wxStyledTextCtrl_HomeWrap(pObject: *mut c_void);
+    pub fn wxStyledTextCtrl_HomeWrapExtend(pObject: *mut c_void);
+    pub fn wxStyledTextCtrl_IndicatorAllOnFor(pObject: *mut c_void, pos: c_int) -> c_int;
+    pub fn wxStyledTextCtrl_IndicatorEnd(pObject: *mut c_void, indicator: c_int, pos: c_int) -> c_int;
+    pub fn wxStyledTextCtrl_IndicatorGetAlpha(pObject: *mut c_void, indicator: c_int) -> c_int;
+    pub fn wxStyledTextCtrl_IndicatorGetFlags(pObject: *mut c_void, indicator: c_int) -> c_int;
+    pub fn wxStyledTextCtrl_IndicatorGetHoverForeground(pObject: *mut c_void, indicator: c_int) -> *mut c_void;
+    pub fn wxStyledTextCtrl_IndicatorGetHoverStyle(pObject: *mut c_void, indicator: c_int) -> c_int;
+    pub fn wxStyledTextCtrl_IndicatorGetOutlineAlpha(pObject: *mut c_void, indicator: c_int) -> c_int;
+    pub fn wxStyledTextCtrl_IndicatorGetUnder(pObject: *mut c_void, indicator: c_int) -> c_int;
+    pub fn wxStyledTextCtrl_IndicatorSetAlpha(pObject: *mut c_void, indicator: c_int, alpha: c_int);
+    pub fn wxStyledTextCtrl_IndicatorSetFlags(pObject: *mut c_void, indicator: c_int, flags: c_int);
+    pub fn wxStyledTextCtrl_IndicatorSetHoverStyle(pObject: *mut c_void, indicator: c_int, indicatorStyle: c_int);
+    pub fn wxStyledTextCtrl_IndicatorSetOutlineAlpha(pObject: *mut c_void, indicator: c_int, alpha: c_int);
+    pub fn wxStyledTextCtrl_IndicatorSetUnder(pObject: *mut c_void, indicator: c_int, under: c_int);
+    pub fn wxStyledTextCtrl_IndicatorStart(pObject: *mut c_void, indicator: c_int, pos: c_int) -> c_int;
+    pub fn wxStyledTextCtrl_IndicatorValueAt(pObject: *mut c_void, indicator: c_int, pos: c_int) -> c_int;
+    pub fn wxStyledTextCtrl_InsertTextRaw(pObject: *mut c_void, pos: c_int, text: *const c_char);
+    pub fn wxStyledTextCtrl_IsRangeWord(pObject: *mut c_void, start: c_int, end: c_int) -> c_int;
+    pub fn wxStyledTextCtrl_LineCut(pObject: *mut c_void);
+    pub fn wxStyledTextCtrl_LineDelete(pObject: *mut c_void);
+    pub fn wxStyledTextCtrl_LineDownExtend(pObject: *mut c_void);
+    pub fn wxStyledTextCtrl_LineDownRectExtend(pObject: *mut c_void);
+    pub fn wxStyledTextCtrl_LineEnd(pObject: *mut c_void);
+    pub fn wxStyledTextCtrl_LineEndExtend(pObject: *mut c_void);
+    pub fn wxStyledTextCtrl_LineEndRectExtend(pObject: *mut c_void);
+    pub fn wxStyledTextCtrl_LineEndWrap(pObject: *mut c_void);
+    pub fn wxStyledTextCtrl_LineEndWrapExtend(pObject: *mut c_void);
+    pub fn wxStyledTextCtrl_LineReverse(pObject: *mut c_void);
+    pub fn wxStyledTextCtrl_LineScrollDown(pObject: *mut c_void);
+    pub fn wxStyledTextCtrl_LineScrollUp(pObject: *mut c_void);
+    pub fn wxStyledTextCtrl_LineTranspose(pObject: *mut c_void);
+    pub fn wxStyledTextCtrl_LineUpExtend(pObject: *mut c_void);
+    pub fn wxStyledTextCtrl_LineUpRectExtend(pObject: *mut c_void);
+    pub fn wxStyledTextCtrl_LoadFileWithType(pObject: *mut c_void, filename: *mut c_void, fileType: c_int) -> c_int;
+    pub fn wxStyledTextCtrl_LoadLexerLibrary(pObject: *mut c_void, path: *mut c_void);
+    pub fn wxStyledTextCtrl_LowerCase(pObject: *mut c_void);
+    pub fn wxStyledTextCtrl_MarginGetStyle(pObject: *mut c_void, line: c_int) -> c_int;
+    pub fn wxStyledTextCtrl_MarginGetStyleOffset(pObject: *mut c_void) -> c_int;
+    pub fn wxStyledTextCtrl_MarginGetStyles(pObject: *mut c_void, line: c_int) -> *mut c_void;
+    pub fn wxStyledTextCtrl_MarginGetText(pObject: *mut c_void, line: c_int) -> *mut c_void;
+    pub fn wxStyledTextCtrl_MarginSetStyle(pObject: *mut c_void, line: c_int, style: c_int);
+    pub fn wxStyledTextCtrl_MarginSetStyleOffset(pObject: *mut c_void, style: c_int);
+    pub fn wxStyledTextCtrl_MarginSetStyles(pObject: *mut c_void, line: c_int, styles: *mut c_void);
+    pub fn wxStyledTextCtrl_MarginSetText(pObject: *mut c_void, line: c_int, text: *mut c_void);
+    pub fn wxStyledTextCtrl_MarginTextClearAll(pObject: *mut c_void);
+    pub fn wxStyledTextCtrl_MarkerAddSet(pObject: *mut c_void, line: c_int, markerSet: c_int);
+    pub fn wxStyledTextCtrl_MarkerDefineRGBAImage(pObject: *mut c_void, markerNumber: c_int, pixels: *mut c_void);
+    pub fn wxStyledTextCtrl_MarkerEnableHighlight(pObject: *mut c_void, enabled: c_int);
+    pub fn wxStyledTextCtrl_MarkerHandleFromLine(pObject: *mut c_void, line: c_int, which: c_int) -> c_int;
+    pub fn wxStyledTextCtrl_MarkerNumberFromLine(pObject: *mut c_void, line: c_int, which: c_int) -> c_int;
+    pub fn wxStyledTextCtrl_MarkerSetAlpha(pObject: *mut c_void, markerNumber: c_int, alpha: c_int);
+    pub fn wxStyledTextCtrl_MoveSelectedLinesDown(pObject: *mut c_void);
+    pub fn wxStyledTextCtrl_MoveSelectedLinesUp(pObject: *mut c_void);
+    pub fn wxStyledTextCtrl_MultiEdgeClearAll(pObject: *mut c_void);
+    pub fn wxStyledTextCtrl_MultipleSelectAddEach(pObject: *mut c_void);
+    pub fn wxStyledTextCtrl_MultipleSelectAddNext(pObject: *mut c_void);
+    pub fn wxStyledTextCtrl_NameOfStyle(pObject: *mut c_void, style: c_int) -> *mut c_void;
+    pub fn wxStyledTextCtrl_NewLine(pObject: *mut c_void);
+    pub fn wxStyledTextCtrl_PageDownExtend(pObject: *mut c_void);
+    pub fn wxStyledTextCtrl_PageDownRectExtend(pObject: *mut c_void);
+    pub fn wxStyledTextCtrl_PageUpExtend(pObject: *mut c_void);
+    pub fn wxStyledTextCtrl_PageUpRectExtend(pObject: *mut c_void);
+    pub fn wxStyledTextCtrl_ParaDown(pObject: *mut c_void);
+    pub fn wxStyledTextCtrl_ParaDownExtend(pObject: *mut c_void);
+    pub fn wxStyledTextCtrl_ParaUp(pObject: *mut c_void);
+    pub fn wxStyledTextCtrl_ParaUpExtend(pObject: *mut c_void);
+    pub fn wxStyledTextCtrl_PositionRelative(pObject: *mut c_void, pos: c_int, relative: c_int) -> c_int;
+    pub fn wxStyledTextCtrl_PositionRelativeCodeUnits(pObject: *mut c_void, pos: c_int, relative: c_int) -> c_int;
+    pub fn wxStyledTextCtrl_PositionToCoords(pObject: *mut c_void, pos: c_long) -> *mut c_void;
+    pub fn wxStyledTextCtrl_PropertyNames(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxStyledTextCtrl_PropertyType(pObject: *mut c_void, name: *mut c_void) -> c_int;
+    pub fn wxStyledTextCtrl_RGBAImageSetHeight(pObject: *mut c_void, height: c_int);
+    pub fn wxStyledTextCtrl_RGBAImageSetScale(pObject: *mut c_void, scalePercent: c_int);
+    pub fn wxStyledTextCtrl_RGBAImageSetWidth(pObject: *mut c_void, width: c_int);
+    pub fn wxStyledTextCtrl_RegisterRGBAImage(pObject: *mut c_void, type_: c_int, pixels: *mut c_void);
+    pub fn wxStyledTextCtrl_ReleaseAllExtendedStyles(pObject: *mut c_void);
+    pub fn wxStyledTextCtrl_ReplaceSelectionRaw(pObject: *mut c_void, text: *const c_char);
+    pub fn wxStyledTextCtrl_ReplaceTargetRERaw(pObject: *mut c_void, text: *const c_char, length: c_int) -> c_int;
+    pub fn wxStyledTextCtrl_ReplaceTargetRaw(pObject: *mut c_void, text: *const c_char, length: c_int) -> c_int;
+    pub fn wxStyledTextCtrl_RotateSelection(pObject: *mut c_void);
+    pub fn wxStyledTextCtrl_SaveFileWithType(pObject: *mut c_void, filename: *mut c_void, fileType: c_int) -> c_int;
+    pub fn wxStyledTextCtrl_ScrollRange(pObject: *mut c_void, secondary: c_int, primary: c_int);
+    pub fn wxStyledTextCtrl_ScrollToEnd(pObject: *mut c_void);
+    pub fn wxStyledTextCtrl_ScrollToStart(pObject: *mut c_void);
+    pub fn wxStyledTextCtrl_SelectionDuplicate(pObject: *mut c_void);
+    pub fn wxStyledTextCtrl_SetAccessibility(pObject: *mut c_void, accessibility: c_int);
+    pub fn wxStyledTextCtrl_SetAdditionalCaretsBlink(pObject: *mut c_void, additionalCaretsBlink: c_int);
+    pub fn wxStyledTextCtrl_SetAdditionalCaretsVisible(pObject: *mut c_void, additionalCaretsVisible: c_int);
+    pub fn wxStyledTextCtrl_SetAdditionalSelAlpha(pObject: *mut c_void, alpha: c_int);
+    pub fn wxStyledTextCtrl_SetAutomaticFold(pObject: *mut c_void, automaticFold: c_int);
+    pub fn wxStyledTextCtrl_SetCaretLineBackAlpha(pObject: *mut c_void, alpha: c_int);
+    pub fn wxStyledTextCtrl_SetCaretLineFrame(pObject: *mut c_void, width: c_int);
+    pub fn wxStyledTextCtrl_SetCaretLineVisibleAlways(pObject: *mut c_void, alwaysVisible: c_int);
+    pub fn wxStyledTextCtrl_SetCaretSticky(pObject: *mut c_void, useCaretStickyBehaviour: c_int);
+    pub fn wxStyledTextCtrl_SetCaretStyle(pObject: *mut c_void, caretStyle: c_int);
+    pub fn wxStyledTextCtrl_SetCharacterCategoryOptimization(pObject: *mut c_void, countCharacters: c_int);
+    pub fn wxStyledTextCtrl_SetCharsDefault(pObject: *mut c_void);
+    pub fn wxStyledTextCtrl_SetCommandEvents(pObject: *mut c_void, commandEvents: c_int);
+    pub fn wxStyledTextCtrl_SetCustomDrawn(pObject: *mut c_void, customDrawn: c_int);
+    pub fn wxStyledTextCtrl_SetDefaultFoldDisplayText(pObject: *mut c_void, text: *mut c_void);
+    pub fn wxStyledTextCtrl_SetEmptySelection(pObject: *mut c_void, caret: c_int);
+    pub fn wxStyledTextCtrl_SetExtraAscent(pObject: *mut c_void, extraAscent: c_int);
+    pub fn wxStyledTextCtrl_SetExtraDescent(pObject: *mut c_void, extraDescent: c_int);
+    pub fn wxStyledTextCtrl_SetFirstVisibleLine(pObject: *mut c_void, displayLine: c_int);
+    pub fn wxStyledTextCtrl_SetFontQuality(pObject: *mut c_void, fontQuality: c_int);
+    pub fn wxStyledTextCtrl_SetHotspotSingleLine(pObject: *mut c_void, singleLine: c_int);
+    pub fn wxStyledTextCtrl_SetIMEInteraction(pObject: *mut c_void, imeInteraction: c_int);
+    pub fn wxStyledTextCtrl_SetIdentifier(pObject: *mut c_void, identifier: c_int);
+    pub fn wxStyledTextCtrl_SetIdentifiers(pObject: *mut c_void, style: c_int, identifiers: *mut c_void);
+    pub fn wxStyledTextCtrl_SetIdleStyling(pObject: *mut c_void, idleStyling: c_int);
+    pub fn wxStyledTextCtrl_SetIndicatorCurrent(pObject: *mut c_void, indicator: c_int);
+    pub fn wxStyledTextCtrl_SetIndicatorValue(pObject: *mut c_void, value: c_int);
+    pub fn wxStyledTextCtrl_SetLineEndTypesAllowed(pObject: *mut c_void, lineEndBitSet: c_int);
+    pub fn wxStyledTextCtrl_SetMainSelection(pObject: *mut c_void, selection: c_int);
+    pub fn wxStyledTextCtrl_SetMarginCount(pObject: *mut c_void, margins: c_int);
+    pub fn wxStyledTextCtrl_SetMarginCursor(pObject: *mut c_void, margin: c_int, cursor: c_int);
+    pub fn wxStyledTextCtrl_SetMarginOptions(pObject: *mut c_void, marginOptions: c_int);
+    pub fn wxStyledTextCtrl_SetModified(pObject: *mut c_void, modified: c_int);
+    pub fn wxStyledTextCtrl_SetMouseSelectionRectangularSwitch(pObject: *mut c_void, mouseSelectionRectangularSwitch: c_int);
+    pub fn wxStyledTextCtrl_SetMouseWheelCaptures(pObject: *mut c_void, captures: c_int);
+    pub fn wxStyledTextCtrl_SetPasteConvertEndings(pObject: *mut c_void, convert: c_int);
+    pub fn wxStyledTextCtrl_SetPhasesDraw(pObject: *mut c_void, phases: c_int);
+    pub fn wxStyledTextCtrl_SetPositionCacheSize(pObject: *mut c_void, size: c_int);
+    pub fn wxStyledTextCtrl_SetPunctuationChars(pObject: *mut c_void, characters: *mut c_void);
+    pub fn wxStyledTextCtrl_SetRectangularSelectionAnchor(pObject: *mut c_void, anchor: c_int);
+    pub fn wxStyledTextCtrl_SetRectangularSelectionAnchorVirtualSpace(pObject: *mut c_void, space: c_int);
+    pub fn wxStyledTextCtrl_SetRectangularSelectionCaret(pObject: *mut c_void, caret: c_int);
+    pub fn wxStyledTextCtrl_SetRectangularSelectionCaretVirtualSpace(pObject: *mut c_void, space: c_int);
+    pub fn wxStyledTextCtrl_SetRectangularSelectionModifier(pObject: *mut c_void, modifier: c_int);
+    pub fn wxStyledTextCtrl_SetRepresentation(pObject: *mut c_void, encodedCharacter: *mut c_void, representation: *mut c_void);
+    pub fn wxStyledTextCtrl_SetScrollWidthTracking(pObject: *mut c_void, tracking: c_int);
+    pub fn wxStyledTextCtrl_SetSelAlpha(pObject: *mut c_void, alpha: c_int);
+    pub fn wxStyledTextCtrl_SetSelEOLFilled(pObject: *mut c_void, filled: c_int);
+    pub fn wxStyledTextCtrl_SetSelectionMode(pObject: *mut c_void, selectionMode: c_int);
+    pub fn wxStyledTextCtrl_SetSelectionNAnchor(pObject: *mut c_void, selection: c_int, anchor: c_int);
+    pub fn wxStyledTextCtrl_SetSelectionNAnchorVirtualSpace(pObject: *mut c_void, selection: c_int, space: c_int);
+    pub fn wxStyledTextCtrl_SetSelectionNCaret(pObject: *mut c_void, selection: c_int, caret: c_int);
+    pub fn wxStyledTextCtrl_SetSelectionNCaretVirtualSpace(pObject: *mut c_void, selection: c_int, space: c_int);
+    pub fn wxStyledTextCtrl_SetSelectionNEnd(pObject: *mut c_void, selection: c_int, caret: c_int);
+    pub fn wxStyledTextCtrl_SetSelectionNStart(pObject: *mut c_void, selection: c_int, anchor: c_int);
+    pub fn wxStyledTextCtrl_SetTabDrawMode(pObject: *mut c_void, tabDrawMode: c_int);
+    pub fn wxStyledTextCtrl_SetTabMinimumWidth(pObject: *mut c_void, pixels: c_int);
+    pub fn wxStyledTextCtrl_SetTargetEndVirtualSpace(pObject: *mut c_void, space: c_int);
+    pub fn wxStyledTextCtrl_SetTargetRange(pObject: *mut c_void, start: c_int, end: c_int);
+    pub fn wxStyledTextCtrl_SetTargetStartVirtualSpace(pObject: *mut c_void, space: c_int);
+    pub fn wxStyledTextCtrl_SetTextRaw(pObject: *mut c_void, text: *const c_char);
+    pub fn wxStyledTextCtrl_SetUseAntiAliasing(pObject: *mut c_void, useAA: c_int);
+    pub fn wxStyledTextCtrl_SetVirtualSpaceOptions(pObject: *mut c_void, virtualSpaceOptions: c_int);
+    pub fn wxStyledTextCtrl_SetWhitespaceChars(pObject: *mut c_void, characters: *mut c_void);
+    pub fn wxStyledTextCtrl_SetWhitespaceSize(pObject: *mut c_void, size: c_int);
+    pub fn wxStyledTextCtrl_SetWrapIndentMode(pObject: *mut c_void, wrapIndentMode: c_int);
+    pub fn wxStyledTextCtrl_SetWrapStartIndent(pObject: *mut c_void, indent: c_int);
+    pub fn wxStyledTextCtrl_SetWrapVisualFlagsLocation(pObject: *mut c_void, wrapVisualFlagsLocation: c_int);
+    pub fn wxStyledTextCtrl_StutteredPageDown(pObject: *mut c_void);
+    pub fn wxStyledTextCtrl_StutteredPageDownExtend(pObject: *mut c_void);
+    pub fn wxStyledTextCtrl_StutteredPageUp(pObject: *mut c_void);
+    pub fn wxStyledTextCtrl_StutteredPageUpExtend(pObject: *mut c_void);
+    pub fn wxStyledTextCtrl_StyleGetBold(pObject: *mut c_void, style: c_int) -> c_int;
+    pub fn wxStyledTextCtrl_StyleGetCase(pObject: *mut c_void, style: c_int) -> c_int;
+    pub fn wxStyledTextCtrl_StyleGetChangeable(pObject: *mut c_void, style: c_int) -> c_int;
+    pub fn wxStyledTextCtrl_StyleGetCharacterSet(pObject: *mut c_void, style: c_int) -> c_int;
+    pub fn wxStyledTextCtrl_StyleGetEOLFilled(pObject: *mut c_void, style: c_int) -> c_int;
+    pub fn wxStyledTextCtrl_StyleGetFaceName(pObject: *mut c_void, style: c_int) -> *mut c_void;
+    pub fn wxStyledTextCtrl_StyleGetFont(pObject: *mut c_void, style: c_int) -> *mut c_void;
+    pub fn wxStyledTextCtrl_StyleGetHotSpot(pObject: *mut c_void, style: c_int) -> c_int;
+    pub fn wxStyledTextCtrl_StyleGetItalic(pObject: *mut c_void, style: c_int) -> c_int;
+    pub fn wxStyledTextCtrl_StyleGetSize(pObject: *mut c_void, style: c_int) -> c_int;
+    pub fn wxStyledTextCtrl_StyleGetUnderline(pObject: *mut c_void, style: c_int) -> c_int;
+    pub fn wxStyledTextCtrl_StyleGetVisible(pObject: *mut c_void, style: c_int) -> c_int;
+    pub fn wxStyledTextCtrl_StyleGetWeight(pObject: *mut c_void, style: c_int) -> c_int;
+    pub fn wxStyledTextCtrl_StyleSetWeight(pObject: *mut c_void, style: c_int, weight: c_int);
+    pub fn wxStyledTextCtrl_SwapMainAnchorCaret(pObject: *mut c_void);
+    pub fn wxStyledTextCtrl_Tab(pObject: *mut c_void);
+    pub fn wxStyledTextCtrl_TagsOfStyle(pObject: *mut c_void, style: c_int) -> *mut c_void;
+    pub fn wxStyledTextCtrl_TargetWholeDocument(pObject: *mut c_void);
+    pub fn wxStyledTextCtrl_ToggleCaretSticky(pObject: *mut c_void);
+    pub fn wxStyledTextCtrl_ToggleFoldShowText(pObject: *mut c_void, line: c_int, text: *mut c_void);
+    pub fn wxStyledTextCtrl_UpperCase(pObject: *mut c_void);
+    pub fn wxStyledTextCtrl_VCHome(pObject: *mut c_void);
+    pub fn wxStyledTextCtrl_VCHomeDisplay(pObject: *mut c_void);
+    pub fn wxStyledTextCtrl_VCHomeDisplayExtend(pObject: *mut c_void);
+    pub fn wxStyledTextCtrl_VCHomeExtend(pObject: *mut c_void);
+    pub fn wxStyledTextCtrl_VCHomeRectExtend(pObject: *mut c_void);
+    pub fn wxStyledTextCtrl_VCHomeWrap(pObject: *mut c_void);
+    pub fn wxStyledTextCtrl_VCHomeWrapExtend(pObject: *mut c_void);
+    pub fn wxStyledTextCtrl_VerticalCentreCaret(pObject: *mut c_void);
+    pub fn wxStyledTextCtrl_WordLeft(pObject: *mut c_void);
+    pub fn wxStyledTextCtrl_WordLeftEnd(pObject: *mut c_void);
+    pub fn wxStyledTextCtrl_WordLeftEndExtend(pObject: *mut c_void);
+    pub fn wxStyledTextCtrl_WordLeftExtend(pObject: *mut c_void);
+    pub fn wxStyledTextCtrl_WordRight(pObject: *mut c_void);
+    pub fn wxStyledTextCtrl_WordRightEnd(pObject: *mut c_void);
+    pub fn wxStyledTextCtrl_WordRightEndExtend(pObject: *mut c_void);
+    pub fn wxStyledTextCtrl_WordRightExtend(pObject: *mut c_void);
+    pub fn wxStyledTextCtrl_WrapCount(pObject: *mut c_void, docLine: c_int) -> c_int;
+    pub fn wxStyledTextCtrl_ZoomIn(pObject: *mut c_void);
+    pub fn wxStyledTextCtrl_ZoomOut(pObject: *mut c_void);
+    pub fn wxStyledTextCtrl_GetLexerVersionInfo() -> *mut c_void;
+    pub fn wxStyledTextCtrl_GetLibraryVersionInfo() -> *mut c_void;
+    pub fn wxStyledTextCtrl_DiscardEdits(pObject: *mut c_void);
+    pub fn wxStyledTextCtrl_GetLineLength(pObject: *mut c_void, lineNo: c_long) -> c_int;
+    pub fn wxStyledTextCtrl_GetLineText(pObject: *mut c_void, lineNo: c_long) -> *mut c_void;
+    pub fn wxStyledTextCtrl_GetNumberOfLines(pObject: *mut c_void) -> c_int;
+    pub fn wxStyledTextCtrl_IsModified(pObject: *mut c_void) -> c_int;
+    pub fn wxStyledTextCtrl_MarkDirty(pObject: *mut c_void);
+    pub fn wxStyledTextCtrl_PositionToXY(pObject: *mut c_void, pos: c_long, x: *mut c_long, y: *mut c_long) -> c_int;
+    pub fn wxStyledTextCtrl_ShowPosition(pObject: *mut c_void, pos: c_long);
+    pub fn wxStyledTextCtrl_XYToPosition(pObject: *mut c_void, x: c_long, y: c_long) -> c_long;
 
     // wxStyledTextEvent
     pub fn wxStyledTextEvent_Clone(pObject: *mut c_void) -> *mut c_void;
@@ -5859,6 +8947,16 @@ extern "C" {
     pub fn wxStyledTextEvent_SetWParam(pObject: *mut c_void, val: c_int);
     pub fn wxStyledTextEvent_SetX(pObject: *mut c_void, val: c_int);
     pub fn wxStyledTextEvent_SetY(pObject: *mut c_void, val: c_int);
+    pub fn wxStyledTextEvent_GetAnnotationsLinesAdded(pObject: *mut c_void) -> c_int;
+    pub fn wxStyledTextEvent_GetDragFlags(pObject: *mut c_void) -> c_int;
+    pub fn wxStyledTextEvent_GetListCompletionMethod(pObject: *mut c_void) -> c_int;
+    pub fn wxStyledTextEvent_GetToken(pObject: *mut c_void) -> c_int;
+    pub fn wxStyledTextEvent_GetUpdated(pObject: *mut c_void) -> c_int;
+    pub fn wxStyledTextEvent_SetAnnotationLinesAdded(pObject: *mut c_void, val: c_int);
+    pub fn wxStyledTextEvent_SetDragFlags(pObject: *mut c_void, flags: c_int);
+    pub fn wxStyledTextEvent_SetListCompletionMethod(pObject: *mut c_void, val: c_int);
+    pub fn wxStyledTextEvent_SetToken(pObject: *mut c_void, val: c_int);
+    pub fn wxStyledTextEvent_SetUpdated(pObject: *mut c_void, val: c_int);
 
     // wxTextAttr
     pub fn wxTextAttr_Create(colText: *mut c_void, colBack: *mut c_void, font: *mut c_void) -> *mut c_void;
@@ -5893,6 +8991,83 @@ extern "C" {
     pub fn wxTextAttr_SetTextColour(pObject: *mut c_void, colour: *mut c_void);
     pub fn wxTextAttr_SetTabs(pObject: *mut c_void, tabs: *mut c_void);
     pub fn wxTextAttr_GetTabs(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxTextAttr_AddFlag(self_: *mut c_void, flag: c_long);
+    pub fn wxTextAttr_GetBulletFont(self_: *mut c_void) -> *mut c_void;
+    pub fn wxTextAttr_GetBulletName(self_: *mut c_void) -> *mut c_void;
+    pub fn wxTextAttr_GetBulletNumber(self_: *mut c_void) -> c_int;
+    pub fn wxTextAttr_GetBulletStyle(self_: *mut c_void) -> c_int;
+    pub fn wxTextAttr_GetBulletText(self_: *mut c_void) -> *mut c_void;
+    pub fn wxTextAttr_GetCharacterStyleName(self_: *mut c_void) -> *mut c_void;
+    pub fn wxTextAttr_GetFlags(self_: *mut c_void) -> c_long;
+    pub fn wxTextAttr_GetFontEncoding(self_: *mut c_void) -> c_int;
+    pub fn wxTextAttr_GetFontFaceName(self_: *mut c_void) -> *mut c_void;
+    pub fn wxTextAttr_GetFontFamily(self_: *mut c_void) -> c_int;
+    pub fn wxTextAttr_GetFontSize(self_: *mut c_void) -> c_int;
+    pub fn wxTextAttr_GetFontStrikethrough(self_: *mut c_void) -> c_int;
+    pub fn wxTextAttr_GetFontStyle(self_: *mut c_void) -> c_int;
+    pub fn wxTextAttr_GetFontUnderlined(self_: *mut c_void) -> c_int;
+    pub fn wxTextAttr_GetFontWeight(self_: *mut c_void) -> c_int;
+    pub fn wxTextAttr_GetLeftSubIndent(self_: *mut c_void) -> c_long;
+    pub fn wxTextAttr_GetLineSpacing(self_: *mut c_void) -> c_int;
+    pub fn wxTextAttr_GetListStyleName(self_: *mut c_void) -> *mut c_void;
+    pub fn wxTextAttr_GetOutlineLevel(self_: *mut c_void) -> c_int;
+    pub fn wxTextAttr_GetParagraphSpacingBefore(self_: *mut c_void) -> c_int;
+    pub fn wxTextAttr_GetParagraphStyleName(self_: *mut c_void) -> *mut c_void;
+    pub fn wxTextAttr_GetRightIndent(self_: *mut c_void) -> c_long;
+    pub fn wxTextAttr_GetTextEffectFlags(self_: *mut c_void) -> c_int;
+    pub fn wxTextAttr_GetTextEffects(self_: *mut c_void) -> c_int;
+    pub fn wxTextAttr_GetURL(self_: *mut c_void) -> *mut c_void;
+    pub fn wxTextAttr_GetUnderlineColour(self_: *mut c_void) -> *mut c_void;
+    pub fn wxTextAttr_GetUnderlineType(self_: *mut c_void) -> c_int;
+    pub fn wxTextAttr_HasBulletName(self_: *mut c_void) -> c_int;
+    pub fn wxTextAttr_HasBulletNumber(self_: *mut c_void) -> c_int;
+    pub fn wxTextAttr_HasBulletStyle(self_: *mut c_void) -> c_int;
+    pub fn wxTextAttr_HasBulletText(self_: *mut c_void) -> c_int;
+    pub fn wxTextAttr_HasCharacterStyleName(self_: *mut c_void) -> c_int;
+    pub fn wxTextAttr_HasFlag(self_: *mut c_void, flag: c_long) -> c_int;
+    pub fn wxTextAttr_HasFontEncoding(self_: *mut c_void) -> c_int;
+    pub fn wxTextAttr_HasFontFaceName(self_: *mut c_void) -> c_int;
+    pub fn wxTextAttr_HasFontFamily(self_: *mut c_void) -> c_int;
+    pub fn wxTextAttr_HasFontItalic(self_: *mut c_void) -> c_int;
+    pub fn wxTextAttr_HasFontPointSize(self_: *mut c_void) -> c_int;
+    pub fn wxTextAttr_HasFontSize(self_: *mut c_void) -> c_int;
+    pub fn wxTextAttr_HasFontStrikethrough(self_: *mut c_void) -> c_int;
+    pub fn wxTextAttr_HasFontUnderlined(self_: *mut c_void) -> c_int;
+    pub fn wxTextAttr_HasFontWeight(self_: *mut c_void) -> c_int;
+    pub fn wxTextAttr_HasLineSpacing(self_: *mut c_void) -> c_int;
+    pub fn wxTextAttr_HasListStyleName(self_: *mut c_void) -> c_int;
+    pub fn wxTextAttr_HasOutlineLevel(self_: *mut c_void) -> c_int;
+    pub fn wxTextAttr_HasPageBreak(self_: *mut c_void) -> c_int;
+    pub fn wxTextAttr_HasParagraphSpacingAfter(self_: *mut c_void) -> c_int;
+    pub fn wxTextAttr_HasParagraphSpacingBefore(self_: *mut c_void) -> c_int;
+    pub fn wxTextAttr_HasParagraphStyleName(self_: *mut c_void) -> c_int;
+    pub fn wxTextAttr_HasRightIndent(self_: *mut c_void) -> c_int;
+    pub fn wxTextAttr_HasTabs(self_: *mut c_void) -> c_int;
+    pub fn wxTextAttr_HasTextEffect(self_: *mut c_void, effect: c_int) -> c_int;
+    pub fn wxTextAttr_HasTextEffects(self_: *mut c_void) -> c_int;
+    pub fn wxTextAttr_HasURL(self_: *mut c_void) -> c_int;
+    pub fn wxTextAttr_Init(self_: *mut c_void);
+    pub fn wxTextAttr_IsCharacterStyle(self_: *mut c_void) -> c_int;
+    pub fn wxTextAttr_IsParagraphStyle(self_: *mut c_void) -> c_int;
+    pub fn wxTextAttr_RemoveFlag(self_: *mut c_void, flag: c_long);
+    pub fn wxTextAttr_SetBulletFont(self_: *mut c_void, bulletFont: *mut c_void);
+    pub fn wxTextAttr_SetBulletName(self_: *mut c_void, name: *mut c_void);
+    pub fn wxTextAttr_SetBulletNumber(self_: *mut c_void, number: c_int);
+    pub fn wxTextAttr_SetBulletStyle(self_: *mut c_void, style: c_int);
+    pub fn wxTextAttr_SetBulletText(self_: *mut c_void, text: *mut c_void);
+    pub fn wxTextAttr_SetCharacterStyleName(self_: *mut c_void, name: *mut c_void);
+    pub fn wxTextAttr_SetFontPixelSize(self_: *mut c_void, pixelSize: c_int);
+    pub fn wxTextAttr_SetFontPointSize(self_: *mut c_void, pointSize: c_int);
+    pub fn wxTextAttr_SetFontStrikethrough(self_: *mut c_void, strikethrough: c_int);
+    pub fn wxTextAttr_SetListStyleName(self_: *mut c_void, name: *mut c_void);
+    pub fn wxTextAttr_SetOutlineLevel(self_: *mut c_void, level: c_int);
+    pub fn wxTextAttr_SetPageBreak(self_: *mut c_void, pageBreak: c_int);
+    pub fn wxTextAttr_SetParagraphSpacingBefore(self_: *mut c_void, spacing: c_int);
+    pub fn wxTextAttr_SetParagraphStyleName(self_: *mut c_void, name: *mut c_void);
+    pub fn wxTextAttr_SetTextEffectFlags(self_: *mut c_void, effects: c_int);
+    pub fn wxTextAttr_SetTextEffects(self_: *mut c_void, effects: c_int);
+    pub fn wxTextAttr_SetURL(self_: *mut c_void, url: *mut c_void);
+    pub fn wxTextAttr_BitlistsEqPartial(valueA: c_int, valueB: c_int, flags: c_int) -> c_int;
 
     // wxTextCtrl
     pub fn wxTextCtrl_EmulateKeyPress(pObject: *mut c_void, keyevent: *mut c_void) -> c_int;
@@ -5905,6 +9080,14 @@ extern "C" {
     pub fn wxTextCtrl_GetRTFValue(pObject: *mut c_void) -> *mut c_void;
     pub fn wxTextCtrl_SetRTFValue(pObject: *mut c_void, value: *mut c_void);
     pub fn wxTextCtrl_ShouldInheritColours(pObject: *mut c_void) -> c_int;
+    pub fn wxTextCtrl_IsRich(pObject: *mut c_void) -> c_int;
+    pub fn wxTextCtrl_GetRichVersion(pObject: *mut c_void) -> c_int;
+    pub fn wxTextCtrl_IsInkEdit(pObject: *mut c_void) -> c_int;
+    pub fn wxTextCtrl_ShowNativeCaret(pObject: *mut c_void) -> c_int;
+    pub fn wxTextCtrl_HideNativeCaret(pObject: *mut c_void) -> c_int;
+    pub fn wxTextCtrl_GetProofCheckOptions(pObject: *mut c_void) -> c_int;
+    pub fn wxTextCtrl_GetProofCheckLanguage(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxTextCtrl_EnableProofCheck(pObject: *mut c_void) -> c_int;
     pub fn wxTextCtrl_AppendText(pObject: *mut c_void, text: *mut c_void);
     pub fn wxTextCtrl_CanCopy(pObject: *mut c_void) -> c_int;
     pub fn wxTextCtrl_CanCut(pObject: *mut c_void) -> c_int;
@@ -5957,11 +9140,28 @@ extern "C" {
     pub fn wxTextInputStream_Create(inputStream: *mut c_void, sep: *mut c_void) -> *mut c_void;
     pub fn wxTextInputStream_Delete(pObject: *mut c_void);
     pub fn wxTextInputStream_ReadLine(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxTextInputStream_GetInputStream(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxTextInputStream_GetStringSeparators(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxTextInputStream_SetStringSeparators(pObject: *mut c_void, separators: *mut c_void);
+    pub fn wxTextInputStream_Read16(pObject: *mut c_void, base: c_int) -> c_int;
+    pub fn wxTextInputStream_Read16S(pObject: *mut c_void, base: c_int) -> c_int;
+    pub fn wxTextInputStream_Read32(pObject: *mut c_void, base: c_int) -> c_int;
+    pub fn wxTextInputStream_Read32S(pObject: *mut c_void, base: c_int) -> c_int;
+    pub fn wxTextInputStream_Read64(pObject: *mut c_void, base: c_int) -> i64;
+    pub fn wxTextInputStream_Read64S(pObject: *mut c_void, base: c_int) -> i64;
+    pub fn wxTextInputStream_Read8(pObject: *mut c_void, base: c_int) -> u8;
+    pub fn wxTextInputStream_Read8S(pObject: *mut c_void, base: c_int) -> c_int;
+    pub fn wxTextInputStream_ReadDouble(pObject: *mut c_void) -> c_double;
+    pub fn wxTextInputStream_ReadWord(pObject: *mut c_void) -> *mut c_void;
 
     // wxTextOutputStream
     pub fn wxTextOutputStream_Create(outputStream: *mut c_void, mode: c_int) -> *mut c_void;
     pub fn wxTextOutputStream_Delete(pObject: *mut c_void);
     pub fn wxTextOutputStream_WriteString(pObject: *mut c_void, txt: *mut c_void);
+    pub fn wxTextOutputStream_Flush(pObject: *mut c_void);
+    pub fn wxTextOutputStream_GetMode(pObject: *mut c_void) -> c_int;
+    pub fn wxTextOutputStream_GetOutputStream(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxTextOutputStream_WriteDouble(pObject: *mut c_void, value: c_double);
 
     // wxTimerEx
     pub fn wxTimerEx_Connect(pObject: *mut c_void, closure: *mut c_void);
@@ -5977,6 +9177,9 @@ extern "C" {
     pub fn wxToolBar_GetDirection(pObject: *mut c_void) -> c_int;
     pub fn wxToolBar_GetToolByPos(pObject: *mut c_void, pos: c_int) -> *mut c_void;
     pub fn wxToolBar_SetRows(pObject: *mut c_void, nRows: c_int);
+    pub fn wxToolBar_OnLeftClick(pObject: *mut c_void, toolid: c_int, toggleDown: c_int) -> c_int;
+    pub fn wxToolBar_OnRightClick(pObject: *mut c_void, toolid: c_int, x: c_long, y: c_long);
+    pub fn wxToolBar_OnMouseEnter(pObject: *mut c_void, toolid: c_int);
     pub fn wxToolBar_AddControl(pObject: *mut c_void, ctrl: *mut c_void) -> c_int;
     pub fn wxToolBar_AddSeparator(pObject: *mut c_void) -> *mut c_void;
     pub fn wxToolBar_AddTool(pObject: *mut c_void, toolid: c_int, label: *mut c_void, bitmap: *mut c_void, bmpDisabled: *mut c_void, kind: c_int, shortHelp: *mut c_void, longHelp: *mut c_void, data: *mut c_void) -> *mut c_void;
@@ -6034,6 +9237,8 @@ extern "C" {
     pub fn wxToolTip_SetMaxWidth(width: c_int);
     pub fn wxToolTip_SetReshow(milliseconds: c_long);
     pub fn wxToolTip_SetTip(pObject: *mut c_void, tip: *mut c_void);
+    pub fn wxToolTip_SetDarkOrLightMode();
+    pub fn wxToolTip_UpdateVisibility();
 
     // wxTreeCtrl
     pub fn wxTreeCtrl_AssignImageList(pObject: *mut c_void, imageList: *mut c_void);
@@ -6052,6 +9257,11 @@ extern "C" {
     pub fn wxTreeCtrl_UnselectItem(pObject: *mut c_void, item: *mut c_void);
     pub fn wxTreeCtrl_ToggleItemSelection(pObject: *mut c_void, item: *mut c_void);
     pub fn wxTreeCtrl_EnableBellOnNoMatch(pObject: *mut c_void, on: c_int);
+    pub fn wxTreeCtrl_EnableSystemTheme(pObject: *mut c_void, enable: c_int);
+    pub fn wxTreeCtrl_IsSystemThemeDisabled(pObject: *mut c_void) -> c_int;
+    pub fn wxTreeCtrl_GetQuickBestSize(pObject: *mut c_void) -> c_int;
+    pub fn wxTreeCtrl_SetQuickBestSize(pObject: *mut c_void, quick: c_int);
+    pub fn wxTreeCtrl_TakeOwnership(pObject: *mut c_void);
     pub fn wxTreeCtrl_AddRoot(pObject: *mut c_void, text: *mut c_void, image: c_int, selectedImage: c_int, data: *mut c_void, item: *mut c_void);
     pub fn wxTreeCtrl_AssignButtonsImageList(pObject: *mut c_void, imageList: *mut c_void);
     pub fn wxTreeCtrl_SetButtonsImageList(pObject: *mut c_void, imageList: *mut c_void);
@@ -6144,6 +9354,11 @@ extern "C" {
     pub fn wxTreeEvent_GetLabel(pObject: *mut c_void) -> *mut c_void;
     pub fn wxTreeEvent_GetOldItem(pObject: *mut c_void, ref_: *mut c_void);
     pub fn wxTreeEvent_GetPoint(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxTreeEvent_GetKeyCode(pObject: *mut c_void) -> c_int;
+    pub fn wxTreeEvent_GetToolTip(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxTreeEvent_SetEditCanceled(pObject: *mut c_void, editCancelled: c_int);
+    pub fn wxTreeEvent_SetLabel(pObject: *mut c_void, label: *mut c_void);
+    pub fn wxTreeEvent_SetToolTip(pObject: *mut c_void, toolTip: *mut c_void);
 
     // wxTreeItemId
     pub fn wxTreeItemId_Clone(pObject: *mut c_void) -> *mut c_void;
@@ -6153,6 +9368,7 @@ extern "C" {
     pub fn wxTreeItemId_Unset(pObject: *mut c_void);
     pub fn wxTreeItemId_Delete(pObject: *mut c_void);
     pub fn wxTreeItemId_IsOk(pObject: *mut c_void) -> c_int;
+    pub fn wxTreeItemId_GetID(pObject: *mut c_void) -> *mut c_void;
 
     // wxUIActionSimulator
     pub fn wxUIActionSimulator_Char(pObject: *mut c_void, keycode: c_int, modifiers: c_int) -> c_int;
@@ -6205,6 +9421,34 @@ extern "C" {
     pub fn wxVListBox_SetOnOnDrawItem(pObject: *mut c_void, pFunction: *mut c_void);
     pub fn wxVListBox_SetOnOnDrawSeparator(pObject: *mut c_void, pFunction: *mut c_void);
     pub fn wxVListBox_SetOnOnMeasureItem(pObject: *mut c_void, pFunction: *mut c_void);
+    pub fn wxVListBox_CalcScrolledPosition(pObject: *mut c_void, coord: c_int) -> c_int;
+    pub fn wxVListBox_CalcUnscrolledPosition(pObject: *mut c_void, coord: c_int) -> c_int;
+    pub fn wxVListBox_DisableKeyboardScrolling(pObject: *mut c_void);
+    pub fn wxVListBox_EnablePhysicalScrolling(pObject: *mut c_void, scrolling: c_int);
+    pub fn wxVListBox_GetCurrent(pObject: *mut c_void) -> c_int;
+    pub fn wxVListBox_SetCurrent(pObject: *mut c_void, current: c_int);
+    pub fn wxVListBox_GetMargins(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxVListBox_GetRowCount(pObject: *mut c_void) -> usize;
+    pub fn wxVListBox_SetRowCount(pObject: *mut c_void, rowCount: usize);
+    pub fn wxVListBox_GetVisibleBegin(pObject: *mut c_void) -> usize;
+    pub fn wxVListBox_GetVisibleEnd(pObject: *mut c_void) -> usize;
+    pub fn wxVListBox_GetVisibleRowsBegin(pObject: *mut c_void) -> usize;
+    pub fn wxVListBox_GetVisibleRowsEnd(pObject: *mut c_void) -> usize;
+    pub fn wxVListBox_IsRowVisible(pObject: *mut c_void, row: usize) -> c_int;
+    pub fn wxVListBox_IsVisible(pObject: *mut c_void, unit: usize) -> c_int;
+    pub fn wxVListBox_ScrollToRow(pObject: *mut c_void, row: usize) -> c_int;
+    pub fn wxVListBox_ScrollRows(pObject: *mut c_void, rows: c_int) -> c_int;
+    pub fn wxVListBox_ScrollRowPages(pObject: *mut c_void, pages: c_int) -> c_int;
+    pub fn wxVListBox_RefreshRow(pObject: *mut c_void, row: usize);
+    pub fn wxVListBox_RefreshRows(pObject: *mut c_void, from: usize, to: usize);
+    pub fn wxVListBox_RefreshSelected(pObject: *mut c_void);
+    pub fn wxVListBox_RefreshAll(pObject: *mut c_void);
+    pub fn wxVListBox_GetTargetWindow(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxVListBox_RemoveScrollbar(pObject: *mut c_void);
+    pub fn wxVListBox_GetOrientationTargetSize(pObject: *mut c_void) -> c_int;
+    pub fn wxVListBox_GetNonOrientationTargetSize(pObject: *mut c_void) -> c_int;
+    pub fn wxVListBox_GetOrientation(pObject: *mut c_void) -> c_int;
+    pub fn wxVListBox_UpdateScrollbar(pObject: *mut c_void);
 
     // wxVScrolledWindow
     pub fn wxVScrolledWindow_Create(pObject: *mut c_void, parent: *mut c_void, id: c_int, x: c_int, y: c_int, width: c_int, height: c_int, style: c_long, name: *mut c_void) -> c_int;
@@ -6218,6 +9462,25 @@ extern "C" {
     pub fn wxVScrolledWindow_ScrollRows(pObject: *mut c_void, rows: c_int) -> c_int;
     pub fn wxVScrolledWindow_ScrollToRow(pObject: *mut c_void, row: usize) -> c_int;
     pub fn wxVScrolledWindow_SetRowCount(pObject: *mut c_void, rowCount: usize);
+    pub fn wxVScrolledWindow_CreateWithHooks(pObject: *mut c_void, parent: *mut c_void, id: c_int, x: c_int, y: c_int, width: c_int, height: c_int, style: c_long) -> *mut c_void;
+    pub fn wxVScrolledWindow_SetOnOnGetRowHeight(pObject: *mut c_void, pFunction: *mut c_void);
+    pub fn wxVScrolledWindow_SetOnOnGetRowHeightWithData(pObject: *mut c_void, pFunction: *mut c_void, data: *mut c_void);
+    pub fn wxVScrolledWindow_SetOnGetRowHeightResult(pObject: *mut c_void, result: c_int);
+    pub fn wxVScrolledWindow_GetPendingRow(pObject: *mut c_void) -> c_uint;
+    pub fn wxVScrolledWindow_GetVisibleBegin(pObject: *mut c_void) -> usize;
+    pub fn wxVScrolledWindow_GetVisibleEnd(pObject: *mut c_void) -> usize;
+    pub fn wxVScrolledWindow_CalcScrolledPosition(pObject: *mut c_void, coord: c_int) -> c_int;
+    pub fn wxVScrolledWindow_CalcUnscrolledPosition(pObject: *mut c_void, coord: c_int) -> c_int;
+    pub fn wxVScrolledWindow_DisableKeyboardScrolling(pObject: *mut c_void);
+    pub fn wxVScrolledWindow_EnablePhysicalScrolling(pObject: *mut c_void, scrolling: c_int);
+    pub fn wxVScrolledWindow_GetTargetWindow(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxVScrolledWindow_IsVisible(pObject: *mut c_void, unit: usize) -> c_int;
+    pub fn wxVScrolledWindow_RemoveScrollbar(pObject: *mut c_void);
+    pub fn wxVScrolledWindow_GetOrientationTargetSize(pObject: *mut c_void) -> c_int;
+    pub fn wxVScrolledWindow_GetNonOrientationTargetSize(pObject: *mut c_void) -> c_int;
+    pub fn wxVScrolledWindow_GetOrientation(pObject: *mut c_void) -> c_int;
+    pub fn wxVScrolledWindow_RefreshAll(pObject: *mut c_void);
+    pub fn wxVScrolledWindow_UpdateScrollbar(pObject: *mut c_void);
 
     // wxWindowDisabler
     pub fn wxWindowDisabler_Create(winToSkip: *mut c_void) -> *mut c_void;
@@ -6229,7 +9492,7 @@ extern "C" {
     pub fn wxXmlResource_LoadAllFiles(pObject: *mut c_void, dirname: *mut c_void) -> c_int;
     pub fn wxXmlResource_LoadObjectRecursively(pObject: *mut c_void, parent: *mut c_void, name: *mut c_void, classname: *mut c_void) -> *mut c_void;
     pub fn wxXmlResource_AddSubclassFactory(pObject: *mut c_void, factory: *mut c_void);
-    pub fn wxXmlResource_AttachUnknownControl(pObject: *mut c_void, control: *mut c_void, parent: *mut c_void) -> c_int;
+    pub fn wxXmlResource_AttachUnknownControl(pObject: *mut c_void, name: *mut c_void, control: *mut c_void, parent: *mut c_void) -> c_int;
     pub fn wxXmlResource_ClearHandlers(pObject: *mut c_void);
     pub fn wxXmlResource_CompareVersion(pObject: *mut c_void, major: c_int, minor: c_int, release: c_int, revision: c_int) -> c_int;
     pub fn wxXmlResource_Create(flags: c_int) -> *mut c_void;
@@ -6293,6 +9556,9 @@ extern "C" {
     pub fn wxXmlResource_Set(pObject: *mut c_void, res: *mut c_void) -> *mut c_void;
     pub fn wxXmlResource_SetDomain(pObject: *mut c_void, domain: *mut c_void);
     pub fn wxXmlResource_SetFlags(pObject: *mut c_void, flags: c_int);
+    pub fn wxXmlResource_EnableFeature(pObject: *mut c_void, feature: *mut c_void);
+    pub fn wxXmlResource_GetResourceNode(pObject: *mut c_void, name: *mut c_void) -> *mut c_void;
+    pub fn wxXmlResource_FindXRCIDById(numId: c_int) -> *mut c_void;
 
     // wxComboPopup
     pub fn wxComboPopup_Init(pObject: *mut c_void);
@@ -6315,6 +9581,7 @@ extern "C" {
 
     // wxGenericComboCtrl
     pub fn wxGenericComboCtrl_Create(parent: *mut c_void, id: c_int, value: *mut c_void, x: c_int, y: c_int, width: c_int, height: c_int, style: c_long) -> *mut c_void;
+    pub fn wxGenericComboCtrl_SetFocusIgnoringChildren(pObject: *mut c_void);
 
     // kwxComboCtrl
     pub fn kwxComboCtrl_CreateDefault(pObject: *mut c_void) -> *mut c_void;
@@ -6393,6 +9660,14 @@ extern "C" {
     pub fn wxPlatformInfo_SetCpuArchitectureName(pObject: *mut c_void, cpu_architecture: *mut c_void);
     pub fn wxPlatformInfo_SetNativeCpuArchitectureName(pObject: *mut c_void, cpu_architecture: *mut c_void);
     pub fn wxPlatformInfo_SetDesktopEnvironment(pObject: *mut c_void, desktop_environment: *mut c_void);
+    pub fn wxPlatformInfo_CheckOSVersion(pObject: *mut c_void, major: c_int, minor: c_int, micro: c_int) -> c_int;
+    pub fn wxPlatformInfo_CheckToolkitVersion(pObject: *mut c_void, major: c_int, minor: c_int, micro: c_int) -> c_int;
+    pub fn wxPlatformInfo_GetLinuxDistributionInfoId(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxPlatformInfo_GetLinuxDistributionInfoRelease(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxPlatformInfo_GetLinuxDistributionInfoCodeName(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxPlatformInfo_GetLinuxDistributionInfoDescription(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxPlatformInfo_GetLinuxDistributionInfoParentName(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxPlatformInfo_GetLinuxDistributionInfoParentCodeName(pObject: *mut c_void) -> *mut c_void;
 
     // wxSecretValue
     pub fn wxSecretValue_Create(secret: *mut c_void) -> *mut c_void;
@@ -6402,6 +9677,7 @@ extern "C" {
     pub fn wxSecretValue_Delete(pObject: *mut c_void);
     pub fn wxSecretValue_IsOk(pObject: *mut c_void) -> c_int;
     pub fn wxSecretValue_GetAsString(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxSecretValue_Wipe(size: usize, data: *mut c_void);
 
     // wxSecretStore
     pub fn wxSecretStore_GetDefault() -> *mut c_void;
@@ -6458,6 +9734,7 @@ extern "C" {
     pub fn wxXmlNode_GetLineNumber(pObject: *mut c_void) -> c_int;
     pub fn wxXmlNode_GetNoConversion(pObject: *mut c_void) -> c_int;
     pub fn wxXmlNode_SetNoConversion(pObject: *mut c_void, no_conversion: c_int);
+    pub fn wxXmlNode_IsWhitespaceOnly(pObject: *mut c_void) -> c_int;
 
     // wxXmlDocument
     pub fn wxXmlDocument_LoadFile(pObject: *mut c_void, filename: *mut c_void, flags: c_int) -> c_int;
@@ -6485,6 +9762,14 @@ extern "C" {
     pub fn wxXmlDocument_AppendToProlog(pObject: *mut c_void, node: *mut c_void);
     pub fn wxXmlDocument_AppendChild(pObject: *mut c_void, child: *mut c_void) -> c_int;
     pub fn wxXmlDocument_IsOk(pObject: *mut c_void) -> c_int;
+    pub fn wxXmlDocument_GetDoctypeRootName(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxXmlDocument_GetDoctypeSystemId(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxXmlDocument_GetDoctypePublicId(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxXmlDocument_GetDoctypeString(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxXmlDocument_GetEOL(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxXmlDocument_DetachDocumentNode(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxXmlDocument_UnShare(pObject: *mut c_void);
+    pub fn wxXmlDocument_GetLibraryVersionInfo() -> *mut c_void;
 
     // wxFSFile
     pub fn wxFSFile_Delete(pObject: *mut c_void);
@@ -6506,6 +9791,9 @@ extern "C" {
     pub fn wxFileSystem_FileNameToURL(pObject: *mut c_void, file_name: *mut c_void) -> *mut c_void;
     pub fn wxFileSystem_URLToFileName(pObject: *mut c_void, url: *mut c_void) -> *mut c_void;
     pub fn wxFileSystem_AddHandler(handler: *mut c_void);
+    pub fn wxFileSystem_FindFileInPath(pObject: *mut c_void, pStr: *mut c_void, path: *mut c_void, file: *mut c_void) -> c_int;
+    pub fn wxFileSystem_CleanUpHandlers();
+    pub fn wxFileSystem_HasHandlerForPath(location: *mut c_void) -> c_int;
 
     // wxFileName
     pub fn wxFileName_Create() -> *mut c_void;
@@ -6597,6 +9885,14 @@ extern "C" {
     pub fn wxFileName_GetForbiddenChars(format: c_int) -> *mut c_void;
     pub fn wxFileName_StripExtension(full_name: *mut c_void) -> *mut c_void;
     pub fn wxFileName_IsCaseSensitive(format: c_int) -> c_int;
+    pub fn wxFileName_AssignTempFileName(pObject: *mut c_void, prefix: *mut c_void);
+    pub fn wxFileName_AssignTempDirName(pObject: *mut c_void, prefix: *mut c_void);
+    pub fn wxFileName_GetShortPath(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxFileName_GetLongPath(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxFileName_GetShortcutTarget(pObject: *mut c_void, shortcut_path: *mut c_void, target_filename: *mut c_void, arguments: *mut c_void) -> c_int;
+    pub fn wxFileName_GetSizeForPath(file: *mut c_void) -> i64;
+    pub fn wxFileName_GetVolumeString(drive: c_int, flags: c_int) -> *mut c_void;
+    pub fn wxFileName_SetCwd(cwd_path: *mut c_void) -> c_int;
 
     // wxDir
     pub fn wxDir_Create() -> *mut c_void;
@@ -6645,6 +9941,7 @@ extern "C" {
     pub fn wxStandardPaths_GetFileLayout(pObject: *mut c_void) -> c_int;
     pub fn wxStandardPaths_SetFileLayout(pObject: *mut c_void, layout: c_int);
     pub fn wxStandardPaths_UseAppInfo(pObject: *mut c_void, info: c_int);
+    pub fn wxStandardPaths_UsesAppInfo(pObject: *mut c_void, info: c_int) -> c_int;
     pub fn wxStandardPaths_GetInstallPrefix(pObject: *mut c_void) -> *mut c_void;
     pub fn wxStandardPaths_SetInstallPrefix(pObject: *mut c_void, prefix: *mut c_void);
     pub fn wxStandardPaths_IgnoreAppSubDir(pObject: *mut c_void, subdir_pattern: *mut c_void);
@@ -6688,6 +9985,8 @@ extern "C" {
     pub fn wxIconLocation_IsOk(pObject: *mut c_void) -> c_int;
     pub fn wxIconLocation_GetFileName(pObject: *mut c_void) -> *mut c_void;
     pub fn wxIconLocation_SetFileName(pObject: *mut c_void, file_name: *mut c_void);
+    pub fn wxIconLocation_GetIndex(pObject: *mut c_void) -> c_int;
+    pub fn wxIconLocation_SetIndex(pObject: *mut c_void, index: c_int);
 
     // kwxCustomBackgroundWindow
     pub fn kwxCustomBackgroundWindow_Create(parent: *mut c_void, id: c_int, x: c_int, y: c_int, width: c_int, height: c_int, style: c_int) -> *mut c_void;
@@ -6727,6 +10026,17 @@ extern "C" {
     pub fn wxTimeSpan_GetMilliseconds(pObject: *mut c_void) -> c_int;
     pub fn wxTimeSpan_GetValue(pObject: *mut c_void) -> c_int;
     pub fn wxTimeSpan_Format(pObject: *mut c_void, format: *mut c_void) -> *mut c_void;
+    pub fn wxTimeSpan_Day() -> *mut c_void;
+    pub fn wxTimeSpan_Days(days: c_long) -> *mut c_void;
+    pub fn wxTimeSpan_Hour() -> *mut c_void;
+    pub fn wxTimeSpan_Hours(hours: c_long) -> *mut c_void;
+    pub fn wxTimeSpan_Millisecond() -> *mut c_void;
+    pub fn wxTimeSpan_Minute() -> *mut c_void;
+    pub fn wxTimeSpan_Minutes(minutes: c_long) -> *mut c_void;
+    pub fn wxTimeSpan_Second() -> *mut c_void;
+    pub fn wxTimeSpan_Week() -> *mut c_void;
+    pub fn wxTimeSpan_Weeks(weeks: c_long) -> *mut c_void;
+    pub fn wxTimeSpan_Neg(pObject: *mut c_void);
 
     // wxDateSpan
     pub fn wxDateSpan_Create(years: c_int, months: c_int) -> *mut c_void;
@@ -6754,6 +10064,15 @@ extern "C" {
     pub fn wxDateSpan_Multiply(pObject: *mut c_void, factor: c_int, ref_: *mut c_void);
     pub fn wxDateSpan_MultiplyInPlace(pObject: *mut c_void, factor: c_int);
     pub fn wxDateSpan_IsEqualTo(pObject: *mut c_void, other: *mut c_void) -> c_int;
+    pub fn wxDateSpan_Day() -> *mut c_void;
+    pub fn wxDateSpan_Days(days: c_int) -> *mut c_void;
+    pub fn wxDateSpan_Month() -> *mut c_void;
+    pub fn wxDateSpan_Months(months: c_int) -> *mut c_void;
+    pub fn wxDateSpan_Week() -> *mut c_void;
+    pub fn wxDateSpan_Weeks(weeks: c_int) -> *mut c_void;
+    pub fn wxDateSpan_Year() -> *mut c_void;
+    pub fn wxDateSpan_Years(years: c_int) -> *mut c_void;
+    pub fn wxDateSpan_Neg(pObject: *mut c_void);
 
     // wxLocale
     pub fn wxLocale_Init(pObject: *mut c_void, language: c_int, flags: c_int) -> c_int;
@@ -6771,6 +10090,11 @@ extern "C" {
     pub fn wxLocale_IsAvailable(language: c_int) -> c_int;
     pub fn wxLocale_GetLanguageName(language: c_int) -> *mut c_void;
     pub fn wxLocale_GetLanguageCanonicalName(language: c_int) -> *mut c_void;
+    pub fn wxLocale_CreateDefault() -> *mut c_void;
+    pub fn wxLocale_CreateFromName(name: *mut c_void, short_name: *mut c_void, locale: *mut c_void, load_default: c_int) -> *mut c_void;
+    pub fn wxLocale_FindLanguageInfo(locale: *mut c_void) -> *mut c_void;
+    pub fn wxLocale_GetLanguageInfo(language: c_int) -> *mut c_void;
+    pub fn wxLocale_DestroyLanguagesDB();
     pub fn wxLocale_AddCatalog(pObject: *mut c_void, szDomain: *mut c_void, msgIdLanguage: c_int) -> c_int;
     pub fn wxLocale_AddCatalogLookupPathPrefix(pObject: *mut c_void, prefix: *mut c_void);
     pub fn wxLocale_Create(name: c_int, flags: c_int) -> *mut c_void;
@@ -6806,9 +10130,37 @@ extern "C" {
     pub fn wxUILocale_GetSystemLocale() -> c_int;
     pub fn wxUILocale_GetLanguageName(language: c_int) -> *mut c_void;
     pub fn wxUILocale_GetLanguageCanonicalName(language: c_int) -> *mut c_void;
+    pub fn wxUILocale_GetPreferredUILanguages() -> *mut c_void;
+    pub fn wxUILocale_FindLanguageInfo(locale: *mut c_void) -> *mut c_void;
+    pub fn wxUILocale_GetLocaleIdName(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxUILocale_GetLocaleIdTag(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxUILocale_GetSystemLocaleIdName() -> *mut c_void;
+    pub fn wxUILocale_GetSystemLocaleIdTag() -> *mut c_void;
+    pub fn wxUILocale_GetNumberFormattingGroupSeparator(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxUILocale_GetNumberFormattingDecimalSeparator(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxUILocale_GetNumberFormattingFractionalDigits(pObject: *mut c_void) -> c_int;
+    pub fn wxUILocale_GetNumberFormattingGroupingCount(pObject: *mut c_void) -> c_int;
+    pub fn wxUILocale_GetNumberFormattingGroupingAt(pObject: *mut c_void, index: c_int) -> c_int;
+    pub fn wxUILocale_GetCurrencyInfoGroupSeparator(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxUILocale_GetCurrencyInfoDecimalSeparator(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxUILocale_GetCurrencyInfoFractionalDigits(pObject: *mut c_void) -> c_int;
+    pub fn wxUILocale_GetCurrencyInfoGroupingCount(pObject: *mut c_void) -> c_int;
+    pub fn wxUILocale_GetCurrencyInfoGroupingAt(pObject: *mut c_void, index: c_int) -> c_int;
     pub fn wxUILocale_GetInfo(index: c_int, category: c_int) -> *mut c_void;
     pub fn wxUILocale_IsSet() -> c_int;
     pub fn wxUILocale_UseDefault() -> c_int;
+
+    // wxLanguageInfo
+    pub fn wxLanguageInfo_GetDescription(pInfo: *mut c_void) -> *mut c_void;
+    pub fn wxLanguageInfo_GetDescriptionNative(pInfo: *mut c_void) -> *mut c_void;
+    pub fn wxLanguageInfo_GetCanonicalName(pInfo: *mut c_void) -> *mut c_void;
+    pub fn wxLanguageInfo_GetLocaleTag(pInfo: *mut c_void) -> *mut c_void;
+    pub fn wxLanguageInfo_GetLocaleName(pInfo: *mut c_void) -> *mut c_void;
+    pub fn wxLanguageInfo_GetLanguage(pInfo: *mut c_void) -> c_int;
+    pub fn wxLanguageInfo_GetLayoutDirection(pInfo: *mut c_void) -> c_int;
+
+    // wxFileTranslationsLoader
+    pub fn wxFileTranslationsLoader_AddCatalogLookupPathPrefix(prefix: *mut c_void);
 
     // wxTranslations
     pub fn wxTranslations_Create() -> *mut c_void;
@@ -6826,6 +10178,7 @@ extern "C" {
     pub fn wxTranslations_AddCatalog(pObject: *mut c_void, domain: *mut c_void, msg_id_language: c_int) -> c_int;
     pub fn wxTranslations_IsLoaded(pObject: *mut c_void, domain: *mut c_void) -> c_int;
     pub fn wxTranslations_GetTranslatedString(pObject: *mut c_void, text: *mut c_void, domain: *mut c_void, context: *mut c_void) -> *mut c_void;
+    pub fn wxTranslations_GetTranslatedStringPlural(pObject: *mut c_void, text: *mut c_void, n: c_uint, domain: *mut c_void, context: *mut c_void) -> *mut c_void;
     pub fn wxTranslations_GetHeaderValue(pObject: *mut c_void, header: *mut c_void, domain: *mut c_void) -> *mut c_void;
     pub fn wxTranslations_GetUntranslatedString(text: *mut c_void) -> *mut c_void;
 
@@ -6841,6 +10194,8 @@ extern "C" {
     pub fn wxNumberFormatter_GetThousandsSeparator() -> *mut c_void;
     pub fn wxNumberFormatter_ToStringDouble(value: c_double, precision: c_int, style: c_int) -> *mut c_void;
     pub fn wxNumberFormatter_ToStringLongLong(value: i64, style: c_int) -> *mut c_void;
+    pub fn wxNumberFormatter_FromStringLongLong(s: *mut c_void, value: *mut i64) -> c_int;
+    pub fn wxNumberFormatter_FromStringULongLong(s: *mut c_void, value: *mut i64) -> c_int;
 
     // wxConfig
     pub fn wxConfig_Create(app_name: *mut c_void, vendor_name: *mut c_void, local_filename: *mut c_void, global_filename: *mut c_void, style: c_long) -> *mut c_void;
@@ -6867,6 +10222,21 @@ extern "C" {
     pub fn wxCmdLineParser_GetParam(pObject: *mut c_void, index: c_int) -> *mut c_void;
     pub fn wxCmdLineParser_GetOptionValue(pObject: *mut c_void, name: *mut c_void) -> *mut c_void;
     pub fn wxCmdLineParser_GetOptionLong(pObject: *mut c_void, name: *mut c_void, default_value: c_long) -> c_long;
+    pub fn wxCmdLineParser_CreateFromArgv(argc: c_int, argv: *mut c_void) -> *mut c_void;
+    pub fn wxCmdLineParser_CreateFromString(cmdline: *mut c_void) -> *mut c_void;
+    pub fn wxCmdLineParser_AddLongSwitch(pObject: *mut c_void, long_name: *mut c_void, desc: *mut c_void, flags: c_int);
+    pub fn wxCmdLineParser_AreLongOptionsEnabled(pObject: *mut c_void) -> c_int;
+    pub fn wxCmdLineParser_DisableLongOptions(pObject: *mut c_void);
+    pub fn wxCmdLineParser_EnableLongOptions(pObject: *mut c_void, enable: c_int);
+    pub fn wxCmdLineParser_FoundDouble(pObject: *mut c_void, name: *mut c_void, value: *mut c_double) -> c_int;
+    pub fn wxCmdLineParser_FoundLong(pObject: *mut c_void, name: *mut c_void, value: *mut c_long) -> c_int;
+    pub fn wxCmdLineParser_FoundStr(pObject: *mut c_void, name: *mut c_void, value: *mut c_void) -> c_int;
+    pub fn wxCmdLineParser_Reset(pObject: *mut c_void);
+    pub fn wxCmdLineParser_SetCmdLine(pObject: *mut c_void, cmdline: *mut c_void);
+    pub fn wxCmdLineParser_SetCmdLineArgv(pObject: *mut c_void, argc: c_int, argv: *mut c_void);
+    pub fn wxCmdLineParser_SetLogo(pObject: *mut c_void, logo: *mut c_void);
+    pub fn wxCmdLineParser_SetSwitchChars(pObject: *mut c_void, switch_chars: *mut c_void);
+    pub fn wxCmdLineParser_SetUsageSynopsis(pObject: *mut c_void, synopsis: *mut c_void);
 
     // kwxCmdLineDesc
     pub fn kwxCmdLineDesc_Create() -> *mut c_void;
@@ -6919,6 +10289,17 @@ extern "C" {
     pub fn wxVariant_ConvertToBool(pObject: *mut c_void, value: *mut c_int) -> c_int;
     pub fn wxVariant_Item(pObject: *mut c_void, index: usize) -> *mut c_void;
     pub fn wxVariant_GetFont(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxVariant_ConvertToChar(pObject: *mut c_void, value: *mut c_void) -> c_int;
+    pub fn wxVariant_ConvertToInt64(pObject: *mut c_void, value: *mut i64) -> c_int;
+    pub fn wxVariant_ConvertToUInt64(pObject: *mut c_void, value: *mut i64) -> c_int;
+    pub fn wxVariant_ConvertToString(pObject: *mut c_void, value: *mut c_void) -> c_int;
+    pub fn wxVariant_GetAny(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxVariant_GetDateTime(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxVariant_GetLongLong(pObject: *mut c_void) -> i64;
+    pub fn wxVariant_GetULongLong(pObject: *mut c_void) -> i64;
+    pub fn wxVariant_GetInteger(pObject: *mut c_void) -> c_long;
+    pub fn wxVariant_Unshare(pObject: *mut c_void) -> c_int;
+    pub fn wxVariant_UnShare(pObject: *mut c_void);
     pub fn wxVariant_GetColourPropertyValue(variant: *mut c_void) -> *mut c_void;
     pub fn wxVariant_Create() -> *mut c_void;
     pub fn wxVariant_Delete(pObject: *mut c_void);
@@ -6975,6 +10356,7 @@ extern "C" {
     pub fn wxCredentialEntryDialog_SetPassword(pObject: *mut c_void, password: *mut c_void);
     pub fn wxCredentialEntryDialog_SetUser(pObject: *mut c_void, user: *mut c_void);
     pub fn wxCredentialEntryDialog_Delete(pObject: *mut c_void);
+    pub fn wxCredentialEntryDialog_GetCredentials(pObject: *mut c_void, user_out: *mut c_void, password_out: *mut c_void);
 
     // wxDirFilterListCtrl
     pub fn wxDirFilterListCtrl_Create(parent: *mut c_void, id: c_int, x: c_int, y: c_int, width: c_int, height: c_int, style: c_long) -> *mut c_void;
@@ -7018,6 +10400,8 @@ extern "C" {
     // wxFileDialogCustomizeHook
     pub fn wxFileDialogCustomizeHook_Create(pObject: *mut c_void, add_custom_controls_func: *mut c_void, update_custom_controls_func: *mut c_void, transfer_data_func: *mut c_void) -> *mut c_void;
     pub fn wxFileDialogCustomizeHook_Delete(pObject: *mut c_void);
+    pub fn wxFileDialogCustomizeHook_TransferDataFromCustomControls(pObject: *mut c_void);
+    pub fn wxFileDialogCustomizeHook_UpdateCustomControls(pObject: *mut c_void);
 
     // wxGenericAboutDialog
     pub fn wxGenericAboutDialog_Create(info: *mut c_void, parent: *mut c_void) -> *mut c_void;
@@ -7031,6 +10415,10 @@ extern "C" {
     pub fn wxGenericColourDialog_Create(parent: *mut c_void, data: *mut c_void) -> *mut c_void;
     pub fn wxGenericColourDialog_GetColourData(pObject: *mut c_void, ref_: *mut c_void);
     pub fn wxGenericColourDialog_Delete(pObject: *mut c_void);
+    pub fn wxGenericColourDialog_CalculateMeasurements(pObject: *mut c_void);
+    pub fn wxGenericColourDialog_InitializeColours(pObject: *mut c_void);
+    pub fn wxGenericColourDialog_OnBasicColourClick(pObject: *mut c_void, which: c_int);
+    pub fn wxGenericColourDialog_OnCustomColourClick(pObject: *mut c_void, which: c_int);
 
     // wxGenericDirDialog
     pub fn wxGenericDirDialog_Create(parent: *mut c_void, message: *mut c_void, directory: *mut c_void, style: c_int) -> *mut c_void;
@@ -7040,6 +10428,7 @@ extern "C" {
     pub fn wxGenericDirDialog_SetMessage(pObject: *mut c_void, msg: *mut c_void);
     pub fn wxGenericDirDialog_SetPath(pObject: *mut c_void, pth: *mut c_void);
     pub fn wxGenericDirDialog_Delete(pObject: *mut c_void);
+    pub fn wxGenericDirDialog_GetInputCtrl(pObject: *mut c_void) -> *mut c_void;
 
     // wxGenericFileDialog
     pub fn wxGenericFileDialog_Create(parent: *mut c_void, message: *mut c_void, directory: *mut c_void, filename: *mut c_void, wildcard: *mut c_void, style: c_int) -> *mut c_void;
@@ -7060,11 +10449,19 @@ extern "C" {
     pub fn wxGenericFileDialog_SetCustomizeHook(pObject: *mut c_void, customizeHook: *mut c_void) -> c_int;
     pub fn wxGenericFileDialog_GetCurrentlySelectedFilename(pObject: *mut c_void) -> *mut c_void;
     pub fn wxGenericFileDialog_Delete(pObject: *mut c_void);
+    pub fn wxGenericFileDialog_GetExtraControl(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxGenericFileDialog_HasFdFlag(pObject: *mut c_void, flag: c_int) -> c_int;
+    pub fn wxGenericFileDialog_SetFilterIndexFromExt(pObject: *mut c_void, ext: *mut c_void);
+    pub fn wxGenericFileDialog_AppendExtension(filePath: *mut c_void, extensionList: *mut c_void) -> *mut c_void;
+    pub fn wxGenericFileDialog_AddShortcut(pObject: *mut c_void, directory: *mut c_void, flags: c_int) -> c_int;
+    pub fn wxGenericFileDialog_GetCurrentlySelectedFilterIndex(pObject: *mut c_void) -> c_int;
+    pub fn wxGenericFileDialog_SupportsExtraControl(pObject: *mut c_void) -> c_int;
 
     // wxGenericFontDialog
     pub fn wxGenericFontDialog_Create(parent: *mut c_void, data: *mut c_void) -> *mut c_void;
     pub fn wxGenericFontDialog_GetFontData(pObject: *mut c_void, ref_: *mut c_void);
     pub fn wxGenericFontDialog_Delete(pObject: *mut c_void);
+    pub fn wxGenericFontDialog_InitializeFont(pObject: *mut c_void);
 
     // wxMultiChoiceDialog
     pub fn wxMultiChoiceDialog_Create(parent: *mut c_void, message: *mut c_void, caption: *mut c_void, n: c_int, choices: *mut c_void, style: c_long, x: c_int, y: c_int) -> *mut c_void;
@@ -7108,6 +10505,7 @@ extern "C" {
     pub fn wxRichToolTip_SetBackgroundColourSingle(pObject: *mut c_void, colour: *mut c_void);
     pub fn wxRichToolTip_SetIcon(pObject: *mut c_void, icon: c_int);
     pub fn wxRichToolTip_SetIconBitmap(pObject: *mut c_void, icon: *mut c_void);
+    pub fn wxRichToolTip_SetIconBundle(pObject: *mut c_void, icon: *mut c_void);
     pub fn wxRichToolTip_SetTimeout(pObject: *mut c_void, milliseconds: c_uint, show_delay: c_uint);
     pub fn wxRichToolTip_ShowFor(pObject: *mut c_void, win: *mut c_void, rect: *mut c_void);
     pub fn wxRichToolTip_Delete(pObject: *mut c_void);
@@ -7136,6 +10534,10 @@ extern "C" {
     pub fn wxRichMessageDialog_SetFooterText(pObject: *mut c_void, text: *mut c_void);
     pub fn wxRichMessageDialog_SetFooterIcon(pObject: *mut c_void, icon: c_int);
     pub fn wxRichMessageDialog_Delete(pObject: *mut c_void);
+    pub fn wxRichMessageDialog_GetCheckBoxText(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxRichMessageDialog_GetDetailedText(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxRichMessageDialog_GetFooterIcon(pObject: *mut c_void) -> c_int;
+    pub fn wxRichMessageDialog_GetFooterText(pObject: *mut c_void) -> *mut c_void;
 
     // wxAddRemoveCtrl
     pub fn wxAddRemoveCtrl_Create(parent: *mut c_void, id: c_int, x: c_int, y: c_int, width: c_int, height: c_int, style: c_int) -> *mut c_void;
@@ -7150,6 +10552,7 @@ extern "C" {
     pub fn wxAppProgressIndicator_SetRange(pObject: *mut c_void, range: c_int);
     pub fn wxAppProgressIndicator_Pulse(pObject: *mut c_void);
     pub fn wxAppProgressIndicator_Delete(pObject: *mut c_void);
+    pub fn wxAppProgressIndicator_Reset(pObject: *mut c_void);
 
     // wxRearrangeDialog
     pub fn wxRearrangeDialog_Create(parent: *mut c_void, message: *mut c_void, title: *mut c_void, order: *mut c_void, items: *mut c_void, x: c_int, y: c_int) -> *mut c_void;
@@ -7173,6 +10576,7 @@ extern "C" {
     pub fn wxWindowModalDialogEvent_Create(id: c_int, dialog: *mut c_void) -> *mut c_void;
     pub fn wxWindowModalDialogEvent_GetDialog(pObject: *mut c_void) -> *mut c_void;
     pub fn wxWindowModalDialogEvent_Delete(pObject: *mut c_void);
+    pub fn wxWindowModalDialogEvent_GetReturnCode(pObject: *mut c_void) -> c_int;
 
     // wxFileDialog
     pub fn wxFileDialog_SetExtraControlCreator(pObject: *mut c_void, pFunction: *mut c_void) -> c_int;
@@ -7198,11 +10602,40 @@ extern "C" {
     pub fn wxFileDialog_SetWildcard(pObject: *mut c_void, wildCard: *mut c_void);
     pub fn wxFileDialog_GetCurrentlySelectedFilename(pObject: *mut c_void) -> *mut c_void;
     pub fn wxFileDialog_GetExtraControl(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxFileDialog_HasFdFlag(pObject: *mut c_void, flag: c_int) -> c_int;
+    pub fn wxFileDialog_SetFilterIndexFromExt(pObject: *mut c_void, ext: *mut c_void);
+    pub fn wxFileDialog_AppendExtension(filePath: *mut c_void, extensionList: *mut c_void) -> *mut c_void;
+    pub fn wxFileDialog_SupportsExtraControl(pObject: *mut c_void) -> c_int;
 
     // wxFontDialog
     pub fn wxFontDialog_Delete(pObject: *mut c_void);
     pub fn wxFontDialog_Create(parent: *mut c_void, fnt: *mut c_void) -> *mut c_void;
     pub fn wxFontDialog_GetFontData(pObject: *mut c_void, ref_: *mut c_void);
+
+    // wxFile
+    pub fn wxFile_Create(file_name: *mut c_void, mode: c_int) -> *mut c_void;
+    pub fn wxFile_CreateDefault() -> *mut c_void;
+    pub fn wxFile_Delete(pObject: *mut c_void);
+    pub fn wxFile_Open(pObject: *mut c_void, file_name: *mut c_void, mode: c_int) -> c_int;
+    pub fn wxFile_CreateOnDisk(pObject: *mut c_void, file_name: *mut c_void, overwrite: c_int) -> c_int;
+    pub fn wxFile_Close(pObject: *mut c_void) -> c_int;
+    pub fn wxFile_IsOpened(pObject: *mut c_void) -> c_int;
+    pub fn wxFile_Eof(pObject: *mut c_void) -> c_int;
+    pub fn wxFile_Error(pObject: *mut c_void) -> c_int;
+    pub fn wxFile_Flush(pObject: *mut c_void) -> c_int;
+    pub fn wxFile_GetLastError(pObject: *mut c_void) -> c_int;
+    pub fn wxFile_Read(pObject: *mut c_void, buffer: *mut c_void, count: usize) -> i64;
+    pub fn wxFile_Write(pObject: *mut c_void, buffer: *mut c_void, count: usize) -> usize;
+    pub fn wxFile_Seek(pObject: *mut c_void, offset: i64, mode: c_int) -> i64;
+    pub fn wxFile_Tell(pObject: *mut c_void) -> i64;
+    pub fn wxFile_Length(pObject: *mut c_void) -> i64;
+    pub fn wxFile_Exists(file_name: *mut c_void) -> c_int;
+    pub fn wxFile_Access(file_name: *mut c_void, mode: c_int) -> c_int;
+    pub fn wxFile_Attach(pObject: *mut c_void, file_descriptor: c_int);
+    pub fn wxFile_Detach(pObject: *mut c_void) -> c_int;
+    pub fn wxFile_fd(pObject: *mut c_void) -> c_int;
+    pub fn wxFile_ClearLastError(pObject: *mut c_void);
+    pub fn wxFile_GetKind(pObject: *mut c_void) -> c_int;
 
     // wxTextFile
     pub fn wxTextFile_Create() -> *mut c_void;
@@ -7257,18 +10690,22 @@ extern "C" {
     pub fn wxTempFileOutputStream_Commit(pObject: *mut c_void) -> c_int;
     pub fn wxTempFileOutputStream_Discard(pObject: *mut c_void);
     pub fn wxTempFileOutputStream_Close(pObject: *mut c_void) -> c_int;
-    pub fn wxTempFileOutputStream_GetLength(pObject: *mut c_void) -> c_int;
+    pub fn wxTempFileOutputStream_GetLength(pObject: *mut c_void) -> i64;
     pub fn wxTempFileOutputStream_IsSeekable(pObject: *mut c_void) -> c_int;
 
     // wxStringTokenizer
     pub fn wxStringTokenizer_Create() -> *mut c_void;
     pub fn wxStringTokenizer_CreateFor(str: *mut c_void, delimiters: *mut c_void, mode: c_int) -> *mut c_void;
+    pub fn wxStringTokenizer_CreateFromTokenizer(src: *mut c_void) -> *mut c_void;
+    pub fn wxStringTokenizer_CreateRetDelims(to_tokenize: *mut c_void, delims: *mut c_void, ret_delim: c_int) -> *mut c_void;
     pub fn wxStringTokenizer_Delete(pObject: *mut c_void);
     pub fn wxStringTokenizer_SetString(pObject: *mut c_void, str: *mut c_void, delimiters: *mut c_void, mode: c_int);
     pub fn wxStringTokenizer_Reinit(pObject: *mut c_void, str: *mut c_void);
     pub fn wxStringTokenizer_CountTokens(pObject: *mut c_void) -> c_int;
     pub fn wxStringTokenizer_HasMoreTokens(pObject: *mut c_void) -> c_int;
     pub fn wxStringTokenizer_GetNextToken(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxStringTokenizer_NextToken(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxStringTokenizer_UnShare(pObject: *mut c_void);
     pub fn wxStringTokenizer_GetLastDelimiter(pObject: *mut c_void) -> c_char;
     pub fn wxStringTokenizer_GetString(pObject: *mut c_void) -> *mut c_void;
     pub fn wxStringTokenizer_GetPosition(pObject: *mut c_void) -> c_int;
@@ -7304,9 +10741,28 @@ extern "C" {
     pub fn wxStreamBuffer_FillBuffer(pObject: *mut c_void) -> c_int;
     pub fn wxStreamBuffer_GetDataLeft(pObject: *mut c_void) -> c_int;
     pub fn wxStreamBuffer_GetStream(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxStreamBuffer_GetInputStream(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxStreamBuffer_GetOutputStream(pObject: *mut c_void) -> *mut c_void;
     pub fn wxStreamBuffer_HasBuffer(pObject: *mut c_void) -> c_int;
     pub fn wxStreamBuffer_IsFixed(pObject: *mut c_void) -> c_int;
     pub fn wxStreamBuffer_IsFlushable(pObject: *mut c_void) -> c_int;
+
+    // wxOutputStream
+    pub fn wxOutputStream_Close(pObject: *mut c_void) -> c_int;
+    pub fn wxOutputStream_TellO(pObject: *mut c_void) -> i64;
+    pub fn wxOutputStream_Delete(pObject: *mut c_void);
+    pub fn wxOutputStream_SeekO(pObject: *mut c_void, pos: c_int, mode: c_int) -> c_int;
+    pub fn wxOutputStream_LastWrite(pObject: *mut c_void) -> c_int;
+    pub fn wxOutputStream_PutC(pObject: *mut c_void, character: c_char);
+    pub fn wxOutputStream_Seek(pObject: *mut c_void, pos: c_int, mode: c_int) -> c_int;
+    pub fn wxOutputStream_Sync(pObject: *mut c_void);
+    pub fn wxOutputStream_Tell(pObject: *mut c_void) -> c_int;
+    pub fn wxOutputStream_Write(pObject: *mut c_void, buffer: *mut c_void, size: c_int);
+
+    // wxMemoryOutputStream
+    pub fn wxMemoryOutputStream_Create() -> *mut c_void;
+    pub fn wxMemoryOutputStream_Delete(pObject: *mut c_void);
+    pub fn wxMemoryOutputStream_GetOutputStreamBuffer(pObject: *mut c_void) -> *mut c_void;
 
     // wxFilterInputStream
     pub fn wxFilterInputStream_Delete(pObject: *mut c_void);
@@ -7331,6 +10787,10 @@ extern "C" {
     pub fn wxFilterClassFactory_Find(protocol: *mut c_void, type_: c_int) -> *mut c_void;
     pub fn wxFilterClassFactory_GetFirst() -> *mut c_void;
     pub fn wxFilterClassFactory_GetNext(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxFilterClassFactory_PushFront(pObject: *mut c_void);
+    pub fn wxFilterClassFactory_Remove(pObject: *mut c_void);
+    pub fn wxFilterClassFactory_UnShare(pObject: *mut c_void);
+    pub fn wxFilterClassFactory_GetClassInfo(pObject: *mut c_void) -> *mut c_void;
 
     // wxArchiveClassFactory
     pub fn wxArchiveClassFactory_NewEntry(pObject: *mut c_void) -> *mut c_void;
@@ -7340,6 +10800,11 @@ extern "C" {
     pub fn wxArchiveClassFactory_Find(protocol: *mut c_void, type_: c_int) -> *mut c_void;
     pub fn wxArchiveClassFactory_GetFirst() -> *mut c_void;
     pub fn wxArchiveClassFactory_GetNext(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxArchiveClassFactory_NewStream(pObject: *mut c_void, stream: *mut c_void) -> *mut c_void;
+    pub fn wxArchiveClassFactory_PushFront(pObject: *mut c_void);
+    pub fn wxArchiveClassFactory_Remove(pObject: *mut c_void);
+    pub fn wxArchiveClassFactory_UnShare(pObject: *mut c_void);
+    pub fn wxArchiveClassFactory_GetClassInfo(pObject: *mut c_void) -> *mut c_void;
 
     // wxArchiveEntry
     pub fn wxArchiveEntry_GetDateTime(pObject: *mut c_void) -> *mut c_void;
@@ -7357,6 +10822,7 @@ extern "C" {
     pub fn wxArchiveEntry_SetIsDir(pObject: *mut c_void, is_dir: c_int);
     pub fn wxArchiveEntry_SetIsReadOnly(pObject: *mut c_void, is_read_only: c_int);
     pub fn wxArchiveEntry_SetName(pObject: *mut c_void, entry_name: *mut c_void, path_format: c_int);
+    pub fn wxArchiveEntry_UnsetNotifier(pObject: *mut c_void);
 
     // wxArchiveInputStream
     pub fn wxArchiveInputStream_Delete(pObject: *mut c_void);
@@ -7543,6 +11009,25 @@ extern "C" {
     pub fn wxPoint2DDouble_SetY(pObject: *mut c_void, y: c_double);
     pub fn wxPoint2DDouble_Add(pObject: *mut c_void, dx: c_double, dy: c_double);
     pub fn wxPoint2DDouble_Subtract(pObject: *mut c_void, dx: c_double, dy: c_double);
+    pub fn wxPoint2DDouble_GetRounded(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxPoint2DDouble_GetFloor(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxPoint2DDouble_GetVectorAngle(pObject: *mut c_void) -> c_double;
+    pub fn wxPoint2DDouble_GetVectorLength(pObject: *mut c_void) -> c_double;
+    pub fn wxPoint2DDouble_Normalize(pObject: *mut c_void);
+
+    // wxMatrix2D
+    pub fn wxMatrix2D_Create(m11: c_double, m12: c_double, m21: c_double, m22: c_double) -> *mut c_void;
+    pub fn wxMatrix2D_CreateDefault() -> *mut c_void;
+    pub fn wxMatrix2D_CreateCopy(other: *mut c_void) -> *mut c_void;
+    pub fn wxMatrix2D_Delete(pObject: *mut c_void);
+    pub fn wxMatrix2D_GetM11(pObject: *mut c_void) -> c_double;
+    pub fn wxMatrix2D_GetM12(pObject: *mut c_void) -> c_double;
+    pub fn wxMatrix2D_GetM21(pObject: *mut c_void) -> c_double;
+    pub fn wxMatrix2D_GetM22(pObject: *mut c_void) -> c_double;
+    pub fn wxMatrix2D_SetM11(pObject: *mut c_void, value: c_double);
+    pub fn wxMatrix2D_SetM12(pObject: *mut c_void, value: c_double);
+    pub fn wxMatrix2D_SetM21(pObject: *mut c_void, value: c_double);
+    pub fn wxMatrix2D_SetM22(pObject: *mut c_void, value: c_double);
 
     // wxGridCellEnumEditor
     pub fn wxGridCellEnumEditor_Ctor(choices: *mut c_void) -> *mut c_void;
@@ -7602,6 +11087,8 @@ extern "C" {
     pub fn wxGridTableMessage_SetTableObject(pObject: *mut c_void, table: *mut c_void);
     pub fn wxGridTableMessage_SetCommandInt(pObject: *mut c_void, command_int: c_int);
     pub fn wxGridTableMessage_SetCommandInt2(pObject: *mut c_void, command_int2: c_int);
+    pub fn wxGridTableMessage_GetId(pObject: *mut c_void) -> c_int;
+    pub fn wxGridTableMessage_SetId(pObject: *mut c_void, id: c_int);
 
     // kwxGridCellRendererHook
     pub fn kwxGridCellRendererHook_Create(pObject: *mut c_void) -> *mut c_void;
@@ -7640,6 +11127,7 @@ extern "C" {
     // kwxAppConsole
     pub fn kwxAppConsole_Create(pObject: *mut c_void) -> *mut c_void;
     pub fn kwxAppConsole_Delete(pObject: *mut c_void);
+    pub fn kwxAppConsole_SetOnOnInit(pObject: *mut c_void, pFunction: *mut c_void);
     pub fn kwxAppConsole_SetOnOnCmdLineParsed(pObject: *mut c_void, pFunction: *mut c_void);
     pub fn kwxAppConsole_SetOnOnInitCmdLine(pObject: *mut c_void, pFunction: *mut c_void);
     pub fn kwxAppConsole_SetOnOnExit(pObject: *mut c_void, pFunction: *mut c_void);
@@ -7654,7 +11142,15 @@ extern "C" {
     pub fn kwxAppConsole_SetOnCreateTraits(pObject: *mut c_void, pFunction: *mut c_void);
 
     // wxAppConsole
+    pub fn wxAppConsole_SetOnOnInit(pObject: *mut c_void, pFunction: *mut c_void);
     pub fn wxAppConsole_SetOnOnCmdLineParsed(pObject: *mut c_void, pFunction: *mut c_void);
+    pub fn wxAppConsole_OnInit(pObject: *mut c_void) -> c_int;
+    pub fn wxAppConsole_OnExit(pObject: *mut c_void) -> c_int;
+    pub fn wxAppConsole_OnRun(pObject: *mut c_void) -> c_int;
+    pub fn wxAppConsole_OnCmdLineParsed(pObject: *mut c_void, parser: *mut c_void) -> c_int;
+    pub fn wxAppConsole_OnInitCmdLine(pObject: *mut c_void, parser: *mut c_void);
+    pub fn wxAppConsole_FilterEvent(pObject: *mut c_void, event: *mut c_void) -> c_int;
+    pub fn wxAppConsole_OnAssertFailure(pObject: *mut c_void, file: *const c_char, line: c_int, func: *const c_char, cond: *const c_char, msg: *const c_char);
     pub fn wxAppConsole_SetOnOnInitCmdLine(pObject: *mut c_void, pFunction: *mut c_void);
     pub fn wxAppConsole_SetOnOnExit(pObject: *mut c_void, pFunction: *mut c_void);
     pub fn wxAppConsole_SetOnOnRun(pObject: *mut c_void, pFunction: *mut c_void);
@@ -7679,6 +11175,8 @@ extern "C" {
     // kwxApp
     pub fn kwxApp_Create(pObject: *mut c_void) -> *mut c_void;
     pub fn kwxApp_Delete(pObject: *mut c_void);
+    pub fn kwxApp_SetOnOnInit(pObject: *mut c_void, pFunction: *mut c_void);
+    pub fn kwxApp_SetOnOnRun(pObject: *mut c_void, pFunction: *mut c_void);
     pub fn kwxApp_SetOnOnCmdLineParsed(pObject: *mut c_void, pFunction: *mut c_void);
     pub fn kwxApp_SetOnOnInitCmdLine(pObject: *mut c_void, pFunction: *mut c_void);
     pub fn kwxApp_SetOnOnExit(pObject: *mut c_void, pFunction: *mut c_void);
@@ -7710,6 +11208,15 @@ extern "C" {
     pub fn kwxPanel_SetOnTransferDataToWindow(pObject: *mut c_void, pFunction: *mut c_void);
     pub fn kwxPanel_SetOnDoGetBestClientSize(pObject: *mut c_void, pFunction: *mut c_void);
     pub fn kwxPanel_SetOnScrollWindow(pObject: *mut c_void, pFunction: *mut c_void);
+
+    // kwxScrolledWindow
+    pub fn kwxScrolledWindow_Create(pObject: *mut c_void, parent: *mut c_void, id: c_int, x: c_int, y: c_int, width: c_int, height: c_int, style: c_long) -> *mut c_void;
+    pub fn kwxScrolledWindow_CreateDefault(pObject: *mut c_void, parent: *mut c_void, id: c_int) -> *mut c_void;
+    pub fn kwxScrolledWindow_Delete(pObject: *mut c_void);
+    pub fn kwxScrolledWindow_SetOnOnDraw(pObject: *mut c_void, pFunction: *mut c_void);
+    pub fn kwxScrolledWindow_SetOnGetSizeAvailableForScrollTarget(pObject: *mut c_void, pFunction: *mut c_void);
+    pub fn kwxScrolledWindow_SetOnShouldScrollToChildOnFocus(pObject: *mut c_void, pFunction: *mut c_void);
+    pub fn kwxScrolledWindow_SetOnScrollWindow(pObject: *mut c_void, pFunction: *mut c_void);
 
     // kwxDialog
     pub fn kwxDialog_Create(pObject: *mut c_void, parent: *mut c_void, id: c_int, title: *mut c_void, x: c_int, y: c_int, width: c_int, height: c_int, style: c_long) -> *mut c_void;
@@ -7745,6 +11252,21 @@ extern "C" {
 
     // wxVarHScrollHelper
     pub fn wxVarHScrollHelper_SetOnOnGetColumnWidth(pObject: *mut c_void, pFunction: *mut c_void);
+    pub fn wxVarHScrollHelper_SetOnOnGetColumnWidthWithData(pObject: *mut c_void, pFunction: *mut c_void, data: *mut c_void);
+    pub fn wxVarHScrollHelper_SetOnGetColumnWidthResult(pObject: *mut c_void, result: c_int);
+    pub fn wxVarHScrollHelper_GetPendingColumn(pObject: *mut c_void) -> c_uint;
+    pub fn wxVarHScrollHelper_SetColumnCount(pObject: *mut c_void, columnCount: usize);
+    pub fn wxVarHScrollHelper_GetColumnCount(pObject: *mut c_void) -> usize;
+    pub fn wxVarHScrollHelper_GetVisibleBegin(pObject: *mut c_void) -> usize;
+    pub fn wxVarHScrollHelper_GetVisibleEnd(pObject: *mut c_void) -> usize;
+    pub fn wxVarHScrollHelper_IsColumnVisible(pObject: *mut c_void, column: usize) -> c_int;
+    pub fn wxVarHScrollHelper_RefreshColumn(pObject: *mut c_void, column: usize);
+    pub fn wxVarHScrollHelper_RefreshColumns(pObject: *mut c_void, from: usize, to: usize);
+    pub fn wxVarHScrollHelper_ScrollColumns(pObject: *mut c_void, columns: c_int) -> c_int;
+    pub fn wxVarHScrollHelper_ScrollColumnPages(pObject: *mut c_void, pages: c_int) -> c_int;
+    pub fn wxVarHScrollHelper_ScrollToColumn(pObject: *mut c_void, column: usize) -> c_int;
+    pub fn wxVarHScrollHelper_RefreshAll(pObject: *mut c_void);
+    pub fn wxVarHScrollHelper_EnablePhysicalScrolling(pObject: *mut c_void, scrolling: c_int);
 
     // kwxVarVScrollHelper
     pub fn kwxVarVScrollHelper_Create(winToScroll: *mut c_void, pObject: *mut c_void) -> *mut c_void;
@@ -7753,6 +11275,21 @@ extern "C" {
 
     // wxVarVScrollHelper
     pub fn wxVarVScrollHelper_SetOnOnGetRowHeight(pObject: *mut c_void, pFunction: *mut c_void);
+    pub fn wxVarVScrollHelper_SetOnOnGetRowHeightWithData(pObject: *mut c_void, pFunction: *mut c_void, data: *mut c_void);
+    pub fn wxVarVScrollHelper_SetOnGetRowHeightResult(pObject: *mut c_void, result: c_int);
+    pub fn wxVarVScrollHelper_GetPendingRow(pObject: *mut c_void) -> c_uint;
+    pub fn wxVarVScrollHelper_SetRowCount(pObject: *mut c_void, rowCount: usize);
+    pub fn wxVarVScrollHelper_GetRowCount(pObject: *mut c_void) -> usize;
+    pub fn wxVarVScrollHelper_GetVisibleBegin(pObject: *mut c_void) -> usize;
+    pub fn wxVarVScrollHelper_GetVisibleEnd(pObject: *mut c_void) -> usize;
+    pub fn wxVarVScrollHelper_IsRowVisible(pObject: *mut c_void, row: usize) -> c_int;
+    pub fn wxVarVScrollHelper_RefreshRow(pObject: *mut c_void, row: usize);
+    pub fn wxVarVScrollHelper_RefreshRows(pObject: *mut c_void, from: usize, to: usize);
+    pub fn wxVarVScrollHelper_ScrollRows(pObject: *mut c_void, rows: c_int) -> c_int;
+    pub fn wxVarVScrollHelper_ScrollRowPages(pObject: *mut c_void, pages: c_int) -> c_int;
+    pub fn wxVarVScrollHelper_ScrollToRow(pObject: *mut c_void, row: usize) -> c_int;
+    pub fn wxVarVScrollHelper_RefreshAll(pObject: *mut c_void);
+    pub fn wxVarVScrollHelper_EnablePhysicalScrolling(pObject: *mut c_void, scrolling: c_int);
 
     // kwxTimer
     pub fn kwxTimer_Create(pObject: *mut c_void) -> *mut c_void;
@@ -7803,6 +11340,8 @@ extern "C" {
     pub fn wxPreferencesPage_SetOnGetNameResult(pObject: *mut c_void, name: *const c_char);
     pub fn wxPreferencesPage_SetOnCreateWindowResult(pObject: *mut c_void, window: *mut c_void);
     pub fn wxPreferencesPage_SetOnGetIconResult(pObject: *mut c_void, bundle: *mut c_void);
+    pub fn wxPreferencesPage_GetIcon(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxPreferencesPage_GetLargeIcon(pObject: *mut c_void) -> *mut c_void;
 
     // kwxHtmlListBox
     pub fn kwxHtmlListBox_Create(pObject: *mut c_void, parent: *mut c_void, id: c_int, x: c_int, y: c_int, width: c_int, height: c_int, style: c_long) -> *mut c_void;
@@ -7826,6 +11365,30 @@ extern "C" {
     // wxRendererNative
     pub fn wxRendererNative_SetOnDrawHeaderButton(pObject: *mut c_void, pFunction: *mut c_void);
     pub fn wxRendererNative_SetOnGetVersion(pObject: *mut c_void, pFunction: *mut c_void);
+    pub fn wxRendererNative_DrawHeaderButton(pObject: *mut c_void, win: *mut c_void, dc: *mut c_void, left: c_int, top: c_int, width: c_int, height: c_int, flags: c_int, sortArrow: c_int, params: *mut c_void) -> c_int;
+    pub fn wxRendererNative_GetHeaderButtonHeight(pObject: *mut c_void, win: *mut c_void) -> c_int;
+    pub fn wxRendererNative_DrawTreeItemButton(pObject: *mut c_void, win: *mut c_void, dc: *mut c_void, left: c_int, top: c_int, width: c_int, height: c_int, flags: c_int);
+    pub fn wxRendererNative_DrawCheckBox(pObject: *mut c_void, win: *mut c_void, dc: *mut c_void, left: c_int, top: c_int, width: c_int, height: c_int, flags: c_int);
+    pub fn wxRendererNative_DrawCheckMark(pObject: *mut c_void, win: *mut c_void, dc: *mut c_void, left: c_int, top: c_int, width: c_int, height: c_int, flags: c_int);
+    pub fn wxRendererNative_GetCheckBoxSize(pObject: *mut c_void, win: *mut c_void, flags: c_int) -> *mut c_void;
+    pub fn wxRendererNative_GetCheckMarkSize(pObject: *mut c_void, win: *mut c_void) -> *mut c_void;
+    pub fn wxRendererNative_GetExpanderSize(pObject: *mut c_void, win: *mut c_void) -> *mut c_void;
+    pub fn wxRendererNative_DrawCollapseButton(pObject: *mut c_void, win: *mut c_void, dc: *mut c_void, left: c_int, top: c_int, width: c_int, height: c_int, flags: c_int);
+    pub fn wxRendererNative_GetCollapseButtonSize(pObject: *mut c_void, win: *mut c_void, dc: *mut c_void) -> *mut c_void;
+    pub fn wxRendererNative_DrawItemSelectionRect(pObject: *mut c_void, win: *mut c_void, dc: *mut c_void, left: c_int, top: c_int, width: c_int, height: c_int, flags: c_int);
+    pub fn wxRendererNative_DrawChoice(pObject: *mut c_void, win: *mut c_void, dc: *mut c_void, left: c_int, top: c_int, width: c_int, height: c_int, flags: c_int);
+    pub fn wxRendererNative_DrawTextCtrl(pObject: *mut c_void, win: *mut c_void, dc: *mut c_void, left: c_int, top: c_int, width: c_int, height: c_int, flags: c_int);
+    pub fn wxRendererNative_DrawRadioBitmap(pObject: *mut c_void, win: *mut c_void, dc: *mut c_void, left: c_int, top: c_int, width: c_int, height: c_int, flags: c_int);
+    pub fn wxRendererNative_DrawTitleBarBitmap(pObject: *mut c_void, win: *mut c_void, dc: *mut c_void, left: c_int, top: c_int, width: c_int, height: c_int, button: c_int, flags: c_int);
+    pub fn wxRendererNative_DrawGauge(pObject: *mut c_void, win: *mut c_void, dc: *mut c_void, left: c_int, top: c_int, width: c_int, height: c_int, value: c_int, maxValue: c_int, flags: c_int);
+    pub fn wxRendererNative_DrawItemText(pObject: *mut c_void, win: *mut c_void, dc: *mut c_void, text: *mut c_void, left: c_int, top: c_int, width: c_int, height: c_int, align: c_int, flags: c_int, ellipsizeMode: c_int);
+    pub fn wxRendererNative_Get() -> *mut c_void;
+    pub fn wxRendererNative_GetGeneric() -> *mut c_void;
+    pub fn wxRendererNative_GetDefault() -> *mut c_void;
+    pub fn wxRendererNative_Load(name: *mut c_void) -> *mut c_void;
+    pub fn wxRendererNative_Set(renderer: *mut c_void) -> *mut c_void;
+    pub fn wxRendererNative_Delete(pObject: *mut c_void);
+    pub fn wxRendererNative_GetVersion(pObject: *mut c_void) -> *mut c_void;
 
     // kwxModalDialogHook
     pub fn kwxModalDialogHook_Create(pObject: *mut c_void) -> *mut c_void;
@@ -7841,6 +11404,7 @@ extern "C" {
     pub fn wxModalDialogHook_Register(pObject: *mut c_void);
     pub fn wxModalDialogHook_Unregister(pObject: *mut c_void);
     pub fn wxModalDialogHook_Delete(pObject: *mut c_void);
+    pub fn wxModalDialogHook_GetOpenCount() -> c_int;
 
     // kwxAddRemoveAdaptor
     pub fn kwxAddRemoveAdaptor_Create(pObject: *mut c_void) -> *mut c_void;
@@ -7861,6 +11425,8 @@ extern "C" {
 
     // wxTextCompleterSimple
     pub fn wxTextCompleterSimple_SetOnGetCompletions(pObject: *mut c_void, pFunction: *mut c_void);
+    pub fn wxTextCompleterSimple_Start(pObject: *mut c_void, prefix: *mut c_void) -> c_int;
+    pub fn wxTextCompleterSimple_GetNext(pObject: *mut c_void) -> *mut c_void;
 
     // kwxHtmlTagsModule
     pub fn kwxHtmlTagsModule_Create(pObject: *mut c_void) -> *mut c_void;
@@ -7903,6 +11469,8 @@ extern "C" {
     pub fn kwxDocument_SetOnCreateResult(pObject: *mut c_void, result: c_int);
     pub fn kwxDocument_SetOnOnOpenDocumentWithData(pObject: *mut c_void, pFunction: *mut c_void, data: *mut c_void);
     pub fn kwxDocument_SetOnOpenDocumentResult(pObject: *mut c_void, result: c_int);
+    pub fn kwxDocument_SetOnLoadObjectWithData(pObject: *mut c_void, pFunction: *mut c_void, data: *mut c_void);
+    pub fn kwxDocument_SetOnSaveObjectWithData(pObject: *mut c_void, pFunction: *mut c_void, data: *mut c_void);
     pub fn kwxDocument_OnCreateBase(pObject: *mut c_void, path: *mut c_void, flags: c_long) -> c_int;
     pub fn kwxDocument_OnOpenDocumentBase(pObject: *mut c_void, filename: *mut c_void) -> c_int;
     pub fn kwxDocument_IsModifiedBase(pObject: *mut c_void) -> c_int;
@@ -7949,6 +11517,10 @@ extern "C" {
     pub fn kwxHtmlTagHandler_Delete(pObject: *mut c_void);
     pub fn kwxHtmlTagHandler_SetOnGetSupportedTags(pObject: *mut c_void, pFunction: *mut c_void);
     pub fn kwxHtmlTagHandler_SetOnHandleTag(pObject: *mut c_void, pFunction: *mut c_void);
+    pub fn kwxHtmlTagHandler_SetSupportedTags(pObject: *mut c_void, tags: *mut c_void);
+    pub fn kwxHtmlTagHandler_SetOnHandleTagWithData(pObject: *mut c_void, pFunction: *mut c_void, data: *mut c_void);
+    pub fn kwxHtmlTagHandler_SetHandleTagResult(pObject: *mut c_void, result: c_int);
+    pub fn kwxHtmlTagHandler_GetParser(pObject: *mut c_void) -> *mut c_void;
 
     // kwxEvent
     pub fn kwxEvent_Create(pObject: *mut c_void) -> *mut c_void;
@@ -8051,6 +11623,9 @@ extern "C" {
     pub fn wxDataViewModel_Resort(pObject: *mut c_void);
     pub fn wxDataViewModel_IncRef(pObject: *mut c_void);
     pub fn wxDataViewModel_DecRef(pObject: *mut c_void);
+    pub fn wxDataViewModel_GetRefCount(pObject: *mut c_void) -> c_int;
+    pub fn wxDataViewModel_IsListModel(pObject: *mut c_void) -> c_int;
+    pub fn wxDataViewModel_IsVirtualListModel(pObject: *mut c_void) -> c_int;
 
     // wxDataViewVirtualListModel
     pub fn wxDataViewVirtualListModel_Create(pObject: *mut c_void, initialSize: c_uint) -> *mut c_void;
@@ -8083,6 +11658,8 @@ extern "C" {
     pub fn wxDataViewVirtualListModel_RowValueChanged(pObject: *mut c_void, row: c_uint, col: c_uint);
     pub fn wxDataViewVirtualListModel_Reset(pObject: *mut c_void, newSize: c_uint);
     pub fn wxDataViewVirtualListModel_GetItem(pObject: *mut c_void, row: c_uint, result: *mut c_void);
+    pub fn wxDataViewVirtualListModel_GetCount(pObject: *mut c_void) -> c_uint;
+    pub fn wxDataViewVirtualListModel_IsEnabledByRow(pObject: *mut c_void, row: c_uint, col: c_uint) -> c_int;
 
     // wxDataViewIndexListModel
     pub fn wxDataViewIndexListModel_Create(pObject: *mut c_void, initialSize: c_uint) -> *mut c_void;
@@ -8115,6 +11692,8 @@ extern "C" {
     pub fn wxDataViewIndexListModel_RowValueChanged(pObject: *mut c_void, row: c_uint, col: c_uint);
     pub fn wxDataViewIndexListModel_Reset(pObject: *mut c_void, newSize: c_uint);
     pub fn wxDataViewIndexListModel_GetItem(pObject: *mut c_void, row: c_uint, result: *mut c_void);
+    pub fn wxDataViewIndexListModel_GetCount(pObject: *mut c_void) -> c_uint;
+    pub fn wxDataViewIndexListModel_IsEnabledByRow(pObject: *mut c_void, row: c_uint, col: c_uint) -> c_int;
 
     // wxDataViewListStore
     pub fn wxDataViewListStore_SetOnHasValueWithData(pObject: *mut c_void, pFunction: *mut c_void, data: *mut c_void);
@@ -8143,6 +11722,15 @@ extern "C" {
     pub fn wxDataViewListStore_Create(pObject: *mut c_void) -> *mut c_void;
     pub fn wxDataViewListStore_IsEnabledByRow(pObject: *mut c_void, row: c_uint, col: c_uint) -> c_int;
     pub fn wxDataViewListStore_GetAttrByRow(pObject: *mut c_void, row: c_uint, col: c_uint, attr: *mut c_void) -> c_int;
+    pub fn wxDataViewListStore_GetCount(pObject: *mut c_void) -> c_uint;
+    pub fn wxDataViewListStore_GetItem(pObject: *mut c_void, row: c_uint) -> *mut c_void;
+    pub fn wxDataViewListStore_Reset(pObject: *mut c_void, new_size: c_uint);
+    pub fn wxDataViewListStore_RowAppended(pObject: *mut c_void);
+    pub fn wxDataViewListStore_RowChanged(pObject: *mut c_void, row: c_uint);
+    pub fn wxDataViewListStore_RowDeleted(pObject: *mut c_void, row: c_uint);
+    pub fn wxDataViewListStore_RowInserted(pObject: *mut c_void, before: c_uint);
+    pub fn wxDataViewListStore_RowPrepended(pObject: *mut c_void);
+    pub fn wxDataViewListStore_RowValueChanged(pObject: *mut c_void, row: c_uint, col: c_uint);
 
     // wxDataViewRenderer
     pub fn wxDataViewRenderer_SetMode(pObject: *mut c_void, mode: c_int);
@@ -8157,6 +11745,14 @@ extern "C" {
     pub fn wxDataViewRenderer_SetEnabled(pObject: *mut c_void, enabled: c_int);
     pub fn wxDataViewRenderer_IsHighlighted(pObject: *mut c_void) -> c_int;
     pub fn wxDataViewRenderer_GetAccessibleDescription(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxDataViewRenderer_GetAttr(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxDataViewRenderer_GetEnabled(pObject: *mut c_void) -> c_int;
+    pub fn wxDataViewRenderer_SetState(pObject: *mut c_void, state: c_int);
+    pub fn wxDataViewRenderer_IsCustomRenderer(pObject: *mut c_void) -> c_int;
+    pub fn wxDataViewRenderer_IsCompatibleVariantType(pObject: *mut c_void, variantType: *mut c_void) -> c_int;
+    pub fn wxDataViewRenderer_HasEditorCtrl(pObject: *mut c_void) -> c_int;
+    pub fn wxDataViewRenderer_GetSize(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxDataViewRenderer_GetDC(pObject: *mut c_void) -> *mut c_void;
 
     // wxDataViewCustomRenderer
     pub fn wxDataViewCustomRenderer_Create(variantType: *const c_char, mode: c_int, align: c_int) -> *mut c_void;
@@ -8200,46 +11796,57 @@ extern "C" {
     pub fn wxDataViewCustomRenderer_SetValidateResult(pObject: *mut c_void, result: c_int);
     pub fn wxDataViewCustomRenderer_SetHasEditorCtrlResult(pObject: *mut c_void, result: c_int);
     pub fn wxDataViewCustomRenderer_SetAccessibleDescription(pObject: *mut c_void, description: *mut c_void);
+    pub fn wxDataViewCustomRenderer_GetDefaultType() -> *mut c_void;
 
     // wxDataViewTextRenderer
     pub fn wxDataViewTextRenderer_CreateDefault() -> *mut c_void;
     pub fn wxDataViewTextRenderer_Create(variantType: *const c_char, mode: c_int, align: c_int) -> *mut c_void;
     pub fn wxDataViewTextRenderer_EnableMarkup(pObject: *mut c_void, enable: c_int);
+    pub fn wxDataViewTextRenderer_GetDefaultType() -> *mut c_void;
 
     // wxDataViewToggleRenderer
     pub fn wxDataViewToggleRenderer_CreateDefault() -> *mut c_void;
     pub fn wxDataViewToggleRenderer_Create(variantType: *const c_char, mode: c_int, align: c_int) -> *mut c_void;
     pub fn wxDataViewToggleRenderer_ShowAsRadio(pObject: *mut c_void, radio: c_int);
+    pub fn wxDataViewToggleRenderer_GetDefaultType() -> *mut c_void;
 
     // wxDataViewBitmapRenderer
     pub fn wxDataViewBitmapRenderer_CreateDefault() -> *mut c_void;
     pub fn wxDataViewBitmapRenderer_Create(variantType: *const c_char, mode: c_int, align: c_int) -> *mut c_void;
+    pub fn wxDataViewBitmapRenderer_GetDefaultType() -> *mut c_void;
 
     // wxDataViewProgressRenderer
     pub fn wxDataViewProgressRenderer_Create(label: *mut c_void, variantType: *const c_char, mode: c_int, align: c_int) -> *mut c_void;
+    pub fn wxDataViewProgressRenderer_GetDefaultType() -> *mut c_void;
 
     // wxDataViewIconTextRenderer
     pub fn wxDataViewIconTextRenderer_CreateDefault() -> *mut c_void;
     pub fn wxDataViewIconTextRenderer_Create(variantType: *const c_char, mode: c_int, align: c_int) -> *mut c_void;
+    pub fn wxDataViewIconTextRenderer_GetDefaultType() -> *mut c_void;
 
     // wxDataViewSpinRenderer
     pub fn wxDataViewSpinRenderer_Create(min: c_int, max: c_int, mode: c_int, align: c_int) -> *mut c_void;
+    pub fn wxDataViewSpinRenderer_GetDefaultType() -> *mut c_void;
 
     // wxDataViewChoiceRenderer
     pub fn wxDataViewChoiceRenderer_Create(choices: *mut c_void, mode: c_int, align: c_int) -> *mut c_void;
     pub fn wxDataViewChoiceRenderer_GetChoice(pObject: *mut c_void, index: c_int) -> *mut c_void;
     pub fn wxDataViewChoiceRenderer_GetChoices(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxDataViewChoiceRenderer_GetDefaultType() -> *mut c_void;
 
     // wxDataViewChoiceByIndexRenderer
     pub fn wxDataViewChoiceByIndexRenderer_Create(choices: *mut c_void, mode: c_int, align: c_int) -> *mut c_void;
+    pub fn wxDataViewChoiceByIndexRenderer_GetDefaultType() -> *mut c_void;
 
     // wxDataViewDateRenderer
     pub fn wxDataViewDateRenderer_Create(variantType: *const c_char, mode: c_int, align: c_int) -> *mut c_void;
+    pub fn wxDataViewDateRenderer_GetDefaultType() -> *mut c_void;
 
     // wxDataViewCheckIconTextRenderer
     pub fn wxDataViewCheckIconTextRenderer_CreateDefault() -> *mut c_void;
     pub fn wxDataViewCheckIconTextRenderer_Create(mode: c_int, align: c_int) -> *mut c_void;
     pub fn wxDataViewCheckIconTextRenderer_Allow3rdStateForUser(pObject: *mut c_void, allow: c_int);
+    pub fn wxDataViewCheckIconTextRenderer_GetDefaultType() -> *mut c_void;
 
     // wxDataViewColumn
     pub fn wxDataViewColumn_CreateWithRenderer(title: *mut c_void, renderer: *mut c_void, modelColumn: c_uint, width: c_int, align: c_int, flags: c_int) -> *mut c_void;
@@ -8272,6 +11879,27 @@ extern "C" {
     pub fn wxDataViewColumn_UnsetAsSortKey(pObject: *mut c_void);
     pub fn wxDataViewColumn_GetModelColumn(pObject: *mut c_void) -> c_uint;
     pub fn wxDataViewColumn_GetRenderer(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxDataViewColumn_ClearFlag(pObject: *mut c_void, flag: c_int);
+    pub fn wxDataViewColumn_HasFlag(pObject: *mut c_void, flag: c_int) -> c_int;
+    pub fn wxDataViewColumn_ToggleFlag(pObject: *mut c_void, flag: c_int);
+    pub fn wxDataViewColumn_ToggleSortOrder(pObject: *mut c_void);
+    pub fn wxDataViewColumn_GetOwner(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxDataViewColumn_GetBitmap(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxDataViewColumn_WXGetSpecifiedWidth(pObject: *mut c_void) -> c_int;
+
+    // kwxListCtrl
+    pub fn kwxListCtrl_Create(pObject: *mut c_void, parent: *mut c_void, id: c_int, x_pos: c_int, y_pos: c_int, width: c_int, height: c_int, style: c_long) -> *mut c_void;
+    pub fn kwxListCtrl_Delete(pObject: *mut c_void);
+    pub fn kwxListCtrl_SetOnGetItemTextWithData(pObject: *mut c_void, pFunction: *mut c_void, data: *mut c_void);
+    pub fn kwxListCtrl_SetOnGetItemIsCheckedWithData(pObject: *mut c_void, pFunction: *mut c_void, data: *mut c_void);
+    pub fn kwxListCtrl_SetOnGetItemColumnImageWithData(pObject: *mut c_void, pFunction: *mut c_void, data: *mut c_void);
+    pub fn kwxListCtrl_SetOnGetItemAttrWithData(pObject: *mut c_void, pFunction: *mut c_void, data: *mut c_void);
+    pub fn kwxListCtrl_GetPendingItem(pObject: *mut c_void) -> c_long;
+    pub fn kwxListCtrl_GetPendingColumn(pObject: *mut c_void) -> c_long;
+    pub fn kwxListCtrl_SetGetItemTextResult(pObject: *mut c_void, text: *mut c_void);
+    pub fn kwxListCtrl_SetGetItemIsCheckedResult(pObject: *mut c_void, result: c_int);
+    pub fn kwxListCtrl_SetGetItemColumnImageResult(pObject: *mut c_void, result: c_int);
+    pub fn kwxListCtrl_SetGetItemAttrResult(pObject: *mut c_void, attr: *mut c_void);
 
     // wxHtmlCell
     pub fn wxHtmlCell_Create() -> *mut c_void;
@@ -8393,6 +12021,27 @@ extern "C" {
     pub fn wxHtmlListBox_GetFileSystem(pObject: *mut c_void) -> *mut c_void;
     pub fn wxHtmlListBox_SetOnOnGetItem(pObject: *mut c_void, pFunction: *mut c_void);
     pub fn wxHtmlListBox_SetOnGetSelectedTextColour(pObject: *mut c_void, pFunction: *mut c_void);
+    pub fn wxHtmlListBox_CalcScrolledPosition(pObject: *mut c_void, coord: c_int) -> c_int;
+    pub fn wxHtmlListBox_CalcUnscrolledPosition(pObject: *mut c_void, coord: c_int) -> c_int;
+    pub fn wxHtmlListBox_DisableKeyboardScrolling(pObject: *mut c_void);
+    pub fn wxHtmlListBox_EnablePhysicalScrolling(pObject: *mut c_void, scrolling: c_int);
+    pub fn wxHtmlListBox_GetCurrent(pObject: *mut c_void) -> c_int;
+    pub fn wxHtmlListBox_SetCurrent(pObject: *mut c_void, current: c_int);
+    pub fn wxHtmlListBox_GetMargins(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxHtmlListBox_GetTargetWindow(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxHtmlListBox_IsVisible(pObject: *mut c_void, unit: usize) -> c_int;
+    pub fn wxHtmlListBox_RefreshSelected(pObject: *mut c_void);
+    pub fn wxHtmlListBox_RemoveScrollbar(pObject: *mut c_void);
+    pub fn wxHtmlListBox_GetRowCount(pObject: *mut c_void) -> usize;
+    pub fn wxHtmlListBox_SetRowCount(pObject: *mut c_void, rowCount: usize);
+    pub fn wxHtmlListBox_GetVisibleBegin(pObject: *mut c_void) -> usize;
+    pub fn wxHtmlListBox_GetVisibleEnd(pObject: *mut c_void) -> usize;
+    pub fn wxHtmlListBox_GetVisibleRowsBegin(pObject: *mut c_void) -> usize;
+    pub fn wxHtmlListBox_GetVisibleRowsEnd(pObject: *mut c_void) -> usize;
+    pub fn wxHtmlListBox_IsRowVisible(pObject: *mut c_void, row: usize) -> c_int;
+    pub fn wxHtmlListBox_ScrollToRow(pObject: *mut c_void, row: usize) -> c_int;
+    pub fn wxHtmlListBox_ScrollRows(pObject: *mut c_void, rows: c_int) -> c_int;
+    pub fn wxHtmlListBox_ScrollRowPages(pObject: *mut c_void, pages: c_int) -> c_int;
 
     // wxHTMLDataObject
     pub fn wxHTMLDataObject_Create(html: *mut c_void) -> *mut c_void;
@@ -8400,6 +12049,56 @@ extern "C" {
     pub fn wxHTMLDataObject_GetHTML(pObject: *mut c_void) -> *mut c_void;
     pub fn wxHTMLDataObject_SetHTML(pObject: *mut c_void, html: *mut c_void);
     pub fn wxHTMLDataObject_GetLength(pObject: *mut c_void) -> usize;
+
+    // wxHtmlWidgetCell
+    pub fn wxHtmlWidgetCell_Create(wnd: *mut c_void, width: c_int) -> *mut c_void;
+    pub fn wxHtmlWidgetCell_Delete(pObject: *mut c_void);
+    pub fn wxHtmlWidgetCell_AdjustPagebreak(pObject: *mut c_void, pagebreak: *mut c_int, pageHeight: c_int) -> c_int;
+
+    // wxHtmlTag
+    pub fn wxHtmlTag_GetName(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxHtmlTag_GetParamAsInt(pObject: *mut c_void, par: *mut c_void, value: *mut c_int) -> c_int;
+    pub fn wxHtmlTag_ScanParam(pObject: *mut c_void, parameter: *mut c_void, format: *const c_char, param: *mut c_void) -> c_int;
+    pub fn wxHtmlTag_GetParam(pObject: *mut c_void, par: *mut c_void, with_quotes: c_int) -> *mut c_void;
+    pub fn wxHtmlTag_HasParam(pObject: *mut c_void, par: *mut c_void) -> c_int;
+
+    // wxHtmlWinParser
+    pub fn wxHtmlWinParser_GetHTMLWindow(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxHtmlWinParser_GetContainer(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxHtmlWinParser_GetWindowInterface(pObject: *mut c_void) -> *mut c_void;
+
+    // wxHtmlHelpController
+    pub fn wxHtmlHelpController_FindTopLevelWindow(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxHtmlHelpController_GetParentWindow(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxHtmlHelpController_GetDialog(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxHtmlHelpController_GetHelpData(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxHtmlHelpController_GetHelpWindow(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxHtmlHelpController_MakeModalIfNeeded(pObject: *mut c_void);
+    pub fn wxHtmlHelpController_SetHelpWindow(pObject: *mut c_void, help_window: *mut c_void);
+    pub fn wxHtmlHelpController_AddBook(pObject: *mut c_void, book: *mut c_void, show_wait_msg: c_int) -> c_int;
+    pub fn wxHtmlHelpController_SetShouldPreventAppExit(pObject: *mut c_void, enable: c_int);
+    pub fn wxHtmlHelpController_Create(style: c_int, parentWindow: *mut c_void) -> *mut c_void;
+    pub fn wxHtmlHelpController_Delete(pObject: *mut c_void);
+    pub fn wxHtmlHelpController_Display(pObject: *mut c_void, x: *mut c_void) -> c_int;
+    pub fn wxHtmlHelpController_DisplayBlock(pObject: *mut c_void, blockNo: c_int) -> c_int;
+    pub fn wxHtmlHelpController_DisplayContents(pObject: *mut c_void) -> c_int;
+    pub fn wxHtmlHelpController_DisplayIndex(pObject: *mut c_void) -> c_int;
+    pub fn wxHtmlHelpController_DisplayNumber(pObject: *mut c_void, id: c_int) -> c_int;
+    pub fn wxHtmlHelpController_DisplaySection(pObject: *mut c_void, section: *mut c_void) -> c_int;
+    pub fn wxHtmlHelpController_DisplaySectionNumber(pObject: *mut c_void, sectionNo: c_int) -> c_int;
+    pub fn wxHtmlHelpController_GetFrame(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxHtmlHelpController_GetFrameParameters(pObject: *mut c_void, title: *mut c_void, width: *mut c_int, height: *mut c_int, pos_x: *mut c_int, pos_y: *mut c_int, newFrameEachTime: *mut c_int) -> *mut c_void;
+    pub fn wxHtmlHelpController_Initialize(pObject: *mut c_void, file: *mut c_void) -> c_int;
+    pub fn wxHtmlHelpController_KeywordSearch(pObject: *mut c_void, keyword: *mut c_void) -> c_int;
+    pub fn wxHtmlHelpController_LoadFile(pObject: *mut c_void, file: *mut c_void) -> c_int;
+    pub fn wxHtmlHelpController_Quit(pObject: *mut c_void) -> c_int;
+    pub fn wxHtmlHelpController_ReadCustomization(pObject: *mut c_void, cfg: *mut c_void, path: *mut c_void);
+    pub fn wxHtmlHelpController_SetFrameParameters(pObject: *mut c_void, title: *mut c_void, width: c_int, height: c_int, pos_x: c_int, pos_y: c_int, newFrameEachTime: c_int);
+    pub fn wxHtmlHelpController_SetTempDir(pObject: *mut c_void, path: *mut c_void);
+    pub fn wxHtmlHelpController_SetTitleFormat(pObject: *mut c_void, format: *mut c_void);
+    pub fn wxHtmlHelpController_SetViewer(pObject: *mut c_void, viewer: *mut c_void, flags: c_int);
+    pub fn wxHtmlHelpController_UseConfig(pObject: *mut c_void, config: *mut c_void, rootpath: *mut c_void);
+    pub fn wxHtmlHelpController_WriteCustomization(pObject: *mut c_void, cfg: *mut c_void, path: *mut c_void);
 
     // wxLog
     pub fn wxLog_Create() -> *mut c_void;
@@ -8432,6 +12131,15 @@ extern "C" {
     pub fn wxLog_GetComponentLevel(component: *mut c_void) -> c_int;
     pub fn wxLog_SetComponentLevel(component: *mut c_void, level: c_int);
     pub fn wxLog_IsLevelEnabled(level: c_int, component: *mut c_void) -> c_int;
+    pub fn wxLog_LogText(pObject: *mut c_void, msg: *mut c_void);
+    pub fn wxLog_DoCreateOnDemand();
+    pub fn wxLog_ClearTraceMasks();
+    pub fn wxLog_GetTraceMasks() -> *mut c_void;
+    pub fn wxLog_GetRepetitionCounting() -> c_int;
+    pub fn wxLog_SetRepetitionCounting(repet_counting: c_int);
+    pub fn wxLog_TimeStamp(str: *mut c_void);
+    pub fn wxLog_TimeStampMS(str: *mut c_void, msec: i64);
+    pub fn wxLog_LogRecord(pObject: *mut c_void, level: c_int, message: *mut c_void, info: *mut c_void);
 
     // wxLogChain
     pub fn wxLogChain_DetachOldLog(pObject: *mut c_void);
@@ -8446,10 +12154,15 @@ extern "C" {
     pub fn wxLogInterposer_Create() -> *mut c_void;
     pub fn wxLogInterposer_Delete(pObject: *mut c_void);
 
+    // wxLogInterposerTemp
+    pub fn wxLogInterposerTemp_Create() -> *mut c_void;
+    pub fn wxLogInterposerTemp_Delete(pObject: *mut c_void);
+
     // wxLogBuffer
     pub fn wxLogBuffer_Create() -> *mut c_void;
     pub fn wxLogBuffer_GetBuffer(pObject: *mut c_void) -> *mut c_void;
     pub fn wxLogBuffer_Flush(pObject: *mut c_void);
+    pub fn wxLogBuffer_Clear(pObject: *mut c_void);
     pub fn wxLogBuffer_Delete(pObject: *mut c_void);
 
     // wxLogGui
@@ -8491,6 +12204,8 @@ extern "C" {
     pub fn wxLogRecordInfo_GetTimestamp(pObject: *mut c_void) -> i64;
     pub fn wxLogRecordInfo_GetLevel(pObject: *mut c_void) -> c_int;
     pub fn wxLogRecordInfo_GetMask(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxLogRecordInfo_StoreValue(pObject: *mut c_void, key: *mut c_void, value: *mut c_void);
+    pub fn wxLogRecordInfo_GetStrValue(pObject: *mut c_void, key: *mut c_void, value: *mut c_void) -> c_int;
 
     // wxSizer
     pub fn wxSizer_RemoveSizer(pObject: *mut c_void, sizer: *mut c_void) -> c_int;
@@ -8507,6 +12222,10 @@ extern "C" {
     pub fn wxSizer_AreAnyItemsShown(pObject: *mut c_void) -> c_int;
     pub fn wxSizer_InformFirstDirection(pObject: *mut c_void, direction: c_int, size: c_int, availableOtherDir: c_int) -> c_int;
     pub fn wxSizer_SetContainingWindow(pObject: *mut c_void, window: *mut c_void);
+    pub fn wxSizer_DetachItem(pObject: *mut c_void, index: usize) -> *mut c_void;
+    pub fn wxSizer_GetClientObject(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxSizer_GetClientData(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxSizer_CalcMinSizeFromKnownDirection(pObject: *mut c_void, direction: c_int, size: c_int, availableOtherDir: c_int) -> *mut c_void;
     pub fn wxSizer_Add(pObject: *mut c_void, width: c_int, height: c_int, option: c_int, flag: c_int, border: c_int, userData: *mut c_void);
     pub fn wxSizer_AddSizer(pObject: *mut c_void, sizer: *mut c_void, option: c_int, flag: c_int, border: c_int, userData: *mut c_void);
     pub fn wxSizer_AddWindow(pObject: *mut c_void, window: *mut c_void, option: c_int, flag: c_int, border: c_int, userData: *mut c_void);
@@ -8585,6 +12304,7 @@ extern "C" {
     pub fn wxGridSizer_SetHGap(pObject: *mut c_void, gap: c_int);
     pub fn wxGridSizer_SetRows(pObject: *mut c_void, rows: c_int);
     pub fn wxGridSizer_SetVGap(pObject: *mut c_void, gap: c_int);
+    pub fn wxGridSizer_Create2(rows: c_int, cols: c_int, vgap: c_int, hgap: c_int) -> *mut c_void;
 
     // wxFlexGridSizer
     pub fn wxFlexGridSizer_IsRowGrowable(pObject: *mut c_void, idx: usize) -> c_int;
@@ -8689,12 +12409,13 @@ extern "C" {
     pub fn wxFont_IsOk(pObject: *mut c_void) -> c_int;
     pub fn wxFont_SetDefaultEncoding(pObject: *mut c_void, encoding: c_int);
     pub fn wxFont_SetEncoding(pObject: *mut c_void, encoding: c_int);
-    pub fn wxFont_SetFaceName(pObject: *mut c_void, faceName: *mut c_void);
+    pub fn wxFont_SetFaceName(pObject: *mut c_void, faceName: *mut c_void) -> c_int;
     pub fn wxFont_SetFamily(pObject: *mut c_void, family: c_int);
     pub fn wxFont_SetPointSize(pObject: *mut c_void, pointSize: c_int);
     pub fn wxFont_SetStyle(pObject: *mut c_void, style: c_int);
     pub fn wxFont_SetUnderlined(pObject: *mut c_void, underlined: c_int);
     pub fn wxFont_SetWeight(pObject: *mut c_void, weight: c_int);
+    pub fn wxFont_New(nativeFontDesc: *mut c_void) -> *mut c_void;
 
     // wxAcceleratorEntry
     pub fn wxAcceleratorEntry_CreateFromString(str: *mut c_void) -> *mut c_void;
@@ -8718,6 +12439,7 @@ extern "C" {
     pub fn wxAcceleratorTable_GetEntry(pObject: *mut c_void, event: *mut c_void) -> *mut c_void;
     pub fn wxAcceleratorTable_Create(count: c_int, entries: *mut c_void) -> *mut c_void;
     pub fn wxAcceleratorTable_Delete(pObject: *mut c_void);
+    pub fn wxAcceleratorTable_Ok(pObject: *mut c_void) -> c_int;
 
     // wxDCPenChanger
     pub fn wxDCPenChanger_Create(dc: *mut c_void, pen: *mut c_void) -> *mut c_void;
@@ -8748,6 +12470,42 @@ extern "C" {
     pub fn wxDCTextBgModeChanger_Create(dc: *mut c_void, mode: c_int) -> *mut c_void;
     pub fn wxDCTextBgModeChanger_Set(pObject: *mut c_void, mode: c_int);
     pub fn wxDCTextBgModeChanger_Delete(pObject: *mut c_void);
+
+    // kwxNativePixelData
+    pub fn kwxNativePixelData_Create(bitmap: *mut c_void) -> *mut c_void;
+    pub fn kwxNativePixelData_CreateRect(bitmap: *mut c_void, x: c_int, y: c_int, width: c_int, height: c_int) -> *mut c_void;
+    pub fn kwxNativePixelData_Delete(pObject: *mut c_void);
+    pub fn kwxNativePixelData_IsOk(pObject: *mut c_void) -> c_int;
+    pub fn kwxNativePixelData_Reset(pObject: *mut c_void);
+    pub fn kwxNativePixelData_NextPixel(pObject: *mut c_void);
+    pub fn kwxNativePixelData_NextRow(pObject: *mut c_void);
+    pub fn kwxNativePixelData_OffsetX(pObject: *mut c_void, x: c_int);
+    pub fn kwxNativePixelData_OffsetY(pObject: *mut c_void, y: c_int);
+    pub fn kwxNativePixelData_GetRed(pObject: *mut c_void) -> u8;
+    pub fn kwxNativePixelData_SetRed(pObject: *mut c_void, value: u8);
+    pub fn kwxNativePixelData_GetGreen(pObject: *mut c_void) -> u8;
+    pub fn kwxNativePixelData_SetGreen(pObject: *mut c_void, value: u8);
+    pub fn kwxNativePixelData_GetBlue(pObject: *mut c_void) -> u8;
+    pub fn kwxNativePixelData_SetBlue(pObject: *mut c_void, value: u8);
+
+    // kwxAlphaPixelData
+    pub fn kwxAlphaPixelData_Create(bitmap: *mut c_void) -> *mut c_void;
+    pub fn kwxAlphaPixelData_CreateRect(bitmap: *mut c_void, x: c_int, y: c_int, width: c_int, height: c_int) -> *mut c_void;
+    pub fn kwxAlphaPixelData_Delete(pObject: *mut c_void);
+    pub fn kwxAlphaPixelData_IsOk(pObject: *mut c_void) -> c_int;
+    pub fn kwxAlphaPixelData_Reset(pObject: *mut c_void);
+    pub fn kwxAlphaPixelData_NextPixel(pObject: *mut c_void);
+    pub fn kwxAlphaPixelData_NextRow(pObject: *mut c_void);
+    pub fn kwxAlphaPixelData_OffsetX(pObject: *mut c_void, x: c_int);
+    pub fn kwxAlphaPixelData_OffsetY(pObject: *mut c_void, y: c_int);
+    pub fn kwxAlphaPixelData_GetRed(pObject: *mut c_void) -> u8;
+    pub fn kwxAlphaPixelData_SetRed(pObject: *mut c_void, value: u8);
+    pub fn kwxAlphaPixelData_GetGreen(pObject: *mut c_void) -> u8;
+    pub fn kwxAlphaPixelData_SetGreen(pObject: *mut c_void, value: u8);
+    pub fn kwxAlphaPixelData_GetBlue(pObject: *mut c_void) -> u8;
+    pub fn kwxAlphaPixelData_SetBlue(pObject: *mut c_void, value: u8);
+    pub fn kwxAlphaPixelData_GetAlpha(pObject: *mut c_void) -> u8;
+    pub fn kwxAlphaPixelData_SetAlpha(pObject: *mut c_void, value: u8);
 
     // wxDataViewItemAttr
     pub fn wxDataViewItemAttr_Create() -> *mut c_void;
@@ -8781,6 +12539,37 @@ extern "C" {
     pub fn wxDataViewCtrl_GetSortingColumnAt(pObject: *mut c_void, pos: c_int) -> *mut c_void;
     pub fn wxDataViewCtrl_GenericGetHeader(pObject: *mut c_void) -> *mut c_void;
     pub fn wxDataViewCtrl_HitTestColumnPosition(pObject: *mut c_void, x: c_int, y: c_int, item: *mut c_void) -> c_int;
+    pub fn wxDataViewCtrl_GetAlternateRowColour(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxDataViewCtrl_GetBestColumnWidth(pObject: *mut c_void, idx: c_int) -> c_uint;
+    pub fn wxDataViewCtrl_GetColumnAt(pObject: *mut c_void, pos: c_uint) -> *mut c_void;
+    pub fn wxDataViewCtrl_GetModelColumnIndex(pObject: *mut c_void, model_column: c_uint) -> c_int;
+    pub fn wxDataViewCtrl_OnColumnChange(pObject: *mut c_void, idx: c_uint);
+    pub fn wxDataViewCtrl_OnColumnResized(pObject: *mut c_void);
+    pub fn wxDataViewCtrl_OnColumnWidthChange(pObject: *mut c_void, idx: c_uint);
+    pub fn wxDataViewCtrl_OnColumnsCountChanged(pObject: *mut c_void);
+    pub fn wxDataViewCtrl_GetDefaultBorder(pObject: *mut c_void) -> c_int;
+    pub fn wxDataViewCtrl_CalcScrolledPosition(pObject: *mut c_void, x: c_int, y: c_int, xx: *mut c_int, yy: *mut c_int);
+    pub fn wxDataViewCtrl_CalcUnscrolledPosition(pObject: *mut c_void, x: c_int, y: c_int, xx: *mut c_int, yy: *mut c_int);
+    pub fn wxDataViewCtrl_DisableAutoScrollOutside(pObject: *mut c_void);
+    pub fn wxDataViewCtrl_DisableAutoscrollWithoutCapture(pObject: *mut c_void);
+    pub fn wxDataViewCtrl_DisableKeyboardScrolling(pObject: *mut c_void);
+    pub fn wxDataViewCtrl_EnableAutoscrollWithoutCapture(pObject: *mut c_void);
+    pub fn wxDataViewCtrl_EnableScrolling(pObject: *mut c_void, x_scrolling: c_int, y_scrolling: c_int);
+    pub fn wxDataViewCtrl_GetScrollPixelsPerUnit(pObject: *mut c_void, pixelsPerUnitX: *mut c_int, pixelsPerUnitY: *mut c_int);
+    pub fn wxDataViewCtrl_GetTargetRect(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxDataViewCtrl_GetTargetWindow(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxDataViewCtrl_IsAutoScrolling(pObject: *mut c_void) -> c_int;
+    pub fn wxDataViewCtrl_IsScrollbarShown(pObject: *mut c_void, orient: c_int) -> c_int;
+    pub fn wxDataViewCtrl_SetScale(pObject: *mut c_void, xs: c_double, ys: c_double);
+    pub fn wxDataViewCtrl_SetScrollPageSize(pObject: *mut c_void, orient: c_int, pageSize: c_int);
+    pub fn wxDataViewCtrl_SetScrollRate(pObject: *mut c_void, xstep: c_int, ystep: c_int);
+    pub fn wxDataViewCtrl_SetScrollbars(pObject: *mut c_void, pixelsPerUnitX: c_int, pixelsPerUnitY: c_int, noUnitsX: c_int, noUnitsY: c_int, xPos: c_int, yPos: c_int, noRefresh: c_int);
+    pub fn wxDataViewCtrl_StopAutoScrolling(pObject: *mut c_void);
+    pub fn wxDataViewCtrl_AdjustScrollbars(pObject: *mut c_void);
+    pub fn wxDataViewCtrl_GetScaleX(pObject: *mut c_void) -> c_double;
+    pub fn wxDataViewCtrl_GetScaleY(pObject: *mut c_void) -> c_double;
+    pub fn wxDataViewCtrl_GetScrollLines(pObject: *mut c_void, orient: c_int) -> c_int;
+    pub fn wxDataViewCtrl_GetScrollPageSize(pObject: *mut c_void, orient: c_int) -> c_int;
     pub fn wxDataViewCtrl_Create(parent: *mut c_void, id: c_int, x: c_int, y: c_int, width: c_int, height: c_int, style: c_int) -> *mut c_void;
     pub fn wxDataViewCtrl_AssociateModel(pObject: *mut c_void, model: *mut c_void) -> c_int;
     pub fn wxDataViewCtrl_GetModel(pObject: *mut c_void) -> *mut c_void;
@@ -8924,6 +12713,9 @@ extern "C" {
     pub fn wxDataViewTreeCtrl_GetImageList(pObject: *mut c_void) -> *mut c_void;
     pub fn wxDataViewTreeCtrl_AssignImageList(pObject: *mut c_void, list: *mut c_void);
     pub fn wxDataViewTreeCtrl_SetImages(pObject: *mut c_void, images: *mut c_void);
+    pub fn wxDataViewTreeCtrl_GetImageCount(pObject: *mut c_void) -> c_int;
+    pub fn wxDataViewTreeCtrl_HasImages(pObject: *mut c_void) -> c_int;
+    pub fn wxDataViewTreeCtrl_TakeOwnership(pObject: *mut c_void);
 
     // wxDataViewEvent
     pub fn wxDataViewEvent_GetItem(pObject: *mut c_void, item: *mut c_void);
@@ -8950,11 +12742,17 @@ extern "C" {
     pub fn wxDataViewEvent_IsEditCancelled(pObject: *mut c_void) -> c_int;
     pub fn wxDataViewEvent_SetEditCancelled(pObject: *mut c_void);
     pub fn wxDataViewEvent_GetModel(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxDataViewEvent_Clone(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxDataViewEvent_GetCacheFrom(pObject: *mut c_void) -> c_int;
+    pub fn wxDataViewEvent_GetCacheTo(pObject: *mut c_void) -> c_int;
+    pub fn wxDataViewEvent_SetCache(pObject: *mut c_void, from: c_int, to: c_int);
+    pub fn wxDataViewEvent_SetColumn(pObject: *mut c_void, col: c_int);
 
     // wxTreeListCtrl
     pub fn wxTreeListCtrl_SetItemTextSimple(pObject: *mut c_void, item: *mut c_void, text: *mut c_void);
     pub fn wxTreeListCtrl_GetItemData(pObject: *mut c_void, item: *mut c_void) -> *mut c_void;
     pub fn wxTreeListCtrl_SetItemData(pObject: *mut c_void, item: *mut c_void, data: *mut c_void);
+    pub fn wxTreeListCtrl_SetItemComparator(pObject: *mut c_void, comparator: *mut c_void);
     pub fn wxTreeListCtrl_Create(parent: *mut c_void, id: c_int, x: c_int, y: c_int, width: c_int, height: c_int, style: c_int) -> *mut c_void;
     pub fn wxTreeListCtrl_AppendColumn(pObject: *mut c_void, title: *mut c_void, width: c_int, align: c_int, flags: c_int) -> c_int;
     pub fn wxTreeListCtrl_GetColumnCount(pObject: *mut c_void) -> c_uint;
@@ -8997,6 +12795,10 @@ extern "C" {
     pub fn wxTreeListCtrl_GetSortColumn(pObject: *mut c_void, col: *mut c_uint, ascendingOrder: *mut c_int) -> c_int;
     pub fn wxTreeListCtrl_GetView(pObject: *mut c_void) -> *mut c_void;
     pub fn wxTreeListCtrl_GetDataView(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxTreeListCtrl_GetImageCount(pObject: *mut c_void) -> c_int;
+    pub fn wxTreeListCtrl_GetImageList(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxTreeListCtrl_HasImages(pObject: *mut c_void) -> c_int;
+    pub fn wxTreeListCtrl_TakeOwnership(pObject: *mut c_void);
 
     // wxStatusBar
     pub fn wxStatusBar_GetBorders(pObject: *mut c_void) -> *mut c_void;
@@ -9040,6 +12842,9 @@ extern "C" {
     // wxControl
     pub fn wxControl_FindAccelIndex(label: *mut c_void) -> c_int;
     pub fn wxControl_ShouldInheritColours(pObject: *mut c_void) -> c_int;
+    pub fn wxControl_GetLabelTextOf(label: *mut c_void) -> *mut c_void;
+    pub fn wxControl_GetSubcontrolsCount(pObject: *mut c_void) -> c_int;
+    pub fn wxControl_GetSubcontrolAt(pObject: *mut c_void, index: c_int) -> c_long;
     pub fn wxControl_Create(parent: *mut c_void, id: c_int, pos_x: c_int, pos_y: c_int, width: c_int, height: c_int, style: c_long) -> *mut c_void;
     pub fn wxControl_Command(pObject: *mut c_void, event: *mut c_void);
     pub fn wxControl_GetLabel(pObject: *mut c_void) -> *mut c_void;
@@ -9050,6 +12855,7 @@ extern "C" {
     pub fn wxControl_GetAlignment(pObject: *mut c_void) -> c_int;
     pub fn wxControl_GetSizeFromText(pObject: *mut c_void, text: *mut c_void, width: *mut c_int, height: *mut c_int);
     pub fn wxControl_GetSizeFromTextSize(pObject: *mut c_void, xlen: c_int, ylen: c_int, width: *mut c_int, height: *mut c_int);
+    pub fn wxControl_GetSizeFromTextSizeWH(pObject: *mut c_void, xlen: c_int, ylen: c_int) -> *mut c_void;
     pub fn wxControl_RemoveMnemonics(str: *mut c_void) -> *mut c_void;
     pub fn wxControl_Ellipsize(label: *mut c_void, dc: *mut c_void, mode: c_int, max_width: c_int, flags: c_int) -> *mut c_void;
     pub fn wxControl_EscapeMnemonics(str: *mut c_void) -> *mut c_void;
@@ -9110,6 +12916,7 @@ extern "C" {
     pub fn wxItemContainer_GetClientDataType(self_: *mut c_void) -> c_int;
     pub fn wxItemContainer_HasClientObjectData(self_: *mut c_void) -> c_int;
     pub fn wxItemContainer_HasClientUntypedData(self_: *mut c_void) -> c_int;
+    pub fn wxItemContainer_GetStrings(self_: *mut c_void) -> *mut c_void;
     pub fn wxItemContainer_GetCount(self_: *mut c_void) -> c_uint;
     pub fn wxItemContainer_IsEmpty(self_: *mut c_void) -> c_int;
     pub fn wxItemContainer_GetString(self_: *mut c_void, n: c_uint) -> *mut c_void;
@@ -9149,6 +12956,9 @@ extern "C" {
     pub fn wxDialog_CanDoLayoutAdaptation(pObject: *mut c_void) -> c_int;
     pub fn wxDialog_DoLayoutAdaptation(pObject: *mut c_void) -> c_int;
     pub fn wxDialog_GetContentWindow(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxDialog_GetParentForModalDialog(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxDialog_SetFocusIgnoringChildren(pObject: *mut c_void);
+    pub fn wxDialog_GetMainButtonIds(pObject: *mut c_void, ids: *mut c_void, count: c_int) -> c_int;
     pub fn wxDialog_Create(parent: *mut c_void, id: c_int, text: *mut c_void, left: c_int, top: c_int, width: c_int, height: c_int, style: c_int) -> *mut c_void;
     pub fn wxDialog_EndModal(pObject: *mut c_void, retCode: c_int);
     pub fn wxDialog_GetReturnCode(pObject: *mut c_void) -> c_int;
@@ -9169,6 +12979,9 @@ extern "C" {
     pub fn wxTopLevelWindow_EnableFullScreenView(pObject: *mut c_void, enable: c_int, style: c_long) -> c_int;
     pub fn wxTopLevelWindow_GetContentProtection(pObject: *mut c_void) -> c_int;
     pub fn wxTopLevelWindow_GetDefaultSize() -> *mut c_void;
+    pub fn wxTopLevelWindow_GetTmpDefaultItem(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxTopLevelWindow_IsVisible(pObject: *mut c_void) -> c_int;
+    pub fn wxTopLevelWindow_GetRectForTopLevelChildren(pObject: *mut c_void, rect: *mut c_void);
     pub fn wxTopLevelWindow_EnableCloseButton(pObject: *mut c_void, enable: c_int) -> c_int;
     pub fn wxTopLevelWindow_CentreOnScreen(pObject: *mut c_void, dir: c_int);
     pub fn wxTopLevelWindow_GetDefaultButton(pObject: *mut c_void) -> *mut c_void;
@@ -9201,6 +13014,1143 @@ extern "C" {
     pub fn wxTopLevelWindow_OSXIsModified(pObject: *mut c_void) -> c_int;
     pub fn wxTopLevelWindow_SetRepresentedFilename(pObject: *mut c_void, filename: *mut c_void);
 
+    // wxSplitterWindow
+    pub fn wxSplitterWindow_SetFocusIgnoringChildren(pObject: *mut c_void);
+    pub fn wxSplitterWindow_Create(parent: *mut c_void, id: c_int, left: c_int, top: c_int, width: c_int, height: c_int, style: c_int) -> *mut c_void;
+    pub fn wxSplitterWindow_SashHitTest(pObject: *mut c_void, x: c_int, y: c_int) -> c_int;
+    pub fn wxSplitterWindow_SizeWindows(pObject: *mut c_void);
+    pub fn wxSplitterWindow_GetBorderSize(pObject: *mut c_void) -> c_int;
+    pub fn wxSplitterWindow_GetMinimumPaneSize(pObject: *mut c_void) -> c_int;
+    pub fn wxSplitterWindow_GetSashPosition(pObject: *mut c_void) -> c_int;
+    pub fn wxSplitterWindow_GetSashSize(pObject: *mut c_void) -> c_int;
+    pub fn wxSplitterWindow_GetSplitMode(pObject: *mut c_void) -> c_int;
+    pub fn wxSplitterWindow_GetWindow1(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxSplitterWindow_GetWindow2(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxSplitterWindow_Initialize(pObject: *mut c_void, window: *mut c_void);
+    pub fn wxSplitterWindow_IsSplit(pObject: *mut c_void) -> c_int;
+    pub fn wxSplitterWindow_ReplaceWindow(pObject: *mut c_void, winOld: *mut c_void, winNew: *mut c_void) -> c_int;
+    pub fn wxSplitterWindow_SetBorderSize(pObject: *mut c_void, width: c_int);
+    pub fn wxSplitterWindow_SetMinimumPaneSize(pObject: *mut c_void, min: c_int);
+    pub fn wxSplitterWindow_SetSashPosition(pObject: *mut c_void, position: c_int, redraw: c_int);
+    pub fn wxSplitterWindow_SetSplitMode(pObject: *mut c_void, mode: c_int);
+    pub fn wxSplitterWindow_SplitHorizontally(pObject: *mut c_void, window1: *mut c_void, window2: *mut c_void, sashPosition: c_int) -> c_int;
+    pub fn wxSplitterWindow_SplitVertically(pObject: *mut c_void, window1: *mut c_void, window2: *mut c_void, sashPosition: c_int) -> c_int;
+    pub fn wxSplitterWindow_Unsplit(pObject: *mut c_void, toRemove: *mut c_void) -> c_int;
+    pub fn wxSplitterWindow_GetSashGravity(pObject: *mut c_void) -> c_double;
+    pub fn wxSplitterWindow_SetSashGravity(pObject: *mut c_void, gravity: c_double);
+    pub fn wxSplitterWindow_UpdateSize(pObject: *mut c_void);
+    pub fn wxSplitterWindow_SetSashInvisible(pObject: *mut c_void, invisible: c_int);
+    pub fn wxSplitterWindow_IsSashInvisible(pObject: *mut c_void) -> c_int;
+    pub fn wxSplitterWindow_GetDefaultSashSize(pObject: *mut c_void) -> c_int;
+
+    // wxSizerItem
+    pub fn wxSizerItem_DetachWindow(pObject: *mut c_void);
+    pub fn wxSizerItem_GetId(pObject: *mut c_void) -> c_int;
+    pub fn wxSizerItem_SetId(pObject: *mut c_void, id: c_int);
+    pub fn wxSizerItem_GetMaxSize(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxSizerItem_GetMaxSizeWithBorder(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxSizerItem_GetMinSizeWithBorder(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxSizerItem_InformFirstDirection(pObject: *mut c_void, direction: c_int, size: c_int, availableOtherDir: c_int) -> c_int;
+    pub fn wxSizerItem_CalcMin(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxSizerItem_SetMinSize(pObject: *mut c_void, size: *mut c_void);
+    pub fn wxSizerItem_Create(width: c_int, height: c_int, option: c_int, flag: c_int, border: c_int, userData: *mut c_void) -> *mut c_void;
+    pub fn wxSizerItem_CreateInSizer(sizer: *mut c_void, option: c_int, flag: c_int, border: c_int, userData: *mut c_void) -> *mut c_void;
+    pub fn wxSizerItem_CreateInWindow(window: *mut c_void, option: c_int, flag: c_int, border: c_int, userData: *mut c_void) -> *mut c_void;
+    pub fn wxSizerItem_GetBorder(pObject: *mut c_void) -> c_int;
+    pub fn wxSizerItem_GetFlag(pObject: *mut c_void) -> c_int;
+    pub fn wxSizerItem_GetMinSize(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxSizerItem_GetPosition(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxSizerItem_GetRatio(pObject: *mut c_void) -> c_float;
+    pub fn wxSizerItem_GetSize(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxSizerItem_GetSizer(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxSizerItem_GetUserData(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxSizerItem_GetWindow(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxSizerItem_IsSizer(pObject: *mut c_void) -> c_int;
+    pub fn wxSizerItem_IsSpacer(pObject: *mut c_void) -> c_int;
+    pub fn wxSizerItem_IsWindow(pObject: *mut c_void) -> c_int;
+    pub fn wxSizerItem_SetBorder(pObject: *mut c_void, border: c_int);
+    pub fn wxSizerItem_SetDimension(pObject: *mut c_void, x: c_int, y: c_int, width: c_int, height: c_int);
+    pub fn wxSizerItem_SetFlag(pObject: *mut c_void, flag: c_int);
+    pub fn wxSizerItem_SetFloatRatio(pObject: *mut c_void, ratio: c_float);
+    pub fn wxSizerItem_SetInitSize(pObject: *mut c_void, x: c_int, y: c_int);
+    pub fn wxSizerItem_SetRatio(pObject: *mut c_void, width: c_int, height: c_int);
+    pub fn wxSizerItem_AssignSizer(pObject: *mut c_void, sizer: *mut c_void);
+    pub fn wxSizerItem_AssignWindow(pObject: *mut c_void, window: *mut c_void);
+    pub fn wxSizerItem_Delete(pObject: *mut c_void);
+    pub fn wxSizerItem_DeleteWindows(pObject: *mut c_void);
+    pub fn wxSizerItem_DetachSizer(pObject: *mut c_void);
+    pub fn wxSizerItem_GetProportion(pObject: *mut c_void) -> c_int;
+    pub fn wxSizerItem_GetRect(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxSizerItem_GetSpacer(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxSizerItem_IsShown(pObject: *mut c_void) -> c_int;
+    pub fn wxSizerItem_SetProportion(pObject: *mut c_void, proportion: c_int);
+    pub fn wxSizerItem_AssignSpacer(pObject: *mut c_void, width: c_int, height: c_int);
+    pub fn wxSizerItem_Show(pObject: *mut c_void, show: c_int);
+
+    // wxSizerFlags
+    pub fn wxSizerFlags_Centre(pObject: *mut c_void);
+    pub fn wxSizerFlags_CentreHorizontal(pObject: *mut c_void);
+    pub fn wxSizerFlags_CentreVertical(pObject: *mut c_void);
+    pub fn wxSizerFlags_Create(proportion: c_int) -> *mut c_void;
+    pub fn wxSizerFlags_Delete(pObject: *mut c_void);
+    pub fn wxSizerFlags_Proportion(pObject: *mut c_void, proportion: c_int);
+    pub fn wxSizerFlags_Expand(pObject: *mut c_void);
+    pub fn wxSizerFlags_Align(pObject: *mut c_void, alignment: c_int);
+    pub fn wxSizerFlags_Border(pObject: *mut c_void, direction: c_int);
+    pub fn wxSizerFlags_BorderSize(pObject: *mut c_void, direction: c_int, borderInPixels: c_int);
+    pub fn wxSizerFlags_DoubleBorder(pObject: *mut c_void, direction: c_int);
+    pub fn wxSizerFlags_TripleBorder(pObject: *mut c_void, direction: c_int);
+    pub fn wxSizerFlags_HorzBorder(pObject: *mut c_void);
+    pub fn wxSizerFlags_DoubleHorzBorder(pObject: *mut c_void);
+    pub fn wxSizerFlags_Center(pObject: *mut c_void);
+    pub fn wxSizerFlags_CenterHorizontal(pObject: *mut c_void);
+    pub fn wxSizerFlags_CenterVertical(pObject: *mut c_void);
+    pub fn wxSizerFlags_Left(pObject: *mut c_void);
+    pub fn wxSizerFlags_Right(pObject: *mut c_void);
+    pub fn wxSizerFlags_Top(pObject: *mut c_void);
+    pub fn wxSizerFlags_Bottom(pObject: *mut c_void);
+    pub fn wxSizerFlags_Shaped(pObject: *mut c_void);
+    pub fn wxSizerFlags_FixedMinSize(pObject: *mut c_void);
+    pub fn wxSizerFlags_ReserveSpaceEvenIfHidden(pObject: *mut c_void);
+    pub fn wxSizerFlags_Flag(pObject: *mut c_void, flag: c_int);
+    pub fn wxSizerFlags_GetProportion(pObject: *mut c_void) -> c_int;
+    pub fn wxSizerFlags_GetFlags(pObject: *mut c_void) -> c_int;
+    pub fn wxSizerFlags_GetBorderInPixels(pObject: *mut c_void) -> c_int;
+    pub fn wxSizerFlags_GetDefaultBorderFractional() -> c_double;
+    pub fn wxSizerFlags_GetDefaultBorder() -> c_int;
+    pub fn wxSizerFlags_DisableConsistencyChecks();
+
+    // wxToolBarToolBase
+    pub fn wxToolBarToolBase_CanBeToggled(pObject: *mut c_void) -> c_int;
+    pub fn wxToolBarToolBase_Detach(pObject: *mut c_void);
+    pub fn wxToolBarToolBase_Enable(pObject: *mut c_void, enable: c_int) -> c_int;
+    pub fn wxToolBarToolBase_GetClientData(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxToolBarToolBase_GetControl(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxToolBarToolBase_GetDisabledBitmapBundle(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxToolBarToolBase_GetDropdownMenu(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxToolBarToolBase_GetId(pObject: *mut c_void) -> c_int;
+    pub fn wxToolBarToolBase_GetKind(pObject: *mut c_void) -> c_int;
+    pub fn wxToolBarToolBase_GetLabel(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxToolBarToolBase_GetLongHelp(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxToolBarToolBase_GetNormalBitmapBundle(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxToolBarToolBase_GetShortHelp(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxToolBarToolBase_GetStyle(pObject: *mut c_void) -> c_int;
+    pub fn wxToolBarToolBase_GetToolBar(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxToolBarToolBase_IsButton(pObject: *mut c_void) -> c_int;
+    pub fn wxToolBarToolBase_IsControl(pObject: *mut c_void) -> c_int;
+    pub fn wxToolBarToolBase_IsEnabled(pObject: *mut c_void) -> c_int;
+    pub fn wxToolBarToolBase_IsSeparator(pObject: *mut c_void) -> c_int;
+    pub fn wxToolBarToolBase_IsStretchable(pObject: *mut c_void) -> c_int;
+    pub fn wxToolBarToolBase_IsStretchableSpace(pObject: *mut c_void) -> c_int;
+    pub fn wxToolBarToolBase_IsToggled(pObject: *mut c_void) -> c_int;
+    pub fn wxToolBarToolBase_MakeStretchable(pObject: *mut c_void);
+    pub fn wxToolBarToolBase_SetLabel(pObject: *mut c_void, label: *mut c_void);
+    pub fn wxToolBarToolBase_SetLongHelp(pObject: *mut c_void, help: *mut c_void) -> c_int;
+    pub fn wxToolBarToolBase_SetShortHelp(pObject: *mut c_void, help: *mut c_void) -> c_int;
+    pub fn wxToolBarToolBase_SetToggle(pObject: *mut c_void, toggle: c_int) -> c_int;
+    pub fn wxToolBarToolBase_Toggle(pObject: *mut c_void);
+    pub fn wxToolBarToolBase_ToggleOn(pObject: *mut c_void, toggle: c_int) -> c_int;
+
+    // wxBookCtrlBase
+    pub fn wxBookCtrlBase_GetControllerSize(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxBookCtrlBase_GetControlMargin(pObject: *mut c_void) -> c_int;
+    pub fn wxBookCtrlBase_GetControlSizer(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxBookCtrlBase_GetFitToCurrentPage(pObject: *mut c_void) -> c_int;
+    pub fn wxBookCtrlBase_GetInternalBorder(pObject: *mut c_void) -> c_uint;
+    pub fn wxBookCtrlBase_GetPageBitmapBundle(pObject: *mut c_void, index: usize) -> *mut c_void;
+    pub fn wxBookCtrlBase_IsVertical(pObject: *mut c_void) -> c_int;
+    pub fn wxBookCtrlBase_SetControlMargin(pObject: *mut c_void, margin: c_int);
+    pub fn wxBookCtrlBase_SetFitToCurrentPage(pObject: *mut c_void, fit: c_int);
+    pub fn wxBookCtrlBase_SetInternalBorder(pObject: *mut c_void, border: c_uint);
+    pub fn wxBookCtrlBase_TakeOwnership(pObject: *mut c_void);
+    pub fn wxBookCtrlBase_CreateFromDefault(pObject: *mut c_void, parent: *mut c_void, winid: c_int, x: c_int, y: c_int, width: c_int, height: c_int, style: c_long, name: *mut c_void) -> c_int;
+    pub fn wxBookCtrlBase_SetPageSize(pObject: *mut c_void, width: c_int, height: c_int);
+    pub fn wxBookCtrlBase_HitTest(pObject: *mut c_void, x: c_int, y: c_int, flags: *mut c_long) -> c_int;
+    pub fn wxBookCtrlBase_HitTestFlags(pObject: *mut c_void, x: c_int, y: c_int, flags: *mut c_int) -> c_int;
+    pub fn wxBookCtrlBase_GetPageImage(pObject: *mut c_void, nPage: c_int) -> c_int;
+    pub fn wxBookCtrlBase_SetPageImage(pObject: *mut c_void, page: c_int, image: c_int) -> c_int;
+    pub fn wxBookCtrlBase_GetPageText(pObject: *mut c_void, nPage: c_int) -> *mut c_void;
+    pub fn wxBookCtrlBase_SetPageText(pObject: *mut c_void, page: c_int, text: *mut c_void) -> c_int;
+    pub fn wxBookCtrlBase_GetSelection(pObject: *mut c_void) -> c_int;
+    pub fn wxBookCtrlBase_GetCurrentPage(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxBookCtrlBase_SetSelection(pObject: *mut c_void, page: c_int) -> c_int;
+    pub fn wxBookCtrlBase_AdvanceSelection(pObject: *mut c_void, forward: c_int);
+    pub fn wxBookCtrlBase_ChangeSelection(pObject: *mut c_void, page: c_int) -> c_int;
+    pub fn wxBookCtrlBase_FindPage(pObject: *mut c_void, page: *mut c_void) -> c_int;
+    pub fn wxBookCtrlBase_AddPage(pObject: *mut c_void, page: *mut c_void, text: *mut c_void, select: c_int, imageId: c_int) -> c_int;
+    pub fn wxBookCtrlBase_DeleteAllPages(pObject: *mut c_void) -> c_int;
+    pub fn wxBookCtrlBase_DeletePage(pObject: *mut c_void, page: c_int) -> c_int;
+    pub fn wxBookCtrlBase_InsertPage(pObject: *mut c_void, index: c_int, page: *mut c_void, text: *mut c_void, select: c_int, imageId: c_int) -> c_int;
+    pub fn wxBookCtrlBase_RemovePage(pObject: *mut c_void, page: c_int) -> c_int;
+    pub fn wxBookCtrlBase_GetPageCount(pObject: *mut c_void) -> c_int;
+    pub fn wxBookCtrlBase_GetPage(pObject: *mut c_void, page: c_int) -> *mut c_void;
+    pub fn wxBookCtrlBase_AssignImageList(pObject: *mut c_void, imageList: *mut c_void);
+    pub fn wxBookCtrlBase_SetImageList(pObject: *mut c_void, imageList: *mut c_void);
+    pub fn wxBookCtrlBase_GetImageList(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxBookCtrlBase_SetImages(pObject: *mut c_void, images: *mut c_void);
+    pub fn wxBookCtrlBase_GetImageCount(pObject: *mut c_void) -> c_int;
+    pub fn wxBookCtrlBase_HasImages(pObject: *mut c_void) -> c_int;
+    pub fn wxBookCtrlBase_GetImage(pObject: *mut c_void, iconIndex: c_int) -> *mut c_void;
+
+    // wxChoicebook
+    pub fn wxChoicebook_SetFocusIgnoringChildren(pObject: *mut c_void);
+    pub fn wxChoicebook_AddPage(pObject: *mut c_void, pPage: *mut c_void, strText: *mut c_void, bSelect: c_int, imageId: c_int) -> c_int;
+    pub fn wxChoicebook_AdvanceSelection(pObject: *mut c_void, bForward: c_int);
+    pub fn wxChoicebook_Create(parent: *mut c_void, id: c_int, x: c_int, y: c_int, width: c_int, height: c_int, style: c_int) -> *mut c_void;
+    pub fn wxChoicebook_DeleteAllPages(pObject: *mut c_void) -> c_int;
+    pub fn wxChoicebook_DeletePage(pObject: *mut c_void, nPage: c_int) -> c_int;
+    pub fn wxChoicebook_GetChoiceCtrl(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxChoicebook_GetImageList(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxChoicebook_GetPage(pObject: *mut c_void, nPage: c_int) -> *mut c_void;
+    pub fn wxChoicebook_GetPageCount(pObject: *mut c_void) -> c_int;
+    pub fn wxChoicebook_GetPageImage(pObject: *mut c_void, nPage: c_int) -> c_int;
+    pub fn wxChoicebook_GetPageText(pObject: *mut c_void, nPage: c_int) -> *mut c_void;
+    pub fn wxChoicebook_GetSelection(pObject: *mut c_void) -> c_int;
+    pub fn wxChoicebook_HitTest(pObject: *mut c_void, x: c_int, y: c_int, flags: *mut c_long) -> c_int;
+    pub fn wxChoicebook_InsertPage(pObject: *mut c_void, nPage: c_int, pPage: *mut c_void, strText: *mut c_void, bSelect: c_int, imageId: c_int) -> c_int;
+    pub fn wxChoicebook_RemovePage(pObject: *mut c_void, nPage: c_int) -> c_int;
+    pub fn wxChoicebook_SetImageList(pObject: *mut c_void, imageList: *mut c_void);
+    pub fn wxChoicebook_SetPageImage(pObject: *mut c_void, nPage: c_int, nImage: c_int) -> c_int;
+    pub fn wxChoicebook_SetPageText(pObject: *mut c_void, nPage: c_int, strText: *mut c_void) -> c_int;
+    pub fn wxChoicebook_SetSelection(pObject: *mut c_void, nPage: c_int) -> c_int;
+
+    // wxListbook
+    pub fn wxListbook_SetFocusIgnoringChildren(pObject: *mut c_void);
+    pub fn wxListbook_AddPage(pObject: *mut c_void, pPage: *mut c_void, strText: *mut c_void, bSelect: c_int, imageId: c_int) -> c_int;
+    pub fn wxListbook_AdvanceSelection(pObject: *mut c_void, bForward: c_int);
+    pub fn wxListbook_Create(parent: *mut c_void, id: c_int, x: c_int, y: c_int, width: c_int, height: c_int, style: c_int) -> *mut c_void;
+    pub fn wxListbook_DeleteAllPages(pObject: *mut c_void) -> c_int;
+    pub fn wxListbook_DeletePage(pObject: *mut c_void, nPage: c_int) -> c_int;
+    pub fn wxListbook_GetImageList(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxListbook_GetListView(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxListbook_GetPage(pObject: *mut c_void, nPage: c_int) -> *mut c_void;
+    pub fn wxListbook_GetPageCount(pObject: *mut c_void) -> c_int;
+    pub fn wxListbook_GetPageImage(pObject: *mut c_void, nPage: c_int) -> c_int;
+    pub fn wxListbook_GetPageText(pObject: *mut c_void, nPage: c_int) -> *mut c_void;
+    pub fn wxListbook_GetSelection(pObject: *mut c_void) -> c_int;
+    pub fn wxListbook_HitTest(pObject: *mut c_void, x: c_int, y: c_int, flags: *mut c_long) -> c_int;
+    pub fn wxListbook_InsertPage(pObject: *mut c_void, nPage: c_int, pPage: *mut c_void, strText: *mut c_void, bSelect: c_int, imageId: c_int) -> c_int;
+    pub fn wxListbook_RemovePage(pObject: *mut c_void, nPage: c_int) -> c_int;
+    pub fn wxListbook_SetImageList(pObject: *mut c_void, imageList: *mut c_void);
+    pub fn wxListbook_SetPageImage(pObject: *mut c_void, nPage: c_int, nImage: c_int) -> c_int;
+    pub fn wxListbook_SetPageText(pObject: *mut c_void, nPage: c_int, strText: *mut c_void) -> c_int;
+    pub fn wxListbook_SetSelection(pObject: *mut c_void, nPage: c_int) -> c_int;
+
+    // wxTreebook
+    pub fn wxTreebook_SetFocusIgnoringChildren(pObject: *mut c_void);
+    pub fn wxTreebook_AddPage(pObject: *mut c_void, pPage: *mut c_void, strText: *mut c_void, bSelect: c_int, imageId: c_int) -> c_int;
+    pub fn wxTreebook_AddSubPage(pObject: *mut c_void, pPage: *mut c_void, strText: *mut c_void, bSelect: c_int, imageId: c_int) -> c_int;
+    pub fn wxTreebook_AdvanceSelection(pObject: *mut c_void, bForward: c_int);
+    pub fn wxTreebook_Create(parent: *mut c_void, id: c_int, x: c_int, y: c_int, width: c_int, height: c_int, style: c_int) -> *mut c_void;
+    pub fn wxTreebook_DeleteAllPages(pObject: *mut c_void) -> c_int;
+    pub fn wxTreebook_DeletePage(pObject: *mut c_void, nPage: c_int) -> c_int;
+    pub fn wxTreebook_ExpandNode(pObject: *mut c_void, nPage: c_int, expand: c_int);
+    pub fn wxTreebook_GetImageList(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxTreebook_GetPage(pObject: *mut c_void, nPage: c_int) -> *mut c_void;
+    pub fn wxTreebook_GetPageCount(pObject: *mut c_void) -> c_int;
+    pub fn wxTreebook_GetPageImage(pObject: *mut c_void, nPage: c_int) -> c_int;
+    pub fn wxTreebook_GetPageParent(pObject: *mut c_void, nPage: c_int) -> c_int;
+    pub fn wxTreebook_GetPageText(pObject: *mut c_void, nPage: c_int) -> *mut c_void;
+    pub fn wxTreebook_GetSelection(pObject: *mut c_void) -> c_int;
+    pub fn wxTreebook_GetTreeCtrl(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxTreebook_HitTest(pObject: *mut c_void, x: c_int, y: c_int, flags: *mut c_long) -> c_int;
+    pub fn wxTreebook_InsertPage(pObject: *mut c_void, nPage: c_int, pPage: *mut c_void, strText: *mut c_void, bSelect: c_int, imageId: c_int) -> c_int;
+    pub fn wxTreebook_InsertSubPage(pObject: *mut c_void, nPage: c_int, pPage: *mut c_void, strText: *mut c_void, bSelect: c_int, imageId: c_int) -> c_int;
+    pub fn wxTreebook_IsNodeExpanded(pObject: *mut c_void, nPage: c_int) -> c_int;
+    pub fn wxTreebook_CollapseNode(pObject: *mut c_void, nPage: c_int) -> c_int;
+    pub fn wxTreebook_RemovePage(pObject: *mut c_void, nPage: c_int) -> c_int;
+    pub fn wxTreebook_SetImageList(pObject: *mut c_void, imageList: *mut c_void);
+    pub fn wxTreebook_SetPageImage(pObject: *mut c_void, nPage: c_int, nImage: c_int) -> c_int;
+    pub fn wxTreebook_SetPageText(pObject: *mut c_void, nPage: c_int, strText: *mut c_void) -> c_int;
+    pub fn wxTreebook_SetSelection(pObject: *mut c_void, nPage: c_int) -> c_int;
+
+    // wxSimplebook
+    pub fn wxSimplebook_SetFocusIgnoringChildren(pObject: *mut c_void);
+    pub fn wxSimplebook_AddPage(pObject: *mut c_void, pPage: *mut c_void, strText: *mut c_void, bSelect: c_int, imageId: c_int) -> c_int;
+    pub fn wxSimplebook_ChangeSelection(pObject: *mut c_void, nPage: c_int) -> c_int;
+    pub fn wxSimplebook_Create(parent: *mut c_void, id: c_int, x: c_int, y: c_int, width: c_int, height: c_int, style: c_int) -> *mut c_void;
+    pub fn wxSimplebook_DeleteAllPages(pObject: *mut c_void) -> c_int;
+    pub fn wxSimplebook_DeletePage(pObject: *mut c_void, nPage: c_int) -> c_int;
+    pub fn wxSimplebook_GetImageList(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxSimplebook_GetPage(pObject: *mut c_void, nPage: c_int) -> *mut c_void;
+    pub fn wxSimplebook_GetPageCount(pObject: *mut c_void) -> c_int;
+    pub fn wxSimplebook_GetPageImage(pObject: *mut c_void, nPage: c_int) -> c_int;
+    pub fn wxSimplebook_GetPageText(pObject: *mut c_void, nPage: c_int) -> *mut c_void;
+    pub fn wxSimplebook_GetSelection(pObject: *mut c_void) -> c_int;
+    pub fn wxSimplebook_InsertPage(pObject: *mut c_void, nPage: c_int, pPage: *mut c_void, strText: *mut c_void, bSelect: c_int, imageId: c_int) -> c_int;
+    pub fn wxSimplebook_RemovePage(pObject: *mut c_void, nPage: c_int) -> c_int;
+    pub fn wxSimplebook_SetImageList(pObject: *mut c_void, imageList: *mut c_void);
+    pub fn wxSimplebook_SetPageImage(pObject: *mut c_void, nPage: c_int, nImage: c_int) -> c_int;
+    pub fn wxSimplebook_SetPageText(pObject: *mut c_void, nPage: c_int, strText: *mut c_void) -> c_int;
+    pub fn wxSimplebook_SetSelection(pObject: *mut c_void, nPage: c_int) -> c_int;
+    pub fn wxSimplebook_ShowNewPage(pObject: *mut c_void, page: *mut c_void);
+    pub fn wxSimplebook_SetEffect(pObject: *mut c_void, effect: c_int);
+    pub fn wxSimplebook_SetEffectTimeout(pObject: *mut c_void, timeout: c_uint);
+
+    // wxAnyButtonBase
+    pub fn wxAnyButtonBase_GetBitmap(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxAnyButtonBase_GetBitmapLabel(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxAnyButtonBase_GetBitmapPressed(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxAnyButtonBase_GetBitmapDisabled(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxAnyButtonBase_GetBitmapCurrent(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxAnyButtonBase_GetBitmapFocus(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxAnyButtonBase_GetBitmapSelected(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxAnyButtonBase_GetBitmapHover(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxAnyButtonBase_GetBitmapMargins(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxAnyButtonBase_SetBitmapMargins(pObject: *mut c_void, x_margin: c_int, y_margin: c_int);
+    pub fn wxAnyButtonBase_SetBitmapPosition(pObject: *mut c_void, dir: c_int);
+    pub fn wxAnyButtonBase_GetNormalState(pObject: *mut c_void) -> c_int;
+    pub fn wxAnyButtonBase_DontShowLabel(pObject: *mut c_void) -> c_int;
+    pub fn wxAnyButtonBase_ShowsLabel(pObject: *mut c_void) -> c_int;
+
+    // wxItemContainerImmutable
+    pub fn wxItemContainerImmutable_GetCount(self_: *mut c_void) -> c_uint;
+    pub fn wxItemContainerImmutable_IsEmpty(self_: *mut c_void) -> c_int;
+    pub fn wxItemContainerImmutable_GetString(self_: *mut c_void, n: c_uint) -> *mut c_void;
+    pub fn wxItemContainerImmutable_GetStrings(self_: *mut c_void) -> *mut c_void;
+    pub fn wxItemContainerImmutable_SetString(self_: *mut c_void, n: c_uint, text: *mut c_void);
+    pub fn wxItemContainerImmutable_FindString(self_: *mut c_void, text: *mut c_void, caseSensitive: c_int) -> c_int;
+    pub fn wxItemContainerImmutable_GetSelection(self_: *mut c_void) -> c_int;
+    pub fn wxItemContainerImmutable_SetSelection(self_: *mut c_void, n: c_int);
+    pub fn wxItemContainerImmutable_SetStringSelection(self_: *mut c_void, text: *mut c_void) -> c_int;
+    pub fn wxItemContainerImmutable_GetStringSelection(self_: *mut c_void) -> *mut c_void;
+    pub fn wxItemContainerImmutable_Select(self_: *mut c_void, n: c_int);
+
+    // wxControlWithItems
+    pub fn wxControlWithItems_ShouldInheritColours(pObject: *mut c_void) -> c_int;
+
+    // wxListBox
+    pub fn wxListBox_AppendAndEnsureVisible(pObject: *mut c_void, item: *mut c_void);
+    pub fn wxListBox_Deselect(pObject: *mut c_void, n: c_int);
+    pub fn wxListBox_DeselectAll(pObject: *mut c_void, itemToLeaveSelected: c_int);
+    pub fn wxListBox_HasMultipleSelection(pObject: *mut c_void) -> c_int;
+    pub fn wxListBox_RefreshItem(pObject: *mut c_void, n: usize) -> c_int;
+    pub fn wxListBox_SetFirstItemString(pObject: *mut c_void, item: *mut c_void);
+    pub fn wxListBox_SetHorizontalExtent(pObject: *mut c_void, extent: *mut c_void);
+    pub fn wxListBox_Append(pObject: *mut c_void, item: *mut c_void);
+    pub fn wxListBox_GetItem(pObject: *mut c_void, n: usize) -> *mut c_void;
+    pub fn wxListBox_SetFont(pObject: *mut c_void, font: *mut c_void) -> c_int;
+    pub fn wxListBox_AppendData(pObject: *mut c_void, item: *mut c_void, data: *mut c_void);
+    pub fn wxListBox_Clear(pObject: *mut c_void);
+    pub fn wxListBox_Create(parent: *mut c_void, id: c_int, left: c_int, top: c_int, width: c_int, height: c_int, n: c_int, str: *mut c_void, style: c_int) -> *mut c_void;
+    pub fn wxListBox_Delete(pObject: *mut c_void, index: c_int);
+    pub fn wxListBox_FindString(pObject: *mut c_void, str: *mut c_void) -> c_int;
+    pub fn wxListBox_GetClientData(pObject: *mut c_void, index: c_int) -> *mut c_void;
+    pub fn wxListBox_GetCount(pObject: *mut c_void) -> c_int;
+    pub fn wxListBox_GetSelection(pObject: *mut c_void) -> c_int;
+    pub fn wxListBox_GetSelections(pObject: *mut c_void, aSelections: *mut c_void, allocated: c_int) -> c_int;
+    pub fn wxListBox_GetString(pObject: *mut c_void, index: c_int) -> *mut c_void;
+    pub fn wxListBox_InsertItems(pObject: *mut c_void, items: *mut c_void, pos: c_int, count: c_int);
+    pub fn wxListBox_IsSelected(pObject: *mut c_void, index: c_int) -> c_int;
+    pub fn wxListBox_SetClientData(pObject: *mut c_void, index: c_int, clientData: *mut c_void);
+    pub fn wxListBox_SetFirstItem(pObject: *mut c_void, index: c_int);
+    pub fn wxListBox_SetSelection(pObject: *mut c_void, index: c_int, select: c_int);
+    pub fn wxListBox_SetString(pObject: *mut c_void, index: c_int, str: *mut c_void);
+    pub fn wxListBox_SetStringSelection(pObject: *mut c_void, str: *mut c_void, sel: c_int);
+    pub fn wxListBox_EnsureVisible(pObject: *mut c_void, index: c_int);
+    pub fn wxListBox_HitTest(pObject: *mut c_void, x: c_int, y: c_int) -> c_int;
+    pub fn wxListBox_GetTopItem(pObject: *mut c_void) -> c_int;
+    pub fn wxListBox_GetCountPerPage(pObject: *mut c_void) -> c_int;
+
+    // wxComboBox
+    pub fn wxComboBox_IsTextEmpty(pObject: *mut c_void) -> c_int;
+    pub fn wxComboBox_Append(pObject: *mut c_void, item: *mut c_void);
+    pub fn wxComboBox_Dismiss(pObject: *mut c_void);
+    pub fn wxComboBox_IsListEmpty(pObject: *mut c_void) -> c_int;
+    pub fn wxComboBox_Popup(pObject: *mut c_void);
+    pub fn wxComboBox_AppendData(pObject: *mut c_void, item: *mut c_void, clientData: *mut c_void);
+    pub fn wxComboBox_Clear(pObject: *mut c_void);
+    pub fn wxComboBox_Copy(pObject: *mut c_void);
+    pub fn wxComboBox_Create(parent: *mut c_void, id: c_int, text: *mut c_void, left: c_int, top: c_int, width: c_int, height: c_int, n: c_int, str: *mut c_void, style: c_int) -> *mut c_void;
+    pub fn wxComboBox_Cut(pObject: *mut c_void);
+    pub fn wxComboBox_Delete(pObject: *mut c_void, index: c_int);
+    pub fn wxComboBox_FindString(pObject: *mut c_void, str: *mut c_void) -> c_int;
+    pub fn wxComboBox_GetClientData(pObject: *mut c_void, index: c_int) -> *mut c_void;
+    pub fn wxComboBox_GetCount(pObject: *mut c_void) -> c_int;
+    pub fn wxComboBox_GetInsertionPoint(pObject: *mut c_void) -> c_int;
+    pub fn wxComboBox_GetLastPosition(pObject: *mut c_void) -> c_int;
+    pub fn wxComboBox_GetSelection(pObject: *mut c_void) -> c_int;
+    pub fn wxComboBox_GetString(pObject: *mut c_void, index: c_int) -> *mut c_void;
+    pub fn wxComboBox_GetStringSelection(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxComboBox_GetValue(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxComboBox_SetValue(pObject: *mut c_void, value: *mut c_void);
+    pub fn wxComboBox_Paste(pObject: *mut c_void);
+    pub fn wxComboBox_Remove(pObject: *mut c_void, from: c_int, toPos: c_int);
+    pub fn wxComboBox_Replace(pObject: *mut c_void, from: c_int, toPos: c_int, value: *mut c_void);
+    pub fn wxComboBox_SetClientData(pObject: *mut c_void, index: c_int, clientData: *mut c_void);
+    pub fn wxComboBox_SetEditable(pObject: *mut c_void, editable: c_int);
+    pub fn wxComboBox_SetInsertionPoint(pObject: *mut c_void, pos: c_int);
+    pub fn wxComboBox_SetInsertionPointEnd(pObject: *mut c_void);
+    pub fn wxComboBox_SetSelection(pObject: *mut c_void, index: c_int);
+    pub fn wxComboBox_SetString(pObject: *mut c_void, index: c_int, str: *mut c_void);
+    pub fn wxComboBox_SetTextSelection(pObject: *mut c_void, from: c_int, toPos: c_int);
+
+    // wxRadioBox
+    pub fn wxRadioBox_GetItemHelpText(pObject: *mut c_void, n: c_uint) -> *mut c_void;
+    pub fn wxRadioBox_GetItemToolTip(pObject: *mut c_void, item: c_uint) -> *mut c_void;
+    pub fn wxRadioBox_HasToolTips(pObject: *mut c_void) -> c_int;
+    pub fn wxRadioBox_SetItemHelpText(pObject: *mut c_void, n: c_uint, helpText: *mut c_void);
+    pub fn wxRadioBox_SetItemToolTip(pObject: *mut c_void, item: c_uint, text: *mut c_void);
+    pub fn wxRadioBox_Create(parent: *mut c_void, id: c_int, text: *mut c_void, left: c_int, top: c_int, width: c_int, height: c_int, n: c_int, strings: *mut c_void, dimension: c_int, style: c_int) -> *mut c_void;
+    pub fn wxRadioBox_Enable(pObject: *mut c_void, n: c_uint, enable: c_int) -> c_int;
+    pub fn wxRadioBox_Show(pObject: *mut c_void, n: c_uint, show: c_int) -> c_int;
+    pub fn wxRadioBox_EnableItem(pObject: *mut c_void, item: c_int, enable: c_int);
+    pub fn wxRadioBox_FindString(pObject: *mut c_void, str: *mut c_void) -> c_int;
+    pub fn wxRadioBox_GetItemLabel(pObject: *mut c_void, item: c_int) -> *mut c_void;
+    pub fn wxRadioBox_GetNumberOfRowsOrCols(pObject: *mut c_void) -> c_int;
+    pub fn wxRadioBox_GetSelection(pObject: *mut c_void) -> c_int;
+    pub fn wxRadioBox_GetStringSelection(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxRadioBox_Number(pObject: *mut c_void) -> c_int;
+    pub fn wxRadioBox_SetItemLabel(pObject: *mut c_void, item: c_int, label: *mut c_void);
+    pub fn wxRadioBox_SetNumberOfRowsOrCols(pObject: *mut c_void, count: c_int);
+    pub fn wxRadioBox_SetSelection(pObject: *mut c_void, selection: c_int);
+    pub fn wxRadioBox_SetStringSelection(pObject: *mut c_void, str: *mut c_void);
+    pub fn wxRadioBox_ShowItem(pObject: *mut c_void, item: c_int, show: c_int);
+    pub fn wxRadioBox_GetColumnCount(pObject: *mut c_void) -> c_int;
+    pub fn wxRadioBox_GetRowCount(pObject: *mut c_void) -> c_int;
+    pub fn wxRadioBox_IsItemEnabled(pObject: *mut c_void, item: c_int) -> c_int;
+    pub fn wxRadioBox_IsItemShown(pObject: *mut c_void, item: c_int) -> c_int;
+    pub fn wxRadioBox_GetCount(pObject: *mut c_void) -> c_int;
+
+    // wxFontInfo
+    pub fn wxFontInfo_AllFlags(pObject: *mut c_void, flags: c_int);
+    pub fn wxFontInfo_AntiAliased(pObject: *mut c_void, antiAliased: c_int);
+    pub fn wxFontInfo_Bold(pObject: *mut c_void, bold: c_int);
+    pub fn wxFontInfo_Encoding(pObject: *mut c_void, encoding: c_int);
+    pub fn wxFontInfo_FaceName(pObject: *mut c_void, faceName: *mut c_void);
+    pub fn wxFontInfo_Family(pObject: *mut c_void, family: c_int);
+    pub fn wxFontInfo_Italic(pObject: *mut c_void, italic: c_int);
+    pub fn wxFontInfo_Light(pObject: *mut c_void, light: c_int);
+    pub fn wxFontInfo_Slant(pObject: *mut c_void, slant: c_int);
+    pub fn wxFontInfo_Style(pObject: *mut c_void, style: c_int);
+    pub fn wxFontInfo_Strikethrough(pObject: *mut c_void, strikethrough: c_int);
+    pub fn wxFontInfo_Underlined(pObject: *mut c_void, underlined: c_int);
+    pub fn wxFontInfo_Weight(pObject: *mut c_void, weight: c_int);
+    pub fn wxFontInfo_GetPixelSize(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxFontInfo_GetPointSize(pObject: *mut c_void) -> c_int;
+    pub fn wxFontInfo_GetWeight(pObject: *mut c_void) -> c_int;
+    pub fn wxFontInfo_GetWeightClosestToNumericValue(numWeight: c_int) -> c_int;
+    pub fn wxFontInfo_HasFaceName(pObject: *mut c_void) -> c_int;
+    pub fn wxFontInfo_IsAntiAliased(pObject: *mut c_void) -> c_int;
+    pub fn wxFontInfo_IsUsingSizeInPixels(pObject: *mut c_void) -> c_int;
+    pub fn wxFontInfo_Create(pointSize: c_double) -> *mut c_void;
+    pub fn wxFontInfo_CreateDefault() -> *mut c_void;
+    pub fn wxFontInfo_Delete(pObject: *mut c_void);
+    pub fn wxFontInfo_SetFamily(pObject: *mut c_void, family: c_int);
+    pub fn wxFontInfo_SetFaceName(pObject: *mut c_void, faceName: *mut c_void);
+    pub fn wxFontInfo_SetWeight(pObject: *mut c_void, weight: c_int);
+    pub fn wxFontInfo_SetStyle(pObject: *mut c_void, style: c_int);
+    pub fn wxFontInfo_SetBold(pObject: *mut c_void, bold: c_int);
+    pub fn wxFontInfo_SetLight(pObject: *mut c_void, light: c_int);
+    pub fn wxFontInfo_SetItalic(pObject: *mut c_void, italic: c_int);
+    pub fn wxFontInfo_SetSlant(pObject: *mut c_void, slant: c_int);
+    pub fn wxFontInfo_SetUnderlined(pObject: *mut c_void, underlined: c_int);
+    pub fn wxFontInfo_SetStrikethrough(pObject: *mut c_void, strikethrough: c_int);
+    pub fn wxFontInfo_SetEncoding(pObject: *mut c_void, encoding: c_int);
+    pub fn wxFontInfo_GetFractionalPointSize(pObject: *mut c_void) -> c_double;
+    pub fn wxFontInfo_GetFamily(pObject: *mut c_void) -> c_int;
+    pub fn wxFontInfo_GetStyle(pObject: *mut c_void) -> c_int;
+    pub fn wxFontInfo_GetNumericWeight(pObject: *mut c_void) -> c_int;
+    pub fn wxFontInfo_GetEncoding(pObject: *mut c_void) -> c_int;
+    pub fn wxFontInfo_GetFaceName(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxFontInfo_IsUnderlined(pObject: *mut c_void) -> c_int;
+    pub fn wxFontInfo_IsStrikethrough(pObject: *mut c_void) -> c_int;
+
+    // wxSlider
+    pub fn wxSlider_SetMin(pObject: *mut c_void, minValue: c_int);
+    pub fn wxSlider_SetMax(pObject: *mut c_void, maxValue: c_int);
+    pub fn wxSlider_ClearSel(pObject: *mut c_void);
+    pub fn wxSlider_ClearTicks(pObject: *mut c_void);
+    pub fn wxSlider_Create(parent: *mut c_void, id: c_int, init: c_int, minVal: c_int, maxVal: c_int, left: c_int, top: c_int, width: c_int, height: c_int, style: c_long) -> *mut c_void;
+    pub fn wxSlider_GetLineSize(pObject: *mut c_void) -> c_int;
+    pub fn wxSlider_GetMax(pObject: *mut c_void) -> c_int;
+    pub fn wxSlider_GetMin(pObject: *mut c_void) -> c_int;
+    pub fn wxSlider_GetPageSize(pObject: *mut c_void) -> c_int;
+    pub fn wxSlider_GetSelEnd(pObject: *mut c_void) -> c_int;
+    pub fn wxSlider_GetSelStart(pObject: *mut c_void) -> c_int;
+    pub fn wxSlider_GetThumbLength(pObject: *mut c_void) -> c_int;
+    pub fn wxSlider_GetTickFreq(pObject: *mut c_void) -> c_int;
+    pub fn wxSlider_GetValue(pObject: *mut c_void) -> c_int;
+    pub fn wxSlider_SetLineSize(pObject: *mut c_void, lineSize: c_int);
+    pub fn wxSlider_SetPageSize(pObject: *mut c_void, pageSize: c_int);
+    pub fn wxSlider_SetRange(pObject: *mut c_void, minValue: c_int, maxValue: c_int);
+    pub fn wxSlider_SetSelection(pObject: *mut c_void, minPos: c_int, maxPos: c_int);
+    pub fn wxSlider_SetThumbLength(pObject: *mut c_void, len: c_int);
+    pub fn wxSlider_SetTick(pObject: *mut c_void, tickPos: c_int);
+    pub fn wxSlider_SetTickFreq(pObject: *mut c_void, freq: c_int);
+    pub fn wxSlider_SetValue(pObject: *mut c_void, value: c_int);
+
+    // wxSpinButton
+    pub fn wxSpinButton_GetRange(pObject: *mut c_void, minVal: *mut c_int, maxVal: *mut c_int);
+    pub fn wxSpinButton_IsVertical(pObject: *mut c_void) -> c_int;
+    pub fn wxSpinButton_GetIncrement(pObject: *mut c_void) -> c_int;
+    pub fn wxSpinButton_SetMin(pObject: *mut c_void, minVal: c_int);
+    pub fn wxSpinButton_SetMax(pObject: *mut c_void, maxVal: c_int);
+    pub fn wxSpinButton_Create(parent: *mut c_void, id: c_int, left: c_int, top: c_int, width: c_int, height: c_int, style: c_long) -> *mut c_void;
+    pub fn wxSpinButton_SetIncrement(pObject: *mut c_void, value: c_int);
+    pub fn wxSpinButton_GetMax(pObject: *mut c_void) -> c_int;
+    pub fn wxSpinButton_GetMin(pObject: *mut c_void) -> c_int;
+    pub fn wxSpinButton_GetValue(pObject: *mut c_void) -> c_int;
+    pub fn wxSpinButton_SetRange(pObject: *mut c_void, minVal: c_int, maxVal: c_int);
+    pub fn wxSpinButton_SetValue(pObject: *mut c_void, val: c_int);
+
+    // wxSpinCtrl
+    pub fn wxSpinCtrl_GetRange(pObject: *mut c_void, minVal: *mut c_int, maxVal: *mut c_int);
+    pub fn wxSpinCtrl_IsVertical(pObject: *mut c_void) -> c_int;
+    pub fn wxSpinCtrl_GetIncrement(pObject: *mut c_void) -> c_int;
+    pub fn wxSpinCtrl_SetMin(pObject: *mut c_void, minVal: c_int);
+    pub fn wxSpinCtrl_SetMax(pObject: *mut c_void, maxVal: c_int);
+    pub fn wxSpinCtrl_SetSelection(pObject: *mut c_void, from: c_long, to: c_long);
+    pub fn wxSpinCtrl_GetTextValue(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxSpinCtrl_Create(parent: *mut c_void, id: c_int, text: *mut c_void, left: c_int, top: c_int, width: c_int, height: c_int, style: c_long, minVal: c_int, maxVal: c_int, init: c_int) -> *mut c_void;
+    pub fn wxSpinCtrl_GetBase(pObject: *mut c_void) -> c_int;
+    pub fn wxSpinCtrl_SetBase(pObject: *mut c_void, base: c_int) -> c_int;
+    pub fn wxSpinCtrl_GetMax(pObject: *mut c_void) -> c_int;
+    pub fn wxSpinCtrl_GetMin(pObject: *mut c_void) -> c_int;
+    pub fn wxSpinCtrl_GetValue(pObject: *mut c_void) -> c_int;
+    pub fn wxSpinCtrl_SetRange(pObject: *mut c_void, min_val: c_int, max_val: c_int);
+    pub fn wxSpinCtrl_SetValue(pObject: *mut c_void, val: c_int);
+    pub fn wxSpinCtrl_SetIncrement(pObject: *mut c_void, inc: c_int);
+    pub fn wxSpinCtrl_SetValueString(pObject: *mut c_void, value: *mut c_void);
+
+    // wxSpinCtrlDouble
+    pub fn wxSpinCtrlDouble_GetSpinButton(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxSpinCtrlDouble_SetFocusIgnoringChildren(pObject: *mut c_void);
+    pub fn wxSpinCtrlDouble_SetSelection(pObject: *mut c_void, from: c_long, to: c_long);
+    pub fn wxSpinCtrlDouble_GetBase(pObject: *mut c_void) -> c_int;
+    pub fn wxSpinCtrlDouble_GetSnapToTicks(pObject: *mut c_void) -> c_int;
+    pub fn wxSpinCtrlDouble_GetTextValue(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxSpinCtrlDouble_SetSnapToTicks(pObject: *mut c_void, snapToTicks: c_int);
+    pub fn wxSpinCtrlDouble_Create(parent: *mut c_void, id: c_int, value: *mut c_void, x: c_int, y: c_int, width: c_int, height: c_int, style: c_int, min: c_double, max: c_double, initial: c_double, inc: c_double) -> *mut c_void;
+    pub fn wxSpinCtrlDouble_GetValue(self_: *mut c_void) -> c_double;
+    pub fn wxSpinCtrlDouble_SetValue(self_: *mut c_void, value: c_double);
+    pub fn wxSpinCtrlDouble_SetValueString(self_: *mut c_void, value: *mut c_void);
+    pub fn wxSpinCtrlDouble_SetRange(self_: *mut c_void, minVal: c_double, maxVal: c_double);
+    pub fn wxSpinCtrlDouble_GetMin(self_: *mut c_void) -> c_double;
+    pub fn wxSpinCtrlDouble_GetMax(self_: *mut c_void) -> c_double;
+    pub fn wxSpinCtrlDouble_SetIncrement(self_: *mut c_void, inc: c_double);
+    pub fn wxSpinCtrlDouble_GetIncrement(self_: *mut c_void) -> c_double;
+    pub fn wxSpinCtrlDouble_SetDigits(self_: *mut c_void, digits: c_uint);
+    pub fn wxSpinCtrlDouble_GetDigits(self_: *mut c_void) -> c_uint;
+
+    // wxFilePickerCtrl
+    pub fn wxFilePickerCtrl_SetFocusIgnoringChildren(pObject: *mut c_void);
+    pub fn wxFilePickerCtrl_GetEventType(pObject: *mut c_void) -> c_int;
+    pub fn wxFilePickerCtrl_GetTextCtrlValue(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxFilePickerCtrl_IsCwdToUpdate(pObject: *mut c_void) -> c_int;
+    pub fn wxFilePickerCtrl_Create(parent: *mut c_void, id: c_int, x: c_int, y: c_int, width: c_int, height: c_int, path: *mut c_void, message: *mut c_void, wildcard: *mut c_void, style: c_long) -> *mut c_void;
+    pub fn wxFilePickerCtrl_GetPath(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxFilePickerCtrl_SetPath(pObject: *mut c_void, path: *mut c_void);
+    pub fn wxFilePickerCtrl_SetInitialDirectory(pObject: *mut c_void, dir: *mut c_void);
+    pub fn wxFilePickerCtrl_SetFileName(pObject: *mut c_void, filename: *mut c_void);
+    pub fn wxFilePickerCtrl_GetFileName(pObject: *mut c_void) -> *mut c_void;
+
+    // wxDirPickerCtrl
+    pub fn wxDirPickerCtrl_SetFocusIgnoringChildren(pObject: *mut c_void);
+    pub fn wxDirPickerCtrl_GetEventType(pObject: *mut c_void) -> c_int;
+    pub fn wxDirPickerCtrl_GetTextCtrlValue(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxDirPickerCtrl_IsCwdToUpdate(pObject: *mut c_void) -> c_int;
+    pub fn wxDirPickerCtrl_Create(parent: *mut c_void, id: c_int, x: c_int, y: c_int, width: c_int, height: c_int, path: *mut c_void, message: *mut c_void, style: c_long) -> *mut c_void;
+    pub fn wxDirPickerCtrl_GetPath(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxDirPickerCtrl_SetPath(pObject: *mut c_void, path: *mut c_void);
+    pub fn wxDirPickerCtrl_SetInitialDirectory(pObject: *mut c_void, dir: *mut c_void);
+    pub fn wxDirPickerCtrl_SetDirName(pObject: *mut c_void, dirname: *mut c_void);
+    pub fn wxDirPickerCtrl_GetDirName(pObject: *mut c_void) -> *mut c_void;
+
+    // wxFontPickerCtrl
+    pub fn wxFontPickerCtrl_SetFocusIgnoringChildren(pObject: *mut c_void);
+    pub fn wxFontPickerCtrl_GetSelectedColour(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxFontPickerCtrl_GetMinPointSize(pObject: *mut c_void) -> c_uint;
+    pub fn wxFontPickerCtrl_SetMinPointSize(pObject: *mut c_void, min: c_uint);
+    pub fn wxFontPickerCtrl_String2Font(pObject: *mut c_void, font: *mut c_void) -> *mut c_void;
+    pub fn wxFontPickerCtrl_Create(parent: *mut c_void, id: c_int, initial: *mut c_void, x: c_int, y: c_int, width: c_int, height: c_int, style: c_long) -> *mut c_void;
+    pub fn wxFontPickerCtrl_GetSelectedFont(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxFontPickerCtrl_SetSelectedFont(pObject: *mut c_void, font: *mut c_void);
+    pub fn wxFontPickerCtrl_GetMaxPointSize(pObject: *mut c_void) -> c_int;
+    pub fn wxFontPickerCtrl_SetMaxPointSize(pObject: *mut c_void, maxSize: c_int);
+
+    // wxAnimationCtrl
+    pub fn wxAnimationCtrl_IsUsingWindowBackgroundColour(pObject: *mut c_void) -> c_int;
+    pub fn wxAnimationCtrl_SetUseWindowBackgroundColour(pObject: *mut c_void, useWinBackground: c_int);
+    pub fn wxAnimationCtrl_PlayEx(pObject: *mut c_void, looped: c_int) -> c_int;
+    pub fn wxAnimationCtrl_GetBackingStore(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxAnimationCtrl_Create(parent: *mut c_void, id: c_int, x: c_int, y: c_int, width: c_int, height: c_int, style: c_int) -> *mut c_void;
+    pub fn wxAnimationCtrl_CreateWithAnimation(parent: *mut c_void, id: c_int, anim: *mut c_void, x: c_int, y: c_int, width: c_int, height: c_int, style: c_int) -> *mut c_void;
+    pub fn wxAnimationCtrl_GetAnimation(self_: *mut c_void, anim: *mut c_void);
+    pub fn wxAnimationCtrl_GetInactiveBitmap(self_: *mut c_void, bmp: *mut c_void);
+    pub fn wxAnimationCtrl_IsPlaying(self_: *mut c_void) -> c_int;
+    pub fn wxAnimationCtrl_LoadFile(self_: *mut c_void, filename: *mut c_void, type_: c_int) -> c_int;
+    pub fn wxAnimationCtrl_Load(self_: *mut c_void, stream: *mut c_void, type_: c_int) -> c_int;
+    pub fn wxAnimationCtrl_Play(self_: *mut c_void) -> c_int;
+    pub fn wxAnimationCtrl_SetAnimation(self_: *mut c_void, anim: *mut c_void);
+    pub fn wxAnimationCtrl_SetInactiveBitmap(self_: *mut c_void, bmp: *mut c_void);
+    pub fn wxAnimationCtrl_Stop(self_: *mut c_void);
+    pub fn wxAnimationCtrl_CreateAnimation(self_: *mut c_void, anim: *mut c_void);
+    pub fn wxAnimationCtrl_GetCompatibleAnimation(anim: *mut c_void);
+    pub fn wxAnimationCtrl_SetAnimationBundle(self_: *mut c_void, bundle: *mut c_void);
+
+    // wxTipWindow
+    pub fn wxTipWindow_New(parent: *mut c_void, text: *mut c_void, maxLength: c_int, rectBound: *mut c_void) -> *mut c_void;
+    pub fn wxTipWindow_CanDismiss(pObject: *mut c_void) -> c_int;
+    pub fn wxTipWindow_Close(pObject: *mut c_void);
+    pub fn wxTipWindow_Create(parent: *mut c_void, text: *mut c_void, maxLength: c_int) -> *mut c_void;
+    pub fn wxTipWindow_SetBoundingRect(pObject: *mut c_void, x: c_int, y: c_int, width: c_int, height: c_int);
+    pub fn wxTipWindow_SetTipWindowPtr(pObject: *mut c_void, windowPtr: *mut c_void);
+
+    // wxGridCellWorker
+    pub fn wxGridCellWorker_SetParameters(pObject: *mut c_void, params: *mut c_void);
+    pub fn wxGridCellWorker_IncRef(pObject: *mut c_void);
+    pub fn wxGridCellWorker_DecRef(pObject: *mut c_void);
+    pub fn wxGridCellWorker_GetRefCount(pObject: *mut c_void) -> c_int;
+    pub fn wxGridCellWorker_GetClientData(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxGridCellWorker_GetClientObject(pObject: *mut c_void) -> *mut c_void;
+
+    // wxGridCellEditor
+    pub fn wxGridCellEditor_GetWindow(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxGridCellEditor_GetCellAttr(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxGridCellEditor_AcceptsTextInput(pObject: *mut c_void) -> c_int;
+    pub fn wxGridCellEditor_GetValue(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxGridCellEditor_Clone(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxGridCellEditor_BeginEdit(pObject: *mut c_void, row: c_int, col: c_int, grid: *mut c_void);
+    pub fn wxGridCellEditor_Create(pObject: *mut c_void, parent: *mut c_void, id: c_int, evtHandler: *mut c_void);
+    pub fn wxGridCellEditor_Destroy(pObject: *mut c_void);
+    pub fn wxGridCellEditor_EndEdit(pObject: *mut c_void, row: c_int, col: c_int, grid: *mut c_void, oldStr: *mut c_void, newStr: *mut c_void) -> c_int;
+    pub fn wxGridCellEditor_GetControl(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxGridCellEditor_HandleReturn(pObject: *mut c_void, event: *mut c_void);
+    pub fn wxGridCellEditor_IsAcceptedKey(pObject: *mut c_void, event: *mut c_void) -> c_int;
+    pub fn wxGridCellEditor_IsCreated(pObject: *mut c_void) -> c_int;
+    pub fn wxGridCellEditor_PaintBackground(pObject: *mut c_void, dc: *mut c_void, x: c_int, y: c_int, width: c_int, height: c_int, attr: *mut c_void);
+    pub fn wxGridCellEditor_Reset(pObject: *mut c_void);
+    pub fn wxGridCellEditor_SetControl(pObject: *mut c_void, control: *mut c_void);
+    pub fn wxGridCellEditor_SetParameters(pObject: *mut c_void, params: *mut c_void);
+    pub fn wxGridCellEditor_SetSize(pObject: *mut c_void, x: c_int, y: c_int, width: c_int, height: c_int);
+    pub fn wxGridCellEditor_Show(pObject: *mut c_void, show: c_int, attr: *mut c_void);
+    pub fn wxGridCellEditor_StartingClick(pObject: *mut c_void);
+    pub fn wxGridCellEditor_StartingKey(pObject: *mut c_void, event: *mut c_void);
+
+    // wxGridCellRenderer
+    pub fn wxGridCellRenderer_Clone(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxGridCellRenderer_Draw(pObject: *mut c_void, grid: *mut c_void, attr: *mut c_void, dc: *mut c_void, x: c_int, y: c_int, width: c_int, height: c_int, row: c_int, col: c_int, is_selected: c_int);
+    pub fn wxGridCellRenderer_GetPreferredSize(pObject: *mut c_void, grid: *mut c_void, attr: *mut c_void, dc: *mut c_void, row: c_int, col: c_int) -> *mut c_void;
+    pub fn wxGridCellRenderer_GetPreferredHeight(pObject: *mut c_void, grid: *mut c_void, attr: *mut c_void, dc: *mut c_void, row: c_int, col: c_int, width: c_int) -> c_int;
+    pub fn wxGridCellRenderer_GetPreferredWidth(pObject: *mut c_void, grid: *mut c_void, attr: *mut c_void, dc: *mut c_void, row: c_int, col: c_int, height: c_int) -> c_int;
+
+    // wxGridCellStringRenderer
+    pub fn wxGridCellStringRenderer_Ctor() -> *mut c_void;
+    pub fn wxGridCellStringRenderer_Draw(pObject: *mut c_void, grid: *mut c_void, attr: *mut c_void, dc: *mut c_void, x: c_int, y: c_int, width: c_int, height: c_int, row: c_int, col: c_int, is_selected: c_int);
+    pub fn wxGridCellStringRenderer_GetPreferredSize(pObject: *mut c_void, grid: *mut c_void, attr: *mut c_void, dc: *mut c_void, row: c_int, col: c_int) -> *mut c_void;
+
+    // wxGridCellNumberRenderer
+    pub fn wxGridCellNumberRenderer_CtorRange(minValue: c_long, maxValue: c_long) -> *mut c_void;
+    pub fn wxGridCellNumberRenderer_Ctor() -> *mut c_void;
+
+    // wxGridCellBoolEditor
+    pub fn wxGridCellBoolEditor_IsTrueValue(value: *mut c_void) -> c_int;
+    pub fn wxGridCellBoolEditor_UseStringValues(valueTrue: *mut c_void, valueFalse: *mut c_void);
+    pub fn wxGridCellBoolEditor_Ctor() -> *mut c_void;
+
+    // wxGridCellAttr
+    pub fn wxGridCellAttr_CanOverflow(pObject: *mut c_void) -> c_int;
+    pub fn wxGridCellAttr_GetClientData(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxGridCellAttr_GetClientObject(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxGridCellAttr_GetFitMode(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxGridCellAttr_GetKind(pObject: *mut c_void) -> c_int;
+    pub fn wxGridCellAttr_GetNonDefaultAlignment(pObject: *mut c_void, hAlign: *mut c_int, vAlign: *mut c_int);
+    pub fn wxGridCellAttr_GetOverflow(pObject: *mut c_void) -> c_int;
+    pub fn wxGridCellAttr_GetRefCount(pObject: *mut c_void) -> c_int;
+    pub fn wxGridCellAttr_GetSize(pObject: *mut c_void, numRows: *mut c_int, numCols: *mut c_int);
+    pub fn wxGridCellAttr_HasOverflowMode(pObject: *mut c_void) -> c_int;
+    pub fn wxGridCellAttr_HasReadWriteMode(pObject: *mut c_void) -> c_int;
+    pub fn wxGridCellAttr_HasSize(pObject: *mut c_void) -> c_int;
+    pub fn wxGridCellAttr_SetOverflow(pObject: *mut c_void, allow: c_int);
+    pub fn wxGridCellAttr_SetSize(pObject: *mut c_void, numRows: c_int, numCols: c_int);
+    pub fn wxGridCellAttr_Ctor() -> *mut c_void;
+    pub fn wxGridCellAttr_Clone(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxGridCellAttr_DecRef(pObject: *mut c_void);
+    pub fn wxGridCellAttr_GetAlignment(pObject: *mut c_void, hAlign: *mut c_int, vAlign: *mut c_int);
+    pub fn wxGridCellAttr_GetBackgroundColour(pObject: *mut c_void, ref_: *mut c_void);
+    pub fn wxGridCellAttr_GetEditor(pObject: *mut c_void, grid: *mut c_void, row: c_int, col: c_int) -> *mut c_void;
+    pub fn wxGridCellAttr_GetFont(pObject: *mut c_void, ref_: *mut c_void);
+    pub fn wxGridCellAttr_GetRenderer(pObject: *mut c_void, grid: *mut c_void, row: c_int, col: c_int) -> *mut c_void;
+    pub fn wxGridCellAttr_GetTextColour(pObject: *mut c_void, ref_: *mut c_void);
+    pub fn wxGridCellAttr_HasAlignment(pObject: *mut c_void) -> c_int;
+    pub fn wxGridCellAttr_HasBackgroundColour(pObject: *mut c_void) -> c_int;
+    pub fn wxGridCellAttr_HasEditor(pObject: *mut c_void) -> c_int;
+    pub fn wxGridCellAttr_HasFont(pObject: *mut c_void) -> c_int;
+    pub fn wxGridCellAttr_HasRenderer(pObject: *mut c_void) -> c_int;
+    pub fn wxGridCellAttr_HasTextColour(pObject: *mut c_void) -> c_int;
+    pub fn wxGridCellAttr_IncRef(pObject: *mut c_void);
+    pub fn wxGridCellAttr_IsReadOnly(pObject: *mut c_void) -> c_int;
+    pub fn wxGridCellAttr_SetAlignment(pObject: *mut c_void, hAlign: c_int, vAlign: c_int);
+    pub fn wxGridCellAttr_SetBackgroundColour(pObject: *mut c_void, colBack: *mut c_void);
+    pub fn wxGridCellAttr_SetDefAttr(pObject: *mut c_void, defAttr: *mut c_void);
+    pub fn wxGridCellAttr_SetEditor(pObject: *mut c_void, editor: *mut c_void);
+    pub fn wxGridCellAttr_SetFont(pObject: *mut c_void, font: *mut c_void);
+    pub fn wxGridCellAttr_SetReadOnly(pObject: *mut c_void, isReadOnly: c_int);
+    pub fn wxGridCellAttr_SetRenderer(pObject: *mut c_void, renderer: *mut c_void);
+    pub fn wxGridCellAttr_SetTextColour(pObject: *mut c_void, colText: *mut c_void);
+
+    // wxGridCellAttrProvider
+    pub fn wxGridCellAttrProvider_GetAttr(pObject: *mut c_void, row: c_int, col: c_int, kind: c_int) -> *mut c_void;
+    pub fn wxGridCellAttrProvider_GetColumnHeaderRenderer(pObject: *mut c_void, col: c_int) -> *mut c_void;
+
+    // wxGridTableBase
+    pub fn wxGridTableBase_GetClientData(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxGridTableBase_GetClientObject(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxGridTableBase_GetNumberRows(pObject: *mut c_void) -> c_int;
+    pub fn wxGridTableBase_GetAttrProvider(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxGridTableBase_SetAttrProvider(pObject: *mut c_void, attrProvider: *mut c_void);
+    pub fn wxGridTableBase_GetNumberCols(pObject: *mut c_void) -> c_int;
+    pub fn wxGridTableBase_GetRowsCount(pObject: *mut c_void) -> c_int;
+    pub fn wxGridTableBase_GetColsCount(pObject: *mut c_void) -> c_int;
+    pub fn wxGridTableBase_IsEmptyCell(pObject: *mut c_void, row: c_int, col: c_int) -> c_int;
+    pub fn wxGridTableBase_GetValue(pObject: *mut c_void, row: c_int, col: c_int) -> *mut c_void;
+    pub fn wxGridTableBase_SetValue(pObject: *mut c_void, row: c_int, col: c_int, value: *mut c_void);
+    pub fn wxGridTableBase_GetTypeName(pObject: *mut c_void, row: c_int, col: c_int) -> *mut c_void;
+    pub fn wxGridTableBase_CanGetValueAs(pObject: *mut c_void, row: c_int, col: c_int, type_name: *mut c_void) -> c_int;
+    pub fn wxGridTableBase_CanSetValueAs(pObject: *mut c_void, row: c_int, col: c_int, type_name: *mut c_void) -> c_int;
+    pub fn wxGridTableBase_GetValueAsLong(pObject: *mut c_void, row: c_int, col: c_int) -> c_long;
+    pub fn wxGridTableBase_GetValueAsDouble(pObject: *mut c_void, row: c_int, col: c_int) -> c_double;
+    pub fn wxGridTableBase_GetValueAsBool(pObject: *mut c_void, row: c_int, col: c_int) -> c_int;
+    pub fn wxGridTableBase_SetValueAsLong(pObject: *mut c_void, row: c_int, col: c_int, value: c_long);
+    pub fn wxGridTableBase_SetValueAsDouble(pObject: *mut c_void, row: c_int, col: c_int, value: c_double);
+    pub fn wxGridTableBase_SetValueAsBool(pObject: *mut c_void, row: c_int, col: c_int, value: c_int);
+    pub fn wxGridTableBase_GetView(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxGridTableBase_SetView(pObject: *mut c_void, grid: *mut c_void);
+    pub fn wxGridTableBase_Clear(pObject: *mut c_void);
+    pub fn wxGridTableBase_InsertRows(pObject: *mut c_void, pos: c_int, num_rows: c_int) -> c_int;
+    pub fn wxGridTableBase_AppendRows(pObject: *mut c_void, num_rows: c_int) -> c_int;
+    pub fn wxGridTableBase_DeleteRows(pObject: *mut c_void, pos: c_int, num_rows: c_int) -> c_int;
+    pub fn wxGridTableBase_InsertCols(pObject: *mut c_void, pos: c_int, num_cols: c_int) -> c_int;
+    pub fn wxGridTableBase_AppendCols(pObject: *mut c_void, num_cols: c_int) -> c_int;
+    pub fn wxGridTableBase_DeleteCols(pObject: *mut c_void, pos: c_int, num_cols: c_int) -> c_int;
+    pub fn wxGridTableBase_GetRowLabelValue(pObject: *mut c_void, row: c_int) -> *mut c_void;
+    pub fn wxGridTableBase_GetColLabelValue(pObject: *mut c_void, col: c_int) -> *mut c_void;
+    pub fn wxGridTableBase_SetRowLabelValue(pObject: *mut c_void, row: c_int, label: *mut c_void);
+    pub fn wxGridTableBase_SetColLabelValue(pObject: *mut c_void, col: c_int, label: *mut c_void);
+    pub fn wxGridTableBase_GetCornerLabelValue(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxGridTableBase_SetCornerLabelValue(pObject: *mut c_void, label: *mut c_void);
+    pub fn wxGridTableBase_CanHaveAttributes(pObject: *mut c_void) -> c_int;
+    pub fn wxGridTableBase_SetOnGetTypeName(pObject: *mut c_void, pFunction: *mut c_void);
+    pub fn wxGridTableBase_SetOnCanGetValueAs(pObject: *mut c_void, pFunction: *mut c_void);
+    pub fn wxGridTableBase_SetOnCanSetValueAs(pObject: *mut c_void, pFunction: *mut c_void);
+    pub fn wxGridTableBase_SetOnGetValueAsLong(pObject: *mut c_void, pFunction: *mut c_void);
+    pub fn wxGridTableBase_SetOnGetValueAsBool(pObject: *mut c_void, pFunction: *mut c_void);
+    pub fn wxGridTableBase_SetOnSetValueAsLong(pObject: *mut c_void, pFunction: *mut c_void);
+    pub fn wxGridTableBase_SetOnSetValueAsBool(pObject: *mut c_void, pFunction: *mut c_void);
+
+    // wxGridFitMode
+    pub fn wxGridFitMode_Clip() -> *mut c_void;
+    pub fn wxGridFitMode_Ellipsize(ellipsizeMode: c_int) -> *mut c_void;
+    pub fn wxGridFitMode_Overflow() -> *mut c_void;
+    pub fn wxGridFitMode_FromOverflowFlag(allow: c_int) -> *mut c_void;
+    pub fn wxGridFitMode_GetEllipsizeMode(pObject: *mut c_void) -> c_int;
+    pub fn wxGridFitMode_IsClip(pObject: *mut c_void) -> c_int;
+    pub fn wxGridFitMode_IsOverflow(pObject: *mut c_void) -> c_int;
+    pub fn wxGridFitMode_IsSpecified(pObject: *mut c_void) -> c_int;
+    pub fn wxGridFitMode_Create() -> *mut c_void;
+    pub fn wxGridFitMode_CreateClip() -> *mut c_void;
+    pub fn wxGridFitMode_CreateOverflow() -> *mut c_void;
+    pub fn wxGridFitMode_CreateEllipsize(ellipsizeMode: c_int) -> *mut c_void;
+    pub fn wxGridFitMode_Delete(pObject: *mut c_void);
+
+    // wxGrid
+    pub fn wxGrid_AreHorzGridLinesClipped(pObject: *mut c_void) -> c_int;
+    pub fn wxGrid_AreVertGridLinesClipped(pObject: *mut c_void) -> c_int;
+    pub fn wxGrid_CanDragCell(pObject: *mut c_void) -> c_int;
+    pub fn wxGrid_CanDragColLabelSize(pObject: *mut c_void) -> c_int;
+    pub fn wxGrid_CanDragColMove(pObject: *mut c_void) -> c_int;
+    pub fn wxGrid_CanDragGridColEdges(pObject: *mut c_void) -> c_int;
+    pub fn wxGrid_CanDragGridRowEdges(pObject: *mut c_void) -> c_int;
+    pub fn wxGrid_CanDragRowLabelSize(pObject: *mut c_void) -> c_int;
+    pub fn wxGrid_CanDragRowMove(pObject: *mut c_void) -> c_int;
+    pub fn wxGrid_CancelMouseCapture(pObject: *mut c_void);
+    pub fn wxGrid_ClipHorzGridLines(pObject: *mut c_void, clip: c_int);
+    pub fn wxGrid_ClipVertGridLines(pObject: *mut c_void, clip: c_int);
+    pub fn wxGrid_CopySelection(pObject: *mut c_void) -> c_int;
+    pub fn wxGrid_DisableColResize(pObject: *mut c_void, col: c_int);
+    pub fn wxGrid_DisableDragCell(pObject: *mut c_void);
+    pub fn wxGrid_DisableDragColLabelSize(pObject: *mut c_void);
+    pub fn wxGrid_DisableDragColMove(pObject: *mut c_void);
+    pub fn wxGrid_DisableDragRowLabelSize(pObject: *mut c_void);
+    pub fn wxGrid_DisableDragRowMove(pObject: *mut c_void);
+    pub fn wxGrid_DisableHidingColumns(pObject: *mut c_void);
+    pub fn wxGrid_EnableColResize(pObject: *mut c_void, col: c_int);
+    pub fn wxGrid_EnableRowResize(pObject: *mut c_void, row: c_int);
+    pub fn wxGrid_GetCellFitMode(pObject: *mut c_void, row: c_int, col: c_int) -> *mut c_void;
+    pub fn wxGrid_GetCellOverflow(pObject: *mut c_void, row: c_int, col: c_int) -> c_int;
+    pub fn wxGrid_GetColLabelMinimalSize(pObject: *mut c_void) -> c_int;
+    pub fn wxGrid_GetColLabelTextOrientation(pObject: *mut c_void) -> c_int;
+    pub fn wxGrid_GetColMinimalAcceptableWidth(pObject: *mut c_void) -> c_int;
+    pub fn wxGrid_GetColSizes(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxGrid_GetCornerLabelValue(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxGrid_GetDefaultCellFitMode(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxGrid_GetDefaultCellOverflow(pObject: *mut c_void) -> c_int;
+    pub fn wxGrid_GetFirstFullyVisibleColumn(pObject: *mut c_void) -> c_int;
+    pub fn wxGrid_GetFirstFullyVisibleRow(pObject: *mut c_void) -> c_int;
+    pub fn wxGrid_GetFrozenColGridWindow(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxGrid_GetFrozenColLabelWindow(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxGrid_GetFrozenCornerGridWindow(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxGrid_GetFrozenRowGridWindow(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxGrid_GetFrozenRowLabelWindow(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxGrid_GetGridColHeader(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxGrid_GetGridColLabelWindow(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxGrid_GetGridCornerLabelWindow(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxGrid_GetGridCursorCoords(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxGrid_GetGridFrozenBorderColour(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxGrid_GetGridFrozenBorderPenWidth(pObject: *mut c_void) -> c_int;
+    pub fn wxGrid_GetGridRowLabelWindow(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxGrid_GetGridWindow(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxGrid_GetNumberFrozenCols(pObject: *mut c_void) -> c_int;
+    pub fn wxGrid_GetNumberFrozenRows(pObject: *mut c_void) -> c_int;
+    pub fn wxGrid_GetOrCreateCellAttr(pObject: *mut c_void, row: c_int, col: c_int) -> *mut c_void;
+    pub fn wxGrid_GetRowHeight(pObject: *mut c_void, row: c_int) -> c_int;
+    pub fn wxGrid_GetRowLabelMinimalSize(pObject: *mut c_void) -> c_int;
+    pub fn wxGrid_GetRowMinimalAcceptableHeight(pObject: *mut c_void) -> c_int;
+    pub fn wxGrid_GetRowSizes(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxGrid_GetScrollLineX(pObject: *mut c_void) -> c_int;
+    pub fn wxGrid_GetScrollLineY(pObject: *mut c_void) -> c_int;
+    pub fn wxGrid_GetSelectedColBlocks(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxGrid_GetSelectedRowBlocks(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxGrid_GoToCell(pObject: *mut c_void, row: c_int, col: c_int);
+    pub fn wxGrid_HideColLabels(pObject: *mut c_void);
+    pub fn wxGrid_InvalidateOverlaySelection(pObject: *mut c_void);
+    pub fn wxGrid_IsColLabelHighlighted(pObject: *mut c_void, col: c_int) -> c_int;
+    pub fn wxGrid_IsColShown(pObject: *mut c_void, col: c_int) -> c_int;
+    pub fn wxGrid_IsRowLabelHighlighted(pObject: *mut c_void, row: c_int) -> c_int;
+    pub fn wxGrid_IsRowShown(pObject: *mut c_void, row: c_int) -> c_int;
+    pub fn wxGrid_IsUsingNativeHeader(pObject: *mut c_void) -> c_int;
+    pub fn wxGrid_RefreshArea(pObject: *mut c_void, areas: c_int);
+    pub fn wxGrid_RefreshAttr(pObject: *mut c_void, row: c_int, col: c_int);
+    pub fn wxGrid_RefreshBlock(pObject: *mut c_void, topRow: c_int, leftCol: c_int, bottomRow: c_int, rightCol: c_int);
+    pub fn wxGrid_ResetRowPos(pObject: *mut c_void);
+    pub fn wxGrid_SetColLabelMinimalSize(pObject: *mut c_void, height: c_int);
+    pub fn wxGrid_SetColLabelTextOrientation(pObject: *mut c_void, textOrientation: c_int);
+    pub fn wxGrid_SetColMinimalAcceptableWidth(pObject: *mut c_void, width: c_int);
+    pub fn wxGrid_SetCornerLabelValue(pObject: *mut c_void, value: *mut c_void);
+    pub fn wxGrid_SetGridFrozenBorderPenWidth(pObject: *mut c_void, width: c_int);
+    pub fn wxGrid_SetRowLabelMinimalSize(pObject: *mut c_void, width: c_int);
+    pub fn wxGrid_SetRowMinimalAcceptableHeight(pObject: *mut c_void, width: c_int);
+    pub fn wxGrid_SetRowPos(pObject: *mut c_void, idx: c_int, pos: c_int);
+    pub fn wxGrid_SetScrollLineX(pObject: *mut c_void, xPos: c_int);
+    pub fn wxGrid_SetScrollLineY(pObject: *mut c_void, yPos: c_int);
+    pub fn wxGrid_UnsetSortingColumn(pObject: *mut c_void);
+    pub fn wxGrid_UpdateGridWindows(pObject: *mut c_void);
+    pub fn wxGrid_UsesOverlaySelection(pObject: *mut c_void) -> c_int;
+    pub fn wxGrid_GetColGridLinePen(pObject: *mut c_void, col: c_int) -> *mut c_void;
+    pub fn wxGrid_GetRowGridLinePen(pObject: *mut c_void, row: c_int) -> *mut c_void;
+    pub fn wxGrid_GetDefaultGridLinePen(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxGrid_CellToGridWindow(pObject: *mut c_void, row: c_int, col: c_int) -> *mut c_void;
+    pub fn wxGrid_DevicePosToGridWindow(pObject: *mut c_void, xPos: c_int, yPos: c_int) -> *mut c_void;
+    pub fn wxGrid_AppendCols(pObject: *mut c_void, numCols: c_int, updateLabels: c_int) -> c_int;
+    pub fn wxGrid_HideRowLabels(pObject: *mut c_void);
+    pub fn wxGrid_SetColFormatDate(pObject: *mut c_void, col: c_int, format: *mut c_void);
+    pub fn wxGrid_AppendRows(pObject: *mut c_void, numRows: c_int, updateLabels: c_int) -> c_int;
+    pub fn wxGrid_AutoSize(pObject: *mut c_void);
+    pub fn wxGrid_AutoSizeColumn(pObject: *mut c_void, col: c_int, setAsMin: c_int);
+    pub fn wxGrid_AutoSizeColumns(pObject: *mut c_void, setAsMin: c_int);
+    pub fn wxGrid_AutoSizeRow(pObject: *mut c_void, row: c_int, setAsMin: c_int);
+    pub fn wxGrid_AutoSizeRows(pObject: *mut c_void, setAsMin: c_int);
+    pub fn wxGrid_BeginBatch(pObject: *mut c_void);
+    pub fn wxGrid_BlockToDeviceRect(pObject: *mut c_void, top: c_int, left: c_int, bottom: c_int, right: c_int) -> *mut c_void;
+    pub fn wxGrid_CanDragColSize(pObject: *mut c_void, col: c_int) -> c_int;
+    pub fn wxGrid_CanDragGridSize(pObject: *mut c_void) -> c_int;
+    pub fn wxGrid_CanDragRowSize(pObject: *mut c_void, row: c_int) -> c_int;
+    pub fn wxGrid_CanEnableCellControl(pObject: *mut c_void) -> c_int;
+    pub fn wxGrid_CellToRect(pObject: *mut c_void, row: c_int, col: c_int) -> *mut c_void;
+    pub fn wxGrid_ClearGrid(pObject: *mut c_void);
+    pub fn wxGrid_ClearSelection(pObject: *mut c_void);
+    pub fn wxGrid_Create(parent: *mut c_void, id: c_int, left: c_int, top: c_int, width: c_int, height: c_int, style: c_int) -> *mut c_void;
+    pub fn wxGrid_CreateGrid(pObject: *mut c_void, rows: c_int, cols: c_int, selmode: c_int);
+    pub fn wxGrid_DeleteCols(pObject: *mut c_void, pos: c_int, numCols: c_int, updateLabels: c_int) -> c_int;
+    pub fn wxGrid_DeleteRows(pObject: *mut c_void, pos: c_int, numRows: c_int, updateLabels: c_int) -> c_int;
+    pub fn wxGrid_DisableCellEditControl(pObject: *mut c_void);
+    pub fn wxGrid_DisableDragColSize(pObject: *mut c_void);
+    pub fn wxGrid_DisableDragGridSize(pObject: *mut c_void);
+    pub fn wxGrid_DisableDragRowSize(pObject: *mut c_void);
+    pub fn wxGrid_DrawAllGridLines(pObject: *mut c_void, dc: *mut c_void, reg: *mut c_void);
+    pub fn wxGrid_DrawCell(pObject: *mut c_void, dc: *mut c_void, row: c_int, col: c_int);
+    pub fn wxGrid_DrawCellBorder(pObject: *mut c_void, dc: *mut c_void, row: c_int, col: c_int);
+    pub fn wxGrid_DrawCellHighlight(pObject: *mut c_void, dc: *mut c_void, attr: *mut c_void);
+    pub fn wxGrid_DrawColLabel(pObject: *mut c_void, dc: *mut c_void, col: c_int);
+    pub fn wxGrid_DrawColLabels(pObject: *mut c_void, dc: *mut c_void);
+    pub fn wxGrid_DrawGridSpace(pObject: *mut c_void, dc: *mut c_void);
+    pub fn wxGrid_DrawRowLabel(pObject: *mut c_void, dc: *mut c_void, row: c_int);
+    pub fn wxGrid_DrawRowLabels(pObject: *mut c_void, dc: *mut c_void);
+    pub fn wxGrid_DrawTextRectangle(pObject: *mut c_void, dc: *mut c_void, txt: *mut c_void, x: c_int, y: c_int, width: c_int, height: c_int, horizontalAlignment: c_int, verticalAlignment: c_int);
+    pub fn wxGrid_EnableCellEditControl(pObject: *mut c_void, enable: c_int);
+    pub fn wxGrid_EnableDragColSize(pObject: *mut c_void, enable: c_int);
+    pub fn wxGrid_EnableDragGridSize(pObject: *mut c_void, enable: c_int);
+    pub fn wxGrid_EnableDragRowSize(pObject: *mut c_void, enable: c_int);
+    pub fn wxGrid_EnableEditing(pObject: *mut c_void, edit: c_int);
+    pub fn wxGrid_EnableGridLines(pObject: *mut c_void, enable: c_int);
+    pub fn wxGrid_EndBatch(pObject: *mut c_void);
+    pub fn wxGrid_GetBatchCount(pObject: *mut c_void) -> c_int;
+    pub fn wxGrid_GetCellAlignment(pObject: *mut c_void, row: c_int, col: c_int, horiz: *mut c_int, vert: *mut c_int);
+    pub fn wxGrid_GetCellBackgroundColour(pObject: *mut c_void, row: c_int, col: c_int, colour: *mut c_void);
+    pub fn wxGrid_GetCellEditor(pObject: *mut c_void, row: c_int, col: c_int) -> *mut c_void;
+    pub fn wxGrid_GetCellFont(pObject: *mut c_void, row: c_int, col: c_int, font: *mut c_void);
+    pub fn wxGrid_GetCellHighlightColour(pObject: *mut c_void, ref_: *mut c_void);
+    pub fn wxGrid_GetCellRenderer(pObject: *mut c_void, row: c_int, col: c_int) -> *mut c_void;
+    pub fn wxGrid_GetCellTextColour(pObject: *mut c_void, row: c_int, col: c_int, colour: *mut c_void);
+    pub fn wxGrid_GetCellValue(pObject: *mut c_void, row: c_int, col: c_int) -> *mut c_void;
+    pub fn wxGrid_GetColLabelAlignment(pObject: *mut c_void, horiz: *mut c_int, vert: *mut c_int);
+    pub fn wxGrid_GetColLabelSize(pObject: *mut c_void) -> c_int;
+    pub fn wxGrid_GetColLabelValue(pObject: *mut c_void, col: c_int) -> *mut c_void;
+    pub fn wxGrid_GetColSize(pObject: *mut c_void, col: c_int) -> c_int;
+    pub fn wxGrid_GetDefaultCellAlignment(pObject: *mut c_void, horiz: *mut c_int, vert: *mut c_int);
+    pub fn wxGrid_GetDefaultCellBackgroundColour(pObject: *mut c_void, ref_: *mut c_void);
+    pub fn wxGrid_GetDefaultCellFont(pObject: *mut c_void, ref_: *mut c_void);
+    pub fn wxGrid_GetDefaultCellTextColour(pObject: *mut c_void, ref_: *mut c_void);
+    pub fn wxGrid_GetDefaultColLabelSize(pObject: *mut c_void) -> c_int;
+    pub fn wxGrid_GetDefaultColSize(pObject: *mut c_void) -> c_int;
+    pub fn wxGrid_GetDefaultEditor(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxGrid_GetDefaultEditorForCell(pObject: *mut c_void, row: c_int, col: c_int) -> *mut c_void;
+    pub fn wxGrid_GetDefaultEditorForType(pObject: *mut c_void, typeName: *mut c_void) -> *mut c_void;
+    pub fn wxGrid_GetDefaultRenderer(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxGrid_GetDefaultRendererForCell(pObject: *mut c_void, row: c_int, col: c_int) -> *mut c_void;
+    pub fn wxGrid_GetDefaultRendererForType(pObject: *mut c_void, typeName: *mut c_void) -> *mut c_void;
+    pub fn wxGrid_GetDefaultRowLabelSize(pObject: *mut c_void) -> c_int;
+    pub fn wxGrid_GetDefaultRowSize(pObject: *mut c_void) -> c_int;
+    pub fn wxGrid_GetGridCursorCol(pObject: *mut c_void) -> c_int;
+    pub fn wxGrid_GetGridCursorRow(pObject: *mut c_void) -> c_int;
+    pub fn wxGrid_GetGridLineColour(pObject: *mut c_void, ref_: *mut c_void);
+    pub fn wxGrid_GetLabelBackgroundColour(pObject: *mut c_void, ref_: *mut c_void);
+    pub fn wxGrid_GetLabelFont(pObject: *mut c_void, ref_: *mut c_void);
+    pub fn wxGrid_GetLabelTextColour(pObject: *mut c_void, ref_: *mut c_void);
+    pub fn wxGrid_GetNumberCols(pObject: *mut c_void) -> c_int;
+    pub fn wxGrid_GetNumberRows(pObject: *mut c_void) -> c_int;
+    pub fn wxGrid_GetRowLabelAlignment(pObject: *mut c_void, horiz: *mut c_int, vert: *mut c_int);
+    pub fn wxGrid_GetRowLabelSize(pObject: *mut c_void) -> c_int;
+    pub fn wxGrid_GetRowLabelValue(pObject: *mut c_void, row: c_int) -> *mut c_void;
+    pub fn wxGrid_GetRowSize(pObject: *mut c_void, row: c_int) -> c_int;
+    pub fn wxGrid_GetSelectionBackground(pObject: *mut c_void, ref_: *mut c_void);
+    pub fn wxGrid_GetSelectionForeground(pObject: *mut c_void, ref_: *mut c_void);
+    pub fn wxGrid_GetTable(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxGrid_GetTextBoxSize(pObject: *mut c_void, dc: *mut c_void, count: c_int, lines: *mut c_void, width: *mut c_void, height: *mut c_void);
+    pub fn wxGrid_GridLinesEnabled(pObject: *mut c_void) -> c_int;
+    pub fn wxGrid_HideCellEditControl(pObject: *mut c_void);
+    pub fn wxGrid_InsertCols(pObject: *mut c_void, pos: c_int, numCols: c_int, updateLabels: c_int) -> c_int;
+    pub fn wxGrid_InsertRows(pObject: *mut c_void, pos: c_int, numRows: c_int, updateLabels: c_int) -> c_int;
+    pub fn wxGrid_IsCellEditControlEnabled(pObject: *mut c_void) -> c_int;
+    pub fn wxGrid_IsCellEditControlShown(pObject: *mut c_void) -> c_int;
+    pub fn wxGrid_IsCurrentCellReadOnly(pObject: *mut c_void) -> c_int;
+    pub fn wxGrid_IsEditable(pObject: *mut c_void) -> c_int;
+    pub fn wxGrid_IsInSelection(pObject: *mut c_void, row: c_int, col: c_int) -> c_int;
+    pub fn wxGrid_IsReadOnly(pObject: *mut c_void, row: c_int, col: c_int) -> c_int;
+    pub fn wxGrid_IsSelection(pObject: *mut c_void) -> c_int;
+    pub fn wxGrid_IsVisible(pObject: *mut c_void, row: c_int, col: c_int, wholeCellVisible: c_int) -> c_int;
+    pub fn wxGrid_MakeCellVisible(pObject: *mut c_void, row: c_int, col: c_int);
+    pub fn wxGrid_MoveCursorDown(pObject: *mut c_void, expandSelection: c_int) -> c_int;
+    pub fn wxGrid_MoveCursorDownBlock(pObject: *mut c_void, expandSelection: c_int) -> c_int;
+    pub fn wxGrid_MoveCursorLeft(pObject: *mut c_void, expandSelection: c_int) -> c_int;
+    pub fn wxGrid_MoveCursorLeftBlock(pObject: *mut c_void, expandSelection: c_int) -> c_int;
+    pub fn wxGrid_MoveCursorRight(pObject: *mut c_void, expandSelection: c_int) -> c_int;
+    pub fn wxGrid_MoveCursorRightBlock(pObject: *mut c_void, expandSelection: c_int) -> c_int;
+    pub fn wxGrid_MoveCursorUp(pObject: *mut c_void, expandSelection: c_int) -> c_int;
+    pub fn wxGrid_MoveCursorUpBlock(pObject: *mut c_void, expandSelection: c_int) -> c_int;
+    pub fn wxGrid_MovePageDown(pObject: *mut c_void) -> c_int;
+    pub fn wxGrid_MovePageUp(pObject: *mut c_void) -> c_int;
+    pub fn wxGrid_ProcessTableMessage(pObject: *mut c_void, evt: *mut c_void) -> c_int;
+    pub fn wxGrid_RegisterDataType(pObject: *mut c_void, typeName: *mut c_void, renderer: *mut c_void, editor: *mut c_void);
+    pub fn wxGrid_SaveEditControlValue(pObject: *mut c_void);
+    pub fn wxGrid_SelectAll(pObject: *mut c_void);
+    pub fn wxGrid_SelectBlock(pObject: *mut c_void, topRow: c_int, leftCol: c_int, bottomRow: c_int, rightCol: c_int, addToSelected: c_int);
+    pub fn wxGrid_SelectCol(pObject: *mut c_void, col: c_int, addToSelected: c_int);
+    pub fn wxGrid_SelectRow(pObject: *mut c_void, row: c_int, addToSelected: c_int);
+    pub fn wxGrid_SetCellAlignment(pObject: *mut c_void, row: c_int, col: c_int, horiz: c_int, vert: c_int);
+    pub fn wxGrid_SetCellBackgroundColour(pObject: *mut c_void, row: c_int, col: c_int, colour: *mut c_void);
+    pub fn wxGrid_SetCellEditor(pObject: *mut c_void, row: c_int, col: c_int, editor: *mut c_void);
+    pub fn wxGrid_SetCellFont(pObject: *mut c_void, row: c_int, col: c_int, font: *mut c_void);
+    pub fn wxGrid_SetCellHighlightColour(pObject: *mut c_void, col: *mut c_void);
+    pub fn wxGrid_SetCellRenderer(pObject: *mut c_void, row: c_int, col: c_int, renderer: *mut c_void);
+    pub fn wxGrid_SetCellTextColour(pObject: *mut c_void, row: c_int, col: c_int, colour: *mut c_void);
+    pub fn wxGrid_SetCellValue(pObject: *mut c_void, row: c_int, col: c_int, str: *mut c_void);
+    pub fn wxGrid_SetColAttr(pObject: *mut c_void, col: c_int, attr: *mut c_void);
+    pub fn wxGrid_SetColFormatBool(pObject: *mut c_void, col: c_int);
+    pub fn wxGrid_SetColFormatCustom(pObject: *mut c_void, col: c_int, typeName: *mut c_void);
+    pub fn wxGrid_SetColFormatFloat(pObject: *mut c_void, col: c_int, width: c_int, precision: c_int);
+    pub fn wxGrid_SetColFormatNumber(pObject: *mut c_void, col: c_int);
+    pub fn wxGrid_SetColLabelAlignment(pObject: *mut c_void, horiz: c_int, vert: c_int);
+    pub fn wxGrid_SetColLabelSize(pObject: *mut c_void, height: c_int);
+    pub fn wxGrid_SetColLabelValue(pObject: *mut c_void, col: c_int, label: *mut c_void);
+    pub fn wxGrid_SetColMinimalWidth(pObject: *mut c_void, col: c_int, width: c_int);
+    pub fn wxGrid_SetColSize(pObject: *mut c_void, col: c_int, width: c_int);
+    pub fn wxGrid_SetDefaultCellAlignment(pObject: *mut c_void, horiz: c_int, vert: c_int);
+    pub fn wxGrid_SetDefaultCellBackgroundColour(pObject: *mut c_void, colour: *mut c_void);
+    pub fn wxGrid_SetDefaultCellFont(pObject: *mut c_void, font: *mut c_void);
+    pub fn wxGrid_SetDefaultCellTextColour(pObject: *mut c_void, colour: *mut c_void);
+    pub fn wxGrid_SetDefaultColSize(pObject: *mut c_void, width: c_int, resizeExistingCols: c_int);
+    pub fn wxGrid_SetDefaultEditor(pObject: *mut c_void, editor: *mut c_void);
+    pub fn wxGrid_SetDefaultRenderer(pObject: *mut c_void, renderer: *mut c_void);
+    pub fn wxGrid_SetDefaultRowSize(pObject: *mut c_void, height: c_int, resizeExistingRows: c_int);
+    pub fn wxGrid_SetGridCursor(pObject: *mut c_void, row: c_int, col: c_int);
+    pub fn wxGrid_SetGridLineColour(pObject: *mut c_void, col: *mut c_void);
+    pub fn wxGrid_SetLabelBackgroundColour(pObject: *mut c_void, colour: *mut c_void);
+    pub fn wxGrid_SetLabelFont(pObject: *mut c_void, font: *mut c_void);
+    pub fn wxGrid_SetLabelTextColour(pObject: *mut c_void, colour: *mut c_void);
+    pub fn wxGrid_SetMargins(pObject: *mut c_void, extraWidth: c_int, extraHeight: c_int);
+    pub fn wxGrid_SetReadOnly(pObject: *mut c_void, row: c_int, col: c_int, isReadOnly: c_int);
+    pub fn wxGrid_SetRowAttr(pObject: *mut c_void, row: c_int, attr: *mut c_void);
+    pub fn wxGrid_SetRowLabelAlignment(pObject: *mut c_void, horiz: c_int, vert: c_int);
+    pub fn wxGrid_SetRowLabelSize(pObject: *mut c_void, width: c_int);
+    pub fn wxGrid_SetRowLabelValue(pObject: *mut c_void, row: c_int, label: *mut c_void);
+    pub fn wxGrid_SetRowMinimalHeight(pObject: *mut c_void, row: c_int, width: c_int);
+    pub fn wxGrid_SetRowSize(pObject: *mut c_void, row: c_int, height: c_int);
+    pub fn wxGrid_SetSelectionBackground(pObject: *mut c_void, colour: *mut c_void);
+    pub fn wxGrid_SetSelectionForeground(pObject: *mut c_void, colour: *mut c_void);
+    pub fn wxGrid_SetSelectionMode(pObject: *mut c_void, selmode: c_int);
+    pub fn wxGrid_SetTable(pObject: *mut c_void, table: *mut c_void, takeOwnership: c_int, selmode: c_int) -> c_int;
+    pub fn wxGrid_ShowCellEditControl(pObject: *mut c_void);
+    pub fn wxGrid_StringToLines(pObject: *mut c_void, value: *mut c_void, lines: *mut c_void) -> c_int;
+    pub fn wxGrid_XToCol(pObject: *mut c_void, x: c_int, clipToMinMax: c_int) -> c_int;
+    pub fn wxGrid_XToEdgeOfCol(pObject: *mut c_void, x: c_int) -> c_int;
+    pub fn wxGrid_XYToCell(pObject: *mut c_void, x: c_int, y: c_int, row: *mut c_int, col: *mut c_int);
+    pub fn wxGrid_YToEdgeOfRow(pObject: *mut c_void, y: c_int) -> c_int;
+    pub fn wxGrid_YToRow(pObject: *mut c_void, y: c_int, clipToMinMax: c_int) -> c_int;
+    pub fn wxGrid_GetSelectedCells(pObject: *mut c_void, array: *mut c_void);
+    pub fn wxGrid_GetSelectionBlockTopLeft(pObject: *mut c_void, array: *mut c_void);
+    pub fn wxGrid_GetSelectionBlockBottomRight(pObject: *mut c_void, array: *mut c_void);
+    pub fn wxGrid_GetSelectedBlocks(pObject: *mut c_void, array: *mut c_void);
+    pub fn wxGrid_GetSelectedRows(pObject: *mut c_void, array: *mut c_void) -> c_int;
+    pub fn wxGrid_GetSelectedCols(pObject: *mut c_void, array: *mut c_void) -> c_int;
+    pub fn wxGrid_GetCellSize(pObject: *mut c_void, row: c_int, col: c_int, srow: *mut c_int, scol: *mut c_int);
+    pub fn wxGrid_SetCellSize(pObject: *mut c_void, row: c_int, col: c_int, srow: c_int, scol: c_int);
+    pub fn wxGrid_FreezeTo(pObject: *mut c_void, row: c_int, col: c_int) -> c_int;
+    pub fn wxGrid_IsFrozen(pObject: *mut c_void) -> c_int;
+    pub fn wxGrid_SetGridFrozenBorderColour(pObject: *mut c_void, col: *mut c_void);
+    pub fn wxGrid_UseNativeColHeader(pObject: *mut c_void, native: c_int) -> c_int;
+    pub fn wxGrid_SetUseNativeColLabels(pObject: *mut c_void, native: c_int);
+    pub fn wxGrid_EnableHidingColumns(pObject: *mut c_void, enable: c_int) -> c_int;
+    pub fn wxGrid_CanHideColumns(pObject: *mut c_void) -> c_int;
+    pub fn wxGrid_EnableDragRowMove(pObject: *mut c_void, enable: c_int) -> c_int;
+    pub fn wxGrid_EnableDragColMove(pObject: *mut c_void, enable: c_int) -> c_int;
+    pub fn wxGrid_EnableDragCell(pObject: *mut c_void, enable: c_int);
+    pub fn wxGrid_EnableDragRowLabelSize(pObject: *mut c_void, enable: c_int);
+    pub fn wxGrid_EnableDragColLabelSize(pObject: *mut c_void, enable: c_int);
+    pub fn wxGrid_SetTabBehaviour(pObject: *mut c_void, behaviour: c_int);
+    pub fn wxGrid_SetCellOverflow(pObject: *mut c_void, row: c_int, col: c_int, allow: c_int);
+    pub fn wxGrid_SetDefaultCellOverflow(pObject: *mut c_void, allow: c_int);
+    pub fn wxGrid_SetCellFitMode(pObject: *mut c_void, row: c_int, col: c_int, fitMode: *mut c_void);
+    pub fn wxGrid_SetDefaultCellFitMode(pObject: *mut c_void, fitMode: *mut c_void);
+    pub fn wxGrid_GetCornerLabelAlignment(pObject: *mut c_void, horiz: *mut c_int, vert: *mut c_int);
+    pub fn wxGrid_SetCornerLabelAlignment(pObject: *mut c_void, horiz: c_int, vert: c_int);
+    pub fn wxGrid_GetCornerLabelTextOrientation(pObject: *mut c_void) -> c_int;
+    pub fn wxGrid_SetCornerLabelTextOrientation(pObject: *mut c_void, textOrientation: c_int);
+    pub fn wxGrid_GetCellHighlightPenWidth(pObject: *mut c_void) -> c_int;
+    pub fn wxGrid_SetCellHighlightPenWidth(pObject: *mut c_void, width: c_int);
+    pub fn wxGrid_GetCellHighlightROPenWidth(pObject: *mut c_void) -> c_int;
+    pub fn wxGrid_SetCellHighlightROPenWidth(pObject: *mut c_void, width: c_int);
+    pub fn wxGrid_DeselectCell(pObject: *mut c_void, row: c_int, col: c_int);
+    pub fn wxGrid_DeselectCol(pObject: *mut c_void, col: c_int);
+    pub fn wxGrid_DeselectRow(pObject: *mut c_void, row: c_int);
+    pub fn wxGrid_DisableOverlaySelection(pObject: *mut c_void);
+    pub fn wxGrid_ForceRefresh(pObject: *mut c_void);
+    pub fn wxGrid_AutoSizeRowLabelSize(pObject: *mut c_void, row: c_int);
+    pub fn wxGrid_AutoSizeColLabelSize(pObject: *mut c_void, col: c_int);
+    pub fn wxGrid_DisableRowResize(pObject: *mut c_void, row: c_int);
+    pub fn wxGrid_HideCol(pObject: *mut c_void, col: c_int);
+    pub fn wxGrid_ShowCol(pObject: *mut c_void, col: c_int);
+    pub fn wxGrid_HideRow(pObject: *mut c_void, row: c_int);
+    pub fn wxGrid_ShowRow(pObject: *mut c_void, row: c_int);
+    pub fn wxGrid_SetAttr(pObject: *mut c_void, row: c_int, col: c_int, attr: *mut c_void);
+    pub fn wxGrid_AssignTable(pObject: *mut c_void, table: *mut c_void, selmode: c_int);
+    pub fn wxGrid_GetRowPos(pObject: *mut c_void, idx: c_int) -> c_int;
+    pub fn wxGrid_GetColPos(pObject: *mut c_void, idx: c_int) -> c_int;
+    pub fn wxGrid_GetRowAt(pObject: *mut c_void, pos: c_int) -> c_int;
+    pub fn wxGrid_GetColAt(pObject: *mut c_void, pos: c_int) -> c_int;
+    pub fn wxGrid_SetColPos(pObject: *mut c_void, idx: c_int, pos: c_int);
+    pub fn wxGrid_ResetColPos(pObject: *mut c_void);
+    pub fn wxGrid_GetSelectionMode(pObject: *mut c_void) -> c_int;
+    pub fn wxGrid_GetSortingColumn(pObject: *mut c_void) -> c_int;
+    pub fn wxGrid_IsSortingBy(pObject: *mut c_void, col: c_int) -> c_int;
+    pub fn wxGrid_IsSortOrderAscending(pObject: *mut c_void) -> c_int;
+    pub fn wxGrid_SetSortingColumn(pObject: *mut c_void, col: c_int, ascending: c_int);
+    pub fn wxGrid_Render(pObject: *mut c_void, dc: *mut c_void, x: c_int, y: c_int, width: c_int, height: c_int, topLeftRow: c_int, topLeftCol: c_int, bottomRightRow: c_int, bottomRightCol: c_int, style: c_int);
+
+    // wxGridEvent
+    pub fn wxGridEvent_Clone(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxGridEvent_CmdDown(pObject: *mut c_void) -> c_int;
+    pub fn wxGridEvent_GetModifiers(pObject: *mut c_void) -> c_int;
+    pub fn wxGridEvent_HasAnyModifiers(pObject: *mut c_void) -> c_int;
+    pub fn wxGridEvent_HasModifiers(pObject: *mut c_void) -> c_int;
+    pub fn wxGridEvent_RawControlDown(pObject: *mut c_void) -> c_int;
+    pub fn wxGridEvent_SetAltDown(pObject: *mut c_void, down: c_int);
+    pub fn wxGridEvent_SetControlDown(pObject: *mut c_void, down: c_int);
+    pub fn wxGridEvent_SetMetaDown(pObject: *mut c_void, down: c_int);
+    pub fn wxGridEvent_SetRawControlDown(pObject: *mut c_void, down: c_int);
+    pub fn wxGridEvent_SetShiftDown(pObject: *mut c_void, down: c_int);
+    pub fn wxGridEvent_AltDown(pObject: *mut c_void) -> c_int;
+    pub fn wxGridEvent_GetNewCol(pObject: *mut c_void) -> c_int;
+    pub fn wxGridEvent_GetNewRow(pObject: *mut c_void) -> c_int;
+    pub fn wxGridEvent_ControlDown(pObject: *mut c_void) -> c_int;
+    pub fn wxGridEvent_GetCol(pObject: *mut c_void) -> c_int;
+    pub fn wxGridEvent_GetPosition(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxGridEvent_GetRow(pObject: *mut c_void) -> c_int;
+    pub fn wxGridEvent_MetaDown(pObject: *mut c_void) -> c_int;
+    pub fn wxGridEvent_Selecting(pObject: *mut c_void) -> c_int;
+    pub fn wxGridEvent_ShiftDown(pObject: *mut c_void) -> c_int;
+
+    // wxGridSizeEvent
+    pub fn wxGridSizeEvent_Clone(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxGridSizeEvent_CmdDown(pObject: *mut c_void) -> c_int;
+    pub fn wxGridSizeEvent_GetModifiers(pObject: *mut c_void) -> c_int;
+    pub fn wxGridSizeEvent_HasAnyModifiers(pObject: *mut c_void) -> c_int;
+    pub fn wxGridSizeEvent_HasModifiers(pObject: *mut c_void) -> c_int;
+    pub fn wxGridSizeEvent_RawControlDown(pObject: *mut c_void) -> c_int;
+    pub fn wxGridSizeEvent_SetAltDown(pObject: *mut c_void, down: c_int);
+    pub fn wxGridSizeEvent_SetControlDown(pObject: *mut c_void, down: c_int);
+    pub fn wxGridSizeEvent_SetMetaDown(pObject: *mut c_void, down: c_int);
+    pub fn wxGridSizeEvent_SetRawControlDown(pObject: *mut c_void, down: c_int);
+    pub fn wxGridSizeEvent_SetShiftDown(pObject: *mut c_void, down: c_int);
+    pub fn wxGridSizeEvent_GetRowOrCol(pObject: *mut c_void) -> c_int;
+    pub fn wxGridSizeEvent_GetPosition(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxGridSizeEvent_ControlDown(pObject: *mut c_void) -> c_int;
+    pub fn wxGridSizeEvent_MetaDown(pObject: *mut c_void) -> c_int;
+    pub fn wxGridSizeEvent_ShiftDown(pObject: *mut c_void) -> c_int;
+    pub fn wxGridSizeEvent_AltDown(pObject: *mut c_void) -> c_int;
+
+    // wxGridRangeSelectEvent
+    pub fn wxGridRangeSelectEvent_Clone(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxGridRangeSelectEvent_CmdDown(pObject: *mut c_void) -> c_int;
+    pub fn wxGridRangeSelectEvent_GetModifiers(pObject: *mut c_void) -> c_int;
+    pub fn wxGridRangeSelectEvent_HasAnyModifiers(pObject: *mut c_void) -> c_int;
+    pub fn wxGridRangeSelectEvent_HasModifiers(pObject: *mut c_void) -> c_int;
+    pub fn wxGridRangeSelectEvent_RawControlDown(pObject: *mut c_void) -> c_int;
+    pub fn wxGridRangeSelectEvent_SetAltDown(pObject: *mut c_void, down: c_int);
+    pub fn wxGridRangeSelectEvent_SetControlDown(pObject: *mut c_void, down: c_int);
+    pub fn wxGridRangeSelectEvent_SetMetaDown(pObject: *mut c_void, down: c_int);
+    pub fn wxGridRangeSelectEvent_SetRawControlDown(pObject: *mut c_void, down: c_int);
+    pub fn wxGridRangeSelectEvent_SetShiftDown(pObject: *mut c_void, down: c_int);
+    pub fn wxGridRangeSelectEvent_GetTopLeftCoords(pObject: *mut c_void, col: *mut c_void, row: *mut c_void);
+    pub fn wxGridRangeSelectEvent_GetBottomRightCoords(pObject: *mut c_void, col: *mut c_void, row: *mut c_void);
+    pub fn wxGridRangeSelectEvent_GetTopRow(pObject: *mut c_void) -> c_int;
+    pub fn wxGridRangeSelectEvent_GetBottomRow(pObject: *mut c_void) -> c_int;
+    pub fn wxGridRangeSelectEvent_GetLeftCol(pObject: *mut c_void) -> c_int;
+    pub fn wxGridRangeSelectEvent_GetRightCol(pObject: *mut c_void) -> c_int;
+    pub fn wxGridRangeSelectEvent_Selecting(pObject: *mut c_void) -> c_int;
+    pub fn wxGridRangeSelectEvent_ControlDown(pObject: *mut c_void) -> c_int;
+    pub fn wxGridRangeSelectEvent_MetaDown(pObject: *mut c_void) -> c_int;
+    pub fn wxGridRangeSelectEvent_ShiftDown(pObject: *mut c_void) -> c_int;
+    pub fn wxGridRangeSelectEvent_AltDown(pObject: *mut c_void) -> c_int;
+
+    // wxGridEditorCreatedEvent
+    pub fn wxGridEditorCreatedEvent_Clone(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxGridEditorCreatedEvent_GetWindow(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxGridEditorCreatedEvent_GetCol(pObject: *mut c_void) -> c_int;
+    pub fn wxGridEditorCreatedEvent_GetControl(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxGridEditorCreatedEvent_GetRow(pObject: *mut c_void) -> c_int;
+    pub fn wxGridEditorCreatedEvent_SetCol(pObject: *mut c_void, col: c_int);
+    pub fn wxGridEditorCreatedEvent_SetControl(pObject: *mut c_void, ctrl: *mut c_void);
+    pub fn wxGridEditorCreatedEvent_SetRow(pObject: *mut c_void, row: c_int);
+
+    // wxDataViewItem
+    pub fn wxDataViewItem_Unset(pObject: *mut c_void);
+    pub fn wxDataViewItem_Create(id: *mut c_void) -> *mut c_void;
+    pub fn wxDataViewItem_Delete(item: *mut c_void);
+    pub fn wxDataViewItem_GetID(item: *mut c_void) -> *mut c_void;
+    pub fn wxDataViewItem_IsOk(item: *mut c_void) -> c_int;
+
     // kwxMSAA
     pub fn kwxMSAA_FromWindow(window: *mut c_void, objectId: c_int) -> *mut c_void;
     pub fn kwxMSAA_Release(accessible: *mut c_void);
@@ -9215,6 +14165,7 @@ extern "C" {
     pub fn kwxMSAA_GetDescriptionWithStatus(accessible: *mut c_void, childId: c_int, result: *mut c_int) -> *mut c_void;
     pub fn kwxMSAA_GetState(accessible: *mut c_void, childId: c_int) -> c_int;
     pub fn kwxMSAA_GetChild(accessible: *mut c_void, childId: c_int) -> *mut c_void;
+    pub fn kwxMSAA_GetChildWithStatus(accessible: *mut c_void, childId: c_int, result: *mut c_int) -> *mut c_void;
     pub fn kwxMSAA_GetAccessibleChildCount(accessible: *mut c_void) -> c_int;
     pub fn kwxMSAA_GetAccessibleChild(accessible: *mut c_void, index: c_int) -> *mut c_void;
 
@@ -9362,6 +14313,7 @@ extern "C" {
     pub fn wxProcess_IsInputAvailable(pObject: *mut c_void) -> c_int;
     pub fn wxProcess_IsErrorAvailable(pObject: *mut c_void) -> c_int;
     pub fn wxProcess_IsInputOpened(pObject: *mut c_void) -> c_int;
+    pub fn wxProcess_SetPid(pObject: *mut c_void, pid: c_long);
     pub fn wxProcess_CloseOutput(pObject: *mut c_void);
     pub fn wxProcess_CreateDefault(parent: *mut c_void, id: c_int) -> *mut c_void;
     pub fn wxProcess_CreateRedirect(parent: *mut c_void, redirect: c_int) -> *mut c_void;
@@ -9458,6 +14410,7 @@ extern "C" {
     pub fn wxPropertyGridPageState_IsInNonCatMode(pObject: *mut c_void) -> c_int;
     pub fn wxPropertyGridPageState_CheckColumnWidths(pObject: *mut c_void, width_change: c_int);
     pub fn wxPropertyGridPageState_VirtualHeightChanged(pObject: *mut c_void);
+    pub fn wxPropertyGridPageState_EnsureVirtualHeight(pObject: *mut c_void);
 
     // wxPropertyGridInterface
     pub fn wxPropertyGridInterface_GetPropertyByName(pObject: *mut c_void, name: *mut c_void) -> *mut c_void;
@@ -9558,6 +14511,9 @@ extern "C" {
     pub fn wxPropertyGridInterface_GetEditorByName(name: *mut c_void) -> *mut c_void;
     pub fn wxPropertyGridInterface_InitAllTypeHandlers();
     pub fn wxPropertyGridInterface_SetBoolChoices(trueChoice: *mut c_void, falseChoice: *mut c_void);
+    pub fn wxPropertyGridInterface_GetPropertyByNameSub(pObject: *mut c_void, name: *mut c_void, subname: *mut c_void) -> *mut c_void;
+    pub fn wxPropertyGridInterface_GetPropertyByNameA(pObject: *mut c_void, name: *mut c_void) -> *mut c_void;
+    pub fn wxPropertyGridInterface_GetVIterator(pObject: *mut c_void, flags: c_int) -> *mut c_void;
 
     // wxPropertyGrid
     pub fn wxPropertyGrid_GetColumnCount(pObject: *mut c_void) -> c_int;
@@ -9640,6 +14596,21 @@ extern "C" {
     pub fn wxPropertyGrid_AddActionTrigger(pObject: *mut c_void, action: c_int, keycode: c_int, modifiers: c_int);
     pub fn wxPropertyGrid_ClearActionTriggers(pObject: *mut c_void, action: c_int);
     pub fn wxPropertyGrid_SetFont(pObject: *mut c_void, font: *mut c_void) -> c_int;
+    pub fn wxPropertyGrid_AutoGetTranslation(enable: c_int);
+    pub fn wxPropertyGrid_ExpandEscapeSequences(dest: *mut c_void, source: *mut c_void) -> *mut c_void;
+    pub fn wxPropertyGrid_IsSmallScreen() -> c_int;
+    pub fn wxPropertyGrid_EnableSystemTheme(pObject: *mut c_void, enable: c_int);
+    pub fn wxPropertyGrid_IsSystemThemeDisabled(pObject: *mut c_void) -> c_int;
+    pub fn wxPropertyGrid_GetCommonValueCount(pObject: *mut c_void) -> c_uint;
+    pub fn wxPropertyGrid_GetCommonValueLabel(pObject: *mut c_void, index: c_uint) -> *mut c_void;
+    pub fn wxPropertyGrid_GetItemAtY(pObject: *mut c_void, y: c_int) -> *mut c_void;
+    pub fn wxPropertyGrid_GetPrimaryEditor(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxPropertyGrid_GetUnspecifiedCommonValue(pObject: *mut c_void) -> c_int;
+    pub fn wxPropertyGrid_SetUnspecifiedCommonValue(pObject: *mut c_void, index: c_int);
+    pub fn wxPropertyGrid_SetCurControlBoldFont(pObject: *mut c_void);
+    pub fn wxPropertyGrid_SetupTextCtrlValue(pObject: *mut c_void, text: *mut c_void);
+    pub fn wxPropertyGrid_WasValueChangedInEvent(pObject: *mut c_void) -> c_int;
+    pub fn wxPropertyGrid_GetStatusBar(pObject: *mut c_void) -> *mut c_void;
     pub fn wxPropertyGrid_GetPropertyValue(pObject: *mut c_void, id: *mut c_void) -> *mut c_void;
     pub fn wxPropertyGrid_SetPropertyValue(pObject: *mut c_void, id: *mut c_void, value: *mut c_void);
     pub fn wxPropertyGrid_SetPropertyValueUnspecified(pObject: *mut c_void, id: *mut c_void);
@@ -9661,6 +14632,21 @@ extern "C" {
     pub fn wxPropertyGridPage_IsHandlingAllEvents(pObject: *mut c_void) -> c_int;
     pub fn wxPropertyGridPage_OnShow(pObject: *mut c_void);
     pub fn wxPropertyGridPage_RefreshProperty(pObject: *mut c_void, property: *mut c_void);
+    pub fn wxPropertyGridPage_CheckColumnWidths(pObject: *mut c_void, width_change: c_int);
+    pub fn wxPropertyGridPage_EnableCategories(pObject: *mut c_void, enable: c_int) -> c_int;
+    pub fn wxPropertyGridPage_EnsureVirtualHeight(pObject: *mut c_void);
+    pub fn wxPropertyGridPage_GetActualVirtualHeight(pObject: *mut c_void) -> c_uint;
+    pub fn wxPropertyGridPage_GetColumnCount(pObject: *mut c_void) -> c_uint;
+    pub fn wxPropertyGridPage_GetColumnMinWidth(pObject: *mut c_void, column: c_int) -> c_int;
+    pub fn wxPropertyGridPage_GetColumnWidth(pObject: *mut c_void, column: c_uint) -> c_int;
+    pub fn wxPropertyGridPage_GetGrid(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxPropertyGridPage_GetLastItem(pObject: *mut c_void, flags: c_int) -> *mut c_void;
+    pub fn wxPropertyGridPage_GetVirtualHeight(pObject: *mut c_void) -> c_uint;
+    pub fn wxPropertyGridPage_GetVirtualWidth(pObject: *mut c_void) -> c_int;
+    pub fn wxPropertyGridPage_IsDisplayed(pObject: *mut c_void) -> c_int;
+    pub fn wxPropertyGridPage_IsInNonCatMode(pObject: *mut c_void) -> c_int;
+    pub fn wxPropertyGridPage_VirtualHeightChanged(pObject: *mut c_void);
+    pub fn wxPropertyGridPage_DoInsert(pObject: *mut c_void, parent: *mut c_void, index: c_int, property: *mut c_void) -> *mut c_void;
     pub fn wxPropertyGridPage_Clear(pObject: *mut c_void);
     pub fn wxPropertyGridPage_GetIndex(pObject: *mut c_void) -> c_int;
     pub fn wxPropertyGridPage_GetRoot(pObject: *mut c_void) -> *mut c_void;
@@ -9673,6 +14659,9 @@ extern "C" {
 
     // wxIntProperty
     pub fn wxIntProperty_Delete(pObject: *mut c_void);
+    pub fn wxIntProperty_AddSpinStepValue(pObject: *mut c_void, step_scale: c_long) -> *mut c_void;
+    pub fn wxIntProperty_GetClassValidator() -> *mut c_void;
+    pub fn wxIntProperty_UseSpinMotion(pObject: *mut c_void) -> c_int;
     pub fn wxIntProperty_Create(label: *mut c_void, name: *mut c_void, value: c_int) -> *mut c_void;
 
     // wxBoolProperty
@@ -9681,24 +14670,35 @@ extern "C" {
 
     // wxFloatProperty
     pub fn wxFloatProperty_Delete(pObject: *mut c_void);
+    pub fn wxFloatProperty_AddSpinStepValue(pObject: *mut c_void, step_scale: c_long) -> *mut c_void;
+    pub fn wxFloatProperty_GetClassValidator() -> *mut c_void;
+    pub fn wxFloatProperty_UseSpinMotion(pObject: *mut c_void) -> c_int;
     pub fn wxFloatProperty_Create(label: *mut c_void, name: *mut c_void, value: c_float) -> *mut c_void;
 
     // wxDateProperty
     pub fn wxDateProperty_Delete(pObject: *mut c_void);
+    pub fn wxDateProperty_GetDatePickerStyle(pObject: *mut c_void) -> c_long;
+    pub fn wxDateProperty_GetDateValue(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxDateProperty_GetFormat(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxDateProperty_SetFormat(pObject: *mut c_void, format: *mut c_void);
     pub fn wxDateProperty_Create(label: *mut c_void, name: *mut c_void, value: *mut c_void) -> *mut c_void;
 
     // wxFileProperty
     pub fn wxFileProperty_Delete(pObject: *mut c_void);
+    pub fn wxFileProperty_GetFileName(pObject: *mut c_void) -> *mut c_void;
     pub fn wxFileProperty_Create(label: *mut c_void, name: *mut c_void, value: *mut c_void) -> *mut c_void;
     pub fn wxFileProperty_GetClassValidator() -> *mut c_void;
 
     // wxPropertyCategory
     pub fn wxPropertyCategory_Delete(pObject: *mut c_void);
+    pub fn wxPropertyCategory_CreateWithName(label: *mut c_void, name: *mut c_void) -> *mut c_void;
     pub fn wxPropertyCategory_Create(label: *mut c_void) -> *mut c_void;
 
     // wxUIntProperty
     pub fn wxUIntProperty_Create(label: *mut c_void, name: *mut c_void, value: c_ulong) -> *mut c_void;
     pub fn wxUIntProperty_Delete(pObject: *mut c_void);
+    pub fn wxUIntProperty_AddSpinStepValue(pObject: *mut c_void, step_scale: c_long) -> *mut c_void;
+    pub fn wxUIntProperty_UseSpinMotion(pObject: *mut c_void) -> c_int;
 
     // wxLongStringProperty
     pub fn wxLongStringProperty_Create(label: *mut c_void, name: *mut c_void, value: *mut c_void) -> *mut c_void;
@@ -9716,21 +14716,29 @@ extern "C" {
     // wxFontProperty
     pub fn wxFontProperty_Create(label: *mut c_void, name: *mut c_void, value: *mut c_void) -> *mut c_void;
     pub fn wxFontProperty_Delete(pObject: *mut c_void);
+    pub fn wxFontProperty_ChildChanged(pObject: *mut c_void, thisValue: *mut c_void, childIndex: c_int, childValue: *mut c_void) -> *mut c_void;
 
     // wxColourProperty
     pub fn wxColourProperty_Create(label: *mut c_void, name: *mut c_void, value: *mut c_void) -> *mut c_void;
     pub fn wxColourProperty_Delete(pObject: *mut c_void);
+    pub fn wxColourProperty_GetColour(pObject: *mut c_void, index: c_int) -> *mut c_void;
+    pub fn wxColourProperty_GetCustomColourIndex(pObject: *mut c_void) -> c_int;
+    pub fn wxColourProperty_GetIndexForValue(pObject: *mut c_void, value: c_int) -> c_int;
+    pub fn wxColourProperty_GetItemCount(pObject: *mut c_void) -> usize;
 
     // wxMultiChoiceProperty
     pub fn wxMultiChoiceProperty_Create(label: *mut c_void, name: *mut c_void, count: c_int, values: *mut c_void) -> *mut c_void;
     pub fn wxMultiChoiceProperty_Delete(pObject: *mut c_void);
     pub fn wxMultiChoiceProperty_CreateFromArray(label: *mut c_void, name: *mut c_void, value: *mut c_void) -> *mut c_void;
     pub fn wxMultiChoiceProperty_CreateWithChoices(label: *mut c_void, name: *mut c_void, choices: *mut c_void, value: *mut c_void) -> *mut c_void;
+    pub fn wxMultiChoiceProperty_GetValueAsArrayInt(pObject: *mut c_void) -> *mut c_void;
 
     // wxEnumProperty
     pub fn wxEnumProperty_Create(label: *mut c_void, name: *mut c_void, label_count: c_int, labels: *mut c_void, value_count: c_int, values: *mut c_void, value: c_int) -> *mut c_void;
     pub fn wxEnumProperty_Delete(pObject: *mut c_void);
     pub fn wxEnumProperty_CreateWithChoices(label: *mut c_void, name: *mut c_void, choices: *mut c_void, value: c_int) -> *mut c_void;
+    pub fn wxEnumProperty_GetIndexForValue(pObject: *mut c_void, value: c_int) -> c_int;
+    pub fn wxEnumProperty_GetItemCount(pObject: *mut c_void) -> usize;
 
     // wxEditEnumProperty
     pub fn wxEditEnumProperty_Create(label: *mut c_void, name: *mut c_void, label_count: c_int, labels: *mut c_void, value_count: c_int, values: *mut c_void, value: *mut c_void) -> *mut c_void;
@@ -9741,6 +14749,8 @@ extern "C" {
     pub fn wxFlagsProperty_Create(label: *mut c_void, name: *mut c_void, label_count: c_int, labels: *mut c_void, value_count: c_int, values: *mut c_void, value: c_int) -> *mut c_void;
     pub fn wxFlagsProperty_Delete(pObject: *mut c_void);
     pub fn wxFlagsProperty_CreateWithChoices(label: *mut c_void, name: *mut c_void, choices: *mut c_void, value: c_long) -> *mut c_void;
+    pub fn wxFlagsProperty_GetItemCount(pObject: *mut c_void) -> usize;
+    pub fn wxFlagsProperty_GetLabel(pObject: *mut c_void, index: usize) -> *mut c_void;
 
     // wxImageFileProperty
     pub fn wxImageFileProperty_Create(label: *mut c_void, name: *mut c_void, value: *mut c_void) -> *mut c_void;
@@ -9749,6 +14759,15 @@ extern "C" {
     // wxPropertyGridManager
     pub fn wxPropertyGridManager_AddPageObject(pObject: *mut c_void, label: *mut c_void, bitmap: *mut c_void, page: *mut c_void) -> *mut c_void;
     pub fn wxPropertyGridManager_InsertPageObject(pObject: *mut c_void, index: c_int, label: *mut c_void, bitmap: *mut c_void, page: *mut c_void) -> *mut c_void;
+    pub fn wxPropertyGridManager_EnableCategories(pObject: *mut c_void, enable: c_int) -> c_int;
+    pub fn wxPropertyGridManager_GetPageByLabel(pObject: *mut c_void, name: *mut c_void) -> *mut c_void;
+    pub fn wxPropertyGridManager_GetPageRoot(pObject: *mut c_void, index: c_int) -> *mut c_void;
+    pub fn wxPropertyGridManager_GetSelectedProperty(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxPropertyGridManager_SetDescription(pObject: *mut c_void, label: *mut c_void, content: *mut c_void);
+    pub fn wxPropertyGridManager_SetPageSplitterLeft(pObject: *mut c_void, page: c_int, sub_props: c_int);
+    pub fn wxPropertyGridManager_SetPageSplitterPosition(pObject: *mut c_void, page: c_int, position: c_int, column: c_int);
+    pub fn wxPropertyGridManager_SetSplitterLeft(pObject: *mut c_void, sub_props: c_int, all_pages: c_int);
+    pub fn wxPropertyGridManager_SetSplitterPosition(pObject: *mut c_void, position: c_int, column: c_int);
     pub fn wxPropertyGridManager_Create(parent: *mut c_void, id: c_int, x: c_int, y: c_int, width: c_int, height: c_int, style: c_int) -> *mut c_void;
     pub fn wxPropertyGridManager_GetColumnCount(pObject: *mut c_void, page: c_int) -> c_int;
     pub fn wxPropertyGridManager_SetColumnCount(pObject: *mut c_void, colCount: c_int, page: c_int);
@@ -9788,6 +14807,8 @@ extern "C" {
     // wxPropertyGridXmlHandler
     pub fn wxPropertyGridXmlHandler_Create() -> *mut c_void;
     pub fn wxPropertyGridXmlHandler_Delete(pObject: *mut c_void);
+    pub fn wxPropertyGridXmlHandler_AddStyle(pObject: *mut c_void, name: *mut c_void, value: c_int);
+    pub fn wxPropertyGridXmlHandler_AddWindowStyles(pObject: *mut c_void);
 
     // wxPGChoices
     pub fn wxPGChoices_Create() -> *mut c_void;
@@ -9806,6 +14827,8 @@ extern "C" {
     pub fn wxPGChoices_Clear(pObject: *mut c_void);
     pub fn wxPGChoices_IsOk(pObject: *mut c_void) -> c_int;
     pub fn wxPGChoices_Copy(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxPGChoices_GetId(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxPGChoices_GetLabels(pObject: *mut c_void) -> *mut c_void;
 
     // wxPGChoiceEntry
     pub fn wxPGChoiceEntry_SetValue(pObject: *mut c_void, value: c_int);
@@ -9814,6 +14837,49 @@ extern "C" {
     // wxPGProperty
     pub fn wxPGProperty_SetChoices(pObject: *mut c_void, choices: *mut c_void) -> c_int;
     pub fn wxPGProperty_GetChoices(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxPGProperty_DeleteChildren(pObject: *mut c_void);
+    pub fn wxPGProperty_FixIndicesOfChildren(pObject: *mut c_void, start_here: c_uint);
+    pub fn wxPGProperty_GenerateComposedValue(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxPGProperty_GetAttribute(pObject: *mut c_void, name: *mut c_void) -> *mut c_void;
+    pub fn wxPGProperty_GetAttributeStr(pObject: *mut c_void, name: *mut c_void, default_value: *mut c_void) -> *mut c_void;
+    pub fn wxPGProperty_GetAttributeAsDouble(pObject: *mut c_void, name: *mut c_void, default_value: c_double) -> c_double;
+    pub fn wxPGProperty_GetAttributeAsLong(pObject: *mut c_void, name: *mut c_void, default_value: c_long) -> c_long;
+    pub fn wxPGProperty_GetAttributesAsList(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxPGProperty_GetChildrenHeight(pObject: *mut c_void, line_height: c_int, max_children: c_int) -> c_int;
+    pub fn wxPGProperty_GetClientData(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxPGProperty_GetColumnEditor(pObject: *mut c_void, column: c_int) -> *mut c_void;
+    pub fn wxPGProperty_GetCommonValue(pObject: *mut c_void) -> c_int;
+    pub fn wxPGProperty_GetDefaultValue(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxPGProperty_GetDepth(pObject: *mut c_void) -> c_uint;
+    pub fn wxPGProperty_GetEditorClass(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxPGProperty_GetHelpString(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxPGProperty_GetImageOffset(pObject: *mut c_void, image_width: c_int) -> c_int;
+    pub fn wxPGProperty_GetItemAtY(pObject: *mut c_void, y: c_uint) -> *mut c_void;
+    pub fn wxPGProperty_GetItemAtYWithLineHeight(pObject: *mut c_void, y: c_uint, line_height: c_uint, next_item_y: *mut c_uint) -> *mut c_void;
+    pub fn wxPGProperty_GetLastVisibleSubItem(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxPGProperty_GetMaxLength(pObject: *mut c_void) -> c_int;
+    pub fn wxPGProperty_GetOrCreateCell(pObject: *mut c_void, column: c_uint) -> *mut c_void;
+    pub fn wxPGProperty_GetParentState(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxPGProperty_GetPropertyByName(pObject: *mut c_void, name: *mut c_void) -> *mut c_void;
+    pub fn wxPGProperty_GetValidator(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxPGProperty_GetValueImage(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxPGProperty_GetValuePlain(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxPGProperty_HasVisibleChildren(pObject: *mut c_void) -> c_int;
+    pub fn wxPGProperty_IsRoot(pObject: *mut c_void) -> c_int;
+    pub fn wxPGProperty_IsSubProperty(pObject: *mut c_void) -> c_int;
+    pub fn wxPGProperty_IsTextEditable(pObject: *mut c_void) -> c_int;
+    pub fn wxPGProperty_IsVisible(pObject: *mut c_void) -> c_int;
+    pub fn wxPGProperty_Last(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxPGProperty_RecreateEditor(pObject: *mut c_void) -> c_int;
+    pub fn wxPGProperty_SetCommonValue(pObject: *mut c_void, common_value: c_int);
+    pub fn wxPGProperty_SetEditor(pObject: *mut c_void, editor_name: *mut c_void);
+    pub fn wxPGProperty_SetFlagsFromString(pObject: *mut c_void, flags: *mut c_void);
+    pub fn wxPGProperty_SetMaxLength(pObject: *mut c_void, max_length: c_int) -> c_int;
+    pub fn wxPGProperty_SetModifiedStatus(pObject: *mut c_void, modified: c_int);
+    pub fn wxPGProperty_SetValueToUnspecified(pObject: *mut c_void);
+    pub fn wxPGProperty_SetWasModified(pObject: *mut c_void, was_modified: c_int);
+    pub fn wxPGProperty_UpdateParentValues(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxPGProperty_UsesAutoUnspecified(pObject: *mut c_void) -> c_int;
     pub fn wxPGProperty_GetBaseName(pObject: *mut c_void) -> *mut c_void;
     pub fn wxPGProperty_AddChoice(pObject: *mut c_void, label: *mut c_void, value: c_int) -> c_int;
     pub fn wxPGProperty_AddPrivateChild(pObject: *mut c_void, prop: *mut c_void);
@@ -9849,6 +14915,7 @@ extern "C" {
     pub fn wxPGProperty_GetDisplayedCommonValueCount(pObject: *mut c_void) -> c_int;
     pub fn wxPGProperty_SetLabel(pObject: *mut c_void, label: *mut c_void);
     pub fn wxPGProperty_SetName(pObject: *mut c_void, name: *mut c_void);
+    pub fn wxPGProperty_SetValue(pObject: *mut c_void, value: *mut c_void);
     pub fn wxPGProperty_GetLabel(pObject: *mut c_void) -> *mut c_void;
     pub fn wxPGProperty_GetName(pObject: *mut c_void) -> *mut c_void;
     pub fn wxPGProperty_GetValueAsString(pObject: *mut c_void) -> *mut c_void;
@@ -9861,6 +14928,8 @@ extern "C" {
     pub fn wxSystemColourProperty_GetVal(pObject: *mut c_void) -> *mut c_void;
     pub fn wxSystemColourProperty_GetColour(pObject: *mut c_void, index: c_int) -> *mut c_void;
     pub fn wxSystemColourProperty_ColToInd(pObject: *mut c_void, colour: *mut c_void) -> c_int;
+    pub fn wxSystemColourProperty_ColourToString(pObject: *mut c_void, colour: *mut c_void, index: c_int, flags: c_int) -> *mut c_void;
+    pub fn wxSystemColourProperty_GetCustomColourIndex(pObject: *mut c_void) -> c_int;
 
     // wxCursorProperty
     pub fn wxCursorProperty_Create(label: *mut c_void, name: *mut c_void, value: c_int) -> *mut c_void;
@@ -9870,6 +14939,13 @@ extern "C" {
     pub fn wxPropertyGridEvent_SetValidationFailureBehavior(pObject: *mut c_void, flags: c_int);
     pub fn wxPropertyGridEvent_SetValidationFailureMessage(pObject: *mut c_void, message: *mut c_void);
     pub fn wxPropertyGridEvent_GetValidationFailureBehavior(pObject: *mut c_void) -> c_int;
+    pub fn wxPropertyGridEvent_GetMainParent(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxPropertyGridEvent_GetPropertyName(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxPropertyGridEvent_GetPropertyValue(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxPropertyGridEvent_GetValidationInfo(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxPropertyGridEvent_SetCanVeto(pObject: *mut c_void, can_veto: c_int);
+    pub fn wxPropertyGridEvent_SetColumn(pObject: *mut c_void, column: c_uint);
+    pub fn wxPropertyGridEvent_WasVetoed(pObject: *mut c_void) -> c_int;
     pub fn wxPropertyGridEvent_HasProperty(pObject: *mut c_void) -> c_int;
     pub fn wxPropertyGridEvent_CanVeto(pObject: *mut c_void) -> c_int;
     pub fn wxPropertyGridEvent_GetColumn(pObject: *mut c_void) -> c_uint;
@@ -9909,6 +14985,9 @@ extern "C" {
     pub fn kwxPropertyGridPage_SetOnInit(pObject: *mut c_void, pFunction: *mut c_void);
     pub fn kwxPropertyGridPage_SetOnOnShow(pObject: *mut c_void, pFunction: *mut c_void);
 
+    // wxPGTextCtrlEditor
+    pub fn wxPGTextCtrlEditor_OnEvent(pObject: *mut c_void, propGrid: *mut c_void, property: *mut c_void, primaryCtrl: *mut c_void, event: *mut c_void) -> c_int;
+
     // wxRegEx
     pub fn wxRegEx_Create() -> *mut c_void;
     pub fn wxRegEx_CreateCompiled(pattern: *mut c_void, flags: c_int) -> *mut c_void;
@@ -9924,6 +15003,9 @@ extern "C" {
     pub fn wxRegEx_Replace(pObject: *mut c_void, text: *mut c_void, replacement: *mut c_void) -> c_int;
     pub fn wxRegEx_ReplaceAll(pObject: *mut c_void, text: *mut c_void, replacement: *mut c_void) -> c_int;
     pub fn wxRegEx_ReplaceFirst(pObject: *mut c_void, text: *mut c_void, replacement: *mut c_void) -> c_int;
+    pub fn wxRegEx_QuoteMeta(str: *mut c_void) -> *mut c_void;
+    pub fn wxRegEx_ConvertFromBasic(basic_expr: *mut c_void) -> *mut c_void;
+    pub fn wxRegEx_GetLibraryVersionInfo() -> *mut c_void;
 
     // wxURI
     pub fn wxURI_Create() -> *mut c_void;
@@ -9967,6 +15049,332 @@ extern "C" {
     pub fn wxMemoryBuffer_SetDataLen(pObject: *mut c_void, length: usize);
     pub fn wxMemoryBuffer_Clear(pObject: *mut c_void);
 
+    // wxDocument
+    pub fn wxDocument_Activate(pObject: *mut c_void);
+    pub fn wxDocument_GetDocumentName(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxDocument_GetDocumentSaved(pObject: *mut c_void) -> c_int;
+    pub fn wxDocument_GetTitle(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxDocument_IsChildDocument(pObject: *mut c_void) -> c_int;
+    pub fn wxDocument_SetDocumentName(pObject: *mut c_void, name: *mut c_void);
+    pub fn wxDocument_SetDocumentSaved(pObject: *mut c_void, saved: c_int);
+    pub fn wxDocument_SetTitle(pObject: *mut c_void, title: *mut c_void);
+    pub fn wxDocument_DeleteContents(pObject: *mut c_void) -> c_int;
+    pub fn wxDocument_GetCommandProcessor(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxDocument_GetFilename(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxDocument_GetFirstView(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxDocument_IsModified(pObject: *mut c_void) -> c_int;
+    pub fn wxDocument_SetFilename(pObject: *mut c_void, filename: *mut c_void, notifyViews: c_int);
+    pub fn wxDocument_UpdateAllViews(pObject: *mut c_void, sender: *mut c_void, hint: *mut c_void);
+    pub fn wxDocument_Close(pObject: *mut c_void) -> c_int;
+    pub fn wxDocument_Save(pObject: *mut c_void) -> c_int;
+    pub fn wxDocument_SaveAs(pObject: *mut c_void) -> c_int;
+    pub fn wxDocument_Revert(pObject: *mut c_void) -> c_int;
+    pub fn wxDocument_AlreadySaved(pObject: *mut c_void) -> c_int;
+    pub fn wxDocument_CanClose(pObject: *mut c_void) -> c_int;
+    pub fn wxDocument_SetOnDoOpenDocument(pObject: *mut c_void, pFunction: *mut c_void);
+    pub fn wxDocument_SetOnDoSaveDocument(pObject: *mut c_void, pFunction: *mut c_void);
+    pub fn wxDocument_SetOnGetClassInfo(pObject: *mut c_void, pFunction: *mut c_void);
+    pub fn wxDocument_SetOnIsModified(pObject: *mut c_void, pFunction: *mut c_void);
+    pub fn wxDocument_SetOnModify(pObject: *mut c_void, pFunction: *mut c_void);
+    pub fn wxDocument_SetOnOnCreate(pObject: *mut c_void, pFunction: *mut c_void);
+    pub fn wxDocument_SetOnOnOpenDocument(pObject: *mut c_void, pFunction: *mut c_void);
+    pub fn wxDocument_SetOnDoOpenDocumentWithData(pObject: *mut c_void, pFunction: *mut c_void, data: *mut c_void);
+    pub fn wxDocument_SetDoOpenDocumentResult(pObject: *mut c_void, result: c_int);
+    pub fn wxDocument_SetOnDoSaveDocumentWithData(pObject: *mut c_void, pFunction: *mut c_void, data: *mut c_void);
+    pub fn wxDocument_SetDoSaveDocumentResult(pObject: *mut c_void, result: c_int);
+    pub fn wxDocument_SetOnIsModifiedWithData(pObject: *mut c_void, pFunction: *mut c_void, data: *mut c_void);
+    pub fn wxDocument_SetIsModifiedResult(pObject: *mut c_void, result: c_int);
+    pub fn wxDocument_SetOnModifyWithData(pObject: *mut c_void, pFunction: *mut c_void, data: *mut c_void);
+    pub fn wxDocument_SetOnOnCreateWithData(pObject: *mut c_void, pFunction: *mut c_void, data: *mut c_void);
+    pub fn wxDocument_SetOnCreateResult(pObject: *mut c_void, result: c_int);
+    pub fn wxDocument_SetOnOnOpenDocumentWithData(pObject: *mut c_void, pFunction: *mut c_void, data: *mut c_void);
+    pub fn wxDocument_SetOnOpenDocumentResult(pObject: *mut c_void, result: c_int);
+    pub fn wxDocument_SetOnLoadObjectWithData(pObject: *mut c_void, pFunction: *mut c_void, data: *mut c_void);
+    pub fn wxDocument_SetOnSaveObjectWithData(pObject: *mut c_void, pFunction: *mut c_void, data: *mut c_void);
+    pub fn wxDocument_OnCreateBase(pObject: *mut c_void, path: *mut c_void, flags: c_long) -> c_int;
+    pub fn wxDocument_OnOpenDocumentBase(pObject: *mut c_void, filename: *mut c_void) -> c_int;
+    pub fn wxDocument_IsModifiedBase(pObject: *mut c_void) -> c_int;
+    pub fn wxDocument_ModifyBase(pObject: *mut c_void, modified: c_int);
+    pub fn wxDocument_CreateWithParent(pObject: *mut c_void, parent: *mut c_void) -> *mut c_void;
+    pub fn wxDocument_OnCreate(pObject: *mut c_void, path: *mut c_void, flags: c_long) -> c_int;
+    pub fn wxDocument_OnOpenDocument(pObject: *mut c_void, filename: *mut c_void) -> c_int;
+    pub fn wxDocument_Modify(pObject: *mut c_void, modified: c_int);
+    pub fn wxDocument_LoadObject(pObject: *mut c_void, stream: *mut c_void) -> *mut c_void;
+    pub fn wxDocument_SaveObject(pObject: *mut c_void, stream: *mut c_void) -> *mut c_void;
+
+    // wxView
+    pub fn wxView_GetDocumentManager(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxView_GetViewName(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxView_SetViewName(pObject: *mut c_void, name: *mut c_void);
+    pub fn wxView_SetOnOnDraw(pObject: *mut c_void, pFunction: *mut c_void);
+    pub fn wxView_SetOnOnClose(pObject: *mut c_void, pFunction: *mut c_void);
+    pub fn wxView_SetOnOnCreate(pObject: *mut c_void, pFunction: *mut c_void);
+    pub fn wxView_SetOnOnUpdate(pObject: *mut c_void, pFunction: *mut c_void);
+    pub fn wxView_SetOnOnCreateWithData(pObject: *mut c_void, pFunction: *mut c_void, data: *mut c_void);
+    pub fn wxView_SetOnCreateResult(pObject: *mut c_void, result: c_int);
+    pub fn wxView_SetOnOnCloseWithData(pObject: *mut c_void, pFunction: *mut c_void, data: *mut c_void);
+    pub fn wxView_SetOnCloseResult(pObject: *mut c_void, result: c_int);
+    pub fn wxView_OnClose(pObject: *mut c_void, deleteWindow: c_int) -> c_int;
+    pub fn wxView_OnCreate(pObject: *mut c_void, document: *mut c_void, flags: c_long) -> c_int;
+    pub fn wxView_OnUpdate(pObject: *mut c_void, sender: *mut c_void, hint: *mut c_void);
+    pub fn wxView_Activate(pObject: *mut c_void, activate: c_int);
+    pub fn wxView_GetDocument(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxView_GetFrame(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxView_SetDocument(pObject: *mut c_void, doc: *mut c_void);
+    pub fn wxView_SetFrame(pObject: *mut c_void, frame: *mut c_void);
+    pub fn wxView_Close(pObject: *mut c_void, deleteWindow: c_int) -> c_int;
+    pub fn wxView_CloseDefault(pObject: *mut c_void) -> c_int;
+
+    // wxDocManager
+    pub fn wxDocManager_FindDocumentByPath(pObject: *mut c_void, path: *mut c_void) -> *mut c_void;
+    pub fn wxDocManager_GetAnyUsableView(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxDocManager_GetLastDirectory(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxDocManager_SetLastDirectory(pObject: *mut c_void, dir: *mut c_void);
+    pub fn wxDocManager_GetDocumentsVector(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxDocManager_Create(flags: c_int, initialize: c_int) -> *mut c_void;
+    pub fn wxDocManager_CreateDefault() -> *mut c_void;
+    pub fn wxDocManager_Delete(pObject: *mut c_void);
+    pub fn wxDocManager_AddDocument(pObject: *mut c_void, doc: *mut c_void);
+    pub fn wxDocManager_AssociateTemplate(pObject: *mut c_void, docTemplate: *mut c_void);
+    pub fn wxDocManager_Clear(pObject: *mut c_void, force: c_int) -> c_int;
+    pub fn wxDocManager_CloseDocuments(pObject: *mut c_void, force: c_int) -> c_int;
+    pub fn wxDocManager_CreateDocument(pObject: *mut c_void, path: *mut c_void, flags: c_long) -> *mut c_void;
+    pub fn wxDocManager_CreateNewDocument(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxDocManager_DisassociateTemplate(pObject: *mut c_void, docTemplate: *mut c_void);
+    pub fn wxDocManager_FileHistoryLoad(pObject: *mut c_void, config: *mut c_void);
+    pub fn wxDocManager_FileHistorySave(pObject: *mut c_void, config: *mut c_void);
+    pub fn wxDocManager_FileHistoryUseMenu(pObject: *mut c_void, menu: *mut c_void);
+    pub fn wxDocManager_GetCurrentDocument(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxDocManager_GetCurrentView(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxDocManager_GetDocumentCount(pObject: *mut c_void) -> c_int;
+    pub fn wxDocManager_GetDocumentAt(pObject: *mut c_void, pos: c_int) -> *mut c_void;
+    pub fn wxDocManager_GetDocumentManager() -> *mut c_void;
+    pub fn wxDocManager_GetMaxDocsOpen(pObject: *mut c_void) -> c_int;
+    pub fn wxDocManager_GetTemplateAt(pObject: *mut c_void, pos: c_int) -> *mut c_void;
+    pub fn wxDocManager_GetTemplateCount(pObject: *mut c_void) -> c_int;
+    pub fn wxDocManager_RemoveDocument(pObject: *mut c_void, doc: *mut c_void);
+    pub fn wxDocManager_SetMaxDocsOpen(pObject: *mut c_void, n: c_int);
+
+    // wxDocTemplate
+    pub fn wxDocTemplate_IsVisible(pObject: *mut c_void) -> c_int;
+    pub fn wxDocTemplate_SetDefaultExtension(pObject: *mut c_void, extension: *mut c_void);
+    pub fn wxDocTemplate_SetDescription(pObject: *mut c_void, descr: *mut c_void);
+    pub fn wxDocTemplate_SetFlags(pObject: *mut c_void, flags: c_long);
+    pub fn wxDocTemplate_GetDescription(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxDocTemplate_GetFileFilter(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxDocTemplate_SetFileFilter(pObject: *mut c_void, filter: *mut c_void);
+    pub fn wxDocTemplate_GetDefaultExtension(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxDocTemplate_GetDirectory(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxDocTemplate_SetDirectory(pObject: *mut c_void, dir: *mut c_void);
+    pub fn wxDocTemplate_GetViewName(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxDocTemplate_GetDocumentName(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxDocTemplate_GetFlags(pObject: *mut c_void) -> c_long;
+    pub fn wxDocTemplate_GetDocumentManager(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxDocTemplate_FileMatchesTemplate(pObject: *mut c_void, path: *mut c_void) -> c_int;
+
+    // wxPrintData
+    pub fn wxPrintData_GetBin(pObject: *mut c_void) -> c_int;
+    pub fn wxPrintData_GetMedia(pObject: *mut c_void) -> c_int;
+    pub fn wxPrintData_GetPrivDataLen(pObject: *mut c_void) -> c_int;
+    pub fn wxPrintData_IsOk(pObject: *mut c_void) -> c_int;
+    pub fn wxPrintData_IsOrientationReversed(pObject: *mut c_void) -> c_int;
+    pub fn wxPrintData_Ok(pObject: *mut c_void) -> c_int;
+    pub fn wxPrintData_SetMedia(pObject: *mut c_void, media: c_int);
+    pub fn wxPrintData_SetOrientationReversed(pObject: *mut c_void, reversed: c_int);
+    pub fn wxPrintData_Assign(pObject: *mut c_void, data: *mut c_void);
+    pub fn wxPrintData_Create() -> *mut c_void;
+    pub fn wxPrintData_Delete(pObject: *mut c_void);
+    pub fn wxPrintData_GetCollate(pObject: *mut c_void) -> c_int;
+    pub fn wxPrintData_GetColour(pObject: *mut c_void) -> c_int;
+    pub fn wxPrintData_GetDuplex(pObject: *mut c_void) -> c_int;
+    pub fn wxPrintData_GetFilename(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxPrintData_GetFontMetricPath(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxPrintData_GetNoCopies(pObject: *mut c_void) -> c_int;
+    pub fn wxPrintData_GetOrientation(pObject: *mut c_void) -> c_int;
+    pub fn wxPrintData_GetPaperId(pObject: *mut c_void) -> c_int;
+    pub fn wxPrintData_GetPaperSize(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxPrintData_GetPreviewCommand(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxPrintData_GetPrintMode(pObject: *mut c_void) -> c_int;
+    pub fn wxPrintData_GetPrinterCommand(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxPrintData_GetPrinterName(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxPrintData_GetPrinterOptions(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxPrintData_GetPrinterScaleX(pObject: *mut c_void) -> c_double;
+    pub fn wxPrintData_GetPrinterScaleY(pObject: *mut c_void) -> c_double;
+    pub fn wxPrintData_GetPrinterTranslateX(pObject: *mut c_void) -> c_int;
+    pub fn wxPrintData_GetPrinterTranslateY(pObject: *mut c_void) -> c_int;
+    pub fn wxPrintData_GetQuality(pObject: *mut c_void) -> c_int;
+    pub fn wxPrintData_SetCollate(pObject: *mut c_void, flag: c_int);
+    pub fn wxPrintData_SetColour(pObject: *mut c_void, colour: c_int);
+    pub fn wxPrintData_SetDuplex(pObject: *mut c_void, duplex: c_int);
+    pub fn wxPrintData_SetFilename(pObject: *mut c_void, filename: *mut c_void);
+    pub fn wxPrintData_SetFontMetricPath(pObject: *mut c_void, path: *mut c_void);
+    pub fn wxPrintData_SetNoCopies(pObject: *mut c_void, value: c_int);
+    pub fn wxPrintData_SetOrientation(pObject: *mut c_void, orient: c_int);
+    pub fn wxPrintData_SetPaperId(pObject: *mut c_void, sizeId: c_int);
+    pub fn wxPrintData_SetPaperSize(pObject: *mut c_void, width: c_int, height: c_int);
+    pub fn wxPrintData_SetPreviewCommand(pObject: *mut c_void, command: *mut c_void);
+    pub fn wxPrintData_SetPrintMode(pObject: *mut c_void, printMode: c_int);
+    pub fn wxPrintData_SetPrinterCommand(pObject: *mut c_void, command: *mut c_void);
+    pub fn wxPrintData_SetPrinterName(pObject: *mut c_void, name: *mut c_void);
+    pub fn wxPrintData_SetPrinterOptions(pObject: *mut c_void, options: *mut c_void);
+    pub fn wxPrintData_SetPrinterScaleX(pObject: *mut c_void, x: c_double);
+    pub fn wxPrintData_SetPrinterScaleY(pObject: *mut c_void, y: c_double);
+    pub fn wxPrintData_SetPrinterScaling(pObject: *mut c_void, x: c_double, y: c_double);
+    pub fn wxPrintData_SetPrinterTranslateX(pObject: *mut c_void, x: c_int);
+    pub fn wxPrintData_SetPrinterTranslateY(pObject: *mut c_void, y: c_int);
+    pub fn wxPrintData_SetPrinterTranslation(pObject: *mut c_void, x: c_int, y: c_int);
+    pub fn wxPrintData_SetQuality(pObject: *mut c_void, quality: c_int);
+
+    // wxPrintDialogData
+    pub fn wxPrintDialogData_GetEnableCurrentPage(pObject: *mut c_void) -> c_int;
+    pub fn wxPrintDialogData_GetMaxPageRanges(pObject: *mut c_void) -> c_int;
+    pub fn wxPrintDialogData_GetSpecifiedPages(pObject: *mut c_void) -> c_int;
+    pub fn wxPrintDialogData_IsOk(pObject: *mut c_void) -> c_int;
+    pub fn wxPrintDialogData_Ok(pObject: *mut c_void) -> c_int;
+    pub fn wxPrintDialogData_SetCurrentPage(pObject: *mut c_void, flag: c_int);
+    pub fn wxPrintDialogData_SetMaxPageRanges(pObject: *mut c_void, max_page_ranges: c_int);
+    pub fn wxPrintDialogData_Assign(pObject: *mut c_void, data: *mut c_void);
+    pub fn wxPrintDialogData_EnableCurrentPage(pObject: *mut c_void, flag: c_int);
+    pub fn wxPrintDialogData_GetCurrentPage(pObject: *mut c_void) -> c_int;
+    pub fn wxPrintDialogData_AssignData(pObject: *mut c_void, data: *mut c_void);
+    pub fn wxPrintDialogData_CreateDefault() -> *mut c_void;
+    pub fn wxPrintDialogData_CreateFromData(printData: *mut c_void) -> *mut c_void;
+    pub fn wxPrintDialogData_Delete(pObject: *mut c_void);
+    pub fn wxPrintDialogData_EnableHelp(pObject: *mut c_void, flag: c_int);
+    pub fn wxPrintDialogData_EnablePageNumbers(pObject: *mut c_void, flag: c_int);
+    pub fn wxPrintDialogData_EnablePrintToFile(pObject: *mut c_void, flag: c_int);
+    pub fn wxPrintDialogData_EnableSelection(pObject: *mut c_void, flag: c_int);
+    pub fn wxPrintDialogData_GetAllPages(pObject: *mut c_void) -> c_int;
+    pub fn wxPrintDialogData_GetCollate(pObject: *mut c_void) -> c_int;
+    pub fn wxPrintDialogData_GetEnableHelp(pObject: *mut c_void) -> c_int;
+    pub fn wxPrintDialogData_GetEnablePageNumbers(pObject: *mut c_void) -> c_int;
+    pub fn wxPrintDialogData_GetEnablePrintToFile(pObject: *mut c_void) -> c_int;
+    pub fn wxPrintDialogData_GetEnableSelection(pObject: *mut c_void) -> c_int;
+    pub fn wxPrintDialogData_GetFromPage(pObject: *mut c_void) -> c_int;
+    pub fn wxPrintDialogData_GetMaxPage(pObject: *mut c_void) -> c_int;
+    pub fn wxPrintDialogData_GetMinPage(pObject: *mut c_void) -> c_int;
+    pub fn wxPrintDialogData_GetNoCopies(pObject: *mut c_void) -> c_int;
+    pub fn wxPrintDialogData_GetPrintData(pObject: *mut c_void, ref_: *mut c_void);
+    pub fn wxPrintDialogData_GetPrintToFile(pObject: *mut c_void) -> c_int;
+    pub fn wxPrintDialogData_GetSelection(pObject: *mut c_void) -> c_int;
+    pub fn wxPrintDialogData_GetToPage(pObject: *mut c_void) -> c_int;
+    pub fn wxPrintDialogData_SetAllPages(pObject: *mut c_void, flag: c_int);
+    pub fn wxPrintDialogData_SetCollate(pObject: *mut c_void, flag: c_int);
+    pub fn wxPrintDialogData_SetFromPage(pObject: *mut c_void, value: c_int);
+    pub fn wxPrintDialogData_SetMaxPage(pObject: *mut c_void, value: c_int);
+    pub fn wxPrintDialogData_SetMinPage(pObject: *mut c_void, value: c_int);
+    pub fn wxPrintDialogData_SetNoCopies(pObject: *mut c_void, value: c_int);
+    pub fn wxPrintDialogData_SetPrintData(pObject: *mut c_void, printData: *mut c_void);
+    pub fn wxPrintDialogData_SetPrintToFile(pObject: *mut c_void, flag: c_int);
+    pub fn wxPrintDialogData_SetSelection(pObject: *mut c_void, flag: c_int);
+    pub fn wxPrintDialogData_SetToPage(pObject: *mut c_void, value: c_int);
+
+    // wxPageSetupDialogData
+    pub fn wxPageSetupDialogData_IsOk(pObject: *mut c_void) -> c_int;
+    pub fn wxPageSetupDialogData_Ok(pObject: *mut c_void) -> c_int;
+    pub fn wxPageSetupDialogData_Assign(pObject: *mut c_void, data: *mut c_void);
+    pub fn wxPageSetupDialogData_AssignData(pObject: *mut c_void, printData: *mut c_void);
+    pub fn wxPageSetupDialogData_CalculateIdFromPaperSize(pObject: *mut c_void);
+    pub fn wxPageSetupDialogData_CalculatePaperSizeFromId(pObject: *mut c_void);
+    pub fn wxPageSetupDialogData_Create() -> *mut c_void;
+    pub fn wxPageSetupDialogData_CreateFromData(printData: *mut c_void) -> *mut c_void;
+    pub fn wxPageSetupDialogData_Delete(pObject: *mut c_void);
+    pub fn wxPageSetupDialogData_EnableHelp(pObject: *mut c_void, flag: c_int);
+    pub fn wxPageSetupDialogData_EnableMargins(pObject: *mut c_void, flag: c_int);
+    pub fn wxPageSetupDialogData_EnableOrientation(pObject: *mut c_void, flag: c_int);
+    pub fn wxPageSetupDialogData_EnablePaper(pObject: *mut c_void, flag: c_int);
+    pub fn wxPageSetupDialogData_EnablePrinter(pObject: *mut c_void, flag: c_int);
+    pub fn wxPageSetupDialogData_GetDefaultInfo(pObject: *mut c_void) -> c_int;
+    pub fn wxPageSetupDialogData_GetDefaultMinMargins(pObject: *mut c_void) -> c_int;
+    pub fn wxPageSetupDialogData_GetEnableHelp(pObject: *mut c_void) -> c_int;
+    pub fn wxPageSetupDialogData_GetEnableMargins(pObject: *mut c_void) -> c_int;
+    pub fn wxPageSetupDialogData_GetEnableOrientation(pObject: *mut c_void) -> c_int;
+    pub fn wxPageSetupDialogData_GetEnablePaper(pObject: *mut c_void) -> c_int;
+    pub fn wxPageSetupDialogData_GetEnablePrinter(pObject: *mut c_void) -> c_int;
+    pub fn wxPageSetupDialogData_GetMarginBottomRight(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxPageSetupDialogData_GetMarginTopLeft(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxPageSetupDialogData_GetMinMarginBottomRight(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxPageSetupDialogData_GetMinMarginTopLeft(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxPageSetupDialogData_GetPaperId(pObject: *mut c_void) -> c_int;
+    pub fn wxPageSetupDialogData_GetPaperSize(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxPageSetupDialogData_GetPrintData(pObject: *mut c_void, ref_: *mut c_void);
+    pub fn wxPageSetupDialogData_SetDefaultInfo(pObject: *mut c_void, flag: c_int);
+    pub fn wxPageSetupDialogData_SetDefaultMinMargins(pObject: *mut c_void, flag: c_int);
+    pub fn wxPageSetupDialogData_SetMarginBottomRight(pObject: *mut c_void, x: c_int, y: c_int);
+    pub fn wxPageSetupDialogData_SetMarginTopLeft(pObject: *mut c_void, x: c_int, y: c_int);
+    pub fn wxPageSetupDialogData_SetMinMarginBottomRight(pObject: *mut c_void, x: c_int, y: c_int);
+    pub fn wxPageSetupDialogData_SetMinMarginTopLeft(pObject: *mut c_void, x: c_int, y: c_int);
+    pub fn wxPageSetupDialogData_SetPaperId(pObject: *mut c_void, id: *mut c_void);
+    pub fn wxPageSetupDialogData_SetPaperSize(pObject: *mut c_void, width: c_int, height: c_int);
+    pub fn wxPageSetupDialogData_SetPaperSizeId(pObject: *mut c_void, id: c_int);
+    pub fn wxPageSetupDialogData_SetPrintData(pObject: *mut c_void, printData: *mut c_void);
+
+    // wxMessageDialog
+    pub fn wxMessageDialog_GetCancelLabel(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxMessageDialog_GetCaption(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxMessageDialog_GetHelpLabel(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxMessageDialog_GetMessageDialogStyle(pObject: *mut c_void) -> c_long;
+    pub fn wxMessageDialog_GetNoLabel(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxMessageDialog_GetOKLabel(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxMessageDialog_GetYesLabel(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxMessageDialog_HasCustomLabels(pObject: *mut c_void) -> c_int;
+    pub fn wxMessageDialog_SetMessageDialogStyle(pObject: *mut c_void, style: c_long);
+    pub fn wxMessageDialog_GetMessageFont() -> *mut c_void;
+    pub fn wxMessageDialog_Create(parent: *mut c_void, message: *mut c_void, caption: *mut c_void, style: c_int) -> *mut c_void;
+    pub fn wxMessageDialog_Delete(pObject: *mut c_void);
+    pub fn wxMessageDialog_ShowModal(pObject: *mut c_void) -> c_int;
+    pub fn wxMessageDialog_SetMessage(pObject: *mut c_void, message: *mut c_void);
+    pub fn wxMessageDialog_GetMessage(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxMessageDialog_SetExtendedMessage(pObject: *mut c_void, message: *mut c_void);
+    pub fn wxMessageDialog_GetExtendedMessage(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxMessageDialog_SetOKLabel(pObject: *mut c_void, label: *mut c_void) -> c_int;
+    pub fn wxMessageDialog_SetOKCancelLabels(pObject: *mut c_void, ok: *mut c_void, cancel: *mut c_void) -> c_int;
+    pub fn wxMessageDialog_SetYesNoLabels(pObject: *mut c_void, yes: *mut c_void, no: *mut c_void) -> c_int;
+    pub fn wxMessageDialog_SetYesNoCancelLabels(pObject: *mut c_void, yes: *mut c_void, no: *mut c_void, cancel: *mut c_void) -> c_int;
+    pub fn wxMessageDialog_SetHelpLabel(pObject: *mut c_void, label: *mut c_void) -> c_int;
+    pub fn wxMessageDialog_SetOKLabelId(pObject: *mut c_void, labelId: c_int) -> c_int;
+    pub fn wxMessageDialog_SetOKCancelLabelsId(pObject: *mut c_void, okId: c_int, cancelId: c_int) -> c_int;
+    pub fn wxMessageDialog_SetYesNoLabelsId(pObject: *mut c_void, yesId: c_int, noId: c_int) -> c_int;
+    pub fn wxMessageDialog_SetYesNoCancelLabelsId(pObject: *mut c_void, yesId: c_int, noId: c_int, cancelId: c_int) -> c_int;
+    pub fn wxMessageDialog_SetHelpLabelId(pObject: *mut c_void, labelId: c_int) -> c_int;
+
+    // wxContextHelp
+    pub fn wxContextHelp_EventLoop(pObject: *mut c_void) -> c_int;
+    pub fn wxContextHelp_SetStatus(pObject: *mut c_void, status: c_int);
+    pub fn wxContextHelp_BeginContextHelp(pObject: *mut c_void, win: *mut c_void) -> c_int;
+    pub fn wxContextHelp_Create(win: *mut c_void, beginHelp: c_int) -> *mut c_void;
+    pub fn wxContextHelp_Delete(pObject: *mut c_void);
+    pub fn wxContextHelp_EndContextHelp(pObject: *mut c_void) -> c_int;
+
+    // wxHelpControllerBase
+    pub fn wxHelpControllerBase_GetParentWindow(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxHelpControllerBase_DisplayContents(pObject: *mut c_void) -> c_int;
+    pub fn wxHelpControllerBase_DisplaySection(pObject: *mut c_void, sectionNo: c_int) -> c_int;
+    pub fn wxHelpControllerBase_KeywordSearch(pObject: *mut c_void, k: *mut c_void, mode: c_int) -> c_int;
+
+    // wxStopWatch
+    pub fn wxStopWatch_TimeInMicro(pObject: *mut c_void) -> i64;
+    pub fn wxStopWatch_Create() -> *mut c_void;
+    pub fn wxStopWatch_Delete(pObject: *mut c_void);
+    pub fn wxStopWatch_Start(pObject: *mut c_void, msec: c_int);
+    pub fn wxStopWatch_Pause(pObject: *mut c_void);
+    pub fn wxStopWatch_Resume(pObject: *mut c_void);
+    pub fn wxStopWatch_Time(pObject: *mut c_void) -> c_int;
+
+    // wxTimer
+    pub fn wxTimer_GetId(pObject: *mut c_void) -> c_int;
+    pub fn wxTimer_GetOwner(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxTimer_Create(parent: *mut c_void, id: c_int) -> *mut c_void;
+    pub fn wxTimer_SetOwner(pObject: *mut c_void, owner: *mut c_void, timerid: c_int);
+    pub fn wxTimer_StartOnce(pObject: *mut c_void, milliseconds: c_int) -> c_int;
+    pub fn wxTimer_Delete(pObject: *mut c_void);
+    pub fn wxTimer_GetInterval(pObject: *mut c_void) -> c_int;
+    pub fn wxTimer_IsOneShot(pObject: *mut c_void) -> c_int;
+    pub fn wxTimer_IsRunning(pObject: *mut c_void) -> c_int;
+    pub fn wxTimer_Start(pObject: *mut c_void, interval: c_int, oneShot: c_int) -> c_int;
+    pub fn wxTimer_Stop(pObject: *mut c_void);
+    pub fn wxTimer_SetOnNotify(pObject: *mut c_void, pFunction: *mut c_void);
+
     // wxRibbonBarEvent
     pub fn wxRibbonBarEvent_GetPage(pObject: *mut c_void) -> *mut c_void;
     pub fn wxRibbonBarEvent_SetPage(pObject: *mut c_void, page: *mut c_void);
@@ -10004,6 +15412,11 @@ extern "C" {
     pub fn wxRibbonArtProvider_GetFont(pObject: *mut c_void, id: c_int) -> *mut c_void;
     pub fn wxRibbonArtProvider_SetColour(pObject: *mut c_void, id: c_int, colour: *mut c_void);
     pub fn wxRibbonArtProvider_SetFont(pObject: *mut c_void, id: c_int, font: *mut c_void);
+    pub fn wxRibbonArtProvider_GetFlags(pObject: *mut c_void) -> c_long;
+    pub fn wxRibbonArtProvider_GetMetric(pObject: *mut c_void, id: c_int) -> c_int;
+    pub fn wxRibbonArtProvider_SetFlags(pObject: *mut c_void, flags: c_long);
+    pub fn wxRibbonArtProvider_SetMetric(pObject: *mut c_void, id: c_int, new_value: c_int);
+    pub fn wxRibbonArtProvider_UpdateColoursFromSystem(pObject: *mut c_void);
 
     // wxRibbonControl
     pub fn wxRibbonControl_GetArtProvider(pObject: *mut c_void) -> *mut c_void;
@@ -10036,9 +15449,20 @@ extern "C" {
     pub fn wxWebViewHandler_Delete(pObject: *mut c_void);
     pub fn wxWebViewHandler_GetFile(pObject: *mut c_void, uri: *mut c_void) -> *mut c_void;
     pub fn wxWebViewHandler_GetName(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxWebViewHandler_GetSecurityURL(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxWebViewHandler_GetVirtualHost(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxWebViewHandler_SetSecurityURL(pObject: *mut c_void, url: *mut c_void);
+    pub fn wxWebViewHandler_SetVirtualHost(pObject: *mut c_void, host: *mut c_void);
 
     // wxWebView
     pub fn wxWebView_RegisterHandler(pObject: *mut c_void, handler: *mut c_void);
+    pub fn wxWebView_GetBackendVersionInfo(backend: *mut c_void, context: c_int) -> *mut c_void;
+    pub fn wxWebView_GetBackwardHistory(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxWebView_GetForwardHistory(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxWebView_LoadHistoryItem(pObject: *mut c_void, item: *mut c_void);
+    pub fn wxWebView_EnableBrowserAcceleratorKeys(pObject: *mut c_void, enable: c_int);
+    pub fn wxWebView_PrintToPDF(pObject: *mut c_void, filePath: *mut c_void) -> c_int;
+    pub fn wxWebView_RunScriptAsync(pObject: *mut c_void, javascript: *mut c_void);
     pub fn wxWebView_New(parent: *mut c_void, id: c_int, url: *mut c_void, x: c_int, y: c_int, width: c_int, height: c_int, backend: *mut c_void, style: c_int) -> *mut c_void;
     pub fn wxWebView_AddScriptMessageHandler(pObject: *mut c_void, name: *mut c_void) -> c_int;
     pub fn wxWebView_AddUserScript(pObject: *mut c_void, javascript: *mut c_void, injectionTime: c_int) -> c_int;
@@ -10097,6 +15521,252 @@ extern "C" {
     pub fn wxWebView_IsBackendAvailable(backend: *mut c_void) -> c_int;
     pub fn wxWebView_SetEditable(pObject: *mut c_void, enable: c_int);
     pub fn wxWebView_IsEditable(pObject: *mut c_void) -> c_int;
+    pub fn wxWebView_RemoveAllUserScripts(pObject: *mut c_void);
+    pub fn wxWebView_RemoveScriptMessageHandler(pObject: *mut c_void, name: *mut c_void) -> c_int;
+
+    // wxRibbonBar
+    pub fn wxRibbonBar_AreKeyTipsShown(pObject: *mut c_void) -> c_int;
+    pub fn wxRibbonBar_ShowKeyTips(pObject: *mut c_void) -> c_int;
+    pub fn wxRibbonBar_HideKeyTips(pObject: *mut c_void);
+    pub fn wxRibbonBar_SetKeyTipsTriggerKey(pObject: *mut c_void, key_code: c_int, modifiers: c_int);
+    pub fn wxRibbonBar_AddKeyTipsTriggerKey(pObject: *mut c_void, key_code: c_int, modifiers: c_int);
+    pub fn wxRibbonBar_ClearKeyTipsTriggerKeys(pObject: *mut c_void);
+    pub fn wxRibbonBar_GetDisplayMode(pObject: *mut c_void) -> c_int;
+    pub fn wxRibbonBar_HidePanels(pObject: *mut c_void);
+    pub fn wxRibbonBar_IsPageShown(pObject: *mut c_void, page: usize) -> c_int;
+    pub fn wxRibbonBar_IsPageHighlighted(pObject: *mut c_void, page: usize) -> c_int;
+    pub fn wxRibbonBar_RemovePageHighlight(pObject: *mut c_void, page: usize);
+    pub fn wxRibbonBar_SetActivePageIndex(pObject: *mut c_void, page: usize) -> c_int;
+    pub fn wxRibbonBar_ShowBackstage(pObject: *mut c_void, show: c_int);
+    pub fn wxRibbonBar_IsBackstageShown(pObject: *mut c_void) -> c_int;
+    pub fn wxRibbonBar_StyleBackstageTab(pObject: *mut c_void, style: c_int);
+    pub fn wxRibbonBar_IsBackstageTabStyled(pObject: *mut c_void) -> c_int;
+    pub fn wxRibbonBar_GetBackstageTabColour(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxRibbonBar_UpdateBackstageColours(pObject: *mut c_void);
+    pub fn wxRibbonBar_GetBackstagePage(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxRibbonBar_SetBackstagePage(pObject: *mut c_void, page: *mut c_void);
+    pub fn wxRibbonBar_SetBackstage(pObject: *mut c_void, backstage: *mut c_void, content: *mut c_void);
+    pub fn wxRibbonBar_IsToggleButtonHovered(pObject: *mut c_void) -> c_int;
+    pub fn wxRibbonBar_IsHelpButtonHovered(pObject: *mut c_void) -> c_int;
+    pub fn wxRibbonBar_IsTabRowFocused(pObject: *mut c_void) -> c_int;
+    pub fn wxRibbonBar_HideIfExpanded(pObject: *mut c_void);
+    pub fn wxRibbonBar_HasFocusableItems(pObject: *mut c_void) -> c_int;
+    pub fn wxRibbonBar_FocusFirstItem(pObject: *mut c_void) -> c_int;
+    pub fn wxRibbonBar_FocusLastItem(pObject: *mut c_void) -> c_int;
+    pub fn wxRibbonBar_ClearFocusedItem(pObject: *mut c_void);
+    pub fn wxRibbonBar_Create(parent: *mut c_void, id: c_int, x: c_int, y: c_int, width: c_int, height: c_int, style: c_int) -> *mut c_void;
+    pub fn wxRibbonBar_AddPageHighlight(pObject: *mut c_void, page: usize, highlight: c_int);
+    pub fn wxRibbonBar_ArePanelsShown(pObject: *mut c_void) -> c_int;
+    pub fn wxRibbonBar_HidePage(pObject: *mut c_void, page: usize);
+    pub fn wxRibbonBar_SetHelpButtonKeyTip(pObject: *mut c_void, keytip: *mut c_void);
+    pub fn wxRibbonBar_SetPageKeyTip(pObject: *mut c_void, page: usize, keytip: *mut c_void);
+    pub fn wxRibbonBar_SetTabCtrlMargins(pObject: *mut c_void, left: c_int, right: c_int);
+    pub fn wxRibbonBar_SetToggleButtonKeyTip(pObject: *mut c_void, keytip: *mut c_void);
+    pub fn wxRibbonBar_ShowPage(pObject: *mut c_void, page: usize, show: c_int);
+    pub fn wxRibbonBar_ShowPanels(pObject: *mut c_void, mode: c_int);
+    pub fn wxRibbonBar_DismissExpandedPanel(self_: *mut c_void);
+    pub fn wxRibbonBar_GetPage(self_: *mut c_void, index: c_int) -> *mut c_void;
+    pub fn wxRibbonBar_GetPageCount(self_: *mut c_void) -> usize;
+    pub fn wxRibbonBar_DeletePage(self_: *mut c_void, index: usize) -> c_int;
+    pub fn wxRibbonBar_ClearPages(self_: *mut c_void);
+    pub fn wxRibbonBar_GetActivePage(self_: *mut c_void) -> c_int;
+    pub fn wxRibbonBar_SetActivePage_ByIndex(self_: *mut c_void, page: usize);
+    pub fn wxRibbonBar_SetActivePage_ByPtr(self_: *mut c_void, page: *mut c_void);
+    pub fn wxRibbonBar_Realize(self_: *mut c_void) -> c_int;
+    pub fn wxRibbonBar_SetArtProvider(self_: *mut c_void, art: *mut c_void);
+    pub fn wxRibbonBar_GetArtProvider(self_: *mut c_void) -> *mut c_void;
+
+    // wxRibbonPage
+    pub fn wxRibbonPage_GetIcon(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxRibbonPage_GetIconBundle(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxRibbonPage_GetMajorAxis(pObject: *mut c_void) -> c_int;
+    pub fn wxRibbonPage_ScrollSections(pObject: *mut c_void, sections: c_int) -> c_int;
+    pub fn wxRibbonPage_HideIfExpanded(pObject: *mut c_void);
+    pub fn wxRibbonPage_HasFocusableItems(pObject: *mut c_void) -> c_int;
+    pub fn wxRibbonPage_FocusFirstItem(pObject: *mut c_void) -> c_int;
+    pub fn wxRibbonPage_FocusLastItem(pObject: *mut c_void) -> c_int;
+    pub fn wxRibbonPage_ClearFocusedItem(pObject: *mut c_void);
+    pub fn wxRibbonPage_Create(parent: *mut c_void, id: c_int, label: *mut c_void, icon: *mut c_void, style: c_int) -> *mut c_void;
+    pub fn wxRibbonPage_GetPanel(pObject: *mut c_void, n: c_int) -> *mut c_void;
+    pub fn wxRibbonPage_GetPanelCount(pObject: *mut c_void) -> usize;
+    pub fn wxRibbonPage_SetSizeWithScrollButtonAdjustment(pObject: *mut c_void, x: c_int, y: c_int, width: c_int, height: c_int);
+    pub fn wxRibbonPage_DismissExpandedPanel(self_: *mut c_void);
+    pub fn wxRibbonPage_ScrollLines(self_: *mut c_void, lines: c_int) -> c_int;
+    pub fn wxRibbonPage_ScrollPixels(self_: *mut c_void, pixels: c_int) -> c_int;
+    pub fn wxRibbonPage_GetLabel(self_: *mut c_void) -> *mut c_void;
+    pub fn wxRibbonPage_Realize(self_: *mut c_void) -> c_int;
+    pub fn wxRibbonPage_GetMinSize(self_: *mut c_void) -> *mut c_void;
+    pub fn wxRibbonPage_SetArtProvider(self_: *mut c_void, art: *mut c_void);
+    pub fn wxRibbonPage_GetArtProvider(self_: *mut c_void) -> *mut c_void;
+
+    // wxRibbonPanel
+    pub fn wxRibbonPanel_GetExpandedDummy(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxRibbonPanel_GetExpandedPanel(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxRibbonPanel_GetFlags(pObject: *mut c_void) -> c_long;
+    pub fn wxRibbonPanel_HideIfExpanded(pObject: *mut c_void);
+    pub fn wxRibbonPanel_HasExtButton(pObject: *mut c_void) -> c_int;
+    pub fn wxRibbonPanel_SetKeyTip(pObject: *mut c_void, keytip: *mut c_void);
+    pub fn wxRibbonPanel_GetKeyTip(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxRibbonPanel_GetExtButtonKeyTip(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxRibbonPanel_GetExtButtonRect(pObject: *mut c_void, x: *mut c_int, y: *mut c_int, width: *mut c_int, height: *mut c_int);
+    pub fn wxRibbonPanel_GetMinimisedIcon(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxRibbonPanel_GetMinimisedIconBundle(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxRibbonPanel_HasFocusableItems(pObject: *mut c_void) -> c_int;
+    pub fn wxRibbonPanel_FocusFirstItem(pObject: *mut c_void) -> c_int;
+    pub fn wxRibbonPanel_FocusLastItem(pObject: *mut c_void) -> c_int;
+    pub fn wxRibbonPanel_ClearFocusedItem(pObject: *mut c_void);
+    pub fn wxRibbonPanel_ActivateFocusedItem(pObject: *mut c_void, dropdown: c_int);
+    pub fn wxRibbonPanel_Create(parent: *mut c_void, id: c_int, label: *mut c_void, icon: *mut c_void, x: c_int, y: c_int, width: c_int, height: c_int, style: c_int) -> *mut c_void;
+    pub fn wxRibbonPanel_SetExtButtonKeyTip(pObject: *mut c_void, keytip: *mut c_void);
+    pub fn wxRibbonPanel_GetLabel(self_: *mut c_void) -> *mut c_void;
+    pub fn wxRibbonPanel_IsMinimised(self_: *mut c_void) -> c_int;
+    pub fn wxRibbonPanel_IsMinimised_AtSize(self_: *mut c_void, width: c_int, height: c_int) -> c_int;
+    pub fn wxRibbonPanel_IsHovered(self_: *mut c_void) -> c_int;
+    pub fn wxRibbonPanel_IsExtButtonHovered(self_: *mut c_void) -> c_int;
+    pub fn wxRibbonPanel_CanAutoMinimise(self_: *mut c_void) -> c_int;
+    pub fn wxRibbonPanel_ShowExpanded(self_: *mut c_void) -> c_int;
+    pub fn wxRibbonPanel_HideExpanded(self_: *mut c_void) -> c_int;
+    pub fn wxRibbonPanel_Realize(self_: *mut c_void) -> c_int;
+    pub fn wxRibbonPanel_GetMinSize(self_: *mut c_void) -> *mut c_void;
+    pub fn wxRibbonPanel_SetArtProvider(self_: *mut c_void, art: *mut c_void);
+    pub fn wxRibbonPanel_GetArtProvider(self_: *mut c_void) -> *mut c_void;
+
+    // wxRibbonGallery
+    pub fn wxRibbonGallery_GetKeyTip(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxRibbonGallery_HasFocusableItems(pObject: *mut c_void) -> c_int;
+    pub fn wxRibbonGallery_FocusFirstItem(pObject: *mut c_void) -> c_int;
+    pub fn wxRibbonGallery_FocusLastItem(pObject: *mut c_void) -> c_int;
+    pub fn wxRibbonGallery_FocusNextItem(pObject: *mut c_void, forward: c_int) -> c_int;
+    pub fn wxRibbonGallery_ClearFocusedItem(pObject: *mut c_void);
+    pub fn wxRibbonGallery_ActivateFocusedItem(pObject: *mut c_void, dropdown: c_int);
+    pub fn wxRibbonGallery_Create(parent: *mut c_void, id: c_int, x: c_int, y: c_int, width: c_int, height: c_int, style: c_int) -> *mut c_void;
+    pub fn wxRibbonGallery_GetItemClientObject(pObject: *mut c_void, item: *mut c_void) -> *mut c_void;
+    pub fn wxRibbonGallery_SetItemClientObject(pObject: *mut c_void, item: *mut c_void, data: *mut c_void);
+    pub fn wxRibbonGallery_SetKeyTip(pObject: *mut c_void, keytip: *mut c_void);
+    pub fn wxRibbonGallery_Append(self_: *mut c_void, bitmap: *mut c_void, id: c_int) -> *mut c_void;
+    pub fn wxRibbonGallery_Append_WithClientData(self_: *mut c_void, bitmap: *mut c_void, id: c_int, clientData: *mut c_void) -> *mut c_void;
+    pub fn wxRibbonGallery_Clear(self_: *mut c_void);
+    pub fn wxRibbonGallery_IsEmpty(self_: *mut c_void) -> c_int;
+    pub fn wxRibbonGallery_GetCount(self_: *mut c_void) -> c_uint;
+    pub fn wxRibbonGallery_GetItem(self_: *mut c_void, index: c_uint) -> *mut c_void;
+    pub fn wxRibbonGallery_SetSelection(self_: *mut c_void, item: *mut c_void);
+    pub fn wxRibbonGallery_GetSelection(self_: *mut c_void) -> *mut c_void;
+    pub fn wxRibbonGallery_GetHoveredItem(self_: *mut c_void) -> *mut c_void;
+    pub fn wxRibbonGallery_GetActiveItem(self_: *mut c_void) -> *mut c_void;
+    pub fn wxRibbonGallery_SetItemClientData(self_: *mut c_void, item: *mut c_void, data: *mut c_void);
+    pub fn wxRibbonGallery_GetItemClientData(self_: *mut c_void, item: *mut c_void) -> *mut c_void;
+    pub fn wxRibbonGallery_ScrollLines(self_: *mut c_void, lines: c_int) -> c_int;
+    pub fn wxRibbonGallery_ScrollPixels(self_: *mut c_void, pixels: c_int) -> c_int;
+    pub fn wxRibbonGallery_EnsureVisible(self_: *mut c_void, item: *mut c_void);
+    pub fn wxRibbonGallery_GetUpButtonState(self_: *mut c_void) -> c_int;
+    pub fn wxRibbonGallery_GetDownButtonState(self_: *mut c_void) -> c_int;
+    pub fn wxRibbonGallery_GetExtensionButtonState(self_: *mut c_void) -> c_int;
+    pub fn wxRibbonGallery_IsHovered(self_: *mut c_void) -> c_int;
+    pub fn wxRibbonGallery_IsSizingContinuous(self_: *mut c_void) -> c_int;
+    pub fn wxRibbonGallery_SetArtProvider(self_: *mut c_void, art: *mut c_void);
+    pub fn wxRibbonGallery_GetArtProvider(self_: *mut c_void) -> *mut c_void;
+
+    // wxRibbonButtonBar
+    pub fn wxRibbonButtonBar_GetButtonBitmap(pObject: *mut c_void, image_index: c_int, large: c_int) -> *mut c_void;
+    pub fn wxRibbonButtonBar_GetButtonEnabled(pObject: *mut c_void, button_id: c_int) -> c_int;
+    pub fn wxRibbonButtonBar_GetItemDropdownRect(pObject: *mut c_void, button_id: c_int, x: *mut c_int, y: *mut c_int, width: *mut c_int, height: *mut c_int);
+    pub fn wxRibbonButtonBar_SetButtonTextMinWidthLabel(pObject: *mut c_void, button_id: c_int, label: *mut c_void);
+    pub fn wxRibbonButtonBar_HasFocusableItems(pObject: *mut c_void) -> c_int;
+    pub fn wxRibbonButtonBar_FocusFirstItem(pObject: *mut c_void) -> c_int;
+    pub fn wxRibbonButtonBar_FocusLastItem(pObject: *mut c_void) -> c_int;
+    pub fn wxRibbonButtonBar_FocusNextItem(pObject: *mut c_void, forward: c_int) -> c_int;
+    pub fn wxRibbonButtonBar_ClearFocusedItem(pObject: *mut c_void);
+    pub fn wxRibbonButtonBar_ActivateFocusedItem(pObject: *mut c_void, dropdown: c_int);
+    pub fn wxRibbonButtonBar_Create(parent: *mut c_void, id: c_int, x: c_int, y: c_int, width: c_int, height: c_int, style: c_int) -> *mut c_void;
+    pub fn wxRibbonButtonBar_SetButtonTextMinWidth(pObject: *mut c_void, button_id: c_int, min_width_medium: c_int, min_width_large: c_int);
+    pub fn wxRibbonButtonBar_SetDropdownKeyTip(pObject: *mut c_void, button_id: c_int, keytip: *mut c_void);
+    pub fn wxRibbonButtonBar_SetKeyTip(pObject: *mut c_void, button_id: c_int, keytip: *mut c_void);
+    pub fn wxRibbonButtonBar_ToggleButton(pObject: *mut c_void, button_id: c_int, checked: c_int);
+    pub fn wxRibbonButtonBar_AddButton(self_: *mut c_void, button_id: c_int, label: *mut c_void, bitmap: *mut c_void, help_string: *mut c_void, kind: c_int, bitmap_small: *mut c_void, bitmap_disabled: *mut c_void, bitmap_small_disabled: *mut c_void) -> *mut c_void;
+    pub fn wxRibbonButtonBar_AddDropdownButton(self_: *mut c_void, button_id: c_int, label: *mut c_void, bitmap: *mut c_void, help_string: *mut c_void) -> *mut c_void;
+    pub fn wxRibbonButtonBar_AddHybridButton(self_: *mut c_void, button_id: c_int, label: *mut c_void, bitmap: *mut c_void, help_string: *mut c_void) -> *mut c_void;
+    pub fn wxRibbonButtonBar_AddToggleButton(self_: *mut c_void, button_id: c_int, label: *mut c_void, bitmap: *mut c_void, help_string: *mut c_void) -> *mut c_void;
+    pub fn wxRibbonButtonBar_InsertButton(self_: *mut c_void, pos: usize, button_id: c_int, label: *mut c_void, bitmap: *mut c_void, help_string: *mut c_void, kind: c_int, bitmap_small: *mut c_void, bitmap_disabled: *mut c_void, bitmap_small_disabled: *mut c_void) -> *mut c_void;
+    pub fn wxRibbonButtonBar_InsertDropdownButton(self_: *mut c_void, pos: usize, button_id: c_int, label: *mut c_void, bitmap: *mut c_void, help_string: *mut c_void) -> *mut c_void;
+    pub fn wxRibbonButtonBar_InsertHybridButton(self_: *mut c_void, pos: usize, button_id: c_int, label: *mut c_void, bitmap: *mut c_void, help_string: *mut c_void) -> *mut c_void;
+    pub fn wxRibbonButtonBar_InsertToggleButton(self_: *mut c_void, pos: usize, button_id: c_int, label: *mut c_void, bitmap: *mut c_void, help_string: *mut c_void) -> *mut c_void;
+    pub fn wxRibbonButtonBar_ClearButtons(self_: *mut c_void);
+    pub fn wxRibbonButtonBar_DeleteButton(self_: *mut c_void, button_id: c_int) -> c_int;
+    pub fn wxRibbonButtonBar_EnableButton(self_: *mut c_void, button_id: c_int, enable: c_int);
+    pub fn wxRibbonButtonBar_SetButtonIcon(self_: *mut c_void, button_id: c_int, bitmap: *mut c_void, bitmap_small: *mut c_void, bitmap_disabled: *mut c_void, bitmap_small_disabled: *mut c_void);
+    pub fn wxRibbonButtonBar_SetButtonText(self_: *mut c_void, button_id: c_int, label: *mut c_void);
+    pub fn wxRibbonButtonBar_SetButtonTextMinWidth_Int(self_: *mut c_void, button_id: c_int, min_width_medium: c_int, min_width_large: c_int);
+    pub fn wxRibbonButtonBar_SetButtonTextMinWidth_String(self_: *mut c_void, button_id: c_int, label: *mut c_void);
+    pub fn wxRibbonButtonBar_SetButtonMinSizeClass(self_: *mut c_void, button_id: c_int, min_class: c_int);
+    pub fn wxRibbonButtonBar_SetButtonMaxSizeClass(self_: *mut c_void, button_id: c_int, max_class: c_int);
+    pub fn wxRibbonButtonBar_GetButtonCount(self_: *mut c_void) -> usize;
+    pub fn wxRibbonButtonBar_GetItem(self_: *mut c_void, index: usize) -> *mut c_void;
+    pub fn wxRibbonButtonBar_GetItemById(self_: *mut c_void, button_id: c_int) -> *mut c_void;
+    pub fn wxRibbonButtonBar_GetItemId(self_: *mut c_void, button: *mut c_void) -> c_int;
+    pub fn wxRibbonButtonBar_GetItemRect(self_: *mut c_void, button_id: c_int, x: *mut c_int, y: *mut c_int, width: *mut c_int, height: *mut c_int);
+    pub fn wxRibbonButtonBar_GetActiveItem(self_: *mut c_void) -> *mut c_void;
+    pub fn wxRibbonButtonBar_GetHoveredItem(self_: *mut c_void) -> *mut c_void;
+    pub fn wxRibbonButtonBar_SetItemClientData(self_: *mut c_void, item: *mut c_void, data: *mut c_void);
+    pub fn wxRibbonButtonBar_GetItemClientData(self_: *mut c_void, item: *mut c_void) -> *mut c_void;
+    pub fn wxRibbonButtonBar_SetShowToolTipsForDisabled(self_: *mut c_void, show: c_int);
+    pub fn wxRibbonButtonBar_GetShowToolTipsForDisabled(self_: *mut c_void) -> c_int;
+    pub fn wxRibbonButtonBar_Realize(self_: *mut c_void) -> c_int;
+    pub fn wxRibbonButtonBar_SetArtProvider(self_: *mut c_void, art: *mut c_void);
+    pub fn wxRibbonButtonBar_GetArtProvider(self_: *mut c_void) -> *mut c_void;
+
+    // wxRibbonToolBar
+    pub fn wxRibbonToolBar_ToggleTool(pObject: *mut c_void, tool_id: c_int, checked: c_int);
+    pub fn wxRibbonToolBar_GetToolDropdownRect(pObject: *mut c_void, tool_id: c_int, x: *mut c_int, y: *mut c_int, width: *mut c_int, height: *mut c_int);
+    pub fn wxRibbonToolBar_HasFocusableItems(pObject: *mut c_void) -> c_int;
+    pub fn wxRibbonToolBar_FocusFirstItem(pObject: *mut c_void) -> c_int;
+    pub fn wxRibbonToolBar_FocusLastItem(pObject: *mut c_void) -> c_int;
+    pub fn wxRibbonToolBar_FocusNextItem(pObject: *mut c_void, forward: c_int) -> c_int;
+    pub fn wxRibbonToolBar_ClearFocusedItem(pObject: *mut c_void);
+    pub fn wxRibbonToolBar_ActivateFocusedItem(pObject: *mut c_void, dropdown: c_int);
+    pub fn wxRibbonToolBar_Create(parent: *mut c_void, id: c_int, x: c_int, y: c_int, width: c_int, height: c_int, style: c_int) -> *mut c_void;
+    pub fn wxRibbonToolBar_SetDropdownKeyTip(pObject: *mut c_void, tool_id: c_int, keytip: *mut c_void);
+    pub fn wxRibbonToolBar_SetKeyTip(pObject: *mut c_void, tool_id: c_int, keytip: *mut c_void);
+    pub fn wxRibbonToolBar_AddTool(self_: *mut c_void, tool_id: c_int, bitmap: *mut c_void, help_string: *mut c_void, kind: c_int, bitmap_disabled: *mut c_void, client_data: *mut c_void) -> *mut c_void;
+    pub fn wxRibbonToolBar_AddDropdownTool(self_: *mut c_void, tool_id: c_int, bitmap: *mut c_void, help_string: *mut c_void) -> *mut c_void;
+    pub fn wxRibbonToolBar_AddHybridTool(self_: *mut c_void, tool_id: c_int, bitmap: *mut c_void, help_string: *mut c_void) -> *mut c_void;
+    pub fn wxRibbonToolBar_AddToggleTool(self_: *mut c_void, tool_id: c_int, bitmap: *mut c_void, help_string: *mut c_void) -> *mut c_void;
+    pub fn wxRibbonToolBar_AddSeparator(self_: *mut c_void) -> *mut c_void;
+    pub fn wxRibbonToolBar_InsertTool(self_: *mut c_void, pos: usize, tool_id: c_int, bitmap: *mut c_void, help_string: *mut c_void, kind: c_int, bitmap_disabled: *mut c_void, client_data: *mut c_void) -> *mut c_void;
+    pub fn wxRibbonToolBar_InsertDropdownTool(self_: *mut c_void, pos: usize, tool_id: c_int, bitmap: *mut c_void, help_string: *mut c_void) -> *mut c_void;
+    pub fn wxRibbonToolBar_InsertHybridTool(self_: *mut c_void, pos: usize, tool_id: c_int, bitmap: *mut c_void, help_string: *mut c_void) -> *mut c_void;
+    pub fn wxRibbonToolBar_InsertToggleTool(self_: *mut c_void, pos: usize, tool_id: c_int, bitmap: *mut c_void, help_string: *mut c_void) -> *mut c_void;
+    pub fn wxRibbonToolBar_InsertSeparator(self_: *mut c_void, pos: usize) -> *mut c_void;
+    pub fn wxRibbonToolBar_ClearTools(self_: *mut c_void);
+    pub fn wxRibbonToolBar_DeleteTool(self_: *mut c_void, tool_id: c_int) -> c_int;
+    pub fn wxRibbonToolBar_DeleteToolByPos(self_: *mut c_void, pos: usize) -> c_int;
+    pub fn wxRibbonToolBar_FindById(self_: *mut c_void, tool_id: c_int) -> *mut c_void;
+    pub fn wxRibbonToolBar_GetToolByPos(self_: *mut c_void, pos: usize) -> *mut c_void;
+    pub fn wxRibbonToolBar_GetToolByPos_Coords(self_: *mut c_void, x: c_int, y: c_int) -> *mut c_void;
+    pub fn wxRibbonToolBar_GetToolCount(self_: *mut c_void) -> usize;
+    pub fn wxRibbonToolBar_GetToolId(self_: *mut c_void, tool: *mut c_void) -> c_int;
+    pub fn wxRibbonToolBar_GetActiveTool(self_: *mut c_void) -> *mut c_void;
+    pub fn wxRibbonToolBar_GetToolPos(self_: *mut c_void, tool_id: c_int) -> c_int;
+    pub fn wxRibbonToolBar_GetToolRect(self_: *mut c_void, tool_id: c_int, x: *mut c_int, y: *mut c_int, width: *mut c_int, height: *mut c_int);
+    pub fn wxRibbonToolBar_EnableTool(self_: *mut c_void, tool_id: c_int, enable: c_int);
+    pub fn wxRibbonToolBar_GetToolEnabled(self_: *mut c_void, tool_id: c_int) -> c_int;
+    pub fn wxRibbonToolBar_GetToolHelpString(self_: *mut c_void, tool_id: c_int) -> *mut c_void;
+    pub fn wxRibbonToolBar_SetToolHelpString(self_: *mut c_void, tool_id: c_int, help_string: *mut c_void);
+    pub fn wxRibbonToolBar_GetToolKind(self_: *mut c_void, tool_id: c_int) -> c_int;
+    pub fn wxRibbonToolBar_GetToolState(self_: *mut c_void, tool_id: c_int) -> c_int;
+    pub fn wxRibbonToolBar_SetToolNormalBitmap(self_: *mut c_void, tool_id: c_int, bitmap: *mut c_void);
+    pub fn wxRibbonToolBar_SetToolDisabledBitmap(self_: *mut c_void, tool_id: c_int, bitmap: *mut c_void);
+    pub fn wxRibbonToolBar_SetToolClientData(self_: *mut c_void, tool_id: c_int, clientData: *mut c_void);
+    pub fn wxRibbonToolBar_GetToolClientData(self_: *mut c_void, tool_id: c_int) -> *mut c_void;
+    pub fn wxRibbonToolBar_SetRows(self_: *mut c_void, nMin: c_int, nMax: c_int);
+    pub fn wxRibbonToolBar_Realize(self_: *mut c_void) -> c_int;
+    pub fn wxRibbonToolBar_SetArtProvider(self_: *mut c_void, art: *mut c_void);
+    pub fn wxRibbonToolBar_GetArtProvider(self_: *mut c_void) -> *mut c_void;
+
+    // wxRibbonXmlHandler
+    pub fn wxRibbonXmlHandler_AddStyle(pObject: *mut c_void, name: *mut c_void, value: c_int);
+    pub fn wxRibbonXmlHandler_AddWindowStyles(pObject: *mut c_void);
+    pub fn wxRibbonXmlHandler_Create() -> *mut c_void;
+    pub fn wxRibbonXmlHandler_Delete(pObject: *mut c_void);
 
     // wxRichTextAttr
     pub fn wxRichTextAttr_Create() -> *mut c_void;
@@ -10146,6 +15816,7 @@ extern "C" {
     pub fn wxRichTextStyleDefinition_GetStyle(self_: *mut c_void) -> *mut c_void;
     pub fn wxRichTextStyleDefinition_GetProperties(self_: *mut c_void) -> *mut c_void;
     pub fn wxRichTextStyleDefinition_SetProperties(self_: *mut c_void, props: *mut c_void);
+    pub fn wxRichTextStyleDefinition_Clone(self_: *mut c_void) -> *mut c_void;
 
     // wxRichTextStyleSheet
     pub fn wxRichTextStyleSheet_Create() -> *mut c_void;
@@ -10290,6 +15961,39 @@ extern "C" {
     pub fn wxRichTextObject_IsShown(self_: *mut c_void) -> c_int;
     pub fn wxRichTextObject_Show(self_: *mut c_void, show: c_int);
     pub fn wxRichTextObject_Delete(self_: *mut c_void);
+    pub fn wxRichTextObject_Clone(self_: *mut c_void) -> *mut c_void;
+    pub fn wxRichTextObject_GetBuffer(self_: *mut c_void) -> *mut c_void;
+    pub fn wxRichTextObject_GetDescent(self_: *mut c_void) -> c_int;
+    pub fn wxRichTextObject_SetDescent(self_: *mut c_void, descent: c_int);
+    pub fn wxRichTextObject_GetOwnRange(self_: *mut c_void) -> *mut c_void;
+    pub fn wxRichTextObject_GetOwnRangeIfTopLevel(self_: *mut c_void) -> *mut c_void;
+    pub fn wxRichTextObject_ConvertPixelsToTenthsMM(ppi: c_int, pixels: c_int, scale: c_double) -> c_int;
+    pub fn wxRichTextObject_ConvertTenthsMMToPixels(ppi: c_int, units: c_int, scale: c_double) -> c_int;
+    pub fn wxRichTextObject_AcceptsFocus(self_: *mut c_void) -> c_int;
+    pub fn wxRichTextObject_CalculateRange(self_: *mut c_void, start: c_long, end: *mut c_long);
+    pub fn wxRichTextObject_CanEditProperties(self_: *mut c_void) -> c_int;
+    pub fn wxRichTextObject_GetAbsolutePosition(self_: *mut c_void) -> *mut c_void;
+    pub fn wxRichTextObject_GetBestSize(self_: *mut c_void) -> *mut c_void;
+    pub fn wxRichTextObject_GetBottomMargin(self_: *mut c_void) -> c_int;
+    pub fn wxRichTextObject_GetCachedSize(self_: *mut c_void) -> *mut c_void;
+    pub fn wxRichTextObject_GetContainer(self_: *mut c_void) -> *mut c_void;
+    pub fn wxRichTextObject_GetFloatDirection(self_: *mut c_void) -> c_int;
+    pub fn wxRichTextObject_GetLeftMargin(self_: *mut c_void) -> c_int;
+    pub fn wxRichTextObject_GetMaxSize(self_: *mut c_void) -> *mut c_void;
+    pub fn wxRichTextObject_GetMinSize(self_: *mut c_void) -> *mut c_void;
+    pub fn wxRichTextObject_GetNaturalSize(self_: *mut c_void) -> *mut c_void;
+    pub fn wxRichTextObject_GetParentContainer(self_: *mut c_void) -> *mut c_void;
+    pub fn wxRichTextObject_GetPropertiesMenuLabel(self_: *mut c_void) -> *mut c_void;
+    pub fn wxRichTextObject_GetRightMargin(self_: *mut c_void) -> c_int;
+    pub fn wxRichTextObject_GetTopMargin(self_: *mut c_void) -> c_int;
+    pub fn wxRichTextObject_GetXMLNodeName(self_: *mut c_void) -> *mut c_void;
+    pub fn wxRichTextObject_HandlesChildSelections(self_: *mut c_void) -> c_int;
+    pub fn wxRichTextObject_IsAtomic(self_: *mut c_void) -> c_int;
+    pub fn wxRichTextObject_IsFloatable(self_: *mut c_void) -> c_int;
+    pub fn wxRichTextObject_IsFloating(self_: *mut c_void) -> c_int;
+    pub fn wxRichTextObject_SetMargins(self_: *mut c_void, leftMargin: c_int, rightMargin: c_int, topMargin: c_int, bottomMargin: c_int);
+    pub fn wxRichTextObject_SetMarginsEx(self_: *mut c_void, margin: c_int);
+    pub fn wxRichTextObject_UsesParagraphAttributes(self_: *mut c_void) -> c_int;
 
     // wxRichTextCompositeObject
     pub fn wxRichTextCompositeObject_GetChildCount(self_: *mut c_void) -> usize;
@@ -10304,10 +16008,26 @@ extern "C" {
     // wxRichTextParagraph
     pub fn wxRichTextParagraph_Create() -> *mut c_void;
     pub fn wxRichTextParagraph_Delete(self_: *mut c_void);
+    pub fn wxRichTextParagraph_AllocateLine(self_: *mut c_void, pos: c_int) -> *mut c_void;
+    pub fn wxRichTextParagraph_ClearLines(self_: *mut c_void);
+    pub fn wxRichTextParagraph_ClearUnusedLines(self_: *mut c_void, lineCount: c_int) -> c_int;
+    pub fn wxRichTextParagraph_FindObjectAtPosition(self_: *mut c_void, position: c_long) -> *mut c_void;
+    pub fn wxRichTextParagraph_GetBulletText(self_: *mut c_void) -> *mut c_void;
+    pub fn wxRichTextParagraph_GetCombinedAttributes(self_: *mut c_void, includingBoxAttr: c_int) -> *mut c_void;
+    pub fn wxRichTextParagraph_GetFirstLineBreakPosition(self_: *mut c_void, pos: c_long) -> c_long;
+    pub fn wxRichTextParagraph_GetImpactedByFloatingObjects(self_: *mut c_void) -> c_int;
+    pub fn wxRichTextParagraph_SetImpactedByFloatingObjects(self_: *mut c_void, impacted: c_int);
+    pub fn wxRichTextParagraph_InsertText(self_: *mut c_void, pos: c_long, text: *mut c_void) -> c_int;
+    pub fn wxRichTextParagraph_ClearDefaultTabs();
+    pub fn wxRichTextParagraph_GetDefaultTabs() -> *mut c_void;
+    pub fn wxRichTextParagraph_InitDefaultTabs();
 
     // wxRichTextPlainText
     pub fn wxRichTextPlainText_Create(text: *mut c_void) -> *mut c_void;
     pub fn wxRichTextPlainText_Delete(self_: *mut c_void);
+    pub fn wxRichTextPlainText_GetText(self_: *mut c_void) -> *mut c_void;
+    pub fn wxRichTextPlainText_SetText(self_: *mut c_void, text: *mut c_void);
+    pub fn wxRichTextPlainText_GetFirstLineBreakPosition(self_: *mut c_void, pos: c_long) -> c_long;
 
     // wxRichTextParagraphLayoutBox
     pub fn wxRichTextParagraphLayoutBox_Create(parent: *mut c_void) -> *mut c_void;
@@ -10339,6 +16059,17 @@ extern "C" {
     pub fn wxRichTextParagraphLayoutBox_GetPartialParagraph(self_: *mut c_void) -> c_int;
     pub fn wxRichTextParagraphLayoutBox_UpdateRanges(self_: *mut c_void);
     pub fn wxRichTextParagraphLayoutBox_GetBuffer(self_: *mut c_void) -> *mut c_void;
+    pub fn wxRichTextParagraphLayoutBox_GetFloatingObjectCount(self_: *mut c_void) -> c_int;
+    pub fn wxRichTextParagraphLayoutBox_GetInvalidRange(self_: *mut c_void, wholeParagraphs: c_int) -> *mut c_void;
+    pub fn wxRichTextParagraphLayoutBox_IsDirty(self_: *mut c_void) -> c_int;
+    pub fn wxRichTextParagraphLayoutBox_GetLineAtPosition(self_: *mut c_void, pos: c_long, caretPosition: c_int) -> *mut c_void;
+    pub fn wxRichTextParagraphLayoutBox_GetLineAtYPosition(self_: *mut c_void, y: c_int) -> *mut c_void;
+    pub fn wxRichTextParagraphLayoutBox_GetLineCount(self_: *mut c_void) -> c_int;
+    pub fn wxRichTextParagraphLayoutBox_GetLineForVisibleLineNumber(self_: *mut c_void, lineNumber: c_long) -> *mut c_void;
+    pub fn wxRichTextParagraphLayoutBox_GetLineSizeAtPosition(self_: *mut c_void, pos: c_long, caretPosition: c_int) -> *mut c_void;
+    pub fn wxRichTextParagraphLayoutBox_GetParagraphAtLine(self_: *mut c_void, paragraphNumber: c_long) -> *mut c_void;
+    pub fn wxRichTextParagraphLayoutBox_GetParagraphAtPosition(self_: *mut c_void, pos: c_long, caretPosition: c_int) -> *mut c_void;
+    pub fn wxRichTextParagraphLayoutBox_GetVisibleLineNumber(self_: *mut c_void, pos: c_long, caretPosition: c_int, startOfLine: c_int) -> c_long;
 
     // wxRichTextBox
     pub fn wxRichTextBox_Create(parent: *mut c_void) -> *mut c_void;
@@ -10431,6 +16162,7 @@ extern "C" {
     pub fn wxRichTextImage_SetOriginalImageSize(self_: *mut c_void, w: c_int, h: c_int);
     pub fn wxRichTextImage_GetImageState(self_: *mut c_void) -> c_int;
     pub fn wxRichTextImage_SetImageState(self_: *mut c_void, state: c_int);
+    pub fn wxRichTextImage_ResetImageCache(self_: *mut c_void);
 
     // wxRichTextImageBlock
     pub fn wxRichTextImageBlock_Create() -> *mut c_void;
@@ -10476,6 +16208,64 @@ extern "C" {
     pub fn wxRichTextBuffer_EndSuppressUndo(self_: *mut c_void) -> c_int;
     pub fn wxRichTextBuffer_SuppressingUndo(self_: *mut c_void) -> c_int;
     pub fn wxRichTextBuffer_GetExtWildcard(combine: c_int, save: c_int, types: *mut c_void) -> *mut c_void;
+    pub fn wxRichTextBuffer_BeginBold(self_: *mut c_void) -> c_int;
+    pub fn wxRichTextBuffer_BeginCharacterStyle(self_: *mut c_void, characterStyle: *mut c_void) -> c_int;
+    pub fn wxRichTextBuffer_BeginFontSize(self_: *mut c_void, pointSize: c_int) -> c_int;
+    pub fn wxRichTextBuffer_BeginItalic(self_: *mut c_void) -> c_int;
+    pub fn wxRichTextBuffer_BeginLeftIndent(self_: *mut c_void, leftIndent: c_int, leftSubIndent: c_int) -> c_int;
+    pub fn wxRichTextBuffer_BeginLineSpacing(self_: *mut c_void, lineSpacing: c_int) -> c_int;
+    pub fn wxRichTextBuffer_BeginListStyle(self_: *mut c_void, listStyle: *mut c_void, level: c_int, number: c_int) -> c_int;
+    pub fn wxRichTextBuffer_BeginNumberedBullet(self_: *mut c_void, bulletNumber: c_int, leftIndent: c_int, leftSubIndent: c_int, bulletStyle: c_int) -> c_int;
+    pub fn wxRichTextBuffer_BeginParagraphSpacing(self_: *mut c_void, before: c_int, after: c_int) -> c_int;
+    pub fn wxRichTextBuffer_BeginParagraphStyle(self_: *mut c_void, paragraphStyle: *mut c_void) -> c_int;
+    pub fn wxRichTextBuffer_BeginRightIndent(self_: *mut c_void, rightIndent: c_int) -> c_int;
+    pub fn wxRichTextBuffer_BeginStandardBullet(self_: *mut c_void, bulletName: *mut c_void, leftIndent: c_int, leftSubIndent: c_int, bulletStyle: c_int) -> c_int;
+    pub fn wxRichTextBuffer_BeginSymbolBullet(self_: *mut c_void, symbol: *mut c_void, leftIndent: c_int, leftSubIndent: c_int, bulletStyle: c_int) -> c_int;
+    pub fn wxRichTextBuffer_BeginURL(self_: *mut c_void, url: *mut c_void, characterStyle: *mut c_void) -> c_int;
+    pub fn wxRichTextBuffer_BeginUnderline(self_: *mut c_void) -> c_int;
+    pub fn wxRichTextBuffer_EndAlignment(self_: *mut c_void) -> c_int;
+    pub fn wxRichTextBuffer_EndBold(self_: *mut c_void) -> c_int;
+    pub fn wxRichTextBuffer_EndCharacterStyle(self_: *mut c_void) -> c_int;
+    pub fn wxRichTextBuffer_EndFont(self_: *mut c_void) -> c_int;
+    pub fn wxRichTextBuffer_EndFontSize(self_: *mut c_void) -> c_int;
+    pub fn wxRichTextBuffer_EndItalic(self_: *mut c_void) -> c_int;
+    pub fn wxRichTextBuffer_EndLeftIndent(self_: *mut c_void) -> c_int;
+    pub fn wxRichTextBuffer_EndLineSpacing(self_: *mut c_void) -> c_int;
+    pub fn wxRichTextBuffer_EndListStyle(self_: *mut c_void) -> c_int;
+    pub fn wxRichTextBuffer_EndNumberedBullet(self_: *mut c_void) -> c_int;
+    pub fn wxRichTextBuffer_EndParagraphSpacing(self_: *mut c_void) -> c_int;
+    pub fn wxRichTextBuffer_EndParagraphStyle(self_: *mut c_void) -> c_int;
+    pub fn wxRichTextBuffer_EndRightIndent(self_: *mut c_void) -> c_int;
+    pub fn wxRichTextBuffer_EndStandardBullet(self_: *mut c_void) -> c_int;
+    pub fn wxRichTextBuffer_EndSymbolBullet(self_: *mut c_void) -> c_int;
+    pub fn wxRichTextBuffer_EndTextColour(self_: *mut c_void) -> c_int;
+    pub fn wxRichTextBuffer_EndURL(self_: *mut c_void) -> c_int;
+    pub fn wxRichTextBuffer_EndUnderline(self_: *mut c_void) -> c_int;
+    pub fn wxRichTextBuffer_EndAllStyles(self_: *mut c_void) -> c_int;
+    pub fn wxRichTextBuffer_EndStyle(self_: *mut c_void) -> c_int;
+    pub fn wxRichTextBuffer_ClearStyleStack(self_: *mut c_void);
+    pub fn wxRichTextBuffer_GetStyleStackSize(self_: *mut c_void) -> usize;
+    pub fn wxRichTextBuffer_ClearEventHandlers(self_: *mut c_void);
+    pub fn wxRichTextBuffer_GetCommandProcessor(self_: *mut c_void) -> *mut c_void;
+    pub fn wxRichTextBuffer_GetScale(self_: *mut c_void) -> c_double;
+    pub fn wxRichTextBuffer_SetScale(self_: *mut c_void, scale: c_double);
+    pub fn wxRichTextBuffer_IsDirty(self_: *mut c_void) -> c_int;
+    pub fn wxRichTextBuffer_IsModified(self_: *mut c_void) -> c_int;
+    pub fn wxRichTextBuffer_Modify(self_: *mut c_void, modify: c_int);
+    pub fn wxRichTextBuffer_CanPasteFromClipboard(self_: *mut c_void) -> c_int;
+    pub fn wxRichTextBuffer_PasteFromClipboard(self_: *mut c_void, position: c_long) -> c_int;
+    pub fn wxRichTextBuffer_CleanUpDrawingHandlers();
+    pub fn wxRichTextBuffer_CleanUpFieldTypes();
+    pub fn wxRichTextBuffer_CleanUpHandlers();
+    pub fn wxRichTextBuffer_FindHandler(name: *mut c_void) -> *mut c_void;
+    pub fn wxRichTextBuffer_RemoveHandler(name: *mut c_void) -> c_int;
+    pub fn wxRichTextBuffer_InitStandardHandlers();
+    pub fn wxRichTextBuffer_GetBulletProportion() -> c_float;
+    pub fn wxRichTextBuffer_GetBulletRightMargin() -> c_int;
+    pub fn wxRichTextBuffer_SetBulletRightMargin(margin: c_int);
+    pub fn wxRichTextBuffer_GetFloatingLayoutMode() -> c_int;
+    pub fn wxRichTextBuffer_SetFloatingLayoutMode(mode: c_int);
+    pub fn wxRichTextBuffer_GetRenderer() -> *mut c_void;
 
     // wxRichTextFileHandler
     pub fn wxRichTextFileHandler_GetName(self_: *mut c_void) -> *mut c_void;
@@ -10499,6 +16289,8 @@ extern "C" {
     // wxRichTextXMLHandler
     pub fn wxRichTextXMLHandler_Create(name: *mut c_void, ext: *mut c_void, type_: c_int) -> *mut c_void;
     pub fn wxRichTextXMLHandler_Delete(self_: *mut c_void);
+    pub fn wxRichTextXMLHandler_ClearNodeToClassMap();
+    pub fn wxRichTextXMLHandler_RegisterNodeName(nodeName: *mut c_void, className: *mut c_void);
 
     // wxRichTextHTMLHandler
     pub fn wxRichTextHTMLHandler_Create(name: *mut c_void, ext: *mut c_void, type_: c_int) -> *mut c_void;
@@ -10510,6 +16302,8 @@ extern "C" {
     pub fn wxRichTextHTMLHandler_GetTempDir(self_: *mut c_void) -> *mut c_void;
     pub fn wxRichTextHTMLHandler_SetFontSizeMapping(self_: *mut c_void, mapping: *mut c_void);
     pub fn wxRichTextHTMLHandler_GetFontSizeMapping(self_: *mut c_void) -> *mut c_void;
+    pub fn wxRichTextHTMLHandler_GetTemporaryImageLocations(self_: *mut c_void, locations: *mut c_void);
+    pub fn wxRichTextHTMLHandler_SetFileCounter(counter: c_int);
 
     // wxRichTextEvent
     pub fn wxRichTextEvent_GetPosition(self_: *mut c_void) -> c_long;
@@ -10528,6 +16322,10 @@ extern "C" {
     pub fn wxRichTextEvent_SetContainer(self_: *mut c_void, container: *mut c_void);
     pub fn wxRichTextEvent_GetOldContainer(self_: *mut c_void) -> *mut c_void;
     pub fn wxRichTextEvent_SetOldContainer(self_: *mut c_void, container: *mut c_void);
+    pub fn wxRichTextEvent_Clone(self_: *mut c_void) -> *mut c_void;
+    pub fn wxRichTextEvent_GetEventUserData(self_: *mut c_void) -> *mut c_void;
+    pub fn wxRichTextEvent_GetPropagatedFrom(self_: *mut c_void) -> *mut c_void;
+    pub fn wxRichTextEvent_GetEventCategory(self_: *mut c_void) -> c_int;
 
     // wxRichTextCtrl
     pub fn wxRichTextCtrl_GetBuffer(self_: *mut c_void) -> *mut c_void;
@@ -10643,6 +16441,64 @@ extern "C" {
     pub fn wxRichTextCtrl_IsPositionVisible(self_: *mut c_void, position: c_long) -> c_int;
     pub fn wxRichTextCtrl_GetFirstVisiblePosition(self_: *mut c_void) -> c_long;
     pub fn wxRichTextCtrl_GetFirstVisiblePoint(self_: *mut c_void, x: *mut c_int, y: *mut c_int);
+    pub fn wxRichTextCtrl_CalcScrolledPosition(self_: *mut c_void, x: c_int, y: c_int, xx: *mut c_int, yy: *mut c_int);
+    pub fn wxRichTextCtrl_CalcUnscrolledPosition(self_: *mut c_void, x: c_int, y: c_int, xx: *mut c_int, yy: *mut c_int);
+    pub fn wxRichTextCtrl_DisableAutoScrollOutside(self_: *mut c_void);
+    pub fn wxRichTextCtrl_DisableAutoscrollWithoutCapture(self_: *mut c_void);
+    pub fn wxRichTextCtrl_DisableKeyboardScrolling(self_: *mut c_void);
+    pub fn wxRichTextCtrl_EnableAutoscrollWithoutCapture(self_: *mut c_void);
+    pub fn wxRichTextCtrl_EnableScrolling(self_: *mut c_void, x_scrolling: c_int, y_scrolling: c_int);
+    pub fn wxRichTextCtrl_GetScrollLines(self_: *mut c_void, orient: c_int) -> c_int;
+    pub fn wxRichTextCtrl_GetScrollPageSize(self_: *mut c_void, orient: c_int) -> c_int;
+    pub fn wxRichTextCtrl_GetScrollPixelsPerUnit(self_: *mut c_void, pixelsPerUnitX: *mut c_int, pixelsPerUnitY: *mut c_int);
+    pub fn wxRichTextCtrl_GetTargetRect(self_: *mut c_void) -> *mut c_void;
+    pub fn wxRichTextCtrl_GetTargetWindow(self_: *mut c_void) -> *mut c_void;
+    pub fn wxRichTextCtrl_GetViewStart(self_: *mut c_void, x: *mut c_int, y: *mut c_int);
+    pub fn wxRichTextCtrl_GetViewStartPoint(self_: *mut c_void) -> *mut c_void;
+    pub fn wxRichTextCtrl_IsAutoScrolling(self_: *mut c_void) -> c_int;
+    pub fn wxRichTextCtrl_IsScrollbarShown(self_: *mut c_void, orient: c_int) -> c_int;
+    pub fn wxRichTextCtrl_Scroll(self_: *mut c_void, x: c_int, y: c_int);
+    pub fn wxRichTextCtrl_SetScaleXY(self_: *mut c_void, xs: c_double, ys: c_double);
+    pub fn wxRichTextCtrl_GetScaleX(self_: *mut c_void) -> c_double;
+    pub fn wxRichTextCtrl_GetScaleY(self_: *mut c_void) -> c_double;
+    pub fn wxRichTextCtrl_SetScrollPageSize(self_: *mut c_void, orient: c_int, pageSize: c_int);
+    pub fn wxRichTextCtrl_SetScrollRate(self_: *mut c_void, xstep: c_int, ystep: c_int);
+    pub fn wxRichTextCtrl_SetScrollbars(self_: *mut c_void, pixelsPerUnitX: c_int, pixelsPerUnitY: c_int, noUnitsX: c_int, noUnitsY: c_int, xPos: c_int, yPos: c_int, noRefresh: c_int);
+    pub fn wxRichTextCtrl_StopAutoScrolling(self_: *mut c_void);
+    pub fn wxRichTextCtrl_AdjustScrollbars(self_: *mut c_void);
+    pub fn wxRichTextCtrl_GetBufferBitmap(self_: *mut c_void) -> *mut c_void;
+    pub fn wxRichTextCtrl_GetCaretPositionForDefaultStyle(self_: *mut c_void) -> c_long;
+    pub fn wxRichTextCtrl_SetCaretPositionForDefaultStyle(self_: *mut c_void, pos: c_long);
+    pub fn wxRichTextCtrl_IsDefaultStyleShowing(self_: *mut c_void) -> c_int;
+    pub fn wxRichTextCtrl_EnableImages(self_: *mut c_void, enable: c_int);
+    pub fn wxRichTextCtrl_GetImagesEnabled(self_: *mut c_void) -> c_int;
+    pub fn wxRichTextCtrl_EnableDelayedImageLoading(self_: *mut c_void, enable: c_int);
+    pub fn wxRichTextCtrl_GetDelayedImageLoading(self_: *mut c_void) -> c_int;
+    pub fn wxRichTextCtrl_ProcessDelayedImageLoading(self_: *mut c_void, refresh: c_int) -> c_int;
+    pub fn wxRichTextCtrl_RequestDelayedImageProcessing(self_: *mut c_void);
+    pub fn wxRichTextCtrl_GetVisibleLineForCaretPosition(self_: *mut c_void, caretPosition: c_long) -> *mut c_void;
+    pub fn wxRichTextCtrl_MoveCaretBack(self_: *mut c_void, oldPosition: c_long);
+    pub fn wxRichTextCtrl_MoveCaretForward(self_: *mut c_void, oldPosition: c_long);
+    pub fn wxRichTextCtrl_PositionToCoords(self_: *mut c_void, pos: c_long) -> *mut c_void;
+    pub fn wxRichTextCtrl_Invalidate(self_: *mut c_void);
+    pub fn wxRichTextCtrl_SetModified(self_: *mut c_void, modified: c_int);
+    pub fn wxRichTextCtrl_EmptyUndoBuffer(self_: *mut c_void);
+    pub fn wxRichTextCtrl_BeginBatchUndo(self_: *mut c_void, cmdName: *mut c_void) -> c_int;
+    pub fn wxRichTextCtrl_EndBatchUndo(self_: *mut c_void) -> c_int;
+    pub fn wxRichTextCtrl_BatchingUndo(self_: *mut c_void) -> c_int;
+    pub fn wxRichTextCtrl_SuppressingUndo(self_: *mut c_void) -> c_int;
+    pub fn wxRichTextCtrl_DeleteSelectedContent(self_: *mut c_void, newPos: *mut c_long) -> c_int;
+    pub fn wxRichTextCtrl_ExtendSelection(self_: *mut c_void, oldPosition: c_long, newPosition: c_long, flags: c_int) -> c_int;
+    pub fn wxRichTextCtrl_KeyboardNavigate(self_: *mut c_void, keyCode: c_int, flags: c_int) -> c_int;
+    pub fn wxRichTextCtrl_IsRTFSupported(self_: *mut c_void) -> c_int;
+    pub fn wxRichTextCtrl_GetRTFValue(self_: *mut c_void) -> *mut c_void;
+    pub fn wxRichTextCtrl_SetRTFValue(self_: *mut c_void, value: *mut c_void);
+    pub fn wxRichTextCtrl_GetLineHeight(self_: *mut c_void) -> c_int;
+    pub fn wxRichTextCtrl_SetLineHeight(self_: *mut c_void, height: c_int);
+    pub fn wxRichTextCtrl_GetTextCursor(self_: *mut c_void) -> *mut c_void;
+    pub fn wxRichTextCtrl_GetURLCursor(self_: *mut c_void) -> *mut c_void;
+    pub fn wxRichTextCtrl_GetAvailableFontNames() -> *mut c_void;
+    pub fn wxRichTextCtrl_ClearAvailableFontNames();
     pub fn wxRichTextCtrl_Create(parent: *mut c_void, id: c_int, x: c_int, y: c_int, width: c_int, height: c_int, style: c_int) -> *mut c_void;
     pub fn wxRichTextCtrl_GetValue(self_: *mut c_void) -> *mut c_void;
     pub fn wxRichTextCtrl_SetValue(self_: *mut c_void, value: *mut c_void);
@@ -10802,6 +16658,11 @@ extern "C" {
     pub fn wxSymbolPickerDialog_SetFromUnicode(self_: *mut c_void, fromUnicode: c_int);
     pub fn wxSymbolPickerDialog_GetNormalTextFontName(self_: *mut c_void) -> *mut c_void;
     pub fn wxSymbolPickerDialog_SetNormalTextFontName(self_: *mut c_void, fontName: *mut c_void);
+    pub fn wxSymbolPickerDialog_GetBitmapResource(pObject: *mut c_void, name: *mut c_void) -> *mut c_void;
+    pub fn wxSymbolPickerDialog_GetIconResource(pObject: *mut c_void, name: *mut c_void) -> *mut c_void;
+    pub fn wxSymbolPickerDialog_UpdateSymbolDisplay(pObject: *mut c_void, updateSymbolList: c_int, showAtSubset: c_int);
+    pub fn wxSymbolPickerDialog_SetShowToolTips(show: c_int);
+    pub fn wxSymbolPickerDialog_ShowToolTips() -> c_int;
 
     // wxRichTextFormattingDialog
     pub fn wxRichTextFormattingDialog_Create(flags: c_long, parent: *mut c_void, title: *mut c_void, id: c_int, x: c_int, y: c_int, w: c_int, h: c_int, style: c_long) -> *mut c_void;
@@ -10823,6 +16684,18 @@ extern "C" {
     pub fn wxRichTextFormattingDialog_SetObject(self_: *mut c_void, obj: *mut c_void);
     pub fn wxRichTextFormattingDialog_TransferDataToWindow(self_: *mut c_void) -> c_int;
     pub fn wxRichTextFormattingDialog_TransferDataFromWindow(self_: *mut c_void) -> c_int;
+    pub fn wxRichTextFormattingDialog_AddPageId(self_: *mut c_void, id: c_int);
+    pub fn wxRichTextFormattingDialog_GetColourData(ref_: *mut c_void);
+    pub fn wxRichTextFormattingDialog_GetImageCount(self_: *mut c_void) -> c_int;
+    pub fn wxRichTextFormattingDialog_GetImageList(self_: *mut c_void) -> *mut c_void;
+    pub fn wxRichTextFormattingDialog_GetLastPage() -> c_int;
+    pub fn wxRichTextFormattingDialog_GetRestoreLastPage() -> c_int;
+    pub fn wxRichTextFormattingDialog_HasImages(self_: *mut c_void) -> c_int;
+    pub fn wxRichTextFormattingDialog_SetLastPage(lastPage: c_int);
+    pub fn wxRichTextFormattingDialog_SetRestoreLastPage(restore: c_int);
+    pub fn wxRichTextFormattingDialog_SetShowToolTips(show: c_int);
+    pub fn wxRichTextFormattingDialog_ShowToolTips() -> c_int;
+    pub fn wxRichTextFormattingDialog_TakeOwnership(self_: *mut c_void);
 
     // wxRichTextStyleOrganiserDialog
     pub fn wxRichTextStyleOrganiserDialog_Create(flags: c_int, sheet: *mut c_void, ctrl: *mut c_void, parent: *mut c_void, id: c_int, caption: *mut c_void, x: c_int, y: c_int, w: c_int, h: c_int, style: c_long) -> *mut c_void;
@@ -10840,6 +16713,8 @@ extern "C" {
     pub fn wxRichTextStyleOrganiserDialog_GetSelectedStyle(self_: *mut c_void) -> *mut c_void;
     pub fn wxRichTextStyleOrganiserDialog_GetSelectedStyleDefinition(self_: *mut c_void) -> *mut c_void;
     pub fn wxRichTextStyleOrganiserDialog_ApplyStyle(self_: *mut c_void, ctrl: *mut c_void) -> c_int;
+    pub fn wxRichTextStyleOrganiserDialog_SetShowToolTips(show: c_int);
+    pub fn wxRichTextStyleOrganiserDialog_ShowToolTips() -> c_int;
 
     // wxRichTextStyleListBox
     pub fn wxRichTextStyleListBox_Create(parent: *mut c_void, id: c_int, x: c_int, y: c_int, w: c_int, h: c_int, style: c_long) -> *mut c_void;
@@ -10909,6 +16784,7 @@ extern "C" {
     pub fn wxRichTextStyleListCtrl_GetStyleType(self_: *mut c_void) -> c_int;
     pub fn wxRichTextStyleListCtrl_GetStyleListBox(self_: *mut c_void) -> *mut c_void;
     pub fn wxRichTextStyleListCtrl_GetStyleChoice(self_: *mut c_void) -> *mut c_void;
+    pub fn wxRichTextStyleListCtrl_StyleIndexToType(self_: *mut c_void, index: c_int) -> c_int;
 
     // wxRichTextStyleComboCtrl
     pub fn wxRichTextStyleComboCtrl_Create(parent: *mut c_void, id: c_int, x: c_int, y: c_int, w: c_int, h: c_int, style: c_long) -> *mut c_void;
@@ -10918,15 +16794,47 @@ extern "C" {
     pub fn wxRichTextStyleComboCtrl_GetStyleSheet(self_: *mut c_void) -> *mut c_void;
     pub fn wxRichTextStyleComboCtrl_SetRichTextCtrl(self_: *mut c_void, ctrl: *mut c_void);
     pub fn wxRichTextStyleComboCtrl_GetRichTextCtrl(self_: *mut c_void) -> *mut c_void;
+    pub fn wxRichTextStyleComboCtrl_GetButton(self_: *mut c_void) -> *mut c_void;
 
     // wxRichTextObjectPropertiesDialog
     pub fn wxRichTextObjectPropertiesDialog_Create(obj: *mut c_void, parent: *mut c_void, id: c_int, caption: *mut c_void, x: c_int, y: c_int, w: c_int, h: c_int, style: c_long) -> *mut c_void;
     pub fn wxRichTextObjectPropertiesDialog_Delete(self_: *mut c_void);
+    pub fn wxRichTextObjectPropertiesDialog_AddPageId(self_: *mut c_void, id: c_int);
+    pub fn wxRichTextObjectPropertiesDialog_GetColourData(ref_: *mut c_void);
+    pub fn wxRichTextObjectPropertiesDialog_GetImageCount(self_: *mut c_void) -> c_int;
+    pub fn wxRichTextObjectPropertiesDialog_GetImageList(self_: *mut c_void) -> *mut c_void;
+    pub fn wxRichTextObjectPropertiesDialog_GetLastPage() -> c_int;
+    pub fn wxRichTextObjectPropertiesDialog_GetRestoreLastPage() -> c_int;
+    pub fn wxRichTextObjectPropertiesDialog_HasImages(self_: *mut c_void) -> c_int;
+    pub fn wxRichTextObjectPropertiesDialog_SetLastPage(lastPage: c_int);
+    pub fn wxRichTextObjectPropertiesDialog_SetRestoreLastPage(restore: c_int);
+    pub fn wxRichTextObjectPropertiesDialog_SetShowToolTips(show: c_int);
+    pub fn wxRichTextObjectPropertiesDialog_ShowToolTips() -> c_int;
+    pub fn wxRichTextObjectPropertiesDialog_TakeOwnership(self_: *mut c_void);
 
     // wxRichTextRange
+    pub fn wxRichTextRange_Create() -> *mut c_void;
+    pub fn wxRichTextRange_CreateRange(start: c_long, end: c_long) -> *mut c_void;
+    pub fn wxRichTextRange_Delete(self_: *mut c_void);
+    pub fn wxRichTextRange_Contains(self_: *mut c_void, pos: c_long) -> c_int;
+    pub fn wxRichTextRange_FromInternal(self_: *mut c_void) -> *mut c_void;
+    pub fn wxRichTextRange_SetEnd(self_: *mut c_void, end: c_long);
+    pub fn wxRichTextRange_SetRange(self_: *mut c_void, start: c_long, end: c_long);
+    pub fn wxRichTextRange_SetStart(self_: *mut c_void, start: c_long);
+    pub fn wxRichTextRange_Swap(self_: *mut c_void);
+    pub fn wxRichTextRange_ToInternal(self_: *mut c_void) -> *mut c_void;
     pub fn wxRichTextRange_GetStart(pObject: *mut c_void) -> c_long;
     pub fn wxRichTextRange_GetEnd(pObject: *mut c_void) -> c_long;
     pub fn wxRichTextRange_GetLength(pObject: *mut c_void) -> c_long;
+
+    // wxTextAttrSize
+    pub fn wxTextAttrSize_Create() -> *mut c_void;
+    pub fn wxTextAttrSize_Delete(self_: *mut c_void);
+    pub fn wxTextAttrSize_Reset(self_: *mut c_void);
+    pub fn wxTextAttrSize_GetWidth(self_: *mut c_void) -> c_int;
+    pub fn wxTextAttrSize_GetHeight(self_: *mut c_void) -> c_int;
+    pub fn wxTextAttrSize_SetWidth(self_: *mut c_void, value: c_int, units: c_int);
+    pub fn wxTextAttrSize_SetHeight(self_: *mut c_void, value: c_int, units: c_int);
 
     // kwxRichTextCtrl
     pub fn kwxRichTextCtrl_Create(parent: *mut c_void, id: c_int, x: c_int, y: c_int, width: c_int, height: c_int, style: c_int) -> *mut c_void;
@@ -11166,6 +17074,11 @@ extern "C" {
     pub fn wxAffineMatrix2D_Mirror(pObject: *mut c_void, direction: c_int);
     pub fn wxAffineMatrix2D_TransformPoint(pObject: *mut c_void, x: *mut c_double, y: *mut c_double);
     pub fn wxAffineMatrix2D_TransformDistance(pObject: *mut c_void, x: *mut c_double, y: *mut c_double);
+    pub fn wxAffineMatrix2D_CreateCopy(other: *mut c_void) -> *mut c_void;
+    pub fn wxAffineMatrix2D_GetMatrix(pObject: *mut c_void, matrix: *mut c_void, translation: *mut c_void);
+    pub fn wxAffineMatrix2D_SetMatrix(pObject: *mut c_void, matrix: *mut c_void, translation: *mut c_void);
+    pub fn wxAffineMatrix2D_TransformPointTo(pObject: *mut c_void, src: *mut c_void, dst: *mut c_void);
+    pub fn wxAffineMatrix2D_TransformDistanceTo(pObject: *mut c_void, src: *mut c_void, dst: *mut c_void);
 
     // wxArtProvider
     pub fn wxArtProvider_GetBitmap(id: *mut c_void, client: *mut c_void, width: c_int, height: c_int) -> *mut c_void;
@@ -11182,6 +17095,8 @@ extern "C" {
     pub fn wxArtProvider_PushBack(provider: *mut c_void);
     pub fn wxArtProvider_DeleteProvider(provider: *mut c_void) -> c_int;
     pub fn PopProvider() -> c_int;
+    pub fn wxArtProvider_GetMessageBoxIcon(flags: c_int) -> *mut c_void;
+    pub fn wxArtProvider_GetMessageBoxIconId(flags: c_int) -> *mut c_void;
 
     // wxSystemOptions
     pub fn wxSystemOptions_SetOption(name: *mut c_void, value: *mut c_void);
@@ -11230,64 +17145,11 @@ extern "C" {
     pub fn wxMDIClientWindow_Delete(pObject: *mut c_void);
     pub fn wxMDIClientWindow_CreateClient(pObject: *mut c_void, parent: *mut c_void, style: c_int) -> c_int;
 
-    // wxGridTableBase
-    pub fn wxGridTableBase_GetNumberRows(pObject: *mut c_void) -> c_int;
-    pub fn wxGridTableBase_GetAttrProvider(pObject: *mut c_void) -> *mut c_void;
-    pub fn wxGridTableBase_SetAttrProvider(pObject: *mut c_void, attrProvider: *mut c_void);
-    pub fn wxGridTableBase_GetNumberCols(pObject: *mut c_void) -> c_int;
-    pub fn wxGridTableBase_GetRowsCount(pObject: *mut c_void) -> c_int;
-    pub fn wxGridTableBase_GetColsCount(pObject: *mut c_void) -> c_int;
-    pub fn wxGridTableBase_IsEmptyCell(pObject: *mut c_void, row: c_int, col: c_int) -> c_int;
-    pub fn wxGridTableBase_GetValue(pObject: *mut c_void, row: c_int, col: c_int) -> *mut c_void;
-    pub fn wxGridTableBase_SetValue(pObject: *mut c_void, row: c_int, col: c_int, value: *mut c_void);
-    pub fn wxGridTableBase_GetTypeName(pObject: *mut c_void, row: c_int, col: c_int) -> *mut c_void;
-    pub fn wxGridTableBase_CanGetValueAs(pObject: *mut c_void, row: c_int, col: c_int, type_name: *mut c_void) -> c_int;
-    pub fn wxGridTableBase_CanSetValueAs(pObject: *mut c_void, row: c_int, col: c_int, type_name: *mut c_void) -> c_int;
-    pub fn wxGridTableBase_GetValueAsLong(pObject: *mut c_void, row: c_int, col: c_int) -> c_long;
-    pub fn wxGridTableBase_GetValueAsDouble(pObject: *mut c_void, row: c_int, col: c_int) -> c_double;
-    pub fn wxGridTableBase_GetValueAsBool(pObject: *mut c_void, row: c_int, col: c_int) -> c_int;
-    pub fn wxGridTableBase_SetValueAsLong(pObject: *mut c_void, row: c_int, col: c_int, value: c_long);
-    pub fn wxGridTableBase_SetValueAsDouble(pObject: *mut c_void, row: c_int, col: c_int, value: c_double);
-    pub fn wxGridTableBase_SetValueAsBool(pObject: *mut c_void, row: c_int, col: c_int, value: c_int);
-    pub fn wxGridTableBase_GetView(pObject: *mut c_void) -> *mut c_void;
-    pub fn wxGridTableBase_SetView(pObject: *mut c_void, grid: *mut c_void);
-    pub fn wxGridTableBase_Clear(pObject: *mut c_void);
-    pub fn wxGridTableBase_InsertRows(pObject: *mut c_void, pos: c_int, num_rows: c_int) -> c_int;
-    pub fn wxGridTableBase_AppendRows(pObject: *mut c_void, num_rows: c_int) -> c_int;
-    pub fn wxGridTableBase_DeleteRows(pObject: *mut c_void, pos: c_int, num_rows: c_int) -> c_int;
-    pub fn wxGridTableBase_InsertCols(pObject: *mut c_void, pos: c_int, num_cols: c_int) -> c_int;
-    pub fn wxGridTableBase_AppendCols(pObject: *mut c_void, num_cols: c_int) -> c_int;
-    pub fn wxGridTableBase_DeleteCols(pObject: *mut c_void, pos: c_int, num_cols: c_int) -> c_int;
-    pub fn wxGridTableBase_GetRowLabelValue(pObject: *mut c_void, row: c_int) -> *mut c_void;
-    pub fn wxGridTableBase_GetColLabelValue(pObject: *mut c_void, col: c_int) -> *mut c_void;
-    pub fn wxGridTableBase_SetRowLabelValue(pObject: *mut c_void, row: c_int, label: *mut c_void);
-    pub fn wxGridTableBase_SetColLabelValue(pObject: *mut c_void, col: c_int, label: *mut c_void);
-    pub fn wxGridTableBase_GetCornerLabelValue(pObject: *mut c_void) -> *mut c_void;
-    pub fn wxGridTableBase_SetCornerLabelValue(pObject: *mut c_void, label: *mut c_void);
-    pub fn wxGridTableBase_CanHaveAttributes(pObject: *mut c_void) -> c_int;
-    pub fn wxGridTableBase_SetOnGetTypeName(pObject: *mut c_void, pFunction: *mut c_void);
-    pub fn wxGridTableBase_SetOnCanGetValueAs(pObject: *mut c_void, pFunction: *mut c_void);
-    pub fn wxGridTableBase_SetOnCanSetValueAs(pObject: *mut c_void, pFunction: *mut c_void);
-    pub fn wxGridTableBase_SetOnGetValueAsLong(pObject: *mut c_void, pFunction: *mut c_void);
-    pub fn wxGridTableBase_SetOnGetValueAsBool(pObject: *mut c_void, pFunction: *mut c_void);
-    pub fn wxGridTableBase_SetOnSetValueAsLong(pObject: *mut c_void, pFunction: *mut c_void);
-    pub fn wxGridTableBase_SetOnSetValueAsBool(pObject: *mut c_void, pFunction: *mut c_void);
-
-    // wxGridCellRenderer
-    pub fn wxGridCellRenderer_Draw(pObject: *mut c_void, grid: *mut c_void, attr: *mut c_void, dc: *mut c_void, x: c_int, y: c_int, width: c_int, height: c_int, row: c_int, col: c_int, is_selected: c_int);
-    pub fn wxGridCellRenderer_GetPreferredSize(pObject: *mut c_void, grid: *mut c_void, attr: *mut c_void, dc: *mut c_void, row: c_int, col: c_int) -> *mut c_void;
-    pub fn wxGridCellRenderer_GetPreferredHeight(pObject: *mut c_void, grid: *mut c_void, attr: *mut c_void, dc: *mut c_void, row: c_int, col: c_int, width: c_int) -> c_int;
-    pub fn wxGridCellRenderer_GetPreferredWidth(pObject: *mut c_void, grid: *mut c_void, attr: *mut c_void, dc: *mut c_void, row: c_int, col: c_int, height: c_int) -> c_int;
-
     // wxGridCellBoolRenderer
     pub fn wxGridCellBoolRenderer_Draw(pObject: *mut c_void, grid: *mut c_void, attr: *mut c_void, dc: *mut c_void, x: c_int, y: c_int, width: c_int, height: c_int, row: c_int, col: c_int, is_selected: c_int);
     pub fn wxGridCellBoolRenderer_GetPreferredSize(pObject: *mut c_void, grid: *mut c_void, attr: *mut c_void, dc: *mut c_void, row: c_int, col: c_int) -> *mut c_void;
     pub fn wxGridCellBoolRenderer_GetMaxBestSize(pObject: *mut c_void, grid: *mut c_void, attr: *mut c_void, dc: *mut c_void) -> *mut c_void;
     pub fn wxGridCellBoolRenderer_Ctor() -> *mut c_void;
-
-    // wxGridCellStringRenderer
-    pub fn wxGridCellStringRenderer_Draw(pObject: *mut c_void, grid: *mut c_void, attr: *mut c_void, dc: *mut c_void, x: c_int, y: c_int, width: c_int, height: c_int, row: c_int, col: c_int, is_selected: c_int);
-    pub fn wxGridCellStringRenderer_GetPreferredSize(pObject: *mut c_void, grid: *mut c_void, attr: *mut c_void, dc: *mut c_void, row: c_int, col: c_int) -> *mut c_void;
 
     // wxGridCellFloatRenderer
     pub fn wxGridCellFloatRenderer_Create(width: c_int, precision: c_int, format: c_int) -> *mut c_void;
@@ -11307,11 +17169,272 @@ extern "C" {
     pub fn wxDataObject_GetDataSize(pObject: *mut c_void, format: *mut c_void) -> usize;
     pub fn wxDataObject_GetDataHere(pObject: *mut c_void, format: *mut c_void, buffer: *mut c_void) -> c_int;
     pub fn wxDataObject_SetData(pObject: *mut c_void, format: *mut c_void, length: c_int, buffer: *mut c_void) -> c_int;
+    pub fn wxDataObject_GetAllFormats(pObject: *mut c_void, formats: *mut c_void, direction: c_int);
 
     // wxPrintAbortDialog
     pub fn wxPrintAbortDialog_Create(parent: *mut c_void, document_title: *mut c_void, x: c_int, y: c_int, width: c_int, height: c_int, style: c_int) -> *mut c_void;
     pub fn wxPrintAbortDialog_Delete(pObject: *mut c_void);
     pub fn wxPrintAbortDialog_SetProgress(pObject: *mut c_void, current_page: c_int, total_pages: c_int, current_copy: c_int, total_copies: c_int);
+
+    // wxBitmapHelpers
+    pub fn wxBitmapHelpers_Rescale(bmp: *mut c_void, width: c_int, height: c_int);
+
+    // wxBitmapBundle
+    pub fn wxBitmapBundle_FromSVG(data: *const c_char, width: c_int, height: c_int) -> *mut c_void;
+    pub fn wxBitmapBundle_Delete(self_: *mut c_void);
+    pub fn wxBitmapBundle_FromResources(name: *mut c_void) -> *mut c_void;
+    pub fn wxBitmapBundle_FromBitmaps(bitmaps: *mut c_void) -> *mut c_void;
+    pub fn wxBitmapBundle_GetBitmap(pObject: *mut c_void, width: c_int, height: c_int) -> *mut c_void;
+    pub fn wxBitmapBundle_GetIcon(pObject: *mut c_void, width: c_int, height: c_int) -> *mut c_void;
+    pub fn wxBitmapBundle_GetDefaultSize(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxBitmapBundle_IsOk(pObject: *mut c_void) -> c_int;
+    pub fn wxBitmapBundle_CreateFromData(data: *mut c_void, size: usize, bitmap_type: c_int) -> *mut c_void;
+    pub fn wxBitmapBundle_CreateDefault() -> *mut c_void;
+    pub fn wxBitmapBundle_CreateFromBase64(base64: *mut c_void, len: usize, bitmap_type: c_int) -> *mut c_void;
+    pub fn wxBitmapBundle_CreateFromSVGBase64(base64: *mut c_void, len: usize, default_w: c_int, default_h: c_int) -> *mut c_void;
+    pub fn wxBitmapBundle_FromSVGFile(file: *mut c_void, width: c_int, height: c_int) -> *mut c_void;
+    pub fn wxBitmapBundle_Clear(pObject: *mut c_void);
+    pub fn wxBitmapBundle_FromFiles(fullpathname: *mut c_void) -> *mut c_void;
+    pub fn wxBitmapBundle_FromFilesPath(path: *mut c_void, filename: *mut c_void, extension: *mut c_void) -> *mut c_void;
+    pub fn wxBitmapBundle_GetImpl(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxBitmapBundle_GetPreferredBitmapSizeAtScale(pObject: *mut c_void, scale: c_double) -> *mut c_void;
+    pub fn wxBitmapBundle_MakeDisabled(pObject: *mut c_void) -> *mut c_void;
+
+    // wxAppConsoleBase
+    pub fn wxAppConsoleBase_CheckBuildOptions(options_signature: *const c_char, component_name: *const c_char) -> c_int;
+    pub fn wxAppConsoleBase_GetInstance() -> *mut c_void;
+    pub fn wxAppConsoleBase_OnInit(pObject: *mut c_void) -> c_int;
+    pub fn wxAppConsoleBase_OnExit(pObject: *mut c_void) -> c_int;
+    pub fn wxAppConsoleBase_OnRun(pObject: *mut c_void) -> c_int;
+    pub fn wxAppConsoleBase_OnCmdLineParsed(pObject: *mut c_void, parser: *mut c_void) -> c_int;
+    pub fn wxAppConsoleBase_OnInitCmdLine(pObject: *mut c_void, parser: *mut c_void);
+    pub fn wxAppConsoleBase_FilterEvent(pObject: *mut c_void, event: *mut c_void) -> c_int;
+    pub fn wxAppConsoleBase_OnAssertFailure(pObject: *mut c_void, file: *const c_char, line: c_int, func: *const c_char, cond: *const c_char, msg: *const c_char);
+    pub fn wxAppConsoleBase_GetClassName(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxAppConsoleBase_GetVendorDisplayName(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxAppConsoleBase_SetClassName(pObject: *mut c_void, name: *mut c_void);
+    pub fn wxAppConsoleBase_SetVendorDisplayName(pObject: *mut c_void, name: *mut c_void);
+    pub fn wxAppConsoleBase_GetErrorExitCode(pObject: *mut c_void) -> c_int;
+    pub fn wxAppConsoleBase_GetMainLoop(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxAppConsoleBase_GetTraits(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxAppConsoleBase_HasPendingEvents(pObject: *mut c_void) -> c_int;
+    pub fn wxAppConsoleBase_SuspendProcessingOfPendingEvents(pObject: *mut c_void);
+    pub fn wxAppConsoleBase_ResumeProcessingOfPendingEvents(pObject: *mut c_void);
+    pub fn wxAppConsoleBase_CallOnExit(pObject: *mut c_void) -> c_int;
+    pub fn wxAppConsoleBase_GetFatalErrorExitCode() -> c_int;
+    pub fn wxAppConsoleBase_SetFatalErrorExitCode(code: c_int);
+    pub fn wxAppConsoleBase_GetTraitsIfExists() -> *mut c_void;
+    pub fn wxAppConsoleBase_IsMainLoopRunning() -> c_int;
+
+    // wxApp
+    pub fn wxApp_CheckBuildOptions(options_signature: *const c_char, component_name: *const c_char) -> c_int;
+    pub fn wxApp_GetInstance() -> *mut c_void;
+    pub fn wxApp_GetClassName(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxApp_GetVendorDisplayName(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxApp_SetClassName(pObject: *mut c_void, name: *mut c_void);
+    pub fn wxApp_SetVendorDisplayName(pObject: *mut c_void, name: *mut c_void);
+    pub fn wxApp_GetErrorExitCode(pObject: *mut c_void) -> c_int;
+    pub fn wxApp_GetMainLoop(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxApp_HasPendingEvents(pObject: *mut c_void) -> c_int;
+    pub fn wxApp_SuspendProcessingOfPendingEvents(pObject: *mut c_void);
+    pub fn wxApp_ResumeProcessingOfPendingEvents(pObject: *mut c_void);
+    pub fn wxApp_CallOnExit(pObject: *mut c_void) -> c_int;
+    pub fn wxApp_GetFatalErrorExitCode() -> c_int;
+    pub fn wxApp_SetFatalErrorExitCode(code: c_int);
+    pub fn wxApp_GetTraitsIfExists() -> *mut c_void;
+    pub fn wxApp_IsMainLoopRunning() -> c_int;
+    pub fn wxApp_GetUseBestVisual(pObject: *mut c_void) -> c_int;
+    pub fn wxApp_SetUseBestVisual(pObject: *mut c_void, flag: c_int, force_true_colour: c_int);
+    pub fn wxApp_MSWProcessPendingEventsIfNeeded(pObject: *mut c_void);
+    pub fn wxApp_GetGUIInstance() -> *mut c_void;
+    pub fn wxApp_GetMainTopWindow() -> *mut c_void;
+    pub fn wxApp_IsRegisteredClassName(name: *mut c_void) -> c_int;
+    pub fn wxApp_UnregisterWindowClasses();
+    pub fn wxApp_GetApp() -> *mut c_void;
+    pub fn wxApp_GetAppDisplayName(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxApp_GetAppName(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxApp_GetComCtl32Version() -> c_int;
+    pub fn wxApp_GetVendorName(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxApp_SetAppDisplayName(pObject: *mut c_void, name: *mut c_void);
+    pub fn wxApp_SetAppName(pObject: *mut c_void, name: *mut c_void);
+    pub fn wxApp_SetAppearance(pObject: *mut c_void, appearance: c_int) -> c_int;
+    pub fn wxApp_SetVendorName(pObject: *mut c_void, name: *mut c_void);
+    pub fn wxApp_Yield(pObject: *mut c_void, onlyIfNeeded: c_int) -> c_int;
+    pub fn wxApp_ProcessPendingEvents(pObject: *mut c_void);
+    pub fn wxApp_SetExitOnFrameDelete(pObject: *mut c_void, flag: c_int);
+    pub fn wxApp_GetExitOnFrameDelete(pObject: *mut c_void) -> c_int;
+    pub fn wxApp_GetTopWindow(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxApp_GetTraits(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxApp_ExitMainLoop(pObject: *mut c_void);
+    pub fn wxApp_OnInit(pObject: *mut c_void) -> c_int;
+    pub fn wxApp_OnExit(pObject: *mut c_void) -> c_int;
+    pub fn wxApp_OnRun(pObject: *mut c_void) -> c_int;
+    pub fn wxApp_OnCmdLineParsed(pObject: *mut c_void, parser: *mut c_void) -> c_int;
+    pub fn wxApp_OnInitCmdLine(pObject: *mut c_void, parser: *mut c_void);
+    pub fn wxApp_FilterEvent(pObject: *mut c_void, event: *mut c_void) -> c_int;
+    pub fn wxApp_OnAssertFailure(pObject: *mut c_void, file: *const c_char, line: c_int, func: *const c_char, cond: *const c_char, msg: *const c_char);
+    pub fn wxApp_SetOnOnInit(pObject: *mut c_void, pFunction: *mut c_void);
+    pub fn wxApp_SetOnOnRun(pObject: *mut c_void, pFunction: *mut c_void);
+    pub fn wxApp_SetOnOnCmdLineParsed(pObject: *mut c_void, pFunction: *mut c_void);
+    pub fn wxApp_SetOnOnInitCmdLine(pObject: *mut c_void, pFunction: *mut c_void);
+    pub fn wxApp_SetOnOnExit(pObject: *mut c_void, pFunction: *mut c_void);
+    pub fn wxApp_SetOnFilterEvent(pObject: *mut c_void, pFunction: *mut c_void);
+    pub fn wxApp_SetOnGetClassInfo(pObject: *mut c_void, pFunction: *mut c_void);
+    pub fn wxApp_SetOnOnAssertFailure(pObject: *mut c_void, pFunction: *mut c_void);
+    pub fn wxApp_SetOnCreateTraits(pObject: *mut c_void, pFunction: *mut c_void);
+    pub fn wxApp_SetOnOnFatalException(pObject: *mut c_void, pFunction: *mut c_void);
+    pub fn wxApp_SetOnOnUnhandledException(pObject: *mut c_void, pFunction: *mut c_void);
+    pub fn wxApp_SetOnStoreCurrentException(pObject: *mut c_void, pFunction: *mut c_void);
+    pub fn wxApp_SetOnOnExceptionInMainLoop(pObject: *mut c_void, pFunction: *mut c_void);
+    pub fn wxApp_SetOnRethrowStoredException(pObject: *mut c_void, pFunction: *mut c_void);
+
+    // wxFileSystemWatcherBase
+    pub fn wxFileSystemWatcherBase_RemoveTree(pObject: *mut c_void, path: *mut c_void) -> c_int;
+
+    // wxFileSystemWatcher
+    pub fn wxFileSystemWatcher_AddTree(pObject: *mut c_void, path: *mut c_void, events: c_int, filespec: *mut c_void) -> c_int;
+
+    // kwxDocVector
+    pub fn kwxDocVector_Create(manager: *mut c_void) -> *mut c_void;
+    pub fn kwxDocVector_Delete(pObject: *mut c_void);
+    pub fn kwxDocVector_GetCount(pObject: *mut c_void) -> usize;
+    pub fn kwxDocVector_GetDocument(pObject: *mut c_void, index: usize) -> *mut c_void;
+
+    // wxColourDatabase
+    pub fn wxColourDatabase_GetAllNames(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxColourDatabase_Get() -> *mut c_void;
+    pub fn wxColourDatabase_AddColour(pObject: *mut c_void, colourName: *mut c_void, colour: *mut c_void);
+    pub fn wxColourDatabase_Find(pObject: *mut c_void, colourName: *mut c_void) -> *mut c_void;
+    pub fn wxColourDatabase_FindName(pObject: *mut c_void, colour: *mut c_void) -> *mut c_void;
+    pub fn wxColourDatabase_GetNameCount(pObject: *mut c_void) -> c_int;
+    pub fn wxColourDatabase_GetNameAt(pObject: *mut c_void, index: c_int) -> *mut c_void;
+    pub fn wxColourDatabase_UseScheme(pObject: *mut c_void, scheme: c_int);
+    pub fn wxColourDatabase_Create() -> *mut c_void;
+    pub fn wxColourDatabase_Delete(pObject: *mut c_void);
+
+    // wxFileType
+    pub fn wxFileType_GetExpandedCommand(pObject: *mut c_void, verb: *mut c_void, filename: *mut c_void, mime_type: *mut c_void) -> *mut c_void;
+    pub fn wxFileType_Delete(pObject: *mut c_void);
+    pub fn wxFileType_ExpandCommand(pObject: *mut c_void, command: *mut c_void, params: *mut c_void) -> *mut c_void;
+    pub fn wxFileType_GetDescription(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxFileType_GetExtensions(pObject: *mut c_void, list: *mut c_void) -> c_int;
+    pub fn wxFileType_GetIcon(pObject: *mut c_void, icon: *mut c_void) -> c_int;
+    pub fn wxFileType_GetMimeType(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxFileType_GetMimeTypes(pObject: *mut c_void, list: *mut c_void) -> c_int;
+    pub fn wxFileType_GetOpenCommand(pObject: *mut c_void, buffer: *mut c_void, params: *mut c_void) -> c_int;
+    pub fn wxFileType_GetPrintCommand(pObject: *mut c_void, buffer: *mut c_void, params: *mut c_void) -> c_int;
+    pub fn wxFileType_SetCommand(pObject: *mut c_void, cmd: *mut c_void, verb: *mut c_void, overwriteprompt: c_int) -> c_int;
+    pub fn wxFileType_SetDefaultIcon(pObject: *mut c_void, cmd: *mut c_void, index: c_int) -> c_int;
+    pub fn wxFileType_Unassociate(pObject: *mut c_void) -> c_int;
+
+    // wxFontEnumerator
+    pub fn wxFontEnumerator_GetFacenames(encoding: c_int, fixed_width_only: c_int) -> *mut c_void;
+    pub fn wxFontEnumerator_Create(pObject: *mut c_void, pFunction: *mut c_void) -> *mut c_void;
+    pub fn wxFontEnumerator_Delete(pObject: *mut c_void);
+    pub fn wxFontEnumerator_SetOnFacename(pObject: *mut c_void, pFunction: *mut c_void);
+    pub fn wxFontEnumerator_SetOnFontEncoding(pObject: *mut c_void, pFunction: *mut c_void);
+    pub fn wxFontEnumerator_SetOnFacenameWithData(pObject: *mut c_void, pFunction: *mut c_void, data: *mut c_void);
+    pub fn wxFontEnumerator_SetOnFontEncodingWithData(pObject: *mut c_void, pFunction: *mut c_void, data: *mut c_void);
+    pub fn wxFontEnumerator_SetHookResult(pObject: *mut c_void, keepGoing: c_int);
+    pub fn wxFontEnumerator_EnumerateEncodings(pObject: *mut c_void, facename: *mut c_void) -> c_int;
+    pub fn wxFontEnumerator_EnumerateFacenames(pObject: *mut c_void, encoding: c_int, fixedWidthOnly: c_int) -> c_int;
+    pub fn wxFontEnumerator_CreateDefault() -> *mut c_void;
+    pub fn wxFontEnumerator_EnumerateFacenamesToArray(pObject: *mut c_void, encoding: c_int, fixedWidthOnly: c_int, out: *mut c_void) -> c_int;
+    pub fn wxFontEnumerator_EnumerateEncodingsToArray(pObject: *mut c_void, facename: *mut c_void, out: *mut c_void) -> c_int;
+    pub fn wxFontEnumerator_GetEncodings(facename: *mut c_void) -> *mut c_void;
+    pub fn wxFontEnumerator_InvalidateCache();
+    pub fn wxFontEnumerator_IsValidFacename(facename: *mut c_void) -> c_int;
+    pub fn wxFontEnumerator_OnFacename(pObject: *mut c_void, facename: *mut c_void) -> c_int;
+    pub fn wxFontEnumerator_OnFontEncoding(pObject: *mut c_void, facename: *mut c_void, encoding: *mut c_void) -> c_int;
+
+    // wxBusyInfoFlags
+    pub fn wxBusyInfoFlags_Parent(pObject: *mut c_void, parent: *mut c_void);
+    pub fn wxBusyInfoFlags_Create() -> *mut c_void;
+    pub fn wxBusyInfoFlags_SetParent(pObject: *mut c_void, parent: *mut c_void);
+    pub fn wxBusyInfoFlags_SetIcon(pObject: *mut c_void, icon: *mut c_void);
+    pub fn wxBusyInfoFlags_SetTitle(pObject: *mut c_void, title: *mut c_void);
+    pub fn wxBusyInfoFlags_SetText(pObject: *mut c_void, text: *mut c_void);
+    pub fn wxBusyInfoFlags_SetForeground(pObject: *mut c_void, colour: *mut c_void);
+    pub fn wxBusyInfoFlags_SetBackground(pObject: *mut c_void, colour: *mut c_void);
+    pub fn wxBusyInfoFlags_SetTransparency(pObject: *mut c_void, alpha: u8);
+    pub fn wxBusyInfoFlags_Delete(pObject: *mut c_void);
+    pub fn wxBusyInfoFlags_Label(pObject: *mut c_void, label: *mut c_void);
+    pub fn wxBusyInfoFlags_Text(pObject: *mut c_void, text: *mut c_void);
+    pub fn wxBusyInfoFlags_Title(pObject: *mut c_void, title: *mut c_void);
+
+    // wxPrintPaperDatabase
+    pub fn wxPrintPaperDatabase_Get() -> *mut c_void;
+    pub fn wxPrintPaperDatabase_FindPaperType(pObject: *mut c_void, name: *mut c_void) -> *mut c_void;
+    pub fn wxPrintPaperDatabase_FindPaperTypeById(pObject: *mut c_void, id: c_int) -> *mut c_void;
+    pub fn wxPrintPaperDatabase_FindPaperTypeByPlatformId(pObject: *mut c_void, id: c_int) -> *mut c_void;
+
+    // wxSVGAttributes
+    pub fn wxSVGAttributes_Role(pObject: *mut c_void, role: *mut c_void);
+    pub fn wxSVGAttributes_AriaLabel(pObject: *mut c_void, label: *mut c_void);
+    pub fn wxSVGAttributes_Create() -> *mut c_void;
+    pub fn wxSVGAttributes_Delete(pObject: *mut c_void);
+    pub fn wxSVGAttributes_SetRole(pObject: *mut c_void, role: *mut c_void);
+    pub fn wxSVGAttributes_SetAriaLabel(pObject: *mut c_void, label: *mut c_void);
+    pub fn wxSVGAttributes_SetAriaLabelledBy(pObject: *mut c_void, id: *mut c_void);
+    pub fn wxSVGAttributes_SetAriaDescribedBy(pObject: *mut c_void, id: *mut c_void);
+    pub fn wxSVGAttributes_SetAriaHidden(pObject: *mut c_void, hidden: c_int);
+    pub fn wxSVGAttributes_SetAriaDetails(pObject: *mut c_void, id: *mut c_void);
+    pub fn wxSVGAttributes_SetAriaRoleDescription(pObject: *mut c_void, description: *mut c_void);
+    pub fn wxSVGAttributes_SetId(pObject: *mut c_void, id: *mut c_void);
+    pub fn wxSVGAttributes_SetClass(pObject: *mut c_void, className: *mut c_void);
+    pub fn wxSVGAttributes_Add(pObject: *mut c_void, name: *mut c_void, value: *mut c_void);
+    pub fn wxSVGAttributes_GetAttribute(pObject: *mut c_void, name: *mut c_void) -> *mut c_void;
+    pub fn wxSVGAttributes_GetAsString(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxSVGAttributes_GetRole(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxSVGAttributes_GetAriaLabel(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxSVGAttributes_GetAriaLabelledBy(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxSVGAttributes_GetAriaDescribedBy(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxSVGAttributes_IsAriaHidden(pObject: *mut c_void) -> c_int;
+    pub fn wxSVGAttributes_GetAriaDetails(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxSVGAttributes_GetAriaRoleDescription(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxSVGAttributes_GetId(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxSVGAttributes_GetClass(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxSVGAttributes_IsEmpty(pObject: *mut c_void) -> c_int;
+    pub fn wxSVGAttributes_AriaDescribedBy(pObject: *mut c_void, id: *mut c_void);
+    pub fn wxSVGAttributes_AriaDetails(pObject: *mut c_void, id: *mut c_void);
+    pub fn wxSVGAttributes_AriaHidden(pObject: *mut c_void, hidden: c_int);
+    pub fn wxSVGAttributes_AriaLabelledBy(pObject: *mut c_void, id: *mut c_void);
+    pub fn wxSVGAttributes_AriaRoleDescription(pObject: *mut c_void, desc: *mut c_void);
+    pub fn wxSVGAttributes_Class(pObject: *mut c_void, className: *mut c_void);
+    pub fn wxSVGAttributes_Id(pObject: *mut c_void, id: *mut c_void);
+
+    // wxTaskBarIconBase
+    pub fn wxTaskBarIconBase_IsAvailable() -> c_int;
+
+    // wxTaskBarIcon
+    pub fn wxTaskBarIcon_IsAvailable() -> c_int;
+    pub fn wxTaskBarIcon_ShowBalloon(pObject: *mut c_void, title: *mut c_void, text: *mut c_void, msec: c_uint, flags: c_int) -> c_int;
+    pub fn wxTaskBarIcon_Create() -> *mut c_void;
+    pub fn wxTaskBarIcon_Delete(pObject: *mut c_void);
+    pub fn wxTaskBarIcon_IsIconInstalled(pObject: *mut c_void) -> c_int;
+    pub fn wxTaskBarIcon_IsOk(pObject: *mut c_void) -> c_int;
+    pub fn wxTaskBarIcon_PopupMenu(pObject: *mut c_void, menu: *mut c_void) -> c_int;
+    pub fn wxTaskBarIcon_RemoveIcon(pObject: *mut c_void) -> c_int;
+    pub fn wxTaskBarIcon_SetIcon(pObject: *mut c_void, icon: *mut c_void, text: *mut c_void) -> c_int;
+    pub fn wxTaskBarIcon_Destroy(pObject: *mut c_void);
+
+    // wxWebResponse
+    pub fn wxWebResponse_AsString(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxWebResponse_GetContentLength(pObject: *mut c_void) -> i64;
+    pub fn wxWebResponse_GetSuggestedFileName(pObject: *mut c_void) -> *mut c_void;
+
+    // wxWebViewConfiguration
+    pub fn wxWebViewConfiguration_EnablePersistentStorage(pObject: *mut c_void, enable: c_int) -> c_int;
+    pub fn wxWebViewConfiguration_GetBackend(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxWebViewConfiguration_GetDataPath(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxWebViewConfiguration_SetDataPath(pObject: *mut c_void, path: *mut c_void);
+    pub fn wxWebViewConfiguration_DisableGPUAcceleration() -> c_int;
+
+    // kwxWebViewHistory
+    pub fn kwxWebViewHistory_Create(web_view: *mut c_void, backward: c_int) -> *mut c_void;
+    pub fn kwxWebViewHistory_Delete(pObject: *mut c_void);
+    pub fn kwxWebViewHistory_GetCount(pObject: *mut c_void) -> usize;
+    pub fn kwxWebViewHistory_GetItem(pObject: *mut c_void, index: usize) -> *mut c_void;
 
     // wxThread
     pub fn wxThread_Create(pObject: *mut c_void, entryFunc: *mut c_void, flags: c_int) -> *mut c_void;
@@ -11334,6 +17457,15 @@ extern "C" {
     pub fn wxThread_GetPriority(pObject: *mut c_void) -> c_int;
     pub fn wxThread_SetOnTestDestroy(pObject: *mut c_void, pFunction: *mut c_void);
     pub fn wxThread_SetOnExit(pObject: *mut c_void, pFunction: *mut c_void);
+    pub fn wxThread_GetKind(pObject: *mut c_void) -> c_int;
+    pub fn wxThread_IsDetached(pObject: *mut c_void) -> c_int;
+    pub fn wxThread_Kill(pObject: *mut c_void) -> c_int;
+    pub fn wxThread_MSWGetHandle(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxThread_IsMain() -> c_int;
+    pub fn wxThread_SetConcurrency(level: usize) -> c_int;
+    pub fn wxThread_SetNameForCurrent(name: *mut c_void) -> c_int;
+    pub fn wxThread_This() -> *mut c_void;
+    pub fn wxThread_Yield();
 
     // wxSemaphore
     pub fn wxSemaphore_Create(initial: c_int, maxCount: c_int) -> *mut c_void;
@@ -11341,6 +17473,8 @@ extern "C" {
     pub fn wxSemaphore_Wait(pObject: *mut c_void) -> c_int;
     pub fn wxSemaphore_WaitTimeout(pObject: *mut c_void, milliseconds: c_int) -> c_int;
     pub fn wxSemaphore_Post(pObject: *mut c_void) -> c_int;
+    pub fn wxSemaphore_IsOk(pObject: *mut c_void) -> c_int;
+    pub fn wxSemaphore_TryWait(pObject: *mut c_void) -> c_int;
 
     // wxDynamicLibrary
     pub fn wxDynamicLibrary_Create() -> *mut c_void;
@@ -11352,6 +17486,16 @@ extern "C" {
     pub fn wxDynamicLibrary_GetSymbol(pObject: *mut c_void, name: *mut c_void) -> *mut c_void;
     pub fn wxDynamicLibrary_Detach(pObject: *mut c_void) -> *mut c_void;
     pub fn wxDynamicLibrary_GetName(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxDynamicLibrary_ListLoaded() -> *mut c_void;
+    pub fn wxDynamicLibrary_MSWGetModuleHandle(name: *mut c_void, address: *mut c_void) -> *mut c_void;
+    pub fn wxDynamicLibrary_CreateFromName(libname: *mut c_void, flags: c_int) -> *mut c_void;
+    pub fn wxDynamicLibrary_GetByOrdinal(pObject: *mut c_void, ordinal: c_int) -> *mut c_void;
+    pub fn wxDynamicLibrary_GetLibHandle(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxDynamicLibrary_GetSymbolAorW(pObject: *mut c_void, name: *mut c_void) -> *mut c_void;
+    pub fn wxDynamicLibrary_RawGetSymbol(pObject: *mut c_void, name: *mut c_void) -> *mut c_void;
+    pub fn wxDynamicLibrary_GetPluginsDirectory() -> *mut c_void;
+    pub fn wxDynamicLibrary_GetProgramHandle() -> *mut c_void;
+    pub fn wxDynamicLibrary_RawLoad(libname: *mut c_void, flags: c_int) -> *mut c_void;
 
     // wxDynamicLibraryDetails
     pub fn wxDynamicLibraryDetails_GetName(pObject: *mut c_void) -> *mut c_void;
@@ -11392,6 +17536,18 @@ extern "C" {
     pub fn wxCondition_Wait(pObject: *mut c_void);
     pub fn wxCondition_WaitFor(pObject: *mut c_void, sec: c_int, nsec: c_int) -> c_int;
 
+    // wxAuiXmlHandler
+    pub fn wxAuiXmlHandler_Create() -> *mut c_void;
+    pub fn wxAuiXmlHandler_Delete(pObject: *mut c_void);
+    pub fn wxAuiXmlHandler_AddStyle(pObject: *mut c_void, name: *mut c_void, value: c_int);
+    pub fn wxAuiXmlHandler_AddWindowStyles(pObject: *mut c_void);
+
+    // wxAuiToolBarXmlHandler
+    pub fn wxAuiToolBarXmlHandler_Create() -> *mut c_void;
+    pub fn wxAuiToolBarXmlHandler_Delete(pObject: *mut c_void);
+    pub fn wxAuiToolBarXmlHandler_AddStyle(pObject: *mut c_void, name: *mut c_void, value: c_int);
+    pub fn wxAuiToolBarXmlHandler_AddWindowStyles(pObject: *mut c_void);
+
     // wxItemAttr
     pub fn wxItemAttr_Create() -> *mut c_void;
     pub fn wxItemAttr_Copy(pObject: *mut c_void, other: *mut c_void);
@@ -11406,12 +17562,14 @@ extern "C" {
     pub fn wxItemAttr_GetTextColour(pObject: *mut c_void) -> *mut c_void;
     pub fn wxItemAttr_GetBackgroundColour(pObject: *mut c_void) -> *mut c_void;
     pub fn wxItemAttr_GetFont(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxItemAttr_IsDefault(pObject: *mut c_void) -> c_int;
 
     // wxOverlay
     pub fn wxOverlay_Create() -> *mut c_void;
     pub fn wxOverlay_Delete(pObject: *mut c_void);
     pub fn wxOverlay_Reset(pObject: *mut c_void);
     pub fn wxOverlay_SetOpacity(pObject: *mut c_void, alpha: c_int);
+    pub fn wxOverlay_IsNative(pObject: *mut c_void) -> c_int;
 
     // kwxArtProv
     pub fn kwxArtProv_Create(pObject: *mut c_void, callback: *mut c_void) -> *mut c_void;
@@ -11619,6 +17777,8 @@ extern "C" {
     pub fn wxAnimation_IsOk(self_: *mut c_void) -> c_int;
     pub fn wxAnimation_LoadFile(self_: *mut c_void, filename: *mut c_void, type_: c_int) -> c_int;
     pub fn wxAnimation_Load(self_: *mut c_void, stream: *mut c_void, type_: c_int) -> c_int;
+    pub fn wxAnimation_CleanUpHandlers();
+    pub fn wxAnimation_InitStandardHandlers();
 
     // wxAnimationBundle
     pub fn wxAnimationBundle_Create() -> *mut c_void;
@@ -11629,57 +17789,15 @@ extern "C" {
     pub fn wxAnimationBundle_AddFile(self_: *mut c_void, filename: *mut c_void, type_: c_int);
     pub fn wxAnimationBundle_IsOk(self_: *mut c_void) -> c_int;
 
-    // wxAnimationCtrl
-    pub fn wxAnimationCtrl_Create(parent: *mut c_void, id: c_int, x: c_int, y: c_int, width: c_int, height: c_int, style: c_int) -> *mut c_void;
-    pub fn wxAnimationCtrl_CreateWithAnimation(parent: *mut c_void, id: c_int, anim: *mut c_void, x: c_int, y: c_int, width: c_int, height: c_int, style: c_int) -> *mut c_void;
-    pub fn wxAnimationCtrl_GetAnimation(self_: *mut c_void, anim: *mut c_void);
-    pub fn wxAnimationCtrl_GetInactiveBitmap(self_: *mut c_void, bmp: *mut c_void);
-    pub fn wxAnimationCtrl_IsPlaying(self_: *mut c_void) -> c_int;
-    pub fn wxAnimationCtrl_LoadFile(self_: *mut c_void, filename: *mut c_void, type_: c_int) -> c_int;
-    pub fn wxAnimationCtrl_Load(self_: *mut c_void, stream: *mut c_void, type_: c_int) -> c_int;
-    pub fn wxAnimationCtrl_Play(self_: *mut c_void) -> c_int;
-    pub fn wxAnimationCtrl_SetAnimation(self_: *mut c_void, anim: *mut c_void);
-    pub fn wxAnimationCtrl_SetInactiveBitmap(self_: *mut c_void, bmp: *mut c_void);
-    pub fn wxAnimationCtrl_Stop(self_: *mut c_void);
-    pub fn wxAnimationCtrl_CreateAnimation(self_: *mut c_void, anim: *mut c_void);
-    pub fn wxAnimationCtrl_GetCompatibleAnimation(anim: *mut c_void);
-    pub fn wxAnimationCtrl_SetAnimationBundle(self_: *mut c_void, bundle: *mut c_void);
-
     // wxActivateEvent
     pub fn wxActivateEvent_GetActive(pObject: *mut c_void) -> c_int;
-
-    // wxApp
-    pub fn wxApp_GetApp() -> *mut c_void;
-    pub fn wxApp_GetAppDisplayName(pObject: *mut c_void) -> *mut c_void;
-    pub fn wxApp_GetAppName(pObject: *mut c_void) -> *mut c_void;
-    pub fn wxApp_GetComCtl32Version() -> c_int;
-    pub fn wxApp_GetVendorName(pObject: *mut c_void) -> *mut c_void;
-    pub fn wxApp_SetAppDisplayName(pObject: *mut c_void, name: *mut c_void);
-    pub fn wxApp_SetAppName(pObject: *mut c_void, name: *mut c_void);
-    pub fn wxApp_SetAppearance(pObject: *mut c_void, appearance: c_int) -> c_int;
-    pub fn wxApp_SetVendorName(pObject: *mut c_void, name: *mut c_void);
-    pub fn wxApp_Yield(pObject: *mut c_void, onlyIfNeeded: c_int) -> c_int;
-    pub fn wxApp_ProcessPendingEvents(pObject: *mut c_void);
-    pub fn wxApp_SetExitOnFrameDelete(pObject: *mut c_void, flag: c_int);
-    pub fn wxApp_GetExitOnFrameDelete(pObject: *mut c_void) -> c_int;
-    pub fn wxApp_GetTopWindow(pObject: *mut c_void) -> *mut c_void;
-    pub fn wxApp_GetTraits(pObject: *mut c_void) -> *mut c_void;
-    pub fn wxApp_ExitMainLoop(pObject: *mut c_void);
-    pub fn wxApp_SetOnOnCmdLineParsed(pObject: *mut c_void, pFunction: *mut c_void);
-    pub fn wxApp_SetOnOnInitCmdLine(pObject: *mut c_void, pFunction: *mut c_void);
-    pub fn wxApp_SetOnOnExit(pObject: *mut c_void, pFunction: *mut c_void);
-    pub fn wxApp_SetOnFilterEvent(pObject: *mut c_void, pFunction: *mut c_void);
-    pub fn wxApp_SetOnGetClassInfo(pObject: *mut c_void, pFunction: *mut c_void);
-    pub fn wxApp_SetOnOnAssertFailure(pObject: *mut c_void, pFunction: *mut c_void);
-    pub fn wxApp_SetOnCreateTraits(pObject: *mut c_void, pFunction: *mut c_void);
-    pub fn wxApp_SetOnOnFatalException(pObject: *mut c_void, pFunction: *mut c_void);
-    pub fn wxApp_SetOnOnUnhandledException(pObject: *mut c_void, pFunction: *mut c_void);
-    pub fn wxApp_SetOnStoreCurrentException(pObject: *mut c_void, pFunction: *mut c_void);
-    pub fn wxApp_SetOnOnExceptionInMainLoop(pObject: *mut c_void, pFunction: *mut c_void);
-    pub fn wxApp_SetOnRethrowStoredException(pObject: *mut c_void, pFunction: *mut c_void);
+    pub fn wxActivateEvent_GetActivationReason(pObject: *mut c_void) -> c_int;
 
     // wxArrayString
     pub fn wxArrayString_Create() -> *mut c_void;
+    pub fn wxArrayString_CreateFromStrings(count: c_int, strings: *mut c_void) -> *mut c_void;
+    pub fn wxArrayString_CreateFromArray(arg: c_int) -> *mut c_void;
+    pub fn wxArrayString_CreateCount(count: c_int) -> *mut c_void;
     pub fn wxArrayString_Add(pObject: *mut c_void, str: *mut c_void);
     pub fn wxArrayString_GetCount(pObject: *mut c_void) -> c_int;
     pub fn wxArrayString_Count(pObject: *mut c_void) -> c_int;
@@ -11690,9 +17808,15 @@ extern "C" {
     pub fn wxArrayString_Sort(pObject: *mut c_void, reverse: c_int);
     pub fn wxArrayString_Alloc(pObject: *mut c_void, count: c_int);
     pub fn wxArrayString_Clear(pObject: *mut c_void);
+    pub fn wxArrayString_Empty(pObject: *mut c_void);
+    pub fn wxArrayString_Shrink(pObject: *mut c_void);
+    pub fn wxArrayString_Index(pObject: *mut c_void, item: *mut c_void, case_sensitive: c_int, from_end: c_int) -> c_int;
+    pub fn wxArrayString_Last(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxArrayString_Remove(pObject: *mut c_void, item: *mut c_void);
     pub fn wxArrayString_Delete(pObject: *mut c_void);
 
     // wxArrayInt
+    pub fn wxArrayInt_CreateCount(count: c_int) -> *mut c_void;
     pub fn wxArrayInt_Create() -> *mut c_void;
     pub fn wxArrayInt_Delete(pObject: *mut c_void);
     pub fn wxArrayInt_Add(pObject: *mut c_void, item: c_int);
@@ -11700,6 +17824,16 @@ extern "C" {
     pub fn wxArrayInt_Item(pObject: *mut c_void, index: c_int) -> c_int;
     pub fn wxArrayInt_Clear(pObject: *mut c_void);
     pub fn wxArrayInt_IsEmpty(pObject: *mut c_void) -> c_int;
+    pub fn wxArrayInt_Alloc(pObject: *mut c_void, count: c_int);
+    pub fn wxArrayInt_Count(pObject: *mut c_void) -> c_int;
+    pub fn wxArrayInt_Empty(pObject: *mut c_void);
+    pub fn wxArrayInt_Shrink(pObject: *mut c_void);
+    pub fn wxArrayInt_Insert(pObject: *mut c_void, item: c_int, index: c_int);
+    pub fn wxArrayInt_RemoveAt(pObject: *mut c_void, index: c_int, count: c_int);
+    pub fn wxArrayInt_Remove(pObject: *mut c_void, item: c_int);
+    pub fn wxArrayInt_SetCount(pObject: *mut c_void, count: c_int, value: c_int);
+    pub fn wxArrayInt_Last(pObject: *mut c_void) -> c_int;
+    pub fn wxArrayInt_Index(pObject: *mut c_void, item: c_int) -> c_int;
 
     // wxAuiDefaultTabArt
     pub fn wxAuiDefaultTabArt_Create() -> *mut c_void;
@@ -11724,6 +17858,8 @@ extern "C" {
     pub fn wxAuiToolBarEvent_GetClickPoint(pObject: *mut c_void) -> *mut c_void;
     pub fn wxAuiToolBarEvent_GetItemRect(pObject: *mut c_void) -> *mut c_void;
     pub fn wxAuiToolBarEvent_GetToolId(pObject: *mut c_void) -> c_int;
+    pub fn wxAuiToolBarEvent_SetDropDownClicked(pObject: *mut c_void, c: c_int);
+    pub fn wxAuiToolBarEvent_SetToolId(pObject: *mut c_void, toolId: c_int);
 
     // wxAuiToolBarItem
     pub fn wxAuiToolBarItem_CreateDefault() -> *mut c_void;
@@ -11769,6 +17905,11 @@ extern "C" {
     pub fn wxAuiToolBarItem_GetUserData(pObject: *mut c_void) -> c_long;
     pub fn wxAuiToolBarItem_SetAlignment(pObject: *mut c_void, alignment: c_int);
     pub fn wxAuiToolBarItem_GetAlignment(pObject: *mut c_void) -> c_int;
+    pub fn wxAuiToolBarItem_CanBeToggled(pObject: *mut c_void) -> c_int;
+    pub fn wxAuiToolBarItem_GetBitmapBundle(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxAuiToolBarItem_GetDisabledBitmapBundle(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxAuiToolBarItem_GetHoverBitmapBundle(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxAuiToolBarItem_GetClientData(pObject: *mut c_void) -> *mut c_void;
 
     // wxAuiToolBarArt
     pub fn wxAuiToolBarArt_Clone(pObject: *mut c_void) -> *mut c_void;
@@ -11897,6 +18038,9 @@ extern "C" {
     pub fn wxAuiToolBar_AddToolBundle(pObject: *mut c_void, tool_id: c_int, label: *mut c_void, bitmap: *mut c_void, disabledBitmap: *mut c_void, kind: c_int, shortHelpString: *mut c_void, longHelpString: *mut c_void, clientData: *mut c_void) -> *mut c_void;
     pub fn wxAuiToolBar_AddToolByBitmapBundle(pObject: *mut c_void, tool_id: c_int, bitmap: *mut c_void, disabledBitmap: *mut c_void, toggle: c_int, clientData: *mut c_void, shortHelpString: *mut c_void, longHelpString: *mut c_void) -> *mut c_void;
     pub fn wxAuiToolBar_SetToolBitmapBundle(pObject: *mut c_void, tool_id: c_int, bitmap: *mut c_void);
+    pub fn wxAuiToolBar_CanStretch(pObject: *mut c_void) -> c_int;
+    pub fn wxAuiToolBar_GetToolTextDirection(pObject: *mut c_void) -> c_int;
+    pub fn wxAuiToolBar_IsToolTextVertical(pObject: *mut c_void) -> c_int;
 
     // wxAuiNotebook
     pub fn wxAuiNotebook_CreateDefault() -> *mut c_void;
@@ -11956,6 +18100,8 @@ extern "C" {
     pub fn wxAuiNotebook_GetTabCtrlFromPoint(pObject: *mut c_void, x: c_int, y: c_int) -> *mut c_void;
     pub fn wxAuiNotebook_FindTabCtrl(pObject: *mut c_void, page: *mut c_void) -> *mut c_void;
     pub fn wxAuiNotebook_FindTabIndex(pObject: *mut c_void, page: *mut c_void) -> c_int;
+    pub fn wxAuiNotebook_GetAuiManager(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxAuiNotebook_SetFocusIgnoringChildren(pObject: *mut c_void);
 
     // wxAuiTabContainerButton
     pub fn wxAuiTabContainerButton_Id(pObject: *mut c_void) -> c_int;
@@ -12029,6 +18175,13 @@ extern "C" {
     pub fn wxAuiTabCtrl_SetTabOffset(pObject: *mut c_void, offset: usize);
     pub fn wxAuiTabCtrl_IsTabVisible(pObject: *mut c_void, tabPage: c_int, tabOffset: c_int, dc: *mut c_void, window: *mut c_void) -> c_int;
     pub fn wxAuiTabCtrl_MakeTabVisible(pObject: *mut c_void, tabPage: c_int, win: *mut c_void);
+    pub fn wxAuiTabCtrl_GetBook(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxAuiTabCtrl_GetHintScreenRect(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxAuiTabCtrl_IsDragging(pObject: *mut c_void) -> c_int;
+    pub fn wxAuiTabCtrl_IsFlagSet(pObject: *mut c_void, flag: c_uint) -> c_int;
+    pub fn wxAuiTabCtrl_RemoveAll(pObject: *mut c_void);
+    pub fn wxAuiTabCtrl_RemovePageAt(pObject: *mut c_void, idx: usize);
+    pub fn wxAuiTabCtrl_SetRowHeight(pObject: *mut c_void, rowHeight: c_int);
 
     // wxAuiTabArt
     pub fn wxAuiTabArt_Clone(pObject: *mut c_void) -> *mut c_void;
@@ -12045,6 +18198,10 @@ extern "C" {
     pub fn wxAuiTabArt_SetColour(pObject: *mut c_void, colour: *mut c_void);
     pub fn wxAuiTabArt_SetActiveColour(pObject: *mut c_void, colour: *mut c_void);
     pub fn wxAuiTabArt_SetSizingInfo(pObject: *mut c_void, width: c_int, height: c_int, tab_count: usize);
+    pub fn wxAuiTabArt_GetNormalFont(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxAuiTabArt_GetSelectedFont(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxAuiTabArt_UpdateColoursFromSystem(pObject: *mut c_void);
+    pub fn wxAuiTabArt_UpdateDpi(pObject: *mut c_void);
 
     // wxAuiSimpleTabArt
     pub fn wxAuiSimpleTabArt_Create() -> *mut c_void;
@@ -12063,18 +18220,31 @@ extern "C" {
     pub fn wxAuiSimpleTabArt_GetTabSize(pObject: *mut c_void, dc: *mut c_void, window: *mut c_void, caption: *mut c_void, bitmap: *mut c_void, active: c_int, closeButtonState: c_int, xExtent: *mut c_int) -> *mut c_void;
     pub fn wxAuiSimpleTabArt_ShowDropDown(pObject: *mut c_void, window: *mut c_void, items: *mut c_void, activeIdx: c_int) -> c_int;
     pub fn wxAuiSimpleTabArt_GetBestTabCtrlSize(pObject: *mut c_void, window: *mut c_void, pages: *mut c_void, width: c_int, height: c_int) -> c_int;
+    pub fn wxAuiSimpleTabArt_GetNormalFont(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxAuiSimpleTabArt_GetSelectedFont(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxAuiSimpleTabArt_UpdateColoursFromSystem(pObject: *mut c_void);
+    pub fn wxAuiSimpleTabArt_UpdateDpi(pObject: *mut c_void);
 
     // wxAuiFlatTabArt
     pub fn wxAuiFlatTabArt_Create() -> *mut c_void;
     pub fn wxAuiFlatTabArt_Clone(pObject: *mut c_void) -> *mut c_void;
     pub fn wxAuiFlatTabArt_SetColour(pObject: *mut c_void, colour: *mut c_void);
     pub fn wxAuiFlatTabArt_SetActiveColour(pObject: *mut c_void, colour: *mut c_void);
+    pub fn wxAuiFlatTabArt_Delete(pObject: *mut c_void);
+    pub fn wxAuiFlatTabArt_GetNormalFont(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxAuiFlatTabArt_GetSelectedFont(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxAuiFlatTabArt_UpdateColoursFromSystem(pObject: *mut c_void);
+    pub fn wxAuiFlatTabArt_UpdateDpi(pObject: *mut c_void);
 
     // wxAuiGenericTabArt
     pub fn wxAuiGenericTabArt_Create() -> *mut c_void;
     pub fn wxAuiGenericTabArt_Clone(pObject: *mut c_void) -> *mut c_void;
     pub fn wxAuiGenericTabArt_SetColour(pObject: *mut c_void, colour: *mut c_void);
     pub fn wxAuiGenericTabArt_SetActiveColour(pObject: *mut c_void, colour: *mut c_void);
+    pub fn wxAuiGenericTabArt_GetNormalFont(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxAuiGenericTabArt_GetSelectedFont(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxAuiGenericTabArt_UpdateColoursFromSystem(pObject: *mut c_void);
+    pub fn wxAuiGenericTabArt_UpdateDpi(pObject: *mut c_void);
 
     // wxAuiNativeTabArt
     pub fn wxAuiNativeTabArt_Create() -> *mut c_void;
@@ -12129,6 +18299,7 @@ extern "C" {
     pub fn wxAuiManager_SplitPane(pObject: *mut c_void, window: *mut c_void, newWindow: *mut c_void, direction: c_int, dropX: c_int, dropY: c_int) -> c_int;
     pub fn wxAuiManager_StartPaneDrag(pObject: *mut c_void, paneWindow: *mut c_void, offsetX: c_int, offsetY: c_int);
     pub fn wxAuiManager_UpdateHint(pObject: *mut c_void, rect: *mut c_void);
+    pub fn wxAuiManager_GetMinPaneSize(pObject: *mut c_void) -> *mut c_void;
 
     // wxAuiDockArt
     pub fn wxAuiDockArt_DrawBackground(pObject: *mut c_void, dc: *mut c_void, window: *mut c_void, orientation: c_int, rect: *mut c_void);
@@ -12146,6 +18317,7 @@ extern "C" {
     pub fn wxAuiDockArt_SetColour(pObject: *mut c_void, id: c_int, colour: *mut c_void);
     pub fn wxAuiDockArt_SetFont(pObject: *mut c_void, id: c_int, font: *mut c_void);
     pub fn wxAuiDockArt_SetMetric(pObject: *mut c_void, id: c_int, new_val: c_int);
+    pub fn wxAuiDockArt_UpdateColoursFromSystem(pObject: *mut c_void);
 
     // wxAuiPaneInfo
     pub fn wxAuiPaneInfo_CreateDefault() -> *mut c_void;
@@ -12243,6 +18415,13 @@ extern "C" {
     pub fn wxAuiPaneInfo_MinSize(pObject: *mut c_void, width: c_int, height: c_int) -> *mut c_void;
     pub fn wxAuiPaneInfo_MinSizeXY(pObject: *mut c_void, x: c_int, y: c_int) -> *mut c_void;
     pub fn wxAuiPaneInfo_IconBundle(pObject: *mut c_void, bitmap: *mut c_void) -> *mut c_void;
+    pub fn wxAuiPaneInfo_IsDestroyOnClose(pObject: *mut c_void) -> c_int;
+    pub fn wxAuiPaneInfo_IsHorizontal(pObject: *mut c_void) -> c_int;
+    pub fn wxAuiPaneInfo_IsValid(pObject: *mut c_void) -> c_int;
+    pub fn wxAuiPaneInfo_IsVertical(pObject: *mut c_void) -> c_int;
+    pub fn wxAuiPaneInfo_IsVerticalOrCenter(pObject: *mut c_void) -> c_int;
+    pub fn wxAuiPaneInfo_Maximize(pObject: *mut c_void);
+    pub fn wxAuiPaneInfo_Restore(pObject: *mut c_void);
 
     // wxAuiManagerEvent
     pub fn wxAuiManagerEvent_Create(type_: c_int) -> *mut c_void;
@@ -12262,41 +18441,15 @@ extern "C" {
     // wxAuiNotebookEvent
     pub fn wxAuiNotebookEvent_Create(command_type: c_int, win_id: c_int) -> *mut c_void;
     pub fn wxAuiNotebookEvent_GetDragSource(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxAuiNotebookEvent_SetOldSelection(pObject: *mut c_void, nOldSel: c_int);
+    pub fn wxAuiNotebookEvent_SetSelection(pObject: *mut c_void, nSel: c_int);
 
     // wxBookCtrlEvent
     pub fn wxBookCtrlEvent_Create(commandType: c_int, winid: c_int, nSel: c_int, nOldSel: c_int) -> *mut c_void;
     pub fn wxBookCtrlEvent_GetSelection(pObject: *mut c_void) -> c_int;
     pub fn wxBookCtrlEvent_GetOldSelection(pObject: *mut c_void) -> c_int;
-
-    // wxBookCtrlBase
-    pub fn wxBookCtrlBase_CreateFromDefault(pObject: *mut c_void, parent: *mut c_void, winid: c_int, x: c_int, y: c_int, width: c_int, height: c_int, style: c_long, name: *mut c_void) -> c_int;
-    pub fn wxBookCtrlBase_SetPageSize(pObject: *mut c_void, width: c_int, height: c_int);
-    pub fn wxBookCtrlBase_HitTest(pObject: *mut c_void, x: c_int, y: c_int, flags: *mut c_long) -> c_int;
-    pub fn wxBookCtrlBase_HitTestFlags(pObject: *mut c_void, x: c_int, y: c_int, flags: *mut c_int) -> c_int;
-    pub fn wxBookCtrlBase_GetPageImage(pObject: *mut c_void, nPage: c_int) -> c_int;
-    pub fn wxBookCtrlBase_SetPageImage(pObject: *mut c_void, page: c_int, image: c_int) -> c_int;
-    pub fn wxBookCtrlBase_GetPageText(pObject: *mut c_void, nPage: c_int) -> *mut c_void;
-    pub fn wxBookCtrlBase_SetPageText(pObject: *mut c_void, page: c_int, text: *mut c_void) -> c_int;
-    pub fn wxBookCtrlBase_GetSelection(pObject: *mut c_void) -> c_int;
-    pub fn wxBookCtrlBase_GetCurrentPage(pObject: *mut c_void) -> *mut c_void;
-    pub fn wxBookCtrlBase_SetSelection(pObject: *mut c_void, page: c_int) -> c_int;
-    pub fn wxBookCtrlBase_AdvanceSelection(pObject: *mut c_void, forward: c_int);
-    pub fn wxBookCtrlBase_ChangeSelection(pObject: *mut c_void, page: c_int) -> c_int;
-    pub fn wxBookCtrlBase_FindPage(pObject: *mut c_void, page: *mut c_void) -> c_int;
-    pub fn wxBookCtrlBase_AddPage(pObject: *mut c_void, page: *mut c_void, text: *mut c_void, select: c_int, imageId: c_int) -> c_int;
-    pub fn wxBookCtrlBase_DeleteAllPages(pObject: *mut c_void) -> c_int;
-    pub fn wxBookCtrlBase_DeletePage(pObject: *mut c_void, page: c_int) -> c_int;
-    pub fn wxBookCtrlBase_InsertPage(pObject: *mut c_void, index: c_int, page: *mut c_void, text: *mut c_void, select: c_int, imageId: c_int) -> c_int;
-    pub fn wxBookCtrlBase_RemovePage(pObject: *mut c_void, page: c_int) -> c_int;
-    pub fn wxBookCtrlBase_GetPageCount(pObject: *mut c_void) -> c_int;
-    pub fn wxBookCtrlBase_GetPage(pObject: *mut c_void, page: c_int) -> *mut c_void;
-    pub fn wxBookCtrlBase_AssignImageList(pObject: *mut c_void, imageList: *mut c_void);
-    pub fn wxBookCtrlBase_SetImageList(pObject: *mut c_void, imageList: *mut c_void);
-    pub fn wxBookCtrlBase_GetImageList(pObject: *mut c_void) -> *mut c_void;
-    pub fn wxBookCtrlBase_SetImages(pObject: *mut c_void, images: *mut c_void);
-    pub fn wxBookCtrlBase_GetImageCount(pObject: *mut c_void) -> c_int;
-    pub fn wxBookCtrlBase_HasImages(pObject: *mut c_void) -> c_int;
-    pub fn wxBookCtrlBase_GetImage(pObject: *mut c_void, iconIndex: c_int) -> *mut c_void;
+    pub fn wxBookCtrlEvent_SetOldSelection(pObject: *mut c_void, nOldSel: c_int);
+    pub fn wxBookCtrlEvent_SetSelection(pObject: *mut c_void, nSel: c_int);
 
     // wxAuiNotebookPage
     pub fn wxAuiNotebookPage_Window(pObject: *mut c_void) -> *mut c_void;
@@ -12391,19 +18544,12 @@ extern "C" {
     pub fn BitmapDataObject_GetBitmap(pObject: *mut c_void, bitmap: *mut c_void);
     pub fn BitmapDataObject_SetBitmap(pObject: *mut c_void, bitmap: *mut c_void);
 
-    // wxBitmapBundle
-    pub fn wxBitmapBundle_Delete(self_: *mut c_void);
-    pub fn wxBitmapBundle_FromResources(name: *mut c_void) -> *mut c_void;
-    pub fn wxBitmapBundle_FromBitmaps(bitmaps: *mut c_void) -> *mut c_void;
-    pub fn wxBitmapBundle_GetBitmap(pObject: *mut c_void, width: c_int, height: c_int) -> *mut c_void;
-    pub fn wxBitmapBundle_GetIcon(pObject: *mut c_void, width: c_int, height: c_int) -> *mut c_void;
-    pub fn wxBitmapBundle_GetDefaultSize(pObject: *mut c_void) -> *mut c_void;
-    pub fn wxBitmapBundle_IsOk(pObject: *mut c_void) -> c_int;
-    pub fn wxBitmapBundle_CreateFromData(data: *mut c_void, size: usize, bitmap_type: c_int) -> *mut c_void;
-    pub fn wxBitmapBundle_CreateDefault() -> *mut c_void;
-    pub fn wxBitmapBundle_CreateFromBase64(base64: *mut c_void, len: usize, bitmap_type: c_int) -> *mut c_void;
-    pub fn wxBitmapBundle_CreateFromSVGBase64(base64: *mut c_void, len: usize, default_w: c_int, default_h: c_int) -> *mut c_void;
-    pub fn wxBitmapBundle_FromSVGFile(file: *mut c_void, width: c_int, height: c_int) -> *mut c_void;
+    // wxImageDataObject
+    pub fn ImageDataObject_Create(image: *mut c_void) -> *mut c_void;
+    pub fn ImageDataObject_CreateEmpty() -> *mut c_void;
+    pub fn ImageDataObject_Delete(pObject: *mut c_void);
+    pub fn ImageDataObject_SetImage(pObject: *mut c_void, image: *mut c_void);
+    pub fn ImageDataObject_GetImage(pObject: *mut c_void) -> *mut c_void;
 
     // wxBitmapBundleBuilder
     pub fn wxBitmapBundleBuilder_Create() -> *mut c_void;
@@ -12427,6 +18573,9 @@ extern "C" {
     pub fn wxBrush_SetColourSingle(pObject: *mut c_void, red: c_char, green: c_char, blue: c_char);
     pub fn wxBrush_SetStipple(pObject: *mut c_void, stipple: *mut c_void);
     pub fn wxBrush_SetStyle(pObject: *mut c_void, style: c_int);
+    pub fn wxBrush_IsHatch(pObject: *mut c_void) -> c_int;
+    pub fn wxBrush_IsTransparent(pObject: *mut c_void) -> c_int;
+    pub fn wxBrush_IsNonTransparent(pObject: *mut c_void) -> c_int;
 
     // wxBufferedDC
     pub fn wxBufferedDC_CreateByDCAndSize(dc: *mut c_void, width: c_int, height: c_int, style: c_int) -> *mut c_void;
@@ -12437,12 +18586,17 @@ extern "C" {
     pub fn wxBufferedPaintDC_Create(window: *mut c_void, style: c_int) -> *mut c_void;
     pub fn wxBufferedPaintDC_CreateWithBitmap(window: *mut c_void, bitmap: *mut c_void, style: c_int) -> *mut c_void;
     pub fn wxBufferedPaintDC_Delete(self_: *mut c_void);
+    pub fn wxBufferedPaintDC_GetStyle(pObject: *mut c_void) -> c_int;
+    pub fn wxBufferedPaintDC_SetStyle(pObject: *mut c_void, style: c_int);
+    pub fn wxBufferedPaintDC_UnMask(pObject: *mut c_void);
 
     // wxBufferedInputStream
     pub fn wxBufferedInputStream_TellI(pObject: *mut c_void) -> c_int;
+    pub fn wxBufferedInputStream_GetInputStreamBuffer(pObject: *mut c_void) -> *mut c_void;
 
     // wxBufferedOutputStream
     pub fn wxBufferedOutputStream_SeekO(pObject: *mut c_void, pos: c_int, mode: c_int) -> c_int;
+    pub fn wxBufferedOutputStream_GetOutputStreamBuffer(pObject: *mut c_void) -> *mut c_void;
 
     // wxBusyCursor
     pub fn wxBusyCursor_Create() -> *mut c_void;
@@ -12453,17 +18607,8 @@ extern "C" {
     pub fn wxBusyInfo_Create(text: *mut c_void, parent: *mut c_void) -> *mut c_void;
     pub fn wxBusyInfo_CreateWithFlags(flags: *mut c_void) -> *mut c_void;
     pub fn wxBusyInfo_Delete(pObject: *mut c_void);
-
-    // wxBusyInfoFlags
-    pub fn wxBusyInfoFlags_Create() -> *mut c_void;
-    pub fn wxBusyInfoFlags_SetParent(pObject: *mut c_void, parent: *mut c_void);
-    pub fn wxBusyInfoFlags_SetIcon(pObject: *mut c_void, icon: *mut c_void);
-    pub fn wxBusyInfoFlags_SetTitle(pObject: *mut c_void, title: *mut c_void);
-    pub fn wxBusyInfoFlags_SetText(pObject: *mut c_void, text: *mut c_void);
-    pub fn wxBusyInfoFlags_SetForeground(pObject: *mut c_void, colour: *mut c_void);
-    pub fn wxBusyInfoFlags_SetBackground(pObject: *mut c_void, colour: *mut c_void);
-    pub fn wxBusyInfoFlags_SetTransparency(pObject: *mut c_void, alpha: u8);
-    pub fn wxBusyInfoFlags_Delete(pObject: *mut c_void);
+    pub fn wxBusyInfo_UpdateLabel(pObject: *mut c_void, str: *mut c_void);
+    pub fn wxBusyInfo_UpdateText(pObject: *mut c_void, str: *mut c_void);
 
     // wxBannerWindow
     pub fn wxBannerWindow_Create(parent: *mut c_void, id: c_int, dir: c_int, x: c_int, y: c_int, width: c_int, height: c_int, style: c_int) -> *mut c_void;
@@ -12540,6 +18685,8 @@ extern "C" {
     pub fn wxGenericCalendarCtrl_GetUpperDateLimit(pObject: *mut c_void, date: *mut c_void);
     pub fn wxGenericCalendarCtrl_SetLowerDateLimit(pObject: *mut c_void, date: *mut c_void) -> c_int;
     pub fn wxGenericCalendarCtrl_SetUpperDateLimit(pObject: *mut c_void, date: *mut c_void) -> c_int;
+    pub fn wxGenericCalendarCtrl_GetMonthControl(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxGenericCalendarCtrl_GetYearControl(pObject: *mut c_void) -> *mut c_void;
 
     // wxCalendarDateAttr
     pub fn wxCalendarDateAttr_Create(textColour: *mut c_void, backColour: *mut c_void, borderColour: *mut c_void, font: *mut c_void, border: c_int) -> *mut c_void;
@@ -12563,6 +18710,7 @@ extern "C" {
     pub fn wxCalendarDateAttr_SetFont(pObject: *mut c_void, font: *mut c_void);
     pub fn wxCalendarDateAttr_SetHoliday(pObject: *mut c_void, holiday: c_int);
     pub fn wxCalendarDateAttr_SetTextColour(pObject: *mut c_void, col: *mut c_void);
+    pub fn wxCalendarDateAttr_GetMark() -> *mut c_void;
 
     // wxCalendarEvent
     pub fn wxCalendarEvent_GetDate(pObject: *mut c_void, date: *mut c_void);
@@ -12582,6 +18730,10 @@ extern "C" {
     pub fn wxCaret_SetBlinkTime(milliseconds: c_int);
     pub fn wxCaret_SetSize(pObject: *mut c_void, width: c_int, height: c_int);
     pub fn wxCaret_Show(pObject: *mut c_void);
+    pub fn wxCaret_GetPositionPoint(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxCaret_GetSizeValue(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxCaret_OnKillFocus(pObject: *mut c_void);
+    pub fn wxCaret_OnSetFocus(pObject: *mut c_void);
 
     // wxCaretSuspend
     pub fn wxCaretSuspend_Create(window: *mut c_void) -> *mut c_void;
@@ -12593,6 +18745,7 @@ extern "C" {
     pub fn wxCheckBox_Create2(pObject: *mut c_void, parent: *mut c_void, id: c_int, text: *mut c_void, left: c_int, top: c_int, width: c_int, height: c_int, style: c_int) -> c_int;
     pub fn wxCheckBox_Delete(pObject: *mut c_void);
     pub fn wxCheckBox_GetValue(pObject: *mut c_void) -> c_int;
+    pub fn wxCheckBox_IsChecked(pObject: *mut c_void) -> c_int;
     pub fn wxCheckBox_SetValue(pObject: *mut c_void, value: c_int);
     pub fn wxCheckBox_Get3StateValue(pObject: *mut c_void) -> c_int;
     pub fn wxCheckBox_Is3State(pObject: *mut c_void) -> c_int;
@@ -12671,15 +18824,6 @@ extern "C" {
     pub fn wxClosure_Create(fun: *mut c_void, data: *mut c_void) -> *mut c_void;
     pub fn wxClosure_GetData(pObject: *mut c_void) -> *mut c_void;
 
-    // wxColourDatabase
-    pub fn wxColourDatabase_Get() -> *mut c_void;
-    pub fn wxColourDatabase_AddColour(pObject: *mut c_void, colourName: *mut c_void, colour: *mut c_void);
-    pub fn wxColourDatabase_Find(pObject: *mut c_void, colourName: *mut c_void) -> *mut c_void;
-    pub fn wxColourDatabase_FindName(pObject: *mut c_void, colour: *mut c_void) -> *mut c_void;
-    pub fn wxColourDatabase_GetNameCount(pObject: *mut c_void) -> c_int;
-    pub fn wxColourDatabase_GetNameAt(pObject: *mut c_void, index: c_int) -> *mut c_void;
-    pub fn wxColourDatabase_UseScheme(pObject: *mut c_void, scheme: c_int);
-
     // wxColourData
     pub fn wxColourData_Create() -> *mut c_void;
     pub fn wxColourData_SetChooseAlpha(pObject: *mut c_void, flag: c_int);
@@ -12690,6 +18834,9 @@ extern "C" {
     pub fn wxColourData_SetChooseFull(pObject: *mut c_void, flag: c_int);
     pub fn wxColourData_SetColour(pObject: *mut c_void, colour: *mut c_void);
     pub fn wxColourData_SetCustomColour(pObject: *mut c_void, index: c_int, colour: *mut c_void);
+    pub fn wxColourData_FromString(pObject: *mut c_void, str: *mut c_void) -> c_int;
+    pub fn wxColourData_ToString(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxColourData_GetChooseAlpha(pObject: *mut c_void) -> c_int;
 
     // wxCommandLinkButton
     pub fn wxCommandLinkButton_Create(parent: *mut c_void, id: c_int, mainLabel: *mut c_void, note: *mut c_void, x: c_int, y: c_int, width: c_int, height: c_int, style: c_int) -> *mut c_void;
@@ -12698,38 +18845,6 @@ extern "C" {
     pub fn wxCommandLinkButton_GetMainLabel(self_: *mut c_void) -> *mut c_void;
     pub fn wxCommandLinkButton_GetNote(self_: *mut c_void) -> *mut c_void;
     pub fn wxCommandLinkButton_SetMainLabelAndNote(self_: *mut c_void, mainLabel: *mut c_void, note: *mut c_void);
-
-    // wxComboBox
-    pub fn wxComboBox_Append(pObject: *mut c_void, item: *mut c_void);
-    pub fn wxComboBox_Dismiss(pObject: *mut c_void);
-    pub fn wxComboBox_IsListEmpty(pObject: *mut c_void) -> c_int;
-    pub fn wxComboBox_Popup(pObject: *mut c_void);
-    pub fn wxComboBox_AppendData(pObject: *mut c_void, item: *mut c_void, clientData: *mut c_void);
-    pub fn wxComboBox_Clear(pObject: *mut c_void);
-    pub fn wxComboBox_Copy(pObject: *mut c_void);
-    pub fn wxComboBox_Create(parent: *mut c_void, id: c_int, text: *mut c_void, left: c_int, top: c_int, width: c_int, height: c_int, n: c_int, str: *mut c_void, style: c_int) -> *mut c_void;
-    pub fn wxComboBox_Cut(pObject: *mut c_void);
-    pub fn wxComboBox_Delete(pObject: *mut c_void, index: c_int);
-    pub fn wxComboBox_FindString(pObject: *mut c_void, str: *mut c_void) -> c_int;
-    pub fn wxComboBox_GetClientData(pObject: *mut c_void, index: c_int) -> *mut c_void;
-    pub fn wxComboBox_GetCount(pObject: *mut c_void) -> c_int;
-    pub fn wxComboBox_GetInsertionPoint(pObject: *mut c_void) -> c_int;
-    pub fn wxComboBox_GetLastPosition(pObject: *mut c_void) -> c_int;
-    pub fn wxComboBox_GetSelection(pObject: *mut c_void) -> c_int;
-    pub fn wxComboBox_GetString(pObject: *mut c_void, index: c_int) -> *mut c_void;
-    pub fn wxComboBox_GetStringSelection(pObject: *mut c_void) -> *mut c_void;
-    pub fn wxComboBox_GetValue(pObject: *mut c_void) -> *mut c_void;
-    pub fn wxComboBox_SetValue(pObject: *mut c_void, value: *mut c_void);
-    pub fn wxComboBox_Paste(pObject: *mut c_void);
-    pub fn wxComboBox_Remove(pObject: *mut c_void, from: c_int, toPos: c_int);
-    pub fn wxComboBox_Replace(pObject: *mut c_void, from: c_int, toPos: c_int, value: *mut c_void);
-    pub fn wxComboBox_SetClientData(pObject: *mut c_void, index: c_int, clientData: *mut c_void);
-    pub fn wxComboBox_SetEditable(pObject: *mut c_void, editable: c_int);
-    pub fn wxComboBox_SetInsertionPoint(pObject: *mut c_void, pos: c_int);
-    pub fn wxComboBox_SetInsertionPointEnd(pObject: *mut c_void);
-    pub fn wxComboBox_SetSelection(pObject: *mut c_void, index: c_int);
-    pub fn wxComboBox_SetString(pObject: *mut c_void, index: c_int, str: *mut c_void);
-    pub fn wxComboBox_SetTextSelection(pObject: *mut c_void, from: c_int, toPos: c_int);
 
     // wxCommandEvent
     pub fn wxCommandEvent_Create(type_: c_int, id: c_int) -> *mut c_void;
@@ -12766,12 +18881,21 @@ extern "C" {
 
     // wxConnectionBase
     pub fn wxConnectionBase_IsTextFormat(format: c_int) -> c_int;
-
-    // wxContextHelp
-    pub fn wxContextHelp_BeginContextHelp(pObject: *mut c_void, win: *mut c_void) -> c_int;
-    pub fn wxContextHelp_Create(win: *mut c_void, beginHelp: c_int) -> *mut c_void;
-    pub fn wxContextHelp_Delete(pObject: *mut c_void);
-    pub fn wxContextHelp_EndContextHelp(pObject: *mut c_void) -> c_int;
+    pub fn wxConnectionBase_Disconnect(pObject: *mut c_void) -> c_int;
+    pub fn wxConnectionBase_Request(pObject: *mut c_void, item: *mut c_void, size: *mut c_void, format: c_int) -> *mut c_void;
+    pub fn wxConnectionBase_OnPoke(pObject: *mut c_void, topic: *mut c_void, item: *mut c_void, data: *mut c_void, size: c_int, format: c_int) -> c_int;
+    pub fn wxConnectionBase_ExecuteStr(pObject: *mut c_void, s: *const c_char, size: usize) -> c_int;
+    pub fn wxConnectionBase_Execute(pObject: *mut c_void, s: *mut c_void) -> c_int;
+    pub fn wxConnectionBase_PokeStr(pObject: *mut c_void, item: *mut c_void, s: *const c_char, size: usize) -> c_int;
+    pub fn wxConnectionBase_Poke(pObject: *mut c_void, item: *mut c_void, s: *mut c_void) -> c_int;
+    pub fn wxConnectionBase_AdviseStr(pObject: *mut c_void, item: *mut c_void, s: *const c_char, size: usize) -> c_int;
+    pub fn wxConnectionBase_Advise(pObject: *mut c_void, item: *mut c_void, s: *mut c_void) -> c_int;
+    pub fn wxConnectionBase_GetBufferAtLeast(pObject: *mut c_void, bytes: usize) -> *mut c_void;
+    pub fn wxConnectionBase_GetConnected(pObject: *mut c_void) -> c_int;
+    pub fn wxConnectionBase_SetConnected(pObject: *mut c_void, c: c_int);
+    pub fn wxConnectionBase_OnExec(pObject: *mut c_void, topic: *mut c_void, data: *mut c_void) -> c_int;
+    pub fn wxConnectionBase_OnStartAdvise(pObject: *mut c_void, topic: *mut c_void, item: *mut c_void) -> c_int;
+    pub fn wxConnectionBase_OnStopAdvise(pObject: *mut c_void, topic: *mut c_void, item: *mut c_void) -> c_int;
 
     // wxContextHelpButton
     pub fn wxContextHelpButton_Create(parent: *mut c_void, id: c_int, x: c_int, y: c_int, width: c_int, height: c_int, style: c_long) -> *mut c_void;
@@ -12779,6 +18903,10 @@ extern "C" {
     // wxContextMenuEvent
     pub fn wxContextMenuEvent_GetPosition(pObject: *mut c_void, x: *mut c_int, y: *mut c_int);
     pub fn wxContextMenuEvent_SetPosition(pObject: *mut c_void, x: c_int, y: c_int);
+
+    // wxCountingOutputStream
+    pub fn wxCountingOutputStream_Create() -> *mut c_void;
+    pub fn wxCountingOutputStream_Ok(pObject: *mut c_void) -> c_int;
 
     // wxCursorBundle
     pub fn wxCursorBundle_Create(bitmaps: *mut c_void, hotSpotX: c_int, hotSpotY: c_int) -> *mut c_void;
@@ -12807,6 +18935,9 @@ extern "C" {
 
     // wxDDEClient
     pub fn wxDDEClient_MakeConnection(pObject: *mut c_void, host: *mut c_void, server: *mut c_void, topic: *mut c_void) -> *mut c_void;
+    pub fn wxDDEClient_CreateDefault() -> *mut c_void;
+    pub fn wxDDEClient_ValidHost(pObject: *mut c_void, host: *mut c_void) -> c_int;
+    pub fn wxDDEClient_OnMakeConnection(pObject: *mut c_void) -> *mut c_void;
 
     // wxDDEConnection
     pub fn wxDDEConnection_StartAdvise(pObject: *mut c_void, item: *mut c_void) -> c_int;
@@ -12824,11 +18955,26 @@ extern "C" {
     pub fn wxDataFormat_IsEqual(pObject: *mut c_void, other: *mut c_void) -> c_int;
     pub fn wxDataFormat_SetId(pObject: *mut c_void, id: *mut c_void);
     pub fn wxDataFormat_SetType(pObject: *mut c_void, typ: c_int);
+    pub fn wxDataFormat_GetFormatId(pObject: *mut c_void) -> c_int;
+    pub fn wxDataFormat_IsStandard(pObject: *mut c_void) -> c_int;
 
     // wxDataInputStream
     pub fn wxDataInputStream_Read16(pObject: *mut c_void) -> c_int;
     pub fn wxDataInputStream_ReadDouble(pObject: *mut c_void) -> c_double;
     pub fn wxDataInputStream_ReadString(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxDataInputStream_BigEndianOrdered(pObject: *mut c_void, beOrder: c_int);
+    pub fn wxDataInputStream_IsOk(pObject: *mut c_void) -> c_int;
+    pub fn wxDataInputStream_UseBasicPrecisions(pObject: *mut c_void);
+    pub fn wxDataInputStream_Read16Buffer(pObject: *mut c_void, buffer: *mut c_void, size: usize);
+    pub fn wxDataInputStream_Read32(pObject: *mut c_void) -> c_int;
+    pub fn wxDataInputStream_Read32Buffer(pObject: *mut c_void, buffer: *mut c_void, size: usize);
+    pub fn wxDataInputStream_Read64(pObject: *mut c_void) -> i64;
+    pub fn wxDataInputStream_Read64Buffer(pObject: *mut c_void, buffer: *mut c_void, size: usize);
+    pub fn wxDataInputStream_ReadLL(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxDataInputStream_Read8(pObject: *mut c_void) -> u8;
+    pub fn wxDataInputStream_Read8Buffer(pObject: *mut c_void, buffer: *mut c_void, size: usize);
+    pub fn wxDataInputStream_ReadDoubleBuffer(pObject: *mut c_void, buffer: *mut c_void, size: usize);
+    pub fn wxDataInputStream_ReadFloat(pObject: *mut c_void) -> c_float;
 
     // wxDataObjectComposite
     pub fn wxDataObjectComposite_Add(pObject: *mut c_void, data: *mut c_void, preferred: c_int);
@@ -12856,6 +19002,13 @@ extern "C" {
     pub fn wxDataOutputStream_Write16(pObject: *mut c_void, i: c_int);
     pub fn wxDataOutputStream_WriteDouble(pObject: *mut c_void, d: c_double);
     pub fn wxDataOutputStream_WriteString(pObject: *mut c_void, string: *mut c_void);
+    pub fn wxDataOutputStream_BigEndianOrdered(pObject: *mut c_void, beOrder: c_int);
+    pub fn wxDataOutputStream_IsOk(pObject: *mut c_void) -> c_int;
+    pub fn wxDataOutputStream_UseBasicPrecisions(pObject: *mut c_void);
+    pub fn wxDataOutputStream_Write32Buffer(pObject: *mut c_void, buffer: *mut c_void, size: usize);
+    pub fn wxDataOutputStream_Write64Buffer(pObject: *mut c_void, buffer: *mut c_void, size: usize);
+    pub fn wxDataOutputStream_Write8Buffer(pObject: *mut c_void, buffer: *mut c_void, size: usize);
+    pub fn wxDataOutputStream_WriteDoubleBuffer(pObject: *mut c_void, buffer: *mut c_void, size: usize);
 
     // wxDirDialog
     pub fn wxDirDialog_Create(parent: *mut c_void, message: *mut c_void, directory: *mut c_void, left: c_int, top: c_int, style: c_int) -> *mut c_void;
@@ -12900,6 +19053,11 @@ extern "C" {
     pub fn wxAuiMDIParentFrame_GetToolBar(self_: *mut c_void) -> *mut c_void;
     pub fn wxAuiMDIParentFrame_CreateToolBar(self_: *mut c_void, style: c_int, id: c_int) -> *mut c_void;
     pub fn wxAuiMDIParentFrame_GetNotebook(self_: *mut c_void) -> *mut c_void;
+    pub fn wxAuiMDIParentFrame_GetArtProvider(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxAuiMDIParentFrame_GetClientWindow(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxAuiMDIParentFrame_GetWindowMenu(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxAuiMDIParentFrame_ArrangeIcons(pObject: *mut c_void);
+    pub fn wxAuiMDIParentFrame_OnCreateClient(pObject: *mut c_void) -> *mut c_void;
 
     // wxAuiMDIChildFrame
     pub fn wxAuiMDIChildFrame_Create(parent: *mut c_void, id: c_int, title: *mut c_void, x: c_int, y: c_int, width: c_int, height: c_int, style: c_int) -> *mut c_void;
@@ -12917,86 +19075,12 @@ extern "C" {
     pub fn wxAuiMDIChildFrame_SetIcon(self_: *mut c_void, icon: *mut c_void);
     pub fn wxAuiMDIChildFrame_GetIcon(self_: *mut c_void) -> *mut c_void;
     pub fn wxAuiMDIChildFrame_GetMDIParent(self_: *mut c_void) -> *mut c_void;
-
-    // wxDocManager
-    pub fn wxDocManager_Create(flags: c_int, initialize: c_int) -> *mut c_void;
-    pub fn wxDocManager_CreateDefault() -> *mut c_void;
-    pub fn wxDocManager_Delete(pObject: *mut c_void);
-    pub fn wxDocManager_AddDocument(pObject: *mut c_void, doc: *mut c_void);
-    pub fn wxDocManager_AssociateTemplate(pObject: *mut c_void, docTemplate: *mut c_void);
-    pub fn wxDocManager_Clear(pObject: *mut c_void, force: c_int) -> c_int;
-    pub fn wxDocManager_CloseDocuments(pObject: *mut c_void, force: c_int) -> c_int;
-    pub fn wxDocManager_CreateDocument(pObject: *mut c_void, path: *mut c_void, flags: c_long) -> *mut c_void;
-    pub fn wxDocManager_CreateNewDocument(pObject: *mut c_void) -> *mut c_void;
-    pub fn wxDocManager_DisassociateTemplate(pObject: *mut c_void, docTemplate: *mut c_void);
-    pub fn wxDocManager_FileHistoryLoad(pObject: *mut c_void, config: *mut c_void);
-    pub fn wxDocManager_FileHistorySave(pObject: *mut c_void, config: *mut c_void);
-    pub fn wxDocManager_FileHistoryUseMenu(pObject: *mut c_void, menu: *mut c_void);
-    pub fn wxDocManager_GetCurrentDocument(pObject: *mut c_void) -> *mut c_void;
-    pub fn wxDocManager_GetCurrentView(pObject: *mut c_void) -> *mut c_void;
-    pub fn wxDocManager_GetDocumentCount(pObject: *mut c_void) -> c_int;
-    pub fn wxDocManager_GetDocumentAt(pObject: *mut c_void, pos: c_int) -> *mut c_void;
-    pub fn wxDocManager_GetDocumentManager() -> *mut c_void;
-    pub fn wxDocManager_GetMaxDocsOpen(pObject: *mut c_void) -> c_int;
-    pub fn wxDocManager_GetTemplateAt(pObject: *mut c_void, pos: c_int) -> *mut c_void;
-    pub fn wxDocManager_GetTemplateCount(pObject: *mut c_void) -> c_int;
-    pub fn wxDocManager_RemoveDocument(pObject: *mut c_void, doc: *mut c_void);
-    pub fn wxDocManager_SetMaxDocsOpen(pObject: *mut c_void, n: c_int);
+    pub fn wxAuiMDIChildFrame_GetMDIParentFrame(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxAuiMDIChildFrame_GetMDIParentFrameBase(pObject: *mut c_void) -> *mut c_void;
 
     // wxDocParentFrame
     pub fn wxDocParentFrame_Create(manager: *mut c_void, parent: *mut c_void, id: c_int, title: *mut c_void, x: c_int, y: c_int, width: c_int, height: c_int, style: c_int) -> *mut c_void;
     pub fn wxDocParentFrame_GetDocumentManager(self_: *mut c_void) -> *mut c_void;
-
-    // wxDocTemplate
-    pub fn wxDocTemplate_GetDescription(pObject: *mut c_void) -> *mut c_void;
-    pub fn wxDocTemplate_GetFileFilter(pObject: *mut c_void) -> *mut c_void;
-    pub fn wxDocTemplate_SetFileFilter(pObject: *mut c_void, filter: *mut c_void);
-    pub fn wxDocTemplate_GetDefaultExtension(pObject: *mut c_void) -> *mut c_void;
-    pub fn wxDocTemplate_GetDirectory(pObject: *mut c_void) -> *mut c_void;
-    pub fn wxDocTemplate_SetDirectory(pObject: *mut c_void, dir: *mut c_void);
-    pub fn wxDocTemplate_GetViewName(pObject: *mut c_void) -> *mut c_void;
-    pub fn wxDocTemplate_GetDocumentName(pObject: *mut c_void) -> *mut c_void;
-    pub fn wxDocTemplate_GetFlags(pObject: *mut c_void) -> c_long;
-    pub fn wxDocTemplate_GetDocumentManager(pObject: *mut c_void) -> *mut c_void;
-    pub fn wxDocTemplate_FileMatchesTemplate(pObject: *mut c_void, path: *mut c_void) -> c_int;
-
-    // wxDocument
-    pub fn wxDocument_DeleteContents(pObject: *mut c_void) -> c_int;
-    pub fn wxDocument_GetCommandProcessor(pObject: *mut c_void) -> *mut c_void;
-    pub fn wxDocument_GetFilename(pObject: *mut c_void) -> *mut c_void;
-    pub fn wxDocument_GetFirstView(pObject: *mut c_void) -> *mut c_void;
-    pub fn wxDocument_IsModified(pObject: *mut c_void) -> c_int;
-    pub fn wxDocument_SetFilename(pObject: *mut c_void, filename: *mut c_void, notifyViews: c_int);
-    pub fn wxDocument_UpdateAllViews(pObject: *mut c_void, sender: *mut c_void, hint: *mut c_void);
-    pub fn wxDocument_Close(pObject: *mut c_void) -> c_int;
-    pub fn wxDocument_Save(pObject: *mut c_void) -> c_int;
-    pub fn wxDocument_SaveAs(pObject: *mut c_void) -> c_int;
-    pub fn wxDocument_Revert(pObject: *mut c_void) -> c_int;
-    pub fn wxDocument_AlreadySaved(pObject: *mut c_void) -> c_int;
-    pub fn wxDocument_CanClose(pObject: *mut c_void) -> c_int;
-    pub fn wxDocument_SetOnDoOpenDocument(pObject: *mut c_void, pFunction: *mut c_void);
-    pub fn wxDocument_SetOnDoSaveDocument(pObject: *mut c_void, pFunction: *mut c_void);
-    pub fn wxDocument_SetOnGetClassInfo(pObject: *mut c_void, pFunction: *mut c_void);
-    pub fn wxDocument_SetOnIsModified(pObject: *mut c_void, pFunction: *mut c_void);
-    pub fn wxDocument_SetOnModify(pObject: *mut c_void, pFunction: *mut c_void);
-    pub fn wxDocument_SetOnOnCreate(pObject: *mut c_void, pFunction: *mut c_void);
-    pub fn wxDocument_SetOnOnOpenDocument(pObject: *mut c_void, pFunction: *mut c_void);
-    pub fn wxDocument_SetOnDoOpenDocumentWithData(pObject: *mut c_void, pFunction: *mut c_void, data: *mut c_void);
-    pub fn wxDocument_SetDoOpenDocumentResult(pObject: *mut c_void, result: c_int);
-    pub fn wxDocument_SetOnDoSaveDocumentWithData(pObject: *mut c_void, pFunction: *mut c_void, data: *mut c_void);
-    pub fn wxDocument_SetDoSaveDocumentResult(pObject: *mut c_void, result: c_int);
-    pub fn wxDocument_SetOnIsModifiedWithData(pObject: *mut c_void, pFunction: *mut c_void, data: *mut c_void);
-    pub fn wxDocument_SetIsModifiedResult(pObject: *mut c_void, result: c_int);
-    pub fn wxDocument_SetOnModifyWithData(pObject: *mut c_void, pFunction: *mut c_void, data: *mut c_void);
-    pub fn wxDocument_SetOnOnCreateWithData(pObject: *mut c_void, pFunction: *mut c_void, data: *mut c_void);
-    pub fn wxDocument_SetOnCreateResult(pObject: *mut c_void, result: c_int);
-    pub fn wxDocument_SetOnOnOpenDocumentWithData(pObject: *mut c_void, pFunction: *mut c_void, data: *mut c_void);
-    pub fn wxDocument_SetOnOpenDocumentResult(pObject: *mut c_void, result: c_int);
-    pub fn wxDocument_OnCreateBase(pObject: *mut c_void, path: *mut c_void, flags: c_long) -> c_int;
-    pub fn wxDocument_OnOpenDocumentBase(pObject: *mut c_void, filename: *mut c_void) -> c_int;
-    pub fn wxDocument_IsModifiedBase(pObject: *mut c_void) -> c_int;
-    pub fn wxDocument_ModifyBase(pObject: *mut c_void, modified: c_int);
-    pub fn wxDocument_CreateWithParent(pObject: *mut c_void, parent: *mut c_void) -> *mut c_void;
 
     // wxDrawControl
     pub fn wxDrawControl_Create(parent: *mut c_void, id: c_int, left: c_int, top: c_int, width: c_int, height: c_int, style: c_int) -> *mut c_void;
@@ -13007,6 +19091,11 @@ extern "C" {
     // wxDPIChangedEvent
     pub fn wxDPIChangedEvent_GetOldDPI(pObject: *mut c_void) -> *mut c_void;
     pub fn wxDPIChangedEvent_GetNewDPI(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxDPIChangedEvent_ScaleX(pObject: *mut c_void, x: c_int) -> c_int;
+    pub fn wxDPIChangedEvent_ScaleY(pObject: *mut c_void, y: c_int) -> c_int;
+
+    // wxDisplayChangedEvent
+    pub fn wxDisplayChangedEvent_CreateDefault() -> *mut c_void;
 
     // wxDropFilesEvent
     pub fn wxDropFilesEvent_GetPosition(pObject: *mut c_void) -> *mut c_void;
@@ -13018,11 +19107,16 @@ extern "C" {
     pub fn DropSource_CreateDefault(data: *mut c_void, win: *mut c_void) -> *mut c_void;
     pub fn wxDropSource_DoDragDrop(pObject: *mut c_void, flags: c_int) -> c_int;
     pub fn DropSource_Delete(pObject: *mut c_void);
+    pub fn wxDropSource_GetDataObject(pObject: *mut c_void) -> *mut c_void;
 
     // wxDropTarget
     pub fn wxDropTarget_GetData(pObject: *mut c_void) -> c_int;
     pub fn wxDropTarget_GetDataObject(pObject: *mut c_void) -> *mut c_void;
     pub fn wxDropTarget_SetDataObject(pObject: *mut c_void, dataObject: *mut c_void);
+    pub fn wxDropTarget_OnDrop(pObject: *mut c_void, x_coord: c_int, y_coord: c_int) -> c_int;
+    pub fn wxDropTarget_GetDefaultAction(pObject: *mut c_void) -> c_int;
+    pub fn wxDropTarget_GetMatchingPair(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxDropTarget_OnLeave(pObject: *mut c_void);
 
     // wxEncodingConverter
     pub fn wxEncodingConverter_Convert(pObject: *mut c_void, input: *mut c_void, output: *mut c_void);
@@ -13032,6 +19126,7 @@ extern "C" {
     pub fn wxEncodingConverter_GetAllEquivalents(pObject: *mut c_void, enc: c_int, list: *mut c_void) -> c_int;
     pub fn wxEncodingConverter_GetPlatformEquivalents(pObject: *mut c_void, enc: c_int, platform: c_int, list: *mut c_void) -> c_int;
     pub fn wxEncodingConverter_Init(pObject: *mut c_void, input_enc: c_int, output_enc: c_int, method: c_int) -> c_int;
+    pub fn wxEncodingConverter_ConvertUtf8(pObject: *mut c_void, input: *mut c_void) -> *mut c_void;
 
     // wxEraseEvent
     pub fn wxEraseEvent_GetDC(pObject: *mut c_void) -> *mut c_void;
@@ -13039,6 +19134,31 @@ extern "C" {
     // wxFFile
     pub fn wxFFile_IsOpened(pObject: *mut c_void) -> c_int;
     pub fn wxFFile_ReadAll(pObject: *mut c_void, str: *mut c_void, conv: *mut c_void) -> c_int;
+    pub fn wxFFile_CreateDefault() -> *mut c_void;
+    pub fn wxFFile_Create(fileName: *mut c_void, mode: *mut c_void) -> *mut c_void;
+    pub fn wxFFile_Delete(pObject: *mut c_void);
+    pub fn wxFFile_Open(pObject: *mut c_void, fileName: *mut c_void, mode: *mut c_void) -> c_int;
+    pub fn wxFFile_Close(pObject: *mut c_void) -> c_int;
+    pub fn wxFFile_Detach(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxFFile_fp(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxFFile_Eof(pObject: *mut c_void) -> c_int;
+    pub fn wxFFile_Error(pObject: *mut c_void) -> c_int;
+    pub fn wxFFile_Flush(pObject: *mut c_void) -> c_int;
+    pub fn wxFFile_FlushAndSync(pObject: *mut c_void) -> c_int;
+    pub fn wxFFile_GetKind(pObject: *mut c_void) -> c_int;
+    pub fn wxFFile_GetName(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxFFile_Length(pObject: *mut c_void) -> i64;
+    pub fn wxFFile_Tell(pObject: *mut c_void) -> i64;
+
+    // wxFFileInputStream
+    pub fn wxFFileInputStream_Create(fileName: *mut c_void, mode: *mut c_void) -> *mut c_void;
+    pub fn wxFFileInputStream_GetFile(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxFFileInputStream_Ok(pObject: *mut c_void) -> c_int;
+
+    // wxFFileOutputStream
+    pub fn wxFFileOutputStream_Create(fileName: *mut c_void, mode: *mut c_void) -> *mut c_void;
+    pub fn wxFFileOutputStream_GetFile(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxFFileOutputStream_Ok(pObject: *mut c_void) -> c_int;
 
     // wxFileDataObject
     pub fn FileDataObject_AddFile(pObject: *mut c_void, files: *mut c_void);
@@ -13101,23 +19221,18 @@ extern "C" {
     // wxFileSystemHandler
     pub fn wxFileSystemHandler_SetOnCanOpen(pObject: *mut c_void, pFunction: *mut c_void);
     pub fn wxFileSystemHandler_SetOnOpenFile(pObject: *mut c_void, pFunction: *mut c_void);
-
-    // wxFileType
-    pub fn wxFileType_Delete(pObject: *mut c_void);
-    pub fn wxFileType_ExpandCommand(pObject: *mut c_void, command: *mut c_void, params: *mut c_void) -> *mut c_void;
-    pub fn wxFileType_GetDescription(pObject: *mut c_void) -> *mut c_void;
-    pub fn wxFileType_GetExtensions(pObject: *mut c_void, list: *mut c_void) -> c_int;
-    pub fn wxFileType_GetIcon(pObject: *mut c_void, icon: *mut c_void) -> c_int;
-    pub fn wxFileType_GetMimeType(pObject: *mut c_void) -> *mut c_void;
-    pub fn wxFileType_GetMimeTypes(pObject: *mut c_void, list: *mut c_void) -> c_int;
-    pub fn wxFileType_GetOpenCommand(pObject: *mut c_void, buffer: *mut c_void, params: *mut c_void) -> c_int;
-    pub fn wxFileType_GetPrintCommand(pObject: *mut c_void, buffer: *mut c_void, params: *mut c_void) -> c_int;
+    pub fn wxFileSystemHandler_GetMimeTypeFromExt(location: *mut c_void) -> *mut c_void;
+    pub fn wxFileSystemHandler_FindFirst(pObject: *mut c_void, spec: *mut c_void, flags: c_int) -> *mut c_void;
+    pub fn wxFileSystemHandler_FindNext(pObject: *mut c_void) -> *mut c_void;
 
     // wxFindDialogEvent
     pub fn wxFindDialogEvent_GetFindString(pObject: *mut c_void) -> *mut c_void;
     pub fn wxFindDialogEvent_GetDialog(pObject: *mut c_void) -> *mut c_void;
     pub fn wxFindDialogEvent_GetFlags(pObject: *mut c_void) -> c_int;
     pub fn wxFindDialogEvent_GetReplaceString(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxFindDialogEvent_SetFindString(pObject: *mut c_void, str: *mut c_void);
+    pub fn wxFindDialogEvent_SetFlags(pObject: *mut c_void, flags: c_int);
+    pub fn wxFindDialogEvent_SetReplaceString(pObject: *mut c_void, str: *mut c_void);
 
     // wxFindReplaceData
     pub fn wxFindReplaceData_Create(flags: c_int) -> *mut c_void;
@@ -13142,30 +19257,6 @@ extern "C" {
     pub fn wxFocusEvent_GetWindow(pObject: *mut c_void) -> *mut c_void;
     pub fn wxFocusEvent_SetWindow(pObject: *mut c_void, win: *mut c_void);
 
-    // wxFontInfo
-    pub fn wxFontInfo_Create(pointSize: c_double) -> *mut c_void;
-    pub fn wxFontInfo_CreateDefault() -> *mut c_void;
-    pub fn wxFontInfo_Delete(pObject: *mut c_void);
-    pub fn wxFontInfo_SetFamily(pObject: *mut c_void, family: c_int);
-    pub fn wxFontInfo_SetFaceName(pObject: *mut c_void, faceName: *mut c_void);
-    pub fn wxFontInfo_SetWeight(pObject: *mut c_void, weight: c_int);
-    pub fn wxFontInfo_SetStyle(pObject: *mut c_void, style: c_int);
-    pub fn wxFontInfo_SetBold(pObject: *mut c_void, bold: c_int);
-    pub fn wxFontInfo_SetLight(pObject: *mut c_void, light: c_int);
-    pub fn wxFontInfo_SetItalic(pObject: *mut c_void, italic: c_int);
-    pub fn wxFontInfo_SetSlant(pObject: *mut c_void, slant: c_int);
-    pub fn wxFontInfo_SetUnderlined(pObject: *mut c_void, underlined: c_int);
-    pub fn wxFontInfo_SetStrikethrough(pObject: *mut c_void, strikethrough: c_int);
-    pub fn wxFontInfo_SetEncoding(pObject: *mut c_void, encoding: c_int);
-    pub fn wxFontInfo_GetFractionalPointSize(pObject: *mut c_void) -> c_double;
-    pub fn wxFontInfo_GetFamily(pObject: *mut c_void) -> c_int;
-    pub fn wxFontInfo_GetStyle(pObject: *mut c_void) -> c_int;
-    pub fn wxFontInfo_GetNumericWeight(pObject: *mut c_void) -> c_int;
-    pub fn wxFontInfo_GetEncoding(pObject: *mut c_void) -> c_int;
-    pub fn wxFontInfo_GetFaceName(pObject: *mut c_void) -> *mut c_void;
-    pub fn wxFontInfo_IsUnderlined(pObject: *mut c_void) -> c_int;
-    pub fn wxFontInfo_IsStrikethrough(pObject: *mut c_void) -> c_int;
-
     // wxFontData
     pub fn wxFontData_Create() -> *mut c_void;
     pub fn wxFontData_Delete(pObject: *mut c_void);
@@ -13184,15 +19275,8 @@ extern "C" {
     pub fn wxFontData_SetInitialFont(pObject: *mut c_void, font: *mut c_void);
     pub fn wxFontData_SetRange(pObject: *mut c_void, minRange: c_int, maxRange: c_int);
     pub fn wxFontData_SetShowHelp(pObject: *mut c_void, flag: c_int);
-
-    // wxFontEnumerator
-    pub fn wxFontEnumerator_Create(pObject: *mut c_void, pFunction: *mut c_void) -> *mut c_void;
-    pub fn wxFontEnumerator_Delete(pObject: *mut c_void);
-    pub fn wxFontEnumerator_EnumerateEncodings(pObject: *mut c_void, facename: *mut c_void) -> c_int;
-    pub fn wxFontEnumerator_EnumerateFacenames(pObject: *mut c_void, encoding: c_int, fixedWidthOnly: c_int) -> c_int;
-    pub fn wxFontEnumerator_CreateDefault() -> *mut c_void;
-    pub fn wxFontEnumerator_EnumerateFacenamesToArray(pObject: *mut c_void, encoding: c_int, fixedWidthOnly: c_int, out: *mut c_void) -> c_int;
-    pub fn wxFontEnumerator_EnumerateEncodingsToArray(pObject: *mut c_void, facename: *mut c_void, out: *mut c_void) -> c_int;
+    pub fn wxFontData_GetRestrictSelection(pObject: *mut c_void) -> c_int;
+    pub fn wxFontData_RestrictSelection(pObject: *mut c_void, flags: c_int);
 
     // wxFontMapper
     pub fn wxFontMapper_Create() -> *mut c_void;
@@ -13203,7 +19287,19 @@ extern "C" {
     pub fn wxFontMapper_GetEncodingName(encoding: c_int) -> *mut c_void;
     pub fn wxFontMapper_GetSupportedEncodingsCount() -> usize;
     pub fn wxFontMapper_GetAltForEncoding(pObject: *mut c_void, encoding: c_int, alt_encoding: *mut c_void, buffer: *mut c_void) -> c_int;
+    pub fn wxFontMapper_GetAltForEncodingInteractive(pObject: *mut c_void, encoding: c_int, alt_encoding: *mut c_int, facename: *mut c_void, interactive: c_int) -> c_int;
     pub fn wxFontMapper_IsEncodingAvailable(pObject: *mut c_void, encoding: c_int, buffer: *mut c_void) -> c_int;
+    pub fn wxFontMapper_SetConfigPath(pObject: *mut c_void, prefix: *mut c_void);
+    pub fn wxFontMapper_SetDialogTitle(pObject: *mut c_void, title: *mut c_void);
+    pub fn wxFontMapper_GetDefaultConfigPath() -> *mut c_void;
+    pub fn wxFontMapper_GetEncodingFromName(name: *mut c_void) -> c_int;
+    pub fn wxFontMapper_Reset();
+    pub fn wxFontMapper_IsDummy(pObject: *mut c_void) -> c_int;
+
+    // wxGDIObject
+    pub fn wxGDIObject_IsOk(pObject: *mut c_void) -> c_int;
+    pub fn wxGDIObject_IsNull(pObject: *mut c_void) -> c_int;
+    pub fn wxGDIObject_Ok(pObject: *mut c_void) -> c_int;
 
     // wxGauge
     pub fn wxGauge_Create(parent: *mut c_void, id: c_int, range: c_int, left: c_int, top: c_int, width: c_int, height: c_int, style: c_int) -> *mut c_void;
@@ -13226,6 +19322,7 @@ extern "C" {
     pub fn wxGenericHyperlinkCtrl_SetURL(pObject: *mut c_void, url: *mut c_void);
     pub fn wxGenericHyperlinkCtrl_SetVisited(pObject: *mut c_void, visited: c_int);
     pub fn wxGenericHyperlinkCtrl_SetVisitedColour(pObject: *mut c_void, colour: *mut c_void);
+    pub fn wxGenericHyperlinkCtrl_SendEvent(pObject: *mut c_void);
 
     // wxGenericStaticBitmap
     pub fn wxGenericStaticBitmap_Create(parent: *mut c_void, id: c_int, bitmap: *mut c_void, left: c_int, top: c_int, width: c_int, height: c_int, style: c_int) -> *mut c_void;
@@ -13240,6 +19337,7 @@ extern "C" {
     // wxGenericStaticText
     pub fn wxGenericStaticText_Create(parent: *mut c_void, id: c_int, text: *mut c_void, left: c_int, top: c_int, width: c_int, height: c_int, style: c_int) -> *mut c_void;
     pub fn wxGenericStaticText_Wrap(pObject: *mut c_void, width: c_int);
+    pub fn wxGenericStaticText_IsEllipsized(pObject: *mut c_void) -> c_int;
 
     // wxGenericValidator
     pub fn wxGenericValidator_CreateInt(value: *mut c_void) -> *mut c_void;
@@ -13254,270 +19352,6 @@ extern "C" {
     pub fn wxGenericValidator_CreateCheckBoxState(value: *mut c_void) -> *mut c_void;
     pub fn wxGenericValidator_Delete(pObject: *mut c_void);
 
-    // wxGrid
-    pub fn wxGrid_AppendCols(pObject: *mut c_void, numCols: c_int, updateLabels: c_int) -> c_int;
-    pub fn wxGrid_HideRowLabels(pObject: *mut c_void);
-    pub fn wxGrid_SetColFormatDate(pObject: *mut c_void, col: c_int, format: *mut c_void);
-    pub fn wxGrid_AppendRows(pObject: *mut c_void, numRows: c_int, updateLabels: c_int) -> c_int;
-    pub fn wxGrid_AutoSize(pObject: *mut c_void);
-    pub fn wxGrid_AutoSizeColumn(pObject: *mut c_void, col: c_int, setAsMin: c_int);
-    pub fn wxGrid_AutoSizeColumns(pObject: *mut c_void, setAsMin: c_int);
-    pub fn wxGrid_AutoSizeRow(pObject: *mut c_void, row: c_int, setAsMin: c_int);
-    pub fn wxGrid_AutoSizeRows(pObject: *mut c_void, setAsMin: c_int);
-    pub fn wxGrid_BeginBatch(pObject: *mut c_void);
-    pub fn wxGrid_BlockToDeviceRect(pObject: *mut c_void, top: c_int, left: c_int, bottom: c_int, right: c_int) -> *mut c_void;
-    pub fn wxGrid_CanDragColSize(pObject: *mut c_void, col: c_int) -> c_int;
-    pub fn wxGrid_CanDragGridSize(pObject: *mut c_void) -> c_int;
-    pub fn wxGrid_CanDragRowSize(pObject: *mut c_void, row: c_int) -> c_int;
-    pub fn wxGrid_CanEnableCellControl(pObject: *mut c_void) -> c_int;
-    pub fn wxGrid_CellToRect(pObject: *mut c_void, row: c_int, col: c_int) -> *mut c_void;
-    pub fn wxGrid_ClearGrid(pObject: *mut c_void);
-    pub fn wxGrid_ClearSelection(pObject: *mut c_void);
-    pub fn wxGrid_Create(parent: *mut c_void, id: c_int, left: c_int, top: c_int, width: c_int, height: c_int, style: c_int) -> *mut c_void;
-    pub fn wxGrid_CreateGrid(pObject: *mut c_void, rows: c_int, cols: c_int, selmode: c_int);
-    pub fn wxGrid_DeleteCols(pObject: *mut c_void, pos: c_int, numCols: c_int, updateLabels: c_int) -> c_int;
-    pub fn wxGrid_DeleteRows(pObject: *mut c_void, pos: c_int, numRows: c_int, updateLabels: c_int) -> c_int;
-    pub fn wxGrid_DisableCellEditControl(pObject: *mut c_void);
-    pub fn wxGrid_DisableDragColSize(pObject: *mut c_void);
-    pub fn wxGrid_DisableDragGridSize(pObject: *mut c_void);
-    pub fn wxGrid_DisableDragRowSize(pObject: *mut c_void);
-    pub fn wxGrid_DrawAllGridLines(pObject: *mut c_void, dc: *mut c_void, reg: *mut c_void);
-    pub fn wxGrid_DrawCell(pObject: *mut c_void, dc: *mut c_void, row: c_int, col: c_int);
-    pub fn wxGrid_DrawCellBorder(pObject: *mut c_void, dc: *mut c_void, row: c_int, col: c_int);
-    pub fn wxGrid_DrawCellHighlight(pObject: *mut c_void, dc: *mut c_void, attr: *mut c_void);
-    pub fn wxGrid_DrawColLabel(pObject: *mut c_void, dc: *mut c_void, col: c_int);
-    pub fn wxGrid_DrawColLabels(pObject: *mut c_void, dc: *mut c_void);
-    pub fn wxGrid_DrawGridSpace(pObject: *mut c_void, dc: *mut c_void);
-    pub fn wxGrid_DrawRowLabel(pObject: *mut c_void, dc: *mut c_void, row: c_int);
-    pub fn wxGrid_DrawRowLabels(pObject: *mut c_void, dc: *mut c_void);
-    pub fn wxGrid_DrawTextRectangle(pObject: *mut c_void, dc: *mut c_void, txt: *mut c_void, x: c_int, y: c_int, width: c_int, height: c_int, horizontalAlignment: c_int, verticalAlignment: c_int);
-    pub fn wxGrid_EnableCellEditControl(pObject: *mut c_void, enable: c_int);
-    pub fn wxGrid_EnableDragColSize(pObject: *mut c_void, enable: c_int);
-    pub fn wxGrid_EnableDragGridSize(pObject: *mut c_void, enable: c_int);
-    pub fn wxGrid_EnableDragRowSize(pObject: *mut c_void, enable: c_int);
-    pub fn wxGrid_EnableEditing(pObject: *mut c_void, edit: c_int);
-    pub fn wxGrid_EnableGridLines(pObject: *mut c_void, enable: c_int);
-    pub fn wxGrid_EndBatch(pObject: *mut c_void);
-    pub fn wxGrid_GetBatchCount(pObject: *mut c_void) -> c_int;
-    pub fn wxGrid_GetCellAlignment(pObject: *mut c_void, row: c_int, col: c_int, horiz: *mut c_int, vert: *mut c_int);
-    pub fn wxGrid_GetCellBackgroundColour(pObject: *mut c_void, row: c_int, col: c_int, colour: *mut c_void);
-    pub fn wxGrid_GetCellEditor(pObject: *mut c_void, row: c_int, col: c_int) -> *mut c_void;
-    pub fn wxGrid_GetCellFont(pObject: *mut c_void, row: c_int, col: c_int, font: *mut c_void);
-    pub fn wxGrid_GetCellHighlightColour(pObject: *mut c_void, ref_: *mut c_void);
-    pub fn wxGrid_GetCellRenderer(pObject: *mut c_void, row: c_int, col: c_int) -> *mut c_void;
-    pub fn wxGrid_GetCellTextColour(pObject: *mut c_void, row: c_int, col: c_int, colour: *mut c_void);
-    pub fn wxGrid_GetCellValue(pObject: *mut c_void, row: c_int, col: c_int) -> *mut c_void;
-    pub fn wxGrid_GetColLabelAlignment(pObject: *mut c_void, horiz: *mut c_int, vert: *mut c_int);
-    pub fn wxGrid_GetColLabelSize(pObject: *mut c_void) -> c_int;
-    pub fn wxGrid_GetColLabelValue(pObject: *mut c_void, col: c_int) -> *mut c_void;
-    pub fn wxGrid_GetColSize(pObject: *mut c_void, col: c_int) -> c_int;
-    pub fn wxGrid_GetDefaultCellAlignment(pObject: *mut c_void, horiz: *mut c_int, vert: *mut c_int);
-    pub fn wxGrid_GetDefaultCellBackgroundColour(pObject: *mut c_void, ref_: *mut c_void);
-    pub fn wxGrid_GetDefaultCellFont(pObject: *mut c_void, ref_: *mut c_void);
-    pub fn wxGrid_GetDefaultCellTextColour(pObject: *mut c_void, ref_: *mut c_void);
-    pub fn wxGrid_GetDefaultColLabelSize(pObject: *mut c_void) -> c_int;
-    pub fn wxGrid_GetDefaultColSize(pObject: *mut c_void) -> c_int;
-    pub fn wxGrid_GetDefaultEditor(pObject: *mut c_void) -> *mut c_void;
-    pub fn wxGrid_GetDefaultEditorForCell(pObject: *mut c_void, row: c_int, col: c_int) -> *mut c_void;
-    pub fn wxGrid_GetDefaultEditorForType(pObject: *mut c_void, typeName: *mut c_void) -> *mut c_void;
-    pub fn wxGrid_GetDefaultRenderer(pObject: *mut c_void) -> *mut c_void;
-    pub fn wxGrid_GetDefaultRendererForCell(pObject: *mut c_void, row: c_int, col: c_int) -> *mut c_void;
-    pub fn wxGrid_GetDefaultRendererForType(pObject: *mut c_void, typeName: *mut c_void) -> *mut c_void;
-    pub fn wxGrid_GetDefaultRowLabelSize(pObject: *mut c_void) -> c_int;
-    pub fn wxGrid_GetDefaultRowSize(pObject: *mut c_void) -> c_int;
-    pub fn wxGrid_GetGridCursorCol(pObject: *mut c_void) -> c_int;
-    pub fn wxGrid_GetGridCursorRow(pObject: *mut c_void) -> c_int;
-    pub fn wxGrid_GetGridLineColour(pObject: *mut c_void, ref_: *mut c_void);
-    pub fn wxGrid_GetLabelBackgroundColour(pObject: *mut c_void, ref_: *mut c_void);
-    pub fn wxGrid_GetLabelFont(pObject: *mut c_void, ref_: *mut c_void);
-    pub fn wxGrid_GetLabelTextColour(pObject: *mut c_void, ref_: *mut c_void);
-    pub fn wxGrid_GetNumberCols(pObject: *mut c_void) -> c_int;
-    pub fn wxGrid_GetNumberRows(pObject: *mut c_void) -> c_int;
-    pub fn wxGrid_GetRowLabelAlignment(pObject: *mut c_void, horiz: *mut c_int, vert: *mut c_int);
-    pub fn wxGrid_GetRowLabelSize(pObject: *mut c_void) -> c_int;
-    pub fn wxGrid_GetRowLabelValue(pObject: *mut c_void, row: c_int) -> *mut c_void;
-    pub fn wxGrid_GetRowSize(pObject: *mut c_void, row: c_int) -> c_int;
-    pub fn wxGrid_GetSelectionBackground(pObject: *mut c_void, ref_: *mut c_void);
-    pub fn wxGrid_GetSelectionForeground(pObject: *mut c_void, ref_: *mut c_void);
-    pub fn wxGrid_GetTable(pObject: *mut c_void) -> *mut c_void;
-    pub fn wxGrid_GetTextBoxSize(pObject: *mut c_void, dc: *mut c_void, count: c_int, lines: *mut c_void, width: *mut c_void, height: *mut c_void);
-    pub fn wxGrid_GridLinesEnabled(pObject: *mut c_void) -> c_int;
-    pub fn wxGrid_HideCellEditControl(pObject: *mut c_void);
-    pub fn wxGrid_InsertCols(pObject: *mut c_void, pos: c_int, numCols: c_int, updateLabels: c_int) -> c_int;
-    pub fn wxGrid_InsertRows(pObject: *mut c_void, pos: c_int, numRows: c_int, updateLabels: c_int) -> c_int;
-    pub fn wxGrid_IsCellEditControlEnabled(pObject: *mut c_void) -> c_int;
-    pub fn wxGrid_IsCellEditControlShown(pObject: *mut c_void) -> c_int;
-    pub fn wxGrid_IsCurrentCellReadOnly(pObject: *mut c_void) -> c_int;
-    pub fn wxGrid_IsEditable(pObject: *mut c_void) -> c_int;
-    pub fn wxGrid_IsInSelection(pObject: *mut c_void, row: c_int, col: c_int) -> c_int;
-    pub fn wxGrid_IsReadOnly(pObject: *mut c_void, row: c_int, col: c_int) -> c_int;
-    pub fn wxGrid_IsSelection(pObject: *mut c_void) -> c_int;
-    pub fn wxGrid_IsVisible(pObject: *mut c_void, row: c_int, col: c_int, wholeCellVisible: c_int) -> c_int;
-    pub fn wxGrid_MakeCellVisible(pObject: *mut c_void, row: c_int, col: c_int);
-    pub fn wxGrid_MoveCursorDown(pObject: *mut c_void, expandSelection: c_int) -> c_int;
-    pub fn wxGrid_MoveCursorDownBlock(pObject: *mut c_void, expandSelection: c_int) -> c_int;
-    pub fn wxGrid_MoveCursorLeft(pObject: *mut c_void, expandSelection: c_int) -> c_int;
-    pub fn wxGrid_MoveCursorLeftBlock(pObject: *mut c_void, expandSelection: c_int) -> c_int;
-    pub fn wxGrid_MoveCursorRight(pObject: *mut c_void, expandSelection: c_int) -> c_int;
-    pub fn wxGrid_MoveCursorRightBlock(pObject: *mut c_void, expandSelection: c_int) -> c_int;
-    pub fn wxGrid_MoveCursorUp(pObject: *mut c_void, expandSelection: c_int) -> c_int;
-    pub fn wxGrid_MoveCursorUpBlock(pObject: *mut c_void, expandSelection: c_int) -> c_int;
-    pub fn wxGrid_MovePageDown(pObject: *mut c_void) -> c_int;
-    pub fn wxGrid_MovePageUp(pObject: *mut c_void) -> c_int;
-    pub fn wxGrid_ProcessTableMessage(pObject: *mut c_void, evt: *mut c_void) -> c_int;
-    pub fn wxGrid_RegisterDataType(pObject: *mut c_void, typeName: *mut c_void, renderer: *mut c_void, editor: *mut c_void);
-    pub fn wxGrid_SaveEditControlValue(pObject: *mut c_void);
-    pub fn wxGrid_SelectAll(pObject: *mut c_void);
-    pub fn wxGrid_SelectBlock(pObject: *mut c_void, topRow: c_int, leftCol: c_int, bottomRow: c_int, rightCol: c_int, addToSelected: c_int);
-    pub fn wxGrid_SelectCol(pObject: *mut c_void, col: c_int, addToSelected: c_int);
-    pub fn wxGrid_SelectRow(pObject: *mut c_void, row: c_int, addToSelected: c_int);
-    pub fn wxGrid_SetCellAlignment(pObject: *mut c_void, row: c_int, col: c_int, horiz: c_int, vert: c_int);
-    pub fn wxGrid_SetCellBackgroundColour(pObject: *mut c_void, row: c_int, col: c_int, colour: *mut c_void);
-    pub fn wxGrid_SetCellEditor(pObject: *mut c_void, row: c_int, col: c_int, editor: *mut c_void);
-    pub fn wxGrid_SetCellFont(pObject: *mut c_void, row: c_int, col: c_int, font: *mut c_void);
-    pub fn wxGrid_SetCellHighlightColour(pObject: *mut c_void, col: *mut c_void);
-    pub fn wxGrid_SetCellRenderer(pObject: *mut c_void, row: c_int, col: c_int, renderer: *mut c_void);
-    pub fn wxGrid_SetCellTextColour(pObject: *mut c_void, row: c_int, col: c_int, colour: *mut c_void);
-    pub fn wxGrid_SetCellValue(pObject: *mut c_void, row: c_int, col: c_int, str: *mut c_void);
-    pub fn wxGrid_SetColAttr(pObject: *mut c_void, col: c_int, attr: *mut c_void);
-    pub fn wxGrid_SetColFormatBool(pObject: *mut c_void, col: c_int);
-    pub fn wxGrid_SetColFormatCustom(pObject: *mut c_void, col: c_int, typeName: *mut c_void);
-    pub fn wxGrid_SetColFormatFloat(pObject: *mut c_void, col: c_int, width: c_int, precision: c_int);
-    pub fn wxGrid_SetColFormatNumber(pObject: *mut c_void, col: c_int);
-    pub fn wxGrid_SetColLabelAlignment(pObject: *mut c_void, horiz: c_int, vert: c_int);
-    pub fn wxGrid_SetColLabelSize(pObject: *mut c_void, height: c_int);
-    pub fn wxGrid_SetColLabelValue(pObject: *mut c_void, col: c_int, label: *mut c_void);
-    pub fn wxGrid_SetColMinimalWidth(pObject: *mut c_void, col: c_int, width: c_int);
-    pub fn wxGrid_SetColSize(pObject: *mut c_void, col: c_int, width: c_int);
-    pub fn wxGrid_SetDefaultCellAlignment(pObject: *mut c_void, horiz: c_int, vert: c_int);
-    pub fn wxGrid_SetDefaultCellBackgroundColour(pObject: *mut c_void, colour: *mut c_void);
-    pub fn wxGrid_SetDefaultCellFont(pObject: *mut c_void, font: *mut c_void);
-    pub fn wxGrid_SetDefaultCellTextColour(pObject: *mut c_void, colour: *mut c_void);
-    pub fn wxGrid_SetDefaultColSize(pObject: *mut c_void, width: c_int, resizeExistingCols: c_int);
-    pub fn wxGrid_SetDefaultEditor(pObject: *mut c_void, editor: *mut c_void);
-    pub fn wxGrid_SetDefaultRenderer(pObject: *mut c_void, renderer: *mut c_void);
-    pub fn wxGrid_SetDefaultRowSize(pObject: *mut c_void, height: c_int, resizeExistingRows: c_int);
-    pub fn wxGrid_SetGridCursor(pObject: *mut c_void, row: c_int, col: c_int);
-    pub fn wxGrid_SetGridLineColour(pObject: *mut c_void, col: *mut c_void);
-    pub fn wxGrid_SetLabelBackgroundColour(pObject: *mut c_void, colour: *mut c_void);
-    pub fn wxGrid_SetLabelFont(pObject: *mut c_void, font: *mut c_void);
-    pub fn wxGrid_SetLabelTextColour(pObject: *mut c_void, colour: *mut c_void);
-    pub fn wxGrid_SetMargins(pObject: *mut c_void, extraWidth: c_int, extraHeight: c_int);
-    pub fn wxGrid_SetReadOnly(pObject: *mut c_void, row: c_int, col: c_int, isReadOnly: c_int);
-    pub fn wxGrid_SetRowAttr(pObject: *mut c_void, row: c_int, attr: *mut c_void);
-    pub fn wxGrid_SetRowLabelAlignment(pObject: *mut c_void, horiz: c_int, vert: c_int);
-    pub fn wxGrid_SetRowLabelSize(pObject: *mut c_void, width: c_int);
-    pub fn wxGrid_SetRowLabelValue(pObject: *mut c_void, row: c_int, label: *mut c_void);
-    pub fn wxGrid_SetRowMinimalHeight(pObject: *mut c_void, row: c_int, width: c_int);
-    pub fn wxGrid_SetRowSize(pObject: *mut c_void, row: c_int, height: c_int);
-    pub fn wxGrid_SetSelectionBackground(pObject: *mut c_void, colour: *mut c_void);
-    pub fn wxGrid_SetSelectionForeground(pObject: *mut c_void, colour: *mut c_void);
-    pub fn wxGrid_SetSelectionMode(pObject: *mut c_void, selmode: c_int);
-    pub fn wxGrid_SetTable(pObject: *mut c_void, table: *mut c_void, takeOwnership: c_int, selmode: c_int) -> c_int;
-    pub fn wxGrid_ShowCellEditControl(pObject: *mut c_void);
-    pub fn wxGrid_StringToLines(pObject: *mut c_void, value: *mut c_void, lines: *mut c_void) -> c_int;
-    pub fn wxGrid_XToCol(pObject: *mut c_void, x: c_int, clipToMinMax: c_int) -> c_int;
-    pub fn wxGrid_XToEdgeOfCol(pObject: *mut c_void, x: c_int) -> c_int;
-    pub fn wxGrid_XYToCell(pObject: *mut c_void, x: c_int, y: c_int, row: *mut c_int, col: *mut c_int);
-    pub fn wxGrid_YToEdgeOfRow(pObject: *mut c_void, y: c_int) -> c_int;
-    pub fn wxGrid_YToRow(pObject: *mut c_void, y: c_int, clipToMinMax: c_int) -> c_int;
-    pub fn wxGrid_GetSelectedCells(pObject: *mut c_void, array: *mut c_void);
-    pub fn wxGrid_GetSelectionBlockTopLeft(pObject: *mut c_void, array: *mut c_void);
-    pub fn wxGrid_GetSelectionBlockBottomRight(pObject: *mut c_void, array: *mut c_void);
-    pub fn wxGrid_GetSelectedBlocks(pObject: *mut c_void, array: *mut c_void);
-    pub fn wxGrid_GetSelectedRows(pObject: *mut c_void, array: *mut c_void) -> c_int;
-    pub fn wxGrid_GetSelectedCols(pObject: *mut c_void, array: *mut c_void) -> c_int;
-    pub fn wxGrid_GetCellSize(pObject: *mut c_void, row: c_int, col: c_int, srow: *mut c_int, scol: *mut c_int);
-    pub fn wxGrid_SetCellSize(pObject: *mut c_void, row: c_int, col: c_int, srow: c_int, scol: c_int);
-    pub fn wxGrid_FreezeTo(pObject: *mut c_void, row: c_int, col: c_int) -> c_int;
-    pub fn wxGrid_IsFrozen(pObject: *mut c_void) -> c_int;
-    pub fn wxGrid_SetGridFrozenBorderColour(pObject: *mut c_void, col: *mut c_void);
-    pub fn wxGrid_UseNativeColHeader(pObject: *mut c_void, native: c_int) -> c_int;
-    pub fn wxGrid_SetUseNativeColLabels(pObject: *mut c_void, native: c_int);
-    pub fn wxGrid_EnableHidingColumns(pObject: *mut c_void, enable: c_int) -> c_int;
-    pub fn wxGrid_CanHideColumns(pObject: *mut c_void) -> c_int;
-    pub fn wxGrid_EnableDragRowMove(pObject: *mut c_void, enable: c_int) -> c_int;
-    pub fn wxGrid_EnableDragColMove(pObject: *mut c_void, enable: c_int) -> c_int;
-    pub fn wxGrid_EnableDragCell(pObject: *mut c_void, enable: c_int);
-    pub fn wxGrid_EnableDragRowLabelSize(pObject: *mut c_void, enable: c_int);
-    pub fn wxGrid_EnableDragColLabelSize(pObject: *mut c_void, enable: c_int);
-    pub fn wxGrid_SetTabBehaviour(pObject: *mut c_void, behaviour: c_int);
-    pub fn wxGrid_SetCellOverflow(pObject: *mut c_void, row: c_int, col: c_int, allow: c_int);
-    pub fn wxGrid_SetDefaultCellOverflow(pObject: *mut c_void, allow: c_int);
-    pub fn wxGrid_SetCellFitMode(pObject: *mut c_void, row: c_int, col: c_int, fitMode: *mut c_void);
-    pub fn wxGrid_SetDefaultCellFitMode(pObject: *mut c_void, fitMode: *mut c_void);
-    pub fn wxGrid_GetCornerLabelAlignment(pObject: *mut c_void, horiz: *mut c_int, vert: *mut c_int);
-    pub fn wxGrid_SetCornerLabelAlignment(pObject: *mut c_void, horiz: c_int, vert: c_int);
-    pub fn wxGrid_GetCornerLabelTextOrientation(pObject: *mut c_void) -> c_int;
-    pub fn wxGrid_SetCornerLabelTextOrientation(pObject: *mut c_void, textOrientation: c_int);
-    pub fn wxGrid_GetCellHighlightPenWidth(pObject: *mut c_void) -> c_int;
-    pub fn wxGrid_SetCellHighlightPenWidth(pObject: *mut c_void, width: c_int);
-    pub fn wxGrid_GetCellHighlightROPenWidth(pObject: *mut c_void) -> c_int;
-    pub fn wxGrid_SetCellHighlightROPenWidth(pObject: *mut c_void, width: c_int);
-    pub fn wxGrid_DeselectCell(pObject: *mut c_void, row: c_int, col: c_int);
-    pub fn wxGrid_DeselectCol(pObject: *mut c_void, col: c_int);
-    pub fn wxGrid_DeselectRow(pObject: *mut c_void, row: c_int);
-    pub fn wxGrid_DisableOverlaySelection(pObject: *mut c_void);
-    pub fn wxGrid_ForceRefresh(pObject: *mut c_void);
-    pub fn wxGrid_AutoSizeRowLabelSize(pObject: *mut c_void, row: c_int);
-    pub fn wxGrid_AutoSizeColLabelSize(pObject: *mut c_void, col: c_int);
-    pub fn wxGrid_DisableRowResize(pObject: *mut c_void, row: c_int);
-    pub fn wxGrid_HideCol(pObject: *mut c_void, col: c_int);
-    pub fn wxGrid_ShowCol(pObject: *mut c_void, col: c_int);
-    pub fn wxGrid_HideRow(pObject: *mut c_void, row: c_int);
-    pub fn wxGrid_ShowRow(pObject: *mut c_void, row: c_int);
-    pub fn wxGrid_SetAttr(pObject: *mut c_void, row: c_int, col: c_int, attr: *mut c_void);
-    pub fn wxGrid_AssignTable(pObject: *mut c_void, table: *mut c_void, selmode: c_int);
-    pub fn wxGrid_GetRowPos(pObject: *mut c_void, idx: c_int) -> c_int;
-    pub fn wxGrid_GetColPos(pObject: *mut c_void, idx: c_int) -> c_int;
-    pub fn wxGrid_GetRowAt(pObject: *mut c_void, pos: c_int) -> c_int;
-    pub fn wxGrid_GetColAt(pObject: *mut c_void, pos: c_int) -> c_int;
-    pub fn wxGrid_SetColPos(pObject: *mut c_void, idx: c_int, pos: c_int);
-    pub fn wxGrid_ResetColPos(pObject: *mut c_void);
-    pub fn wxGrid_GetSelectionMode(pObject: *mut c_void) -> c_int;
-    pub fn wxGrid_GetSortingColumn(pObject: *mut c_void) -> c_int;
-    pub fn wxGrid_IsSortingBy(pObject: *mut c_void, col: c_int) -> c_int;
-    pub fn wxGrid_IsSortOrderAscending(pObject: *mut c_void) -> c_int;
-    pub fn wxGrid_SetSortingColumn(pObject: *mut c_void, col: c_int, ascending: c_int);
-    pub fn wxGrid_Render(pObject: *mut c_void, dc: *mut c_void, x: c_int, y: c_int, width: c_int, height: c_int, topLeftRow: c_int, topLeftCol: c_int, bottomRightRow: c_int, bottomRightCol: c_int, style: c_int);
-
-    // wxGridFitMode
-    pub fn wxGridFitMode_Create() -> *mut c_void;
-    pub fn wxGridFitMode_CreateClip() -> *mut c_void;
-    pub fn wxGridFitMode_CreateOverflow() -> *mut c_void;
-    pub fn wxGridFitMode_CreateEllipsize(ellipsizeMode: c_int) -> *mut c_void;
-    pub fn wxGridFitMode_Delete(pObject: *mut c_void);
-
-    // wxGridCellAttr
-    pub fn wxGridCellAttr_Ctor() -> *mut c_void;
-    pub fn wxGridCellAttr_Clone(pObject: *mut c_void) -> *mut c_void;
-    pub fn wxGridCellAttr_DecRef(pObject: *mut c_void);
-    pub fn wxGridCellAttr_GetAlignment(pObject: *mut c_void, hAlign: *mut c_int, vAlign: *mut c_int);
-    pub fn wxGridCellAttr_GetBackgroundColour(pObject: *mut c_void, ref_: *mut c_void);
-    pub fn wxGridCellAttr_GetEditor(pObject: *mut c_void, grid: *mut c_void, row: c_int, col: c_int) -> *mut c_void;
-    pub fn wxGridCellAttr_GetFont(pObject: *mut c_void, ref_: *mut c_void);
-    pub fn wxGridCellAttr_GetRenderer(pObject: *mut c_void, grid: *mut c_void, row: c_int, col: c_int) -> *mut c_void;
-    pub fn wxGridCellAttr_GetTextColour(pObject: *mut c_void, ref_: *mut c_void);
-    pub fn wxGridCellAttr_HasAlignment(pObject: *mut c_void) -> c_int;
-    pub fn wxGridCellAttr_HasBackgroundColour(pObject: *mut c_void) -> c_int;
-    pub fn wxGridCellAttr_HasEditor(pObject: *mut c_void) -> c_int;
-    pub fn wxGridCellAttr_HasFont(pObject: *mut c_void) -> c_int;
-    pub fn wxGridCellAttr_HasRenderer(pObject: *mut c_void) -> c_int;
-    pub fn wxGridCellAttr_HasTextColour(pObject: *mut c_void) -> c_int;
-    pub fn wxGridCellAttr_IncRef(pObject: *mut c_void);
-    pub fn wxGridCellAttr_IsReadOnly(pObject: *mut c_void) -> c_int;
-    pub fn wxGridCellAttr_SetAlignment(pObject: *mut c_void, hAlign: c_int, vAlign: c_int);
-    pub fn wxGridCellAttr_SetBackgroundColour(pObject: *mut c_void, colBack: *mut c_void);
-    pub fn wxGridCellAttr_SetDefAttr(pObject: *mut c_void, defAttr: *mut c_void);
-    pub fn wxGridCellAttr_SetEditor(pObject: *mut c_void, editor: *mut c_void);
-    pub fn wxGridCellAttr_SetFont(pObject: *mut c_void, font: *mut c_void);
-    pub fn wxGridCellAttr_SetReadOnly(pObject: *mut c_void, isReadOnly: c_int);
-    pub fn wxGridCellAttr_SetRenderer(pObject: *mut c_void, renderer: *mut c_void);
-    pub fn wxGridCellAttr_SetTextColour(pObject: *mut c_void, colText: *mut c_void);
-
-    // wxGridCellBoolEditor
-    pub fn wxGridCellBoolEditor_Ctor() -> *mut c_void;
-
     // wxGridCellChoiceEditor
     pub fn wxGridCellChoiceEditor_Ctor(count: c_int, choices: *mut c_void, allowOthers: c_int) -> *mut c_void;
 
@@ -13527,84 +19361,17 @@ extern "C" {
     pub fn wxGridCellCoordsArray_GetCount(pObject: *mut c_void) -> c_int;
     pub fn wxGridCellCoordsArray_Item(pObject: *mut c_void, index: c_int, col: *mut c_int, row: *mut c_int);
 
-    // wxGridCellEditor
-    pub fn wxGridCellEditor_BeginEdit(pObject: *mut c_void, row: c_int, col: c_int, grid: *mut c_void);
-    pub fn wxGridCellEditor_Create(pObject: *mut c_void, parent: *mut c_void, id: c_int, evtHandler: *mut c_void);
-    pub fn wxGridCellEditor_Destroy(pObject: *mut c_void);
-    pub fn wxGridCellEditor_EndEdit(pObject: *mut c_void, row: c_int, col: c_int, grid: *mut c_void, oldStr: *mut c_void, newStr: *mut c_void) -> c_int;
-    pub fn wxGridCellEditor_GetControl(pObject: *mut c_void) -> *mut c_void;
-    pub fn wxGridCellEditor_HandleReturn(pObject: *mut c_void, event: *mut c_void);
-    pub fn wxGridCellEditor_IsAcceptedKey(pObject: *mut c_void, event: *mut c_void) -> c_int;
-    pub fn wxGridCellEditor_IsCreated(pObject: *mut c_void) -> c_int;
-    pub fn wxGridCellEditor_PaintBackground(pObject: *mut c_void, dc: *mut c_void, x: c_int, y: c_int, width: c_int, height: c_int, attr: *mut c_void);
-    pub fn wxGridCellEditor_Reset(pObject: *mut c_void);
-    pub fn wxGridCellEditor_SetControl(pObject: *mut c_void, control: *mut c_void);
-    pub fn wxGridCellEditor_SetParameters(pObject: *mut c_void, params: *mut c_void);
-    pub fn wxGridCellEditor_SetSize(pObject: *mut c_void, x: c_int, y: c_int, width: c_int, height: c_int);
-    pub fn wxGridCellEditor_Show(pObject: *mut c_void, show: c_int, attr: *mut c_void);
-    pub fn wxGridCellEditor_StartingClick(pObject: *mut c_void);
-    pub fn wxGridCellEditor_StartingKey(pObject: *mut c_void, event: *mut c_void);
-
     // wxGridCellFloatEditor
     pub fn wxGridCellFloatEditor_Ctor(width: c_int, precision: c_int) -> *mut c_void;
 
     // wxGridCellNumberEditor
     pub fn wxGridCellNumberEditor_Ctor(min: c_int, max: c_int) -> *mut c_void;
 
-    // wxGridCellNumberRenderer
-    pub fn wxGridCellNumberRenderer_Ctor() -> *mut c_void;
-
     // wxGridCellAutoWrapStringRenderer
     pub fn wxGridCellAutoWrapStringRenderer_Ctor() -> *mut c_void;
 
     // wxGridCellTextEditor
     pub fn wxGridCellTextEditor_Ctor() -> *mut c_void;
-
-    // wxGridEditorCreatedEvent
-    pub fn wxGridEditorCreatedEvent_GetCol(pObject: *mut c_void) -> c_int;
-    pub fn wxGridEditorCreatedEvent_GetControl(pObject: *mut c_void) -> *mut c_void;
-    pub fn wxGridEditorCreatedEvent_GetRow(pObject: *mut c_void) -> c_int;
-    pub fn wxGridEditorCreatedEvent_SetCol(pObject: *mut c_void, col: c_int);
-    pub fn wxGridEditorCreatedEvent_SetControl(pObject: *mut c_void, ctrl: *mut c_void);
-    pub fn wxGridEditorCreatedEvent_SetRow(pObject: *mut c_void, row: c_int);
-
-    // wxGridEvent
-    pub fn wxGridEvent_AltDown(pObject: *mut c_void) -> c_int;
-    pub fn wxGridEvent_GetNewCol(pObject: *mut c_void) -> c_int;
-    pub fn wxGridEvent_GetNewRow(pObject: *mut c_void) -> c_int;
-    pub fn wxGridEvent_ControlDown(pObject: *mut c_void) -> c_int;
-    pub fn wxGridEvent_GetCol(pObject: *mut c_void) -> c_int;
-    pub fn wxGridEvent_GetPosition(pObject: *mut c_void) -> *mut c_void;
-    pub fn wxGridEvent_GetRow(pObject: *mut c_void) -> c_int;
-    pub fn wxGridEvent_MetaDown(pObject: *mut c_void) -> c_int;
-    pub fn wxGridEvent_Selecting(pObject: *mut c_void) -> c_int;
-    pub fn wxGridEvent_ShiftDown(pObject: *mut c_void) -> c_int;
-
-    // wxGridRangeSelectEvent
-    pub fn wxGridRangeSelectEvent_GetTopLeftCoords(pObject: *mut c_void, col: *mut c_void, row: *mut c_void);
-    pub fn wxGridRangeSelectEvent_GetBottomRightCoords(pObject: *mut c_void, col: *mut c_void, row: *mut c_void);
-    pub fn wxGridRangeSelectEvent_GetTopRow(pObject: *mut c_void) -> c_int;
-    pub fn wxGridRangeSelectEvent_GetBottomRow(pObject: *mut c_void) -> c_int;
-    pub fn wxGridRangeSelectEvent_GetLeftCol(pObject: *mut c_void) -> c_int;
-    pub fn wxGridRangeSelectEvent_GetRightCol(pObject: *mut c_void) -> c_int;
-    pub fn wxGridRangeSelectEvent_Selecting(pObject: *mut c_void) -> c_int;
-    pub fn wxGridRangeSelectEvent_ControlDown(pObject: *mut c_void) -> c_int;
-    pub fn wxGridRangeSelectEvent_MetaDown(pObject: *mut c_void) -> c_int;
-    pub fn wxGridRangeSelectEvent_ShiftDown(pObject: *mut c_void) -> c_int;
-    pub fn wxGridRangeSelectEvent_AltDown(pObject: *mut c_void) -> c_int;
-
-    // wxGridSizeEvent
-    pub fn wxGridSizeEvent_GetRowOrCol(pObject: *mut c_void) -> c_int;
-    pub fn wxGridSizeEvent_GetPosition(pObject: *mut c_void) -> *mut c_void;
-    pub fn wxGridSizeEvent_ControlDown(pObject: *mut c_void) -> c_int;
-    pub fn wxGridSizeEvent_MetaDown(pObject: *mut c_void) -> c_int;
-    pub fn wxGridSizeEvent_ShiftDown(pObject: *mut c_void) -> c_int;
-    pub fn wxGridSizeEvent_AltDown(pObject: *mut c_void) -> c_int;
-
-    // wxHelpControllerBase
-    pub fn wxHelpControllerBase_DisplayContents(pObject: *mut c_void) -> c_int;
-    pub fn wxHelpControllerBase_DisplaySection(pObject: *mut c_void, sectionNo: c_int) -> c_int;
-    pub fn wxHelpControllerBase_KeywordSearch(pObject: *mut c_void, k: *mut c_void, mode: c_int) -> c_int;
 
     // wxHelpControllerHelpProvider
     pub fn wxHelpControllerHelpProvider_Create(ctr: *mut c_void) -> *mut c_void;
@@ -13643,32 +19410,6 @@ extern "C" {
     pub fn wxHtmlDCRenderer_Render(pObject: *mut c_void, x: c_int, y: c_int, from: c_int, to: c_int);
     pub fn wxHtmlDCRenderer_GetTotalHeight(pObject: *mut c_void) -> c_int;
 
-    // wxHtmlHelpController
-    pub fn wxHtmlHelpController_AddBook(pObject: *mut c_void, book: *mut c_void, show_wait_msg: c_int) -> c_int;
-    pub fn wxHtmlHelpController_SetShouldPreventAppExit(pObject: *mut c_void, enable: c_int);
-    pub fn wxHtmlHelpController_Create(style: c_int, parentWindow: *mut c_void) -> *mut c_void;
-    pub fn wxHtmlHelpController_Delete(pObject: *mut c_void);
-    pub fn wxHtmlHelpController_Display(pObject: *mut c_void, x: *mut c_void) -> c_int;
-    pub fn wxHtmlHelpController_DisplayBlock(pObject: *mut c_void, blockNo: c_int) -> c_int;
-    pub fn wxHtmlHelpController_DisplayContents(pObject: *mut c_void) -> c_int;
-    pub fn wxHtmlHelpController_DisplayIndex(pObject: *mut c_void) -> c_int;
-    pub fn wxHtmlHelpController_DisplayNumber(pObject: *mut c_void, id: c_int) -> c_int;
-    pub fn wxHtmlHelpController_DisplaySection(pObject: *mut c_void, section: *mut c_void) -> c_int;
-    pub fn wxHtmlHelpController_DisplaySectionNumber(pObject: *mut c_void, sectionNo: c_int) -> c_int;
-    pub fn wxHtmlHelpController_GetFrame(pObject: *mut c_void) -> *mut c_void;
-    pub fn wxHtmlHelpController_GetFrameParameters(pObject: *mut c_void, title: *mut c_void, width: *mut c_int, height: *mut c_int, pos_x: *mut c_int, pos_y: *mut c_int, newFrameEachTime: *mut c_int) -> *mut c_void;
-    pub fn wxHtmlHelpController_Initialize(pObject: *mut c_void, file: *mut c_void) -> c_int;
-    pub fn wxHtmlHelpController_KeywordSearch(pObject: *mut c_void, keyword: *mut c_void) -> c_int;
-    pub fn wxHtmlHelpController_LoadFile(pObject: *mut c_void, file: *mut c_void) -> c_int;
-    pub fn wxHtmlHelpController_Quit(pObject: *mut c_void) -> c_int;
-    pub fn wxHtmlHelpController_ReadCustomization(pObject: *mut c_void, cfg: *mut c_void, path: *mut c_void);
-    pub fn wxHtmlHelpController_SetFrameParameters(pObject: *mut c_void, title: *mut c_void, width: c_int, height: c_int, pos_x: c_int, pos_y: c_int, newFrameEachTime: c_int);
-    pub fn wxHtmlHelpController_SetTempDir(pObject: *mut c_void, path: *mut c_void);
-    pub fn wxHtmlHelpController_SetTitleFormat(pObject: *mut c_void, format: *mut c_void);
-    pub fn wxHtmlHelpController_SetViewer(pObject: *mut c_void, viewer: *mut c_void, flags: c_int);
-    pub fn wxHtmlHelpController_UseConfig(pObject: *mut c_void, config: *mut c_void, rootpath: *mut c_void);
-    pub fn wxHtmlHelpController_WriteCustomization(pObject: *mut c_void, cfg: *mut c_void, path: *mut c_void);
-
     // wxHtmlLinkInfo
     pub fn wxHtmlLinkInfo_Create() -> *mut c_void;
     pub fn wxHtmlLinkInfo_CreateWithHref(href: *mut c_void, target: *mut c_void) -> *mut c_void;
@@ -13682,17 +19423,9 @@ extern "C" {
     // wxHtmlParser
     pub fn wxHtmlParser_AddTagHandler(pObject: *mut c_void, handler: *mut c_void);
 
-    // wxHtmlTag
-    pub fn wxHtmlTag_GetParam(pObject: *mut c_void, par: *mut c_void, with_quotes: c_int) -> *mut c_void;
-    pub fn wxHtmlTag_HasParam(pObject: *mut c_void, par: *mut c_void) -> c_int;
-
     // wxHtmlTagHandler
     pub fn wxHtmlTagHandler_SetOnGetSupportedTags(pObject: *mut c_void, pFunction: *mut c_void);
     pub fn wxHtmlTagHandler_SetOnHandleTag(pObject: *mut c_void, pFunction: *mut c_void);
-
-    // wxHtmlWinParser
-    pub fn wxHtmlWinParser_GetContainer(pObject: *mut c_void) -> *mut c_void;
-    pub fn wxHtmlWinParser_GetWindowInterface(pObject: *mut c_void) -> *mut c_void;
 
     // wxIcon
     pub fn wxIcon_Assign(pObject: *mut c_void, other: *mut c_void);
@@ -13733,6 +19466,29 @@ extern "C" {
     // wxIdleEvent
     pub fn wxIdleEvent_MoreRequested(pObject: *mut c_void) -> c_int;
     pub fn wxIdleEvent_RequestMore(pObject: *mut c_void, needMore: c_int);
+    pub fn wxIdleEvent_Create() -> *mut c_void;
+    pub fn wxIdleEvent_Delete(pObject: *mut c_void);
+    pub fn wxIdleEvent_GetMode() -> c_int;
+
+    // wxVersionInfo
+    pub fn wxVersionInfo_Create() -> *mut c_void;
+    pub fn wxVersionInfo_CreateFromVersion(name: *mut c_void, major: c_int, minor: c_int, micro: c_int, revision: c_int, description: *mut c_void, copyright: *mut c_void) -> *mut c_void;
+    pub fn wxVersionInfo_Copy(pObject: *mut c_void, other: *mut c_void);
+    pub fn wxVersionInfo_Delete(pObject: *mut c_void);
+    pub fn wxVersionInfo_AtLeast(pObject: *mut c_void, major: c_int, minor: c_int, micro: c_int) -> c_int;
+    pub fn wxVersionInfo_IsOk(pObject: *mut c_void) -> c_int;
+    pub fn wxVersionInfo_HasDescription(pObject: *mut c_void) -> c_int;
+    pub fn wxVersionInfo_HasCopyright(pObject: *mut c_void) -> c_int;
+    pub fn wxVersionInfo_GetName(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxVersionInfo_GetMajor(pObject: *mut c_void) -> c_int;
+    pub fn wxVersionInfo_GetMinor(pObject: *mut c_void) -> c_int;
+    pub fn wxVersionInfo_GetMicro(pObject: *mut c_void) -> c_int;
+    pub fn wxVersionInfo_GetRevision(pObject: *mut c_void) -> c_int;
+    pub fn wxVersionInfo_GetDescription(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxVersionInfo_GetCopyright(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxVersionInfo_GetVersionString(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxVersionInfo_GetNumericVersionString(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxVersionInfo_ToString(pObject: *mut c_void) -> *mut c_void;
 
     // wxImageHandler
     pub fn wxImageHandler_GetName(pObject: *mut c_void) -> *mut c_void;
@@ -13748,15 +19504,26 @@ extern "C" {
     pub fn wxImageHandler_CanReadFile(pObject: *mut c_void, name: *mut c_void) -> c_int;
     pub fn wxImageHandler_LoadFile(pObject: *mut c_void, image: *mut c_void, stream: *mut c_void, verbose: c_int, index: c_int) -> c_int;
     pub fn wxImageHandler_SaveFile(pObject: *mut c_void, image: *mut c_void, stream: *mut c_void, verbose: c_int) -> c_int;
+    pub fn wxImageHandler_GetAltExtensions(pObject: *mut c_void) -> *mut c_void;
 
     // wxPNGHandler
     pub fn wxPNGHandler_Create() -> *mut c_void;
+    pub fn wxPNGHandler_GetLibraryVersionInfo() -> *mut c_void;
 
     // wxJPEGHandler
     pub fn wxJPEGHandler_Create() -> *mut c_void;
+    pub fn wxJPEGHandler_GetLibraryVersionInfo() -> *mut c_void;
 
     // wxGIFHandler
     pub fn wxGIFHandler_Create() -> *mut c_void;
+
+    // wxTIFFHandler
+    pub fn wxTIFFHandler_Create() -> *mut c_void;
+    pub fn wxTIFFHandler_GetLibraryVersionInfo() -> *mut c_void;
+
+    // wxWEBPHandler
+    pub fn wxWEBPHandler_Create() -> *mut c_void;
+    pub fn wxWEBPHandler_GetLibraryVersionInfo() -> *mut c_void;
 
     // wxImageList
     pub fn wxImageList_AddBitmap(pObject: *mut c_void, bitmap: *mut c_void, mask: *mut c_void) -> c_int;
@@ -13772,6 +19539,9 @@ extern "C" {
     pub fn wxImageList_RemoveAll(pObject: *mut c_void) -> c_int;
     pub fn wxImageList_Replace(pObject: *mut c_void, index: c_int, bitmap: *mut c_void, mask: *mut c_void) -> c_int;
     pub fn wxImageList_ReplaceIcon(pObject: *mut c_void, index: c_int, icon: *mut c_void) -> c_int;
+    pub fn wxImageList_CreateDefault() -> *mut c_void;
+    pub fn wxImageList_GetBitmap(pObject: *mut c_void, index: c_int) -> *mut c_void;
+    pub fn wxImageList_GetIcon(pObject: *mut c_void, index: c_int) -> *mut c_void;
 
     // wxInfoBar
     pub fn wxInfoBar_Create(parent: *mut c_void, id: c_int) -> *mut c_void;
@@ -13861,6 +19631,7 @@ extern "C" {
     pub fn wxJoystickEvent_SetJoystick(pObject: *mut c_void, stick: c_int);
     pub fn wxJoystickEvent_SetPosition(pObject: *mut c_void, x: c_int, y: c_int);
     pub fn wxJoystickEvent_SetZPosition(pObject: *mut c_void, zPos: c_int);
+    pub fn wxJoystickEvent_GetButtonOrdinal(pObject: *mut c_void) -> c_int;
 
     // wxKeyEvent
     pub fn wxKeyEvent_AltDown(pObject: *mut c_void) -> c_int;
@@ -13879,6 +19650,16 @@ extern "C" {
     pub fn wxKeyEvent_MetaDown(pObject: *mut c_void) -> c_int;
     pub fn wxKeyEvent_SetKeyCode(pObject: *mut c_void, code: c_int);
     pub fn wxKeyEvent_ShiftDown(pObject: *mut c_void) -> c_int;
+    pub fn wxKeyEvent_GetPositionLong(pObject: *mut c_void, x: *mut c_long, y: *mut c_long);
+    pub fn wxKeyEvent_CmdDown(pObject: *mut c_void) -> c_int;
+    pub fn wxKeyEvent_HasAnyModifiers(pObject: *mut c_void) -> c_int;
+    pub fn wxKeyEvent_RawControlDown(pObject: *mut c_void) -> c_int;
+    pub fn wxKeyEvent_SetAltDown(pObject: *mut c_void, down: c_int);
+    pub fn wxKeyEvent_SetControlDown(pObject: *mut c_void, down: c_int);
+    pub fn wxKeyEvent_SetMetaDown(pObject: *mut c_void, down: c_int);
+    pub fn wxKeyEvent_SetRawControlDown(pObject: *mut c_void, down: c_int);
+    pub fn wxKeyEvent_SetShiftDown(pObject: *mut c_void, down: c_int);
+    pub fn wxKeyEvent_SetUnicodeChar(pObject: *mut c_void, uc: c_int);
 
     // wxLayoutAlgorithm
     pub fn wxLayoutAlgorithm_Create() -> *mut c_void;
@@ -13886,32 +19667,6 @@ extern "C" {
     pub fn wxLayoutAlgorithm_LayoutFrame(pObject: *mut c_void, frame: *mut c_void, mainWindow: *mut c_void) -> c_int;
     pub fn wxLayoutAlgorithm_LayoutMDIFrame(pObject: *mut c_void, frame: *mut c_void, x: c_int, y: c_int, width: c_int, height: c_int, use_: c_int) -> c_int;
     pub fn wxLayoutAlgorithm_LayoutWindow(pObject: *mut c_void, frame: *mut c_void, mainWindow: *mut c_void) -> c_int;
-
-    // wxListBox
-    pub fn wxListBox_Append(pObject: *mut c_void, item: *mut c_void);
-    pub fn wxListBox_GetItem(pObject: *mut c_void, n: usize) -> *mut c_void;
-    pub fn wxListBox_SetFont(pObject: *mut c_void, font: *mut c_void) -> c_int;
-    pub fn wxListBox_AppendData(pObject: *mut c_void, item: *mut c_void, data: *mut c_void);
-    pub fn wxListBox_Clear(pObject: *mut c_void);
-    pub fn wxListBox_Create(parent: *mut c_void, id: c_int, left: c_int, top: c_int, width: c_int, height: c_int, n: c_int, str: *mut c_void, style: c_int) -> *mut c_void;
-    pub fn wxListBox_Delete(pObject: *mut c_void, index: c_int);
-    pub fn wxListBox_FindString(pObject: *mut c_void, str: *mut c_void) -> c_int;
-    pub fn wxListBox_GetClientData(pObject: *mut c_void, index: c_int) -> *mut c_void;
-    pub fn wxListBox_GetCount(pObject: *mut c_void) -> c_int;
-    pub fn wxListBox_GetSelection(pObject: *mut c_void) -> c_int;
-    pub fn wxListBox_GetSelections(pObject: *mut c_void, aSelections: *mut c_void, allocated: c_int) -> c_int;
-    pub fn wxListBox_GetString(pObject: *mut c_void, index: c_int) -> *mut c_void;
-    pub fn wxListBox_InsertItems(pObject: *mut c_void, items: *mut c_void, pos: c_int, count: c_int);
-    pub fn wxListBox_IsSelected(pObject: *mut c_void, index: c_int) -> c_int;
-    pub fn wxListBox_SetClientData(pObject: *mut c_void, index: c_int, clientData: *mut c_void);
-    pub fn wxListBox_SetFirstItem(pObject: *mut c_void, index: c_int);
-    pub fn wxListBox_SetSelection(pObject: *mut c_void, index: c_int, select: c_int);
-    pub fn wxListBox_SetString(pObject: *mut c_void, index: c_int, str: *mut c_void);
-    pub fn wxListBox_SetStringSelection(pObject: *mut c_void, str: *mut c_void, sel: c_int);
-    pub fn wxListBox_EnsureVisible(pObject: *mut c_void, index: c_int);
-    pub fn wxListBox_HitTest(pObject: *mut c_void, x: c_int, y: c_int) -> c_int;
-    pub fn wxListBox_GetTopItem(pObject: *mut c_void) -> c_int;
-    pub fn wxListBox_GetCountPerPage(pObject: *mut c_void) -> c_int;
 
     // wxListItem
     pub fn wxListItem_Clear(pObject: *mut c_void);
@@ -13962,6 +19717,7 @@ extern "C" {
     pub fn wxMDIChildFrame_Activate(pObject: *mut c_void);
     pub fn wxMDIChildFrame_Create(parent: *mut c_void, id: c_int, text: *mut c_void, left: c_int, top: c_int, width: c_int, height: c_int, style: c_int) -> *mut c_void;
     pub fn wxMDIChildFrame_GetMDIParent(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxMDIChildFrame_GetMDIParentFrame(pObject: *mut c_void) -> *mut c_void;
 
     // wxMDIParentFrame
     pub fn wxMDIParentFrame_ActivateNext(pObject: *mut c_void);
@@ -13975,10 +19731,13 @@ extern "C" {
     pub fn wxMDIParentFrame_OnCreateClient(pObject: *mut c_void) -> *mut c_void;
     pub fn wxMDIParentFrame_SetWindowMenu(pObject: *mut c_void, menu: *mut c_void);
     pub fn wxMDIParentFrame_Tile(pObject: *mut c_void, orient: c_int);
+    pub fn wxMDIParentFrame_MSWGetCurrentWindowMenuLabel(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxMDIParentFrame_IsTDI() -> c_int;
 
     // wxMask
     pub fn wxMask_Create(bitmap: *mut c_void) -> *mut c_void;
     pub fn wxMask_CreateColoured(bitmap: *mut c_void, colour: *mut c_void) -> *mut c_void;
+    pub fn wxMask_GetBitmap(pObject: *mut c_void) -> *mut c_void;
 
     // wxMaximizeEvent
     pub fn wxMaximizeEvent_Create(winid: c_int) -> *mut c_void;
@@ -14006,20 +19765,7 @@ extern "C" {
     pub fn wxMenuEvent_GetMenuId(pObject: *mut c_void) -> c_int;
     pub fn wxMenuEvent_GetMenu(pObject: *mut c_void) -> *mut c_void;
     pub fn wxMenuEvent_IsPopup(pObject: *mut c_void) -> c_int;
-
-    // wxMessageDialog
-    pub fn wxMessageDialog_Create(parent: *mut c_void, message: *mut c_void, caption: *mut c_void, style: c_int) -> *mut c_void;
-    pub fn wxMessageDialog_Delete(pObject: *mut c_void);
-    pub fn wxMessageDialog_ShowModal(pObject: *mut c_void) -> c_int;
-    pub fn wxMessageDialog_SetMessage(pObject: *mut c_void, message: *mut c_void);
-    pub fn wxMessageDialog_GetMessage(pObject: *mut c_void) -> *mut c_void;
-    pub fn wxMessageDialog_SetExtendedMessage(pObject: *mut c_void, message: *mut c_void);
-    pub fn wxMessageDialog_GetExtendedMessage(pObject: *mut c_void) -> *mut c_void;
-    pub fn wxMessageDialog_SetOKLabel(pObject: *mut c_void, label: *mut c_void) -> c_int;
-    pub fn wxMessageDialog_SetOKCancelLabels(pObject: *mut c_void, ok: *mut c_void, cancel: *mut c_void) -> c_int;
-    pub fn wxMessageDialog_SetYesNoLabels(pObject: *mut c_void, yes: *mut c_void, no: *mut c_void) -> c_int;
-    pub fn wxMessageDialog_SetYesNoCancelLabels(pObject: *mut c_void, yes: *mut c_void, no: *mut c_void, cancel: *mut c_void) -> c_int;
-    pub fn wxMessageDialog_SetHelpLabel(pObject: *mut c_void, label: *mut c_void) -> c_int;
+    pub fn wxMenuEvent_GetMenuItem(pObject: *mut c_void) -> *mut c_void;
 
     // wxMetafile
     pub fn wxMetafile_Create(filePath: *mut c_void) -> *mut c_void;
@@ -14030,6 +19776,11 @@ extern "C" {
     pub fn wxMetafile_GetWidth(pObject: *mut c_void) -> c_int;
     pub fn wxMetafile_GetHeight(pObject: *mut c_void) -> c_int;
     pub fn wxMetafile_GetSize(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxMetafile_IsNull(pObject: *mut c_void) -> c_int;
+    pub fn wxMetafile_Ok(pObject: *mut c_void) -> c_int;
+    pub fn wxMetafile_IsFree(pObject: *mut c_void) -> c_int;
+    pub fn wxMetafile_RealizeResource(pObject: *mut c_void) -> c_int;
+    pub fn wxMetafile_GetResourceHandle(pObject: *mut c_void) -> *mut c_void;
 
     // wxMetafileDataObject
     pub fn wxMetafileDataObject_CreateDefault() -> *mut c_void;
@@ -14052,6 +19803,9 @@ extern "C" {
     pub fn wxMimeTypesManager_GetFileTypeFromExtension(pObject: *mut c_void, extension: *mut c_void) -> *mut c_void;
     pub fn wxMimeTypesManager_GetFileTypeFromMimeType(pObject: *mut c_void, name: *mut c_void) -> *mut c_void;
     pub fn wxMimeTypesManager_IsOfType(pObject: *mut c_void, type_: *mut c_void, wildcard: *mut c_void) -> c_int;
+    pub fn wxMimeTypesManager_Delete(pObject: *mut c_void);
+    pub fn wxMimeTypesManager_ClearData(pObject: *mut c_void);
+    pub fn wxMimeTypesManager_Initialize(pObject: *mut c_void, mailcapStyle: c_int, extraDir: *mut c_void);
 
     // wxMiniFrame
     pub fn wxMiniFrame_Create(parent: *mut c_void, id: c_int, text: *mut c_void, left: c_int, top: c_int, width: c_int, height: c_int, style: c_int) -> *mut c_void;
@@ -14067,6 +19821,8 @@ extern "C" {
 
     // wxMoveEvent
     pub fn wxMoveEvent_GetPosition(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxMoveEvent_CreateDefault() -> *mut c_void;
+    pub fn wxMoveEvent_GetRect(pObject: *mut c_void) -> *mut c_void;
 
     // wxNavigationKeyEvent
     pub fn wxNavigationKeyEvent_GetCurrentFocus(pObject: *mut c_void) -> *mut c_void;
@@ -14076,74 +19832,14 @@ extern "C" {
     pub fn wxNavigationKeyEvent_SetDirection(pObject: *mut c_void, bForward: c_int);
     pub fn wxNavigationKeyEvent_SetWindowChange(pObject: *mut c_void, bIs: c_int);
     pub fn wxNavigationKeyEvent_ShouldPropagate(pObject: *mut c_void) -> c_int;
+    pub fn wxNavigationKeyEvent_CreateDefault() -> *mut c_void;
+    pub fn wxNavigationKeyEvent_IsFromTab(pObject: *mut c_void) -> c_int;
+    pub fn wxNavigationKeyEvent_SetFlags(pObject: *mut c_void, flags: c_long);
+    pub fn wxNavigationKeyEvent_SetFromTab(pObject: *mut c_void, bIs: c_int);
 
     // wxNativeWindow
     pub fn wxNativeWindow_Create(parent: *mut c_void, id: c_int, handle: *mut c_void) -> *mut c_void;
     pub fn wxNativeWindow_Disown(pObject: *mut c_void);
-
-    // wxChoicebook
-    pub fn wxChoicebook_AddPage(pObject: *mut c_void, pPage: *mut c_void, strText: *mut c_void, bSelect: c_int, imageId: c_int) -> c_int;
-    pub fn wxChoicebook_AdvanceSelection(pObject: *mut c_void, bForward: c_int);
-    pub fn wxChoicebook_Create(parent: *mut c_void, id: c_int, x: c_int, y: c_int, width: c_int, height: c_int, style: c_int) -> *mut c_void;
-    pub fn wxChoicebook_DeleteAllPages(pObject: *mut c_void) -> c_int;
-    pub fn wxChoicebook_DeletePage(pObject: *mut c_void, nPage: c_int) -> c_int;
-    pub fn wxChoicebook_GetChoiceCtrl(pObject: *mut c_void) -> *mut c_void;
-    pub fn wxChoicebook_GetImageList(pObject: *mut c_void) -> *mut c_void;
-    pub fn wxChoicebook_GetPage(pObject: *mut c_void, nPage: c_int) -> *mut c_void;
-    pub fn wxChoicebook_GetPageCount(pObject: *mut c_void) -> c_int;
-    pub fn wxChoicebook_GetPageImage(pObject: *mut c_void, nPage: c_int) -> c_int;
-    pub fn wxChoicebook_GetPageText(pObject: *mut c_void, nPage: c_int) -> *mut c_void;
-    pub fn wxChoicebook_GetSelection(pObject: *mut c_void) -> c_int;
-    pub fn wxChoicebook_HitTest(pObject: *mut c_void, x: c_int, y: c_int, flags: *mut c_long) -> c_int;
-    pub fn wxChoicebook_InsertPage(pObject: *mut c_void, nPage: c_int, pPage: *mut c_void, strText: *mut c_void, bSelect: c_int, imageId: c_int) -> c_int;
-    pub fn wxChoicebook_RemovePage(pObject: *mut c_void, nPage: c_int) -> c_int;
-    pub fn wxChoicebook_SetImageList(pObject: *mut c_void, imageList: *mut c_void);
-    pub fn wxChoicebook_SetPageImage(pObject: *mut c_void, nPage: c_int, nImage: c_int) -> c_int;
-    pub fn wxChoicebook_SetPageText(pObject: *mut c_void, nPage: c_int, strText: *mut c_void) -> c_int;
-    pub fn wxChoicebook_SetSelection(pObject: *mut c_void, nPage: c_int) -> c_int;
-
-    // wxListbook
-    pub fn wxListbook_AddPage(pObject: *mut c_void, pPage: *mut c_void, strText: *mut c_void, bSelect: c_int, imageId: c_int) -> c_int;
-    pub fn wxListbook_AdvanceSelection(pObject: *mut c_void, bForward: c_int);
-    pub fn wxListbook_Create(parent: *mut c_void, id: c_int, x: c_int, y: c_int, width: c_int, height: c_int, style: c_int) -> *mut c_void;
-    pub fn wxListbook_DeleteAllPages(pObject: *mut c_void) -> c_int;
-    pub fn wxListbook_DeletePage(pObject: *mut c_void, nPage: c_int) -> c_int;
-    pub fn wxListbook_GetImageList(pObject: *mut c_void) -> *mut c_void;
-    pub fn wxListbook_GetListView(pObject: *mut c_void) -> *mut c_void;
-    pub fn wxListbook_GetPage(pObject: *mut c_void, nPage: c_int) -> *mut c_void;
-    pub fn wxListbook_GetPageCount(pObject: *mut c_void) -> c_int;
-    pub fn wxListbook_GetPageImage(pObject: *mut c_void, nPage: c_int) -> c_int;
-    pub fn wxListbook_GetPageText(pObject: *mut c_void, nPage: c_int) -> *mut c_void;
-    pub fn wxListbook_GetSelection(pObject: *mut c_void) -> c_int;
-    pub fn wxListbook_HitTest(pObject: *mut c_void, x: c_int, y: c_int, flags: *mut c_long) -> c_int;
-    pub fn wxListbook_InsertPage(pObject: *mut c_void, nPage: c_int, pPage: *mut c_void, strText: *mut c_void, bSelect: c_int, imageId: c_int) -> c_int;
-    pub fn wxListbook_RemovePage(pObject: *mut c_void, nPage: c_int) -> c_int;
-    pub fn wxListbook_SetImageList(pObject: *mut c_void, imageList: *mut c_void);
-    pub fn wxListbook_SetPageImage(pObject: *mut c_void, nPage: c_int, nImage: c_int) -> c_int;
-    pub fn wxListbook_SetPageText(pObject: *mut c_void, nPage: c_int, strText: *mut c_void) -> c_int;
-    pub fn wxListbook_SetSelection(pObject: *mut c_void, nPage: c_int) -> c_int;
-
-    // wxSimplebook
-    pub fn wxSimplebook_AddPage(pObject: *mut c_void, pPage: *mut c_void, strText: *mut c_void, bSelect: c_int, imageId: c_int) -> c_int;
-    pub fn wxSimplebook_ChangeSelection(pObject: *mut c_void, nPage: c_int) -> c_int;
-    pub fn wxSimplebook_Create(parent: *mut c_void, id: c_int, x: c_int, y: c_int, width: c_int, height: c_int, style: c_int) -> *mut c_void;
-    pub fn wxSimplebook_DeleteAllPages(pObject: *mut c_void) -> c_int;
-    pub fn wxSimplebook_DeletePage(pObject: *mut c_void, nPage: c_int) -> c_int;
-    pub fn wxSimplebook_GetImageList(pObject: *mut c_void) -> *mut c_void;
-    pub fn wxSimplebook_GetPage(pObject: *mut c_void, nPage: c_int) -> *mut c_void;
-    pub fn wxSimplebook_GetPageCount(pObject: *mut c_void) -> c_int;
-    pub fn wxSimplebook_GetPageImage(pObject: *mut c_void, nPage: c_int) -> c_int;
-    pub fn wxSimplebook_GetPageText(pObject: *mut c_void, nPage: c_int) -> *mut c_void;
-    pub fn wxSimplebook_GetSelection(pObject: *mut c_void) -> c_int;
-    pub fn wxSimplebook_InsertPage(pObject: *mut c_void, nPage: c_int, pPage: *mut c_void, strText: *mut c_void, bSelect: c_int, imageId: c_int) -> c_int;
-    pub fn wxSimplebook_RemovePage(pObject: *mut c_void, nPage: c_int) -> c_int;
-    pub fn wxSimplebook_SetImageList(pObject: *mut c_void, imageList: *mut c_void);
-    pub fn wxSimplebook_SetPageImage(pObject: *mut c_void, nPage: c_int, nImage: c_int) -> c_int;
-    pub fn wxSimplebook_SetPageText(pObject: *mut c_void, nPage: c_int, strText: *mut c_void) -> c_int;
-    pub fn wxSimplebook_SetSelection(pObject: *mut c_void, nPage: c_int) -> c_int;
-    pub fn wxSimplebook_ShowNewPage(pObject: *mut c_void, page: *mut c_void);
-    pub fn wxSimplebook_SetEffect(pObject: *mut c_void, effect: c_int);
-    pub fn wxSimplebook_SetEffectTimeout(pObject: *mut c_void, timeout: c_uint);
 
     // wxToolbook
     pub fn wxToolbook_AddPage(pObject: *mut c_void, pPage: *mut c_void, strText: *mut c_void, bSelect: c_int, imageId: c_int) -> c_int;
@@ -14165,39 +19861,9 @@ extern "C" {
     pub fn wxToolbook_SetPageImage(pObject: *mut c_void, nPage: c_int, nImage: c_int) -> c_int;
     pub fn wxToolbook_SetPageText(pObject: *mut c_void, nPage: c_int, strText: *mut c_void) -> c_int;
     pub fn wxToolbook_SetSelection(pObject: *mut c_void, nPage: c_int) -> c_int;
-
-    // wxTreebook
-    pub fn wxTreebook_AddPage(pObject: *mut c_void, pPage: *mut c_void, strText: *mut c_void, bSelect: c_int, imageId: c_int) -> c_int;
-    pub fn wxTreebook_AddSubPage(pObject: *mut c_void, pPage: *mut c_void, strText: *mut c_void, bSelect: c_int, imageId: c_int) -> c_int;
-    pub fn wxTreebook_AdvanceSelection(pObject: *mut c_void, bForward: c_int);
-    pub fn wxTreebook_Create(parent: *mut c_void, id: c_int, x: c_int, y: c_int, width: c_int, height: c_int, style: c_int) -> *mut c_void;
-    pub fn wxTreebook_DeleteAllPages(pObject: *mut c_void) -> c_int;
-    pub fn wxTreebook_DeletePage(pObject: *mut c_void, nPage: c_int) -> c_int;
-    pub fn wxTreebook_ExpandNode(pObject: *mut c_void, nPage: c_int, expand: c_int);
-    pub fn wxTreebook_GetImageList(pObject: *mut c_void) -> *mut c_void;
-    pub fn wxTreebook_GetPage(pObject: *mut c_void, nPage: c_int) -> *mut c_void;
-    pub fn wxTreebook_GetPageCount(pObject: *mut c_void) -> c_int;
-    pub fn wxTreebook_GetPageImage(pObject: *mut c_void, nPage: c_int) -> c_int;
-    pub fn wxTreebook_GetPageParent(pObject: *mut c_void, nPage: c_int) -> c_int;
-    pub fn wxTreebook_GetPageText(pObject: *mut c_void, nPage: c_int) -> *mut c_void;
-    pub fn wxTreebook_GetSelection(pObject: *mut c_void) -> c_int;
-    pub fn wxTreebook_GetTreeCtrl(pObject: *mut c_void) -> *mut c_void;
-    pub fn wxTreebook_HitTest(pObject: *mut c_void, x: c_int, y: c_int, flags: *mut c_long) -> c_int;
-    pub fn wxTreebook_InsertPage(pObject: *mut c_void, nPage: c_int, pPage: *mut c_void, strText: *mut c_void, bSelect: c_int, imageId: c_int) -> c_int;
-    pub fn wxTreebook_InsertSubPage(pObject: *mut c_void, nPage: c_int, pPage: *mut c_void, strText: *mut c_void, bSelect: c_int, imageId: c_int) -> c_int;
-    pub fn wxTreebook_IsNodeExpanded(pObject: *mut c_void, nPage: c_int) -> c_int;
-    pub fn wxTreebook_CollapseNode(pObject: *mut c_void, nPage: c_int) -> c_int;
-    pub fn wxTreebook_RemovePage(pObject: *mut c_void, nPage: c_int) -> c_int;
-    pub fn wxTreebook_SetImageList(pObject: *mut c_void, imageList: *mut c_void);
-    pub fn wxTreebook_SetPageImage(pObject: *mut c_void, nPage: c_int, nImage: c_int) -> c_int;
-    pub fn wxTreebook_SetPageText(pObject: *mut c_void, nPage: c_int, strText: *mut c_void) -> c_int;
-    pub fn wxTreebook_SetSelection(pObject: *mut c_void, nPage: c_int) -> c_int;
-
-    // wxDataViewItem
-    pub fn wxDataViewItem_Create(id: *mut c_void) -> *mut c_void;
-    pub fn wxDataViewItem_Delete(item: *mut c_void);
-    pub fn wxDataViewItem_GetID(item: *mut c_void) -> *mut c_void;
-    pub fn wxDataViewItem_IsOk(item: *mut c_void) -> c_int;
+    pub fn wxToolbook_EnablePage(pObject: *mut c_void, page: usize, enable: c_int) -> c_int;
+    pub fn wxToolbook_Realize(pObject: *mut c_void);
+    pub fn wxToolbook_SetFocusIgnoringChildren(pObject: *mut c_void);
 
     // wxDataViewItemArray
     pub fn wxDataViewItemArray_Create() -> *mut c_void;
@@ -14225,29 +19891,6 @@ extern "C" {
     pub fn wxDatePickerCtrl_GetRange(pObject: *mut c_void, dt1: *mut c_void, dt2: *mut c_void) -> c_int;
     pub fn wxDatePickerCtrl_SetNullText(pObject: *mut c_void, text: *mut c_void);
 
-    // wxDirPickerCtrl
-    pub fn wxDirPickerCtrl_Create(parent: *mut c_void, id: c_int, x: c_int, y: c_int, width: c_int, height: c_int, path: *mut c_void, message: *mut c_void, style: c_long) -> *mut c_void;
-    pub fn wxDirPickerCtrl_GetPath(pObject: *mut c_void) -> *mut c_void;
-    pub fn wxDirPickerCtrl_SetPath(pObject: *mut c_void, path: *mut c_void);
-    pub fn wxDirPickerCtrl_SetInitialDirectory(pObject: *mut c_void, dir: *mut c_void);
-    pub fn wxDirPickerCtrl_SetDirName(pObject: *mut c_void, dirname: *mut c_void);
-    pub fn wxDirPickerCtrl_GetDirName(pObject: *mut c_void) -> *mut c_void;
-
-    // wxFilePickerCtrl
-    pub fn wxFilePickerCtrl_Create(parent: *mut c_void, id: c_int, x: c_int, y: c_int, width: c_int, height: c_int, path: *mut c_void, message: *mut c_void, wildcard: *mut c_void, style: c_long) -> *mut c_void;
-    pub fn wxFilePickerCtrl_GetPath(pObject: *mut c_void) -> *mut c_void;
-    pub fn wxFilePickerCtrl_SetPath(pObject: *mut c_void, path: *mut c_void);
-    pub fn wxFilePickerCtrl_SetInitialDirectory(pObject: *mut c_void, dir: *mut c_void);
-    pub fn wxFilePickerCtrl_SetFileName(pObject: *mut c_void, filename: *mut c_void);
-    pub fn wxFilePickerCtrl_GetFileName(pObject: *mut c_void) -> *mut c_void;
-
-    // wxFontPickerCtrl
-    pub fn wxFontPickerCtrl_Create(parent: *mut c_void, id: c_int, initial: *mut c_void, x: c_int, y: c_int, width: c_int, height: c_int, style: c_long) -> *mut c_void;
-    pub fn wxFontPickerCtrl_GetSelectedFont(pObject: *mut c_void) -> *mut c_void;
-    pub fn wxFontPickerCtrl_SetSelectedFont(pObject: *mut c_void, font: *mut c_void);
-    pub fn wxFontPickerCtrl_GetMaxPointSize(pObject: *mut c_void) -> c_int;
-    pub fn wxFontPickerCtrl_SetMaxPointSize(pObject: *mut c_void, maxSize: c_int);
-
     // wxTimePickerCtrl
     pub fn wxTimePickerCtrl_Create(parent: *mut c_void, id: c_int, date: *mut c_void, x: c_int, y: c_int, width: c_int, height: c_int, style: c_long) -> *mut c_void;
     pub fn wxTimePickerCtrl_SetValue(pObject: *mut c_void, dateTime: *mut c_void);
@@ -14260,59 +19903,11 @@ extern "C" {
     pub fn wxNotifyEvent_IsAllowed(pObject: *mut c_void) -> c_int;
     pub fn wxNotifyEvent_Veto(pObject: *mut c_void);
 
-    // wxOutputStream
-    pub fn wxOutputStream_Delete(pObject: *mut c_void);
-    pub fn wxOutputStream_SeekO(pObject: *mut c_void, pos: c_int, mode: c_int) -> c_int;
-    pub fn wxOutputStream_LastWrite(pObject: *mut c_void) -> c_int;
-    pub fn wxOutputStream_PutC(pObject: *mut c_void, character: c_char);
-    pub fn wxOutputStream_Seek(pObject: *mut c_void, pos: c_int, mode: c_int) -> c_int;
-    pub fn wxOutputStream_Sync(pObject: *mut c_void);
-    pub fn wxOutputStream_Tell(pObject: *mut c_void) -> c_int;
-    pub fn wxOutputStream_Write(pObject: *mut c_void, buffer: *mut c_void, size: c_int);
-
     // wxPageSetupDialog
     pub fn wxPageSetupDialog_Create(parent: *mut c_void, data: *mut c_void) -> *mut c_void;
     pub fn wxPageSetupDialog_GetPageSetupDialogData(pObject: *mut c_void) -> *mut c_void;
     pub fn wxPageSetupDialog_GetPageSetupData(pObject: *mut c_void, ref_: *mut c_void);
     pub fn wxPageSetupDialog_ShowModal(pObject: *mut c_void) -> c_int;
-
-    // wxPageSetupDialogData
-    pub fn wxPageSetupDialogData_Assign(pObject: *mut c_void, data: *mut c_void);
-    pub fn wxPageSetupDialogData_AssignData(pObject: *mut c_void, printData: *mut c_void);
-    pub fn wxPageSetupDialogData_CalculateIdFromPaperSize(pObject: *mut c_void);
-    pub fn wxPageSetupDialogData_CalculatePaperSizeFromId(pObject: *mut c_void);
-    pub fn wxPageSetupDialogData_Create() -> *mut c_void;
-    pub fn wxPageSetupDialogData_CreateFromData(printData: *mut c_void) -> *mut c_void;
-    pub fn wxPageSetupDialogData_Delete(pObject: *mut c_void);
-    pub fn wxPageSetupDialogData_EnableHelp(pObject: *mut c_void, flag: c_int);
-    pub fn wxPageSetupDialogData_EnableMargins(pObject: *mut c_void, flag: c_int);
-    pub fn wxPageSetupDialogData_EnableOrientation(pObject: *mut c_void, flag: c_int);
-    pub fn wxPageSetupDialogData_EnablePaper(pObject: *mut c_void, flag: c_int);
-    pub fn wxPageSetupDialogData_EnablePrinter(pObject: *mut c_void, flag: c_int);
-    pub fn wxPageSetupDialogData_GetDefaultInfo(pObject: *mut c_void) -> c_int;
-    pub fn wxPageSetupDialogData_GetDefaultMinMargins(pObject: *mut c_void) -> c_int;
-    pub fn wxPageSetupDialogData_GetEnableHelp(pObject: *mut c_void) -> c_int;
-    pub fn wxPageSetupDialogData_GetEnableMargins(pObject: *mut c_void) -> c_int;
-    pub fn wxPageSetupDialogData_GetEnableOrientation(pObject: *mut c_void) -> c_int;
-    pub fn wxPageSetupDialogData_GetEnablePaper(pObject: *mut c_void) -> c_int;
-    pub fn wxPageSetupDialogData_GetEnablePrinter(pObject: *mut c_void) -> c_int;
-    pub fn wxPageSetupDialogData_GetMarginBottomRight(pObject: *mut c_void) -> *mut c_void;
-    pub fn wxPageSetupDialogData_GetMarginTopLeft(pObject: *mut c_void) -> *mut c_void;
-    pub fn wxPageSetupDialogData_GetMinMarginBottomRight(pObject: *mut c_void) -> *mut c_void;
-    pub fn wxPageSetupDialogData_GetMinMarginTopLeft(pObject: *mut c_void) -> *mut c_void;
-    pub fn wxPageSetupDialogData_GetPaperId(pObject: *mut c_void) -> c_int;
-    pub fn wxPageSetupDialogData_GetPaperSize(pObject: *mut c_void) -> *mut c_void;
-    pub fn wxPageSetupDialogData_GetPrintData(pObject: *mut c_void, ref_: *mut c_void);
-    pub fn wxPageSetupDialogData_SetDefaultInfo(pObject: *mut c_void, flag: c_int);
-    pub fn wxPageSetupDialogData_SetDefaultMinMargins(pObject: *mut c_void, flag: c_int);
-    pub fn wxPageSetupDialogData_SetMarginBottomRight(pObject: *mut c_void, x: c_int, y: c_int);
-    pub fn wxPageSetupDialogData_SetMarginTopLeft(pObject: *mut c_void, x: c_int, y: c_int);
-    pub fn wxPageSetupDialogData_SetMinMarginBottomRight(pObject: *mut c_void, x: c_int, y: c_int);
-    pub fn wxPageSetupDialogData_SetMinMarginTopLeft(pObject: *mut c_void, x: c_int, y: c_int);
-    pub fn wxPageSetupDialogData_SetPaperId(pObject: *mut c_void, id: *mut c_void);
-    pub fn wxPageSetupDialogData_SetPaperSize(pObject: *mut c_void, width: c_int, height: c_int);
-    pub fn wxPageSetupDialogData_SetPaperSizeId(pObject: *mut c_void, id: c_int);
-    pub fn wxPageSetupDialogData_SetPrintData(pObject: *mut c_void, printData: *mut c_void);
 
     // wxPaintDC
     pub fn wxPaintDC_Create(win: *mut c_void) -> *mut c_void;
@@ -14327,6 +19922,7 @@ extern "C" {
     pub fn wxPalette_GetRGB(pObject: *mut c_void, pixel: c_int, red: *mut c_void, green: *mut c_void, blue: *mut c_void) -> c_int;
     pub fn wxPalette_IsEqual(pObject: *mut c_void, palette: *mut c_void) -> c_int;
     pub fn wxPalette_IsOk(pObject: *mut c_void) -> c_int;
+    pub fn wxPalette_GetColoursCount(pObject: *mut c_void) -> c_int;
 
     // wxPaletteChangedEvent
     pub fn wxPaletteChangedEvent_GetChangedWindow(pObject: *mut c_void) -> *mut c_void;
@@ -14337,6 +19933,9 @@ extern "C" {
     pub fn wxPathList_FindValidPath(pObject: *mut c_void, filename: *mut c_void) -> *mut c_void;
     pub fn wxPathList_Create() -> *mut c_void;
     pub fn wxPathList_Delete(pObject: *mut c_void);
+    pub fn wxPathList_AddEnvList(pObject: *mut c_void, envVariable: *mut c_void);
+    pub fn wxPathList_EnsureFileAccessible(pObject: *mut c_void, path: *mut c_void) -> c_int;
+    pub fn wxPathList_FindAbsoluteValidPath(pObject: *mut c_void, filename: *mut c_void) -> *mut c_void;
 
     // wxPen
     pub fn wxPen_Assign(pObject: *mut c_void, pen: *mut c_void);
@@ -14362,6 +19961,10 @@ extern "C" {
     pub fn wxPen_SetStipple(pObject: *mut c_void, stipple: *mut c_void);
     pub fn wxPen_SetStyle(pObject: *mut c_void, style: c_int);
     pub fn wxPen_SetWidth(pObject: *mut c_void, width: c_int);
+    pub fn wxPen_GetQuality(pObject: *mut c_void) -> c_int;
+    pub fn wxPen_GetDashCount(pObject: *mut c_void) -> c_int;
+    pub fn wxPen_IsTransparent(pObject: *mut c_void) -> c_int;
+    pub fn wxPen_IsNonTransparent(pObject: *mut c_void) -> c_int;
 
     // wxPoint
     pub fn wxPoint_Create(xx: c_int, yy: c_int) -> *mut c_void;
@@ -14371,6 +19974,7 @@ extern "C" {
     pub fn wxPoint_GetY(pObject: *mut c_void) -> c_int;
     pub fn wxPoint_SetX(pObject: *mut c_void, width: c_int);
     pub fn wxPoint_SetY(pObject: *mut c_void, height: c_int);
+    pub fn wxPoint_CreateDefault() -> *mut c_void;
 
     // wxPostScriptDC
     pub fn wxPostScriptDC_Create(data: *mut c_void) -> *mut c_void;
@@ -14390,51 +19994,6 @@ extern "C" {
     pub fn wxPreviewControlBar_GetZoomControl(pObject: *mut c_void) -> c_int;
     pub fn wxPreviewControlBar_GetPrintPreview(pObject: *mut c_void) -> *mut c_void;
 
-    // wxPrintData
-    pub fn wxPrintData_Assign(pObject: *mut c_void, data: *mut c_void);
-    pub fn wxPrintData_Create() -> *mut c_void;
-    pub fn wxPrintData_Delete(pObject: *mut c_void);
-    pub fn wxPrintData_GetCollate(pObject: *mut c_void) -> c_int;
-    pub fn wxPrintData_GetColour(pObject: *mut c_void) -> c_int;
-    pub fn wxPrintData_GetDuplex(pObject: *mut c_void) -> c_int;
-    pub fn wxPrintData_GetFilename(pObject: *mut c_void) -> *mut c_void;
-    pub fn wxPrintData_GetFontMetricPath(pObject: *mut c_void) -> *mut c_void;
-    pub fn wxPrintData_GetNoCopies(pObject: *mut c_void) -> c_int;
-    pub fn wxPrintData_GetOrientation(pObject: *mut c_void) -> c_int;
-    pub fn wxPrintData_GetPaperId(pObject: *mut c_void) -> c_int;
-    pub fn wxPrintData_GetPaperSize(pObject: *mut c_void) -> *mut c_void;
-    pub fn wxPrintData_GetPreviewCommand(pObject: *mut c_void) -> *mut c_void;
-    pub fn wxPrintData_GetPrintMode(pObject: *mut c_void) -> c_int;
-    pub fn wxPrintData_GetPrinterCommand(pObject: *mut c_void) -> *mut c_void;
-    pub fn wxPrintData_GetPrinterName(pObject: *mut c_void) -> *mut c_void;
-    pub fn wxPrintData_GetPrinterOptions(pObject: *mut c_void) -> *mut c_void;
-    pub fn wxPrintData_GetPrinterScaleX(pObject: *mut c_void) -> c_double;
-    pub fn wxPrintData_GetPrinterScaleY(pObject: *mut c_void) -> c_double;
-    pub fn wxPrintData_GetPrinterTranslateX(pObject: *mut c_void) -> c_int;
-    pub fn wxPrintData_GetPrinterTranslateY(pObject: *mut c_void) -> c_int;
-    pub fn wxPrintData_GetQuality(pObject: *mut c_void) -> c_int;
-    pub fn wxPrintData_SetCollate(pObject: *mut c_void, flag: c_int);
-    pub fn wxPrintData_SetColour(pObject: *mut c_void, colour: c_int);
-    pub fn wxPrintData_SetDuplex(pObject: *mut c_void, duplex: c_int);
-    pub fn wxPrintData_SetFilename(pObject: *mut c_void, filename: *mut c_void);
-    pub fn wxPrintData_SetFontMetricPath(pObject: *mut c_void, path: *mut c_void);
-    pub fn wxPrintData_SetNoCopies(pObject: *mut c_void, value: c_int);
-    pub fn wxPrintData_SetOrientation(pObject: *mut c_void, orient: c_int);
-    pub fn wxPrintData_SetPaperId(pObject: *mut c_void, sizeId: c_int);
-    pub fn wxPrintData_SetPaperSize(pObject: *mut c_void, width: c_int, height: c_int);
-    pub fn wxPrintData_SetPreviewCommand(pObject: *mut c_void, command: *mut c_void);
-    pub fn wxPrintData_SetPrintMode(pObject: *mut c_void, printMode: c_int);
-    pub fn wxPrintData_SetPrinterCommand(pObject: *mut c_void, command: *mut c_void);
-    pub fn wxPrintData_SetPrinterName(pObject: *mut c_void, name: *mut c_void);
-    pub fn wxPrintData_SetPrinterOptions(pObject: *mut c_void, options: *mut c_void);
-    pub fn wxPrintData_SetPrinterScaleX(pObject: *mut c_void, x: c_double);
-    pub fn wxPrintData_SetPrinterScaleY(pObject: *mut c_void, y: c_double);
-    pub fn wxPrintData_SetPrinterScaling(pObject: *mut c_void, x: c_double, y: c_double);
-    pub fn wxPrintData_SetPrinterTranslateX(pObject: *mut c_void, x: c_int);
-    pub fn wxPrintData_SetPrinterTranslateY(pObject: *mut c_void, y: c_int);
-    pub fn wxPrintData_SetPrinterTranslation(pObject: *mut c_void, x: c_int, y: c_int);
-    pub fn wxPrintData_SetQuality(pObject: *mut c_void, quality: c_int);
-
     // wxPostScriptPrintNativeData
     pub fn wxPostScriptPrintNativeData_Create() -> *mut c_void;
     pub fn wxPostScriptPrintNativeData_Delete(pObject: *mut c_void);
@@ -14444,43 +20003,6 @@ extern "C" {
     pub fn wxPrintDialog_GetPrintDC(pObject: *mut c_void) -> *mut c_void;
     pub fn wxPrintDialog_GetPrintData(pObject: *mut c_void, ref_: *mut c_void);
     pub fn wxPrintDialog_GetPrintDialogData(pObject: *mut c_void) -> *mut c_void;
-
-    // wxPrintDialogData
-    pub fn wxPrintDialogData_Assign(pObject: *mut c_void, data: *mut c_void);
-    pub fn wxPrintDialogData_EnableCurrentPage(pObject: *mut c_void, flag: c_int);
-    pub fn wxPrintDialogData_GetCurrentPage(pObject: *mut c_void) -> c_int;
-    pub fn wxPrintDialogData_AssignData(pObject: *mut c_void, data: *mut c_void);
-    pub fn wxPrintDialogData_CreateDefault() -> *mut c_void;
-    pub fn wxPrintDialogData_CreateFromData(printData: *mut c_void) -> *mut c_void;
-    pub fn wxPrintDialogData_Delete(pObject: *mut c_void);
-    pub fn wxPrintDialogData_EnableHelp(pObject: *mut c_void, flag: c_int);
-    pub fn wxPrintDialogData_EnablePageNumbers(pObject: *mut c_void, flag: c_int);
-    pub fn wxPrintDialogData_EnablePrintToFile(pObject: *mut c_void, flag: c_int);
-    pub fn wxPrintDialogData_EnableSelection(pObject: *mut c_void, flag: c_int);
-    pub fn wxPrintDialogData_GetAllPages(pObject: *mut c_void) -> c_int;
-    pub fn wxPrintDialogData_GetCollate(pObject: *mut c_void) -> c_int;
-    pub fn wxPrintDialogData_GetEnableHelp(pObject: *mut c_void) -> c_int;
-    pub fn wxPrintDialogData_GetEnablePageNumbers(pObject: *mut c_void) -> c_int;
-    pub fn wxPrintDialogData_GetEnablePrintToFile(pObject: *mut c_void) -> c_int;
-    pub fn wxPrintDialogData_GetEnableSelection(pObject: *mut c_void) -> c_int;
-    pub fn wxPrintDialogData_GetFromPage(pObject: *mut c_void) -> c_int;
-    pub fn wxPrintDialogData_GetMaxPage(pObject: *mut c_void) -> c_int;
-    pub fn wxPrintDialogData_GetMinPage(pObject: *mut c_void) -> c_int;
-    pub fn wxPrintDialogData_GetNoCopies(pObject: *mut c_void) -> c_int;
-    pub fn wxPrintDialogData_GetPrintData(pObject: *mut c_void, ref_: *mut c_void);
-    pub fn wxPrintDialogData_GetPrintToFile(pObject: *mut c_void) -> c_int;
-    pub fn wxPrintDialogData_GetSelection(pObject: *mut c_void) -> c_int;
-    pub fn wxPrintDialogData_GetToPage(pObject: *mut c_void) -> c_int;
-    pub fn wxPrintDialogData_SetAllPages(pObject: *mut c_void, flag: c_int);
-    pub fn wxPrintDialogData_SetCollate(pObject: *mut c_void, flag: c_int);
-    pub fn wxPrintDialogData_SetFromPage(pObject: *mut c_void, value: c_int);
-    pub fn wxPrintDialogData_SetMaxPage(pObject: *mut c_void, value: c_int);
-    pub fn wxPrintDialogData_SetMinPage(pObject: *mut c_void, value: c_int);
-    pub fn wxPrintDialogData_SetNoCopies(pObject: *mut c_void, value: c_int);
-    pub fn wxPrintDialogData_SetPrintData(pObject: *mut c_void, printData: *mut c_void);
-    pub fn wxPrintDialogData_SetPrintToFile(pObject: *mut c_void, flag: c_int);
-    pub fn wxPrintDialogData_SetSelection(pObject: *mut c_void, flag: c_int);
-    pub fn wxPrintDialogData_SetToPage(pObject: *mut c_void, value: c_int);
 
     // wxPrintPreview
     pub fn wxPrintPreview_CreateFromData(printout: *mut c_void, printoutForPrinting: *mut c_void, data: *mut c_void) -> *mut c_void;
@@ -14563,28 +20085,6 @@ extern "C" {
     pub fn wxQueryNewPaletteEvent_GetPaletteRealized(pObject: *mut c_void) -> c_int;
     pub fn wxQueryNewPaletteEvent_SetPaletteRealized(pObject: *mut c_void, realized: c_int);
 
-    // wxRadioBox
-    pub fn wxRadioBox_Create(parent: *mut c_void, id: c_int, text: *mut c_void, left: c_int, top: c_int, width: c_int, height: c_int, n: c_int, strings: *mut c_void, dimension: c_int, style: c_int) -> *mut c_void;
-    pub fn wxRadioBox_Enable(pObject: *mut c_void, n: c_uint, enable: c_int) -> c_int;
-    pub fn wxRadioBox_Show(pObject: *mut c_void, n: c_uint, show: c_int) -> c_int;
-    pub fn wxRadioBox_EnableItem(pObject: *mut c_void, item: c_int, enable: c_int);
-    pub fn wxRadioBox_FindString(pObject: *mut c_void, str: *mut c_void) -> c_int;
-    pub fn wxRadioBox_GetItemLabel(pObject: *mut c_void, item: c_int) -> *mut c_void;
-    pub fn wxRadioBox_GetNumberOfRowsOrCols(pObject: *mut c_void) -> c_int;
-    pub fn wxRadioBox_GetSelection(pObject: *mut c_void) -> c_int;
-    pub fn wxRadioBox_GetStringSelection(pObject: *mut c_void) -> *mut c_void;
-    pub fn wxRadioBox_Number(pObject: *mut c_void) -> c_int;
-    pub fn wxRadioBox_SetItemLabel(pObject: *mut c_void, item: c_int, label: *mut c_void);
-    pub fn wxRadioBox_SetNumberOfRowsOrCols(pObject: *mut c_void, count: c_int);
-    pub fn wxRadioBox_SetSelection(pObject: *mut c_void, selection: c_int);
-    pub fn wxRadioBox_SetStringSelection(pObject: *mut c_void, str: *mut c_void);
-    pub fn wxRadioBox_ShowItem(pObject: *mut c_void, item: c_int, show: c_int);
-    pub fn wxRadioBox_GetColumnCount(pObject: *mut c_void) -> c_int;
-    pub fn wxRadioBox_GetRowCount(pObject: *mut c_void) -> c_int;
-    pub fn wxRadioBox_IsItemEnabled(pObject: *mut c_void, item: c_int) -> c_int;
-    pub fn wxRadioBox_IsItemShown(pObject: *mut c_void, item: c_int) -> c_int;
-    pub fn wxRadioBox_GetCount(pObject: *mut c_void) -> c_int;
-
     // wxRadioButton
     pub fn wxRadioButton_Create(parent: *mut c_void, id: c_int, text: *mut c_void, left: c_int, top: c_int, width: c_int, height: c_int, style: c_int) -> *mut c_void;
     pub fn wxRadioButton_GetValue(pObject: *mut c_void) -> c_int;
@@ -14598,165 +20098,6 @@ extern "C" {
     pub fn wxRearrangeCtrl_CanMoveCurrentDown(self_: *mut c_void) -> c_int;
     pub fn wxRearrangeCtrl_MoveCurrentUp(self_: *mut c_void) -> c_int;
     pub fn wxRearrangeCtrl_MoveCurrentDown(self_: *mut c_void) -> c_int;
-
-    // wxRibbonBar
-    pub fn wxRibbonBar_Create(parent: *mut c_void, id: c_int, x: c_int, y: c_int, width: c_int, height: c_int, style: c_int) -> *mut c_void;
-    pub fn wxRibbonBar_AddPageHighlight(pObject: *mut c_void, page: usize, highlight: c_int);
-    pub fn wxRibbonBar_ArePanelsShown(pObject: *mut c_void) -> c_int;
-    pub fn wxRibbonBar_HidePage(pObject: *mut c_void, page: usize);
-    pub fn wxRibbonBar_SetHelpButtonKeyTip(pObject: *mut c_void, keytip: *mut c_void);
-    pub fn wxRibbonBar_SetPageKeyTip(pObject: *mut c_void, page: usize, keytip: *mut c_void);
-    pub fn wxRibbonBar_SetTabCtrlMargins(pObject: *mut c_void, left: c_int, right: c_int);
-    pub fn wxRibbonBar_SetToggleButtonKeyTip(pObject: *mut c_void, keytip: *mut c_void);
-    pub fn wxRibbonBar_ShowPage(pObject: *mut c_void, page: usize, show: c_int);
-    pub fn wxRibbonBar_ShowPanels(pObject: *mut c_void, mode: c_int);
-    pub fn wxRibbonBar_DismissExpandedPanel(self_: *mut c_void);
-    pub fn wxRibbonBar_GetPage(self_: *mut c_void, index: c_int) -> *mut c_void;
-    pub fn wxRibbonBar_GetPageCount(self_: *mut c_void) -> usize;
-    pub fn wxRibbonBar_DeletePage(self_: *mut c_void, index: usize) -> c_int;
-    pub fn wxRibbonBar_ClearPages(self_: *mut c_void);
-    pub fn wxRibbonBar_GetActivePage(self_: *mut c_void) -> c_int;
-    pub fn wxRibbonBar_SetActivePage_ByIndex(self_: *mut c_void, page: usize);
-    pub fn wxRibbonBar_SetActivePage_ByPtr(self_: *mut c_void, page: *mut c_void);
-    pub fn wxRibbonBar_Realize(self_: *mut c_void) -> c_int;
-    pub fn wxRibbonBar_SetArtProvider(self_: *mut c_void, art: *mut c_void);
-    pub fn wxRibbonBar_GetArtProvider(self_: *mut c_void) -> *mut c_void;
-
-    // wxRibbonPage
-    pub fn wxRibbonPage_Create(parent: *mut c_void, id: c_int, label: *mut c_void, icon: *mut c_void, style: c_int) -> *mut c_void;
-    pub fn wxRibbonPage_GetPanel(pObject: *mut c_void, n: c_int) -> *mut c_void;
-    pub fn wxRibbonPage_GetPanelCount(pObject: *mut c_void) -> usize;
-    pub fn wxRibbonPage_SetSizeWithScrollButtonAdjustment(pObject: *mut c_void, x: c_int, y: c_int, width: c_int, height: c_int);
-    pub fn wxRibbonPage_DismissExpandedPanel(self_: *mut c_void);
-    pub fn wxRibbonPage_ScrollLines(self_: *mut c_void, lines: c_int) -> c_int;
-    pub fn wxRibbonPage_ScrollPixels(self_: *mut c_void, pixels: c_int) -> c_int;
-    pub fn wxRibbonPage_GetLabel(self_: *mut c_void) -> *mut c_void;
-    pub fn wxRibbonPage_Realize(self_: *mut c_void) -> c_int;
-    pub fn wxRibbonPage_GetMinSize(self_: *mut c_void) -> *mut c_void;
-    pub fn wxRibbonPage_SetArtProvider(self_: *mut c_void, art: *mut c_void);
-    pub fn wxRibbonPage_GetArtProvider(self_: *mut c_void) -> *mut c_void;
-
-    // wxRibbonPanel
-    pub fn wxRibbonPanel_Create(parent: *mut c_void, id: c_int, label: *mut c_void, icon: *mut c_void, x: c_int, y: c_int, width: c_int, height: c_int, style: c_int) -> *mut c_void;
-    pub fn wxRibbonPanel_SetExtButtonKeyTip(pObject: *mut c_void, keytip: *mut c_void);
-    pub fn wxRibbonPanel_GetLabel(self_: *mut c_void) -> *mut c_void;
-    pub fn wxRibbonPanel_IsMinimised(self_: *mut c_void) -> c_int;
-    pub fn wxRibbonPanel_IsMinimised_AtSize(self_: *mut c_void, width: c_int, height: c_int) -> c_int;
-    pub fn wxRibbonPanel_IsHovered(self_: *mut c_void) -> c_int;
-    pub fn wxRibbonPanel_IsExtButtonHovered(self_: *mut c_void) -> c_int;
-    pub fn wxRibbonPanel_CanAutoMinimise(self_: *mut c_void) -> c_int;
-    pub fn wxRibbonPanel_ShowExpanded(self_: *mut c_void) -> c_int;
-    pub fn wxRibbonPanel_HideExpanded(self_: *mut c_void) -> c_int;
-    pub fn wxRibbonPanel_Realize(self_: *mut c_void) -> c_int;
-    pub fn wxRibbonPanel_GetMinSize(self_: *mut c_void) -> *mut c_void;
-    pub fn wxRibbonPanel_SetArtProvider(self_: *mut c_void, art: *mut c_void);
-    pub fn wxRibbonPanel_GetArtProvider(self_: *mut c_void) -> *mut c_void;
-
-    // wxRibbonButtonBar
-    pub fn wxRibbonButtonBar_Create(parent: *mut c_void, id: c_int, x: c_int, y: c_int, width: c_int, height: c_int, style: c_int) -> *mut c_void;
-    pub fn wxRibbonButtonBar_SetButtonTextMinWidth(pObject: *mut c_void, button_id: c_int, min_width_medium: c_int, min_width_large: c_int);
-    pub fn wxRibbonButtonBar_SetDropdownKeyTip(pObject: *mut c_void, button_id: c_int, keytip: *mut c_void);
-    pub fn wxRibbonButtonBar_SetKeyTip(pObject: *mut c_void, button_id: c_int, keytip: *mut c_void);
-    pub fn wxRibbonButtonBar_ToggleButton(pObject: *mut c_void, button_id: c_int, checked: c_int);
-    pub fn wxRibbonButtonBar_AddButton(self_: *mut c_void, button_id: c_int, label: *mut c_void, bitmap: *mut c_void, help_string: *mut c_void, kind: c_int, bitmap_small: *mut c_void, bitmap_disabled: *mut c_void, bitmap_small_disabled: *mut c_void) -> *mut c_void;
-    pub fn wxRibbonButtonBar_AddDropdownButton(self_: *mut c_void, button_id: c_int, label: *mut c_void, bitmap: *mut c_void, help_string: *mut c_void) -> *mut c_void;
-    pub fn wxRibbonButtonBar_AddHybridButton(self_: *mut c_void, button_id: c_int, label: *mut c_void, bitmap: *mut c_void, help_string: *mut c_void) -> *mut c_void;
-    pub fn wxRibbonButtonBar_AddToggleButton(self_: *mut c_void, button_id: c_int, label: *mut c_void, bitmap: *mut c_void, help_string: *mut c_void) -> *mut c_void;
-    pub fn wxRibbonButtonBar_InsertButton(self_: *mut c_void, pos: usize, button_id: c_int, label: *mut c_void, bitmap: *mut c_void, help_string: *mut c_void, kind: c_int, bitmap_small: *mut c_void, bitmap_disabled: *mut c_void, bitmap_small_disabled: *mut c_void) -> *mut c_void;
-    pub fn wxRibbonButtonBar_InsertDropdownButton(self_: *mut c_void, pos: usize, button_id: c_int, label: *mut c_void, bitmap: *mut c_void, help_string: *mut c_void) -> *mut c_void;
-    pub fn wxRibbonButtonBar_InsertHybridButton(self_: *mut c_void, pos: usize, button_id: c_int, label: *mut c_void, bitmap: *mut c_void, help_string: *mut c_void) -> *mut c_void;
-    pub fn wxRibbonButtonBar_InsertToggleButton(self_: *mut c_void, pos: usize, button_id: c_int, label: *mut c_void, bitmap: *mut c_void, help_string: *mut c_void) -> *mut c_void;
-    pub fn wxRibbonButtonBar_ClearButtons(self_: *mut c_void);
-    pub fn wxRibbonButtonBar_DeleteButton(self_: *mut c_void, button_id: c_int) -> c_int;
-    pub fn wxRibbonButtonBar_EnableButton(self_: *mut c_void, button_id: c_int, enable: c_int);
-    pub fn wxRibbonButtonBar_SetButtonIcon(self_: *mut c_void, button_id: c_int, bitmap: *mut c_void, bitmap_small: *mut c_void, bitmap_disabled: *mut c_void, bitmap_small_disabled: *mut c_void);
-    pub fn wxRibbonButtonBar_SetButtonText(self_: *mut c_void, button_id: c_int, label: *mut c_void);
-    pub fn wxRibbonButtonBar_SetButtonTextMinWidth_Int(self_: *mut c_void, button_id: c_int, min_width_medium: c_int, min_width_large: c_int);
-    pub fn wxRibbonButtonBar_SetButtonTextMinWidth_String(self_: *mut c_void, button_id: c_int, label: *mut c_void);
-    pub fn wxRibbonButtonBar_SetButtonMinSizeClass(self_: *mut c_void, button_id: c_int, min_class: c_int);
-    pub fn wxRibbonButtonBar_SetButtonMaxSizeClass(self_: *mut c_void, button_id: c_int, max_class: c_int);
-    pub fn wxRibbonButtonBar_GetButtonCount(self_: *mut c_void) -> usize;
-    pub fn wxRibbonButtonBar_GetItem(self_: *mut c_void, index: usize) -> *mut c_void;
-    pub fn wxRibbonButtonBar_GetItemById(self_: *mut c_void, button_id: c_int) -> *mut c_void;
-    pub fn wxRibbonButtonBar_GetItemId(self_: *mut c_void, button: *mut c_void) -> c_int;
-    pub fn wxRibbonButtonBar_GetItemRect(self_: *mut c_void, button_id: c_int, x: *mut c_int, y: *mut c_int, width: *mut c_int, height: *mut c_int);
-    pub fn wxRibbonButtonBar_GetActiveItem(self_: *mut c_void) -> *mut c_void;
-    pub fn wxRibbonButtonBar_GetHoveredItem(self_: *mut c_void) -> *mut c_void;
-    pub fn wxRibbonButtonBar_SetItemClientData(self_: *mut c_void, item: *mut c_void, data: *mut c_void);
-    pub fn wxRibbonButtonBar_GetItemClientData(self_: *mut c_void, item: *mut c_void) -> *mut c_void;
-    pub fn wxRibbonButtonBar_SetShowToolTipsForDisabled(self_: *mut c_void, show: c_int);
-    pub fn wxRibbonButtonBar_GetShowToolTipsForDisabled(self_: *mut c_void) -> c_int;
-    pub fn wxRibbonButtonBar_Realize(self_: *mut c_void) -> c_int;
-    pub fn wxRibbonButtonBar_SetArtProvider(self_: *mut c_void, art: *mut c_void);
-    pub fn wxRibbonButtonBar_GetArtProvider(self_: *mut c_void) -> *mut c_void;
-
-    // wxRibbonGallery
-    pub fn wxRibbonGallery_Create(parent: *mut c_void, id: c_int, x: c_int, y: c_int, width: c_int, height: c_int, style: c_int) -> *mut c_void;
-    pub fn wxRibbonGallery_GetItemClientObject(pObject: *mut c_void, item: *mut c_void) -> *mut c_void;
-    pub fn wxRibbonGallery_SetItemClientObject(pObject: *mut c_void, item: *mut c_void, data: *mut c_void);
-    pub fn wxRibbonGallery_SetKeyTip(pObject: *mut c_void, keytip: *mut c_void);
-    pub fn wxRibbonGallery_Append(self_: *mut c_void, bitmap: *mut c_void, id: c_int) -> *mut c_void;
-    pub fn wxRibbonGallery_Append_WithClientData(self_: *mut c_void, bitmap: *mut c_void, id: c_int, clientData: *mut c_void) -> *mut c_void;
-    pub fn wxRibbonGallery_Clear(self_: *mut c_void);
-    pub fn wxRibbonGallery_IsEmpty(self_: *mut c_void) -> c_int;
-    pub fn wxRibbonGallery_GetCount(self_: *mut c_void) -> c_uint;
-    pub fn wxRibbonGallery_GetItem(self_: *mut c_void, index: c_uint) -> *mut c_void;
-    pub fn wxRibbonGallery_SetSelection(self_: *mut c_void, item: *mut c_void);
-    pub fn wxRibbonGallery_GetSelection(self_: *mut c_void) -> *mut c_void;
-    pub fn wxRibbonGallery_GetHoveredItem(self_: *mut c_void) -> *mut c_void;
-    pub fn wxRibbonGallery_GetActiveItem(self_: *mut c_void) -> *mut c_void;
-    pub fn wxRibbonGallery_SetItemClientData(self_: *mut c_void, item: *mut c_void, data: *mut c_void);
-    pub fn wxRibbonGallery_GetItemClientData(self_: *mut c_void, item: *mut c_void) -> *mut c_void;
-    pub fn wxRibbonGallery_ScrollLines(self_: *mut c_void, lines: c_int) -> c_int;
-    pub fn wxRibbonGallery_ScrollPixels(self_: *mut c_void, pixels: c_int) -> c_int;
-    pub fn wxRibbonGallery_EnsureVisible(self_: *mut c_void, item: *mut c_void);
-    pub fn wxRibbonGallery_GetUpButtonState(self_: *mut c_void) -> c_int;
-    pub fn wxRibbonGallery_GetDownButtonState(self_: *mut c_void) -> c_int;
-    pub fn wxRibbonGallery_GetExtensionButtonState(self_: *mut c_void) -> c_int;
-    pub fn wxRibbonGallery_IsHovered(self_: *mut c_void) -> c_int;
-    pub fn wxRibbonGallery_IsSizingContinuous(self_: *mut c_void) -> c_int;
-    pub fn wxRibbonGallery_SetArtProvider(self_: *mut c_void, art: *mut c_void);
-    pub fn wxRibbonGallery_GetArtProvider(self_: *mut c_void) -> *mut c_void;
-
-    // wxRibbonToolBar
-    pub fn wxRibbonToolBar_Create(parent: *mut c_void, id: c_int, x: c_int, y: c_int, width: c_int, height: c_int, style: c_int) -> *mut c_void;
-    pub fn wxRibbonToolBar_SetDropdownKeyTip(pObject: *mut c_void, tool_id: c_int, keytip: *mut c_void);
-    pub fn wxRibbonToolBar_SetKeyTip(pObject: *mut c_void, tool_id: c_int, keytip: *mut c_void);
-    pub fn wxRibbonToolBar_AddTool(self_: *mut c_void, tool_id: c_int, bitmap: *mut c_void, help_string: *mut c_void, kind: c_int, bitmap_disabled: *mut c_void, client_data: *mut c_void) -> *mut c_void;
-    pub fn wxRibbonToolBar_AddDropdownTool(self_: *mut c_void, tool_id: c_int, bitmap: *mut c_void, help_string: *mut c_void) -> *mut c_void;
-    pub fn wxRibbonToolBar_AddHybridTool(self_: *mut c_void, tool_id: c_int, bitmap: *mut c_void, help_string: *mut c_void) -> *mut c_void;
-    pub fn wxRibbonToolBar_AddToggleTool(self_: *mut c_void, tool_id: c_int, bitmap: *mut c_void, help_string: *mut c_void) -> *mut c_void;
-    pub fn wxRibbonToolBar_AddSeparator(self_: *mut c_void) -> *mut c_void;
-    pub fn wxRibbonToolBar_InsertTool(self_: *mut c_void, pos: usize, tool_id: c_int, bitmap: *mut c_void, help_string: *mut c_void, kind: c_int, bitmap_disabled: *mut c_void, client_data: *mut c_void) -> *mut c_void;
-    pub fn wxRibbonToolBar_InsertDropdownTool(self_: *mut c_void, pos: usize, tool_id: c_int, bitmap: *mut c_void, help_string: *mut c_void) -> *mut c_void;
-    pub fn wxRibbonToolBar_InsertHybridTool(self_: *mut c_void, pos: usize, tool_id: c_int, bitmap: *mut c_void, help_string: *mut c_void) -> *mut c_void;
-    pub fn wxRibbonToolBar_InsertToggleTool(self_: *mut c_void, pos: usize, tool_id: c_int, bitmap: *mut c_void, help_string: *mut c_void) -> *mut c_void;
-    pub fn wxRibbonToolBar_InsertSeparator(self_: *mut c_void, pos: usize) -> *mut c_void;
-    pub fn wxRibbonToolBar_ClearTools(self_: *mut c_void);
-    pub fn wxRibbonToolBar_DeleteTool(self_: *mut c_void, tool_id: c_int) -> c_int;
-    pub fn wxRibbonToolBar_DeleteToolByPos(self_: *mut c_void, pos: usize) -> c_int;
-    pub fn wxRibbonToolBar_FindById(self_: *mut c_void, tool_id: c_int) -> *mut c_void;
-    pub fn wxRibbonToolBar_GetToolByPos(self_: *mut c_void, pos: usize) -> *mut c_void;
-    pub fn wxRibbonToolBar_GetToolByPos_Coords(self_: *mut c_void, x: c_int, y: c_int) -> *mut c_void;
-    pub fn wxRibbonToolBar_GetToolCount(self_: *mut c_void) -> usize;
-    pub fn wxRibbonToolBar_GetToolId(self_: *mut c_void, tool: *mut c_void) -> c_int;
-    pub fn wxRibbonToolBar_GetActiveTool(self_: *mut c_void) -> *mut c_void;
-    pub fn wxRibbonToolBar_GetToolPos(self_: *mut c_void, tool_id: c_int) -> c_int;
-    pub fn wxRibbonToolBar_GetToolRect(self_: *mut c_void, tool_id: c_int, x: *mut c_int, y: *mut c_int, width: *mut c_int, height: *mut c_int);
-    pub fn wxRibbonToolBar_EnableTool(self_: *mut c_void, tool_id: c_int, enable: c_int);
-    pub fn wxRibbonToolBar_GetToolEnabled(self_: *mut c_void, tool_id: c_int) -> c_int;
-    pub fn wxRibbonToolBar_GetToolHelpString(self_: *mut c_void, tool_id: c_int) -> *mut c_void;
-    pub fn wxRibbonToolBar_SetToolHelpString(self_: *mut c_void, tool_id: c_int, help_string: *mut c_void);
-    pub fn wxRibbonToolBar_GetToolKind(self_: *mut c_void, tool_id: c_int) -> c_int;
-    pub fn wxRibbonToolBar_GetToolState(self_: *mut c_void, tool_id: c_int) -> c_int;
-    pub fn wxRibbonToolBar_SetToolNormalBitmap(self_: *mut c_void, tool_id: c_int, bitmap: *mut c_void);
-    pub fn wxRibbonToolBar_SetToolDisabledBitmap(self_: *mut c_void, tool_id: c_int, bitmap: *mut c_void);
-    pub fn wxRibbonToolBar_SetToolClientData(self_: *mut c_void, tool_id: c_int, clientData: *mut c_void);
-    pub fn wxRibbonToolBar_GetToolClientData(self_: *mut c_void, tool_id: c_int) -> *mut c_void;
-    pub fn wxRibbonToolBar_SetRows(self_: *mut c_void, nMin: c_int, nMax: c_int);
-    pub fn wxRibbonToolBar_Realize(self_: *mut c_void) -> c_int;
-    pub fn wxRibbonToolBar_SetArtProvider(self_: *mut c_void, art: *mut c_void);
-    pub fn wxRibbonToolBar_GetArtProvider(self_: *mut c_void) -> *mut c_void;
 
     // wxSimpleHtmlListBox
     pub fn wxSimpleHtmlListBox_Create(parent: *mut c_void, id: c_int, x: c_int, y: c_int, width: c_int, height: c_int, style: c_int) -> *mut c_void;
@@ -14776,6 +20117,7 @@ extern "C" {
     pub fn wxSimpleHtmlListBox_SetClientData(self_: *mut c_void, index: c_int, data: *mut c_void);
     pub fn wxSimpleHtmlListBox_IsEmpty(self_: *mut c_void) -> c_int;
     pub fn wxSimpleHtmlListBox_GetItemCount(self_: *mut c_void) -> usize;
+    pub fn wxSimpleHtmlListBox_GetStrings(pObject: *mut c_void) -> *mut c_void;
 
     // wxRealPoint
     pub fn wxRealPoint_Create(x: c_double, y: c_double) -> *mut c_void;
@@ -14793,8 +20135,11 @@ extern "C" {
     pub fn wxRegion_ContainsRect(pObject: *mut c_void, x: c_int, y: c_int, width: c_int, height: c_int) -> c_int;
     pub fn wxRegion_CreateDefault() -> *mut c_void;
     pub fn wxRegion_CreateFromRect(x: c_int, y: c_int, width: c_int, height: c_int) -> *mut c_void;
+    pub fn wxRegion_CreateFromBitmap(bmp: *mut c_void, transColour: *mut c_void, tolerance: c_int) -> *mut c_void;
+    pub fn wxRegion_CreateFromBitmapMask(bmp: *mut c_void) -> *mut c_void;
     pub fn wxRegion_Delete(pObject: *mut c_void);
     pub fn wxRegion_IsEmpty(pObject: *mut c_void) -> c_int;
+    pub fn wxRegion_Offset(pObject: *mut c_void, x: c_int, y: c_int) -> c_int;
     pub fn wxRegion_GetBox(pObject: *mut c_void, x: *mut c_void, y: *mut c_void, width: *mut c_void, height: *mut c_void);
     pub fn wxRegion_IntersectRect(pObject: *mut c_void, x: c_int, y: c_int, width: c_int, height: c_int) -> c_int;
     pub fn wxRegion_IntersectRegion(pObject: *mut c_void, region: *mut c_void) -> c_int;
@@ -14804,6 +20149,8 @@ extern "C" {
     pub fn wxRegion_UnionRegion(pObject: *mut c_void, region: *mut c_void) -> c_int;
     pub fn wxRegion_XorRect(pObject: *mut c_void, x: c_int, y: c_int, width: c_int, height: c_int) -> c_int;
     pub fn wxRegion_XorRegion(pObject: *mut c_void, region: *mut c_void) -> c_int;
+    pub fn wxRegion_ConvertToBitmap(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxRegion_Empty(pObject: *mut c_void) -> c_int;
 
     // wxRegionIterator
     pub fn wxRegionIterator_Create() -> *mut c_void;
@@ -14818,32 +20165,8 @@ extern "C" {
     pub fn wxRegionIterator_Next(pObject: *mut c_void);
     pub fn wxRegionIterator_Reset(pObject: *mut c_void);
     pub fn wxRegionIterator_ResetToRegion(pObject: *mut c_void, region: *mut c_void);
-
-    // wxSVGAttributes
-    pub fn wxSVGAttributes_Create() -> *mut c_void;
-    pub fn wxSVGAttributes_Delete(pObject: *mut c_void);
-    pub fn wxSVGAttributes_SetRole(pObject: *mut c_void, role: *mut c_void);
-    pub fn wxSVGAttributes_SetAriaLabel(pObject: *mut c_void, label: *mut c_void);
-    pub fn wxSVGAttributes_SetAriaLabelledBy(pObject: *mut c_void, id: *mut c_void);
-    pub fn wxSVGAttributes_SetAriaDescribedBy(pObject: *mut c_void, id: *mut c_void);
-    pub fn wxSVGAttributes_SetAriaHidden(pObject: *mut c_void, hidden: c_int);
-    pub fn wxSVGAttributes_SetAriaDetails(pObject: *mut c_void, id: *mut c_void);
-    pub fn wxSVGAttributes_SetAriaRoleDescription(pObject: *mut c_void, description: *mut c_void);
-    pub fn wxSVGAttributes_SetId(pObject: *mut c_void, id: *mut c_void);
-    pub fn wxSVGAttributes_SetClass(pObject: *mut c_void, className: *mut c_void);
-    pub fn wxSVGAttributes_Add(pObject: *mut c_void, name: *mut c_void, value: *mut c_void);
-    pub fn wxSVGAttributes_GetAttribute(pObject: *mut c_void, name: *mut c_void) -> *mut c_void;
-    pub fn wxSVGAttributes_GetAsString(pObject: *mut c_void) -> *mut c_void;
-    pub fn wxSVGAttributes_GetRole(pObject: *mut c_void) -> *mut c_void;
-    pub fn wxSVGAttributes_GetAriaLabel(pObject: *mut c_void) -> *mut c_void;
-    pub fn wxSVGAttributes_GetAriaLabelledBy(pObject: *mut c_void) -> *mut c_void;
-    pub fn wxSVGAttributes_GetAriaDescribedBy(pObject: *mut c_void) -> *mut c_void;
-    pub fn wxSVGAttributes_IsAriaHidden(pObject: *mut c_void) -> c_int;
-    pub fn wxSVGAttributes_GetAriaDetails(pObject: *mut c_void) -> *mut c_void;
-    pub fn wxSVGAttributes_GetAriaRoleDescription(pObject: *mut c_void) -> *mut c_void;
-    pub fn wxSVGAttributes_GetId(pObject: *mut c_void) -> *mut c_void;
-    pub fn wxSVGAttributes_GetClass(pObject: *mut c_void) -> *mut c_void;
-    pub fn wxSVGAttributes_IsEmpty(pObject: *mut c_void) -> c_int;
+    pub fn wxRegionIterator_GetW(pObject: *mut c_void) -> c_int;
+    pub fn wxRegionIterator_GetH(pObject: *mut c_void) -> c_int;
 
     // wxSVGFileDC
     pub fn wxSVGFileDC_Create(fileName: *mut c_void) -> *mut c_void;
@@ -14910,6 +20233,9 @@ extern "C" {
     pub fn wxSashWindow_SetMinimumSizeY(pObject: *mut c_void, min: c_int);
     pub fn wxSashWindow_SetSashBorder(pObject: *mut c_void, edge: c_int, border: c_int);
     pub fn wxSashWindow_SetSashVisible(pObject: *mut c_void, edge: c_int, sash: c_int);
+    pub fn wxSashWindow_SashHitTest(pObject: *mut c_void, x: c_int, y: c_int, tolerance: c_int) -> c_int;
+    pub fn wxSashWindow_SizeWindows(pObject: *mut c_void);
+    pub fn wxSashWindow_InitColours(pObject: *mut c_void);
 
     // wxScreenDC
     pub fn wxScreenDC_Create() -> *mut c_void;
@@ -14927,12 +20253,16 @@ extern "C" {
     // wxScrollEvent
     pub fn wxScrollEvent_GetOrientation(pObject: *mut c_void) -> c_int;
     pub fn wxScrollEvent_GetPosition(pObject: *mut c_void) -> c_int;
+    pub fn wxScrollEvent_SetOrientation(pObject: *mut c_void, orient: c_int);
+    pub fn wxScrollEvent_SetPosition(pObject: *mut c_void, pos: c_int);
 
     // wxScrollWinEvent
     pub fn wxScrollWinEvent_GetOrientation(pObject: *mut c_void) -> c_int;
     pub fn wxScrollWinEvent_GetPosition(pObject: *mut c_void) -> c_int;
     pub fn wxScrollWinEvent_SetOrientation(pObject: *mut c_void, orient: c_int);
     pub fn wxScrollWinEvent_SetPosition(pObject: *mut c_void, pos: c_int);
+    pub fn wxScrollWinEvent_GetPixelOffset(pObject: *mut c_void) -> c_int;
+    pub fn wxScrollWinEvent_SetPixelOffset(pObject: *mut c_void, pixelOffset: c_int);
 
     // wxSearchCtrl
     pub fn wxSearchCtrl_Create(parent: *mut c_void, id: c_int, value: *mut c_void, x: c_int, y: c_int, width: c_int, height: c_int, style: c_int) -> *mut c_void;
@@ -14977,136 +20307,25 @@ extern "C" {
     pub fn wxSize_GetWidth(pObject: *mut c_void) -> c_int;
     pub fn wxSize_SetHeight(pObject: *mut c_void, height: c_int);
     pub fn wxSize_SetWidth(pObject: *mut c_void, width: c_int);
+    pub fn wxSize_CreateDefault() -> *mut c_void;
+    pub fn wxSize_DecBy(pObject: *mut c_void, delta_x: c_int, delta_y: c_int);
+    pub fn wxSize_DecByAmount(pObject: *mut c_void, amount: c_int);
+    pub fn wxSize_GetX(pObject: *mut c_void) -> c_int;
+    pub fn wxSize_GetY(pObject: *mut c_void) -> c_int;
+    pub fn wxSize_IncByAmount(pObject: *mut c_void, amount: c_int);
+    pub fn wxSize_IsEmpty(pObject: *mut c_void) -> c_int;
+    pub fn wxSize_Set(pObject: *mut c_void, new_x: c_int, new_y: c_int);
 
     // wxSizeEvent
     pub fn wxSizeEvent_GetSize(pObject: *mut c_void) -> *mut c_void;
-
-    // wxSizerFlags
-    pub fn wxSizerFlags_Create(proportion: c_int) -> *mut c_void;
-    pub fn wxSizerFlags_Delete(pObject: *mut c_void);
-    pub fn wxSizerFlags_Proportion(pObject: *mut c_void, proportion: c_int);
-    pub fn wxSizerFlags_Expand(pObject: *mut c_void);
-    pub fn wxSizerFlags_Align(pObject: *mut c_void, alignment: c_int);
-    pub fn wxSizerFlags_Border(pObject: *mut c_void, direction: c_int);
-    pub fn wxSizerFlags_BorderSize(pObject: *mut c_void, direction: c_int, borderInPixels: c_int);
-    pub fn wxSizerFlags_DoubleBorder(pObject: *mut c_void, direction: c_int);
-    pub fn wxSizerFlags_TripleBorder(pObject: *mut c_void, direction: c_int);
-    pub fn wxSizerFlags_HorzBorder(pObject: *mut c_void);
-    pub fn wxSizerFlags_DoubleHorzBorder(pObject: *mut c_void);
-    pub fn wxSizerFlags_Center(pObject: *mut c_void);
-    pub fn wxSizerFlags_CenterHorizontal(pObject: *mut c_void);
-    pub fn wxSizerFlags_CenterVertical(pObject: *mut c_void);
-    pub fn wxSizerFlags_Left(pObject: *mut c_void);
-    pub fn wxSizerFlags_Right(pObject: *mut c_void);
-    pub fn wxSizerFlags_Top(pObject: *mut c_void);
-    pub fn wxSizerFlags_Bottom(pObject: *mut c_void);
-    pub fn wxSizerFlags_Shaped(pObject: *mut c_void);
-    pub fn wxSizerFlags_FixedMinSize(pObject: *mut c_void);
-    pub fn wxSizerFlags_ReserveSpaceEvenIfHidden(pObject: *mut c_void);
-    pub fn wxSizerFlags_Flag(pObject: *mut c_void, flag: c_int);
-    pub fn wxSizerFlags_GetProportion(pObject: *mut c_void) -> c_int;
-    pub fn wxSizerFlags_GetFlags(pObject: *mut c_void) -> c_int;
-    pub fn wxSizerFlags_GetBorderInPixels(pObject: *mut c_void) -> c_int;
-    pub fn wxSizerFlags_GetDefaultBorderFractional() -> c_double;
-    pub fn wxSizerFlags_GetDefaultBorder() -> c_int;
-    pub fn wxSizerFlags_DisableConsistencyChecks();
-
-    // wxSizerItem
-    pub fn wxSizerItem_CalcMin(pObject: *mut c_void) -> *mut c_void;
-    pub fn wxSizerItem_SetMinSize(pObject: *mut c_void, size: *mut c_void);
-    pub fn wxSizerItem_Create(width: c_int, height: c_int, option: c_int, flag: c_int, border: c_int, userData: *mut c_void) -> *mut c_void;
-    pub fn wxSizerItem_CreateInSizer(sizer: *mut c_void, option: c_int, flag: c_int, border: c_int, userData: *mut c_void) -> *mut c_void;
-    pub fn wxSizerItem_CreateInWindow(window: *mut c_void, option: c_int, flag: c_int, border: c_int, userData: *mut c_void) -> *mut c_void;
-    pub fn wxSizerItem_GetBorder(pObject: *mut c_void) -> c_int;
-    pub fn wxSizerItem_GetFlag(pObject: *mut c_void) -> c_int;
-    pub fn wxSizerItem_GetMinSize(pObject: *mut c_void) -> *mut c_void;
-    pub fn wxSizerItem_GetPosition(pObject: *mut c_void) -> *mut c_void;
-    pub fn wxSizerItem_GetRatio(pObject: *mut c_void) -> c_float;
-    pub fn wxSizerItem_GetSize(pObject: *mut c_void) -> *mut c_void;
-    pub fn wxSizerItem_GetSizer(pObject: *mut c_void) -> *mut c_void;
-    pub fn wxSizerItem_GetUserData(pObject: *mut c_void) -> *mut c_void;
-    pub fn wxSizerItem_GetWindow(pObject: *mut c_void) -> *mut c_void;
-    pub fn wxSizerItem_IsSizer(pObject: *mut c_void) -> c_int;
-    pub fn wxSizerItem_IsSpacer(pObject: *mut c_void) -> c_int;
-    pub fn wxSizerItem_IsWindow(pObject: *mut c_void) -> c_int;
-    pub fn wxSizerItem_SetBorder(pObject: *mut c_void, border: c_int);
-    pub fn wxSizerItem_SetDimension(pObject: *mut c_void, x: c_int, y: c_int, width: c_int, height: c_int);
-    pub fn wxSizerItem_SetFlag(pObject: *mut c_void, flag: c_int);
-    pub fn wxSizerItem_SetFloatRatio(pObject: *mut c_void, ratio: c_float);
-    pub fn wxSizerItem_SetInitSize(pObject: *mut c_void, x: c_int, y: c_int);
-    pub fn wxSizerItem_SetRatio(pObject: *mut c_void, width: c_int, height: c_int);
-    pub fn wxSizerItem_AssignSizer(pObject: *mut c_void, sizer: *mut c_void);
-    pub fn wxSizerItem_AssignWindow(pObject: *mut c_void, window: *mut c_void);
-    pub fn wxSizerItem_Delete(pObject: *mut c_void);
-    pub fn wxSizerItem_DeleteWindows(pObject: *mut c_void);
-    pub fn wxSizerItem_DetachSizer(pObject: *mut c_void);
-    pub fn wxSizerItem_GetProportion(pObject: *mut c_void) -> c_int;
-    pub fn wxSizerItem_GetRect(pObject: *mut c_void) -> *mut c_void;
-    pub fn wxSizerItem_GetSpacer(pObject: *mut c_void) -> *mut c_void;
-    pub fn wxSizerItem_IsShown(pObject: *mut c_void) -> c_int;
-    pub fn wxSizerItem_SetProportion(pObject: *mut c_void, proportion: c_int);
-    pub fn wxSizerItem_AssignSpacer(pObject: *mut c_void, width: c_int, height: c_int);
-    pub fn wxSizerItem_Show(pObject: *mut c_void, show: c_int);
-
-    // wxSlider
-    pub fn wxSlider_ClearSel(pObject: *mut c_void);
-    pub fn wxSlider_ClearTicks(pObject: *mut c_void);
-    pub fn wxSlider_Create(parent: *mut c_void, id: c_int, init: c_int, minVal: c_int, maxVal: c_int, left: c_int, top: c_int, width: c_int, height: c_int, style: c_long) -> *mut c_void;
-    pub fn wxSlider_GetLineSize(pObject: *mut c_void) -> c_int;
-    pub fn wxSlider_GetMax(pObject: *mut c_void) -> c_int;
-    pub fn wxSlider_GetMin(pObject: *mut c_void) -> c_int;
-    pub fn wxSlider_GetPageSize(pObject: *mut c_void) -> c_int;
-    pub fn wxSlider_GetSelEnd(pObject: *mut c_void) -> c_int;
-    pub fn wxSlider_GetSelStart(pObject: *mut c_void) -> c_int;
-    pub fn wxSlider_GetThumbLength(pObject: *mut c_void) -> c_int;
-    pub fn wxSlider_GetTickFreq(pObject: *mut c_void) -> c_int;
-    pub fn wxSlider_GetValue(pObject: *mut c_void) -> c_int;
-    pub fn wxSlider_SetLineSize(pObject: *mut c_void, lineSize: c_int);
-    pub fn wxSlider_SetPageSize(pObject: *mut c_void, pageSize: c_int);
-    pub fn wxSlider_SetRange(pObject: *mut c_void, minValue: c_int, maxValue: c_int);
-    pub fn wxSlider_SetSelection(pObject: *mut c_void, minPos: c_int, maxPos: c_int);
-    pub fn wxSlider_SetThumbLength(pObject: *mut c_void, len: c_int);
-    pub fn wxSlider_SetTick(pObject: *mut c_void, tickPos: c_int);
-    pub fn wxSlider_SetTickFreq(pObject: *mut c_void, freq: c_int);
-    pub fn wxSlider_SetValue(pObject: *mut c_void, value: c_int);
-
-    // wxSpinButton
-    pub fn wxSpinButton_Create(parent: *mut c_void, id: c_int, left: c_int, top: c_int, width: c_int, height: c_int, style: c_long) -> *mut c_void;
-    pub fn wxSpinButton_SetIncrement(pObject: *mut c_void, value: c_int);
-    pub fn wxSpinButton_GetMax(pObject: *mut c_void) -> c_int;
-    pub fn wxSpinButton_GetMin(pObject: *mut c_void) -> c_int;
-    pub fn wxSpinButton_GetValue(pObject: *mut c_void) -> c_int;
-    pub fn wxSpinButton_SetRange(pObject: *mut c_void, minVal: c_int, maxVal: c_int);
-    pub fn wxSpinButton_SetValue(pObject: *mut c_void, val: c_int);
-
-    // wxSpinCtrl
-    pub fn wxSpinCtrl_Create(parent: *mut c_void, id: c_int, text: *mut c_void, left: c_int, top: c_int, width: c_int, height: c_int, style: c_long, minVal: c_int, maxVal: c_int, init: c_int) -> *mut c_void;
-    pub fn wxSpinCtrl_GetBase(pObject: *mut c_void) -> c_int;
-    pub fn wxSpinCtrl_SetBase(pObject: *mut c_void, base: c_int) -> c_int;
-    pub fn wxSpinCtrl_GetMax(pObject: *mut c_void) -> c_int;
-    pub fn wxSpinCtrl_GetMin(pObject: *mut c_void) -> c_int;
-    pub fn wxSpinCtrl_GetValue(pObject: *mut c_void) -> c_int;
-    pub fn wxSpinCtrl_SetRange(pObject: *mut c_void, min_val: c_int, max_val: c_int);
-    pub fn wxSpinCtrl_SetValue(pObject: *mut c_void, val: c_int);
-    pub fn wxSpinCtrl_SetIncrement(pObject: *mut c_void, inc: c_int);
-    pub fn wxSpinCtrl_SetValueString(pObject: *mut c_void, value: *mut c_void);
-
-    // wxSpinCtrlDouble
-    pub fn wxSpinCtrlDouble_Create(parent: *mut c_void, id: c_int, value: *mut c_void, x: c_int, y: c_int, width: c_int, height: c_int, style: c_int, min: c_double, max: c_double, initial: c_double, inc: c_double) -> *mut c_void;
-    pub fn wxSpinCtrlDouble_GetValue(self_: *mut c_void) -> c_double;
-    pub fn wxSpinCtrlDouble_SetValue(self_: *mut c_void, value: c_double);
-    pub fn wxSpinCtrlDouble_SetValueString(self_: *mut c_void, value: *mut c_void);
-    pub fn wxSpinCtrlDouble_SetRange(self_: *mut c_void, minVal: c_double, maxVal: c_double);
-    pub fn wxSpinCtrlDouble_GetMin(self_: *mut c_void) -> c_double;
-    pub fn wxSpinCtrlDouble_GetMax(self_: *mut c_void) -> c_double;
-    pub fn wxSpinCtrlDouble_SetIncrement(self_: *mut c_void, inc: c_double);
-    pub fn wxSpinCtrlDouble_GetIncrement(self_: *mut c_void) -> c_double;
-    pub fn wxSpinCtrlDouble_SetDigits(self_: *mut c_void, digits: c_uint);
-    pub fn wxSpinCtrlDouble_GetDigits(self_: *mut c_void) -> c_uint;
+    pub fn wxSizeEvent_CreateDefault() -> *mut c_void;
+    pub fn wxSizeEvent_GetRect(pObject: *mut c_void) -> *mut c_void;
 
     // wxSpinEvent
     pub fn wxSpinEvent_GetPosition(pObject: *mut c_void) -> c_int;
     pub fn wxSpinEvent_SetPosition(pObject: *mut c_void, pos: c_int);
+    pub fn wxSpinEvent_GetValue(pObject: *mut c_void) -> c_int;
+    pub fn wxSpinEvent_SetValue(pObject: *mut c_void, value: c_int);
 
     // wxSplashScreen
     pub fn wxSplashScreen_Create(bitmap: *mut c_void, splashStyle: c_long, milliseconds: c_int, parent: *mut c_void, id: c_int, left: c_int, top: c_int, width: c_int, height: c_int, style: c_long) -> *mut c_void;
@@ -15114,36 +20333,9 @@ extern "C" {
     pub fn wxSplashScreen_GetSplashStyle(pObject: *mut c_void) -> c_long;
     pub fn wxSplashScreen_GetTimeout(pObject: *mut c_void) -> c_int;
 
-    // wxSplitterWindow
-    pub fn wxSplitterWindow_Create(parent: *mut c_void, id: c_int, left: c_int, top: c_int, width: c_int, height: c_int, style: c_int) -> *mut c_void;
-    pub fn wxSplitterWindow_SashHitTest(pObject: *mut c_void, x: c_int, y: c_int) -> c_int;
-    pub fn wxSplitterWindow_SizeWindows(pObject: *mut c_void);
-    pub fn wxSplitterWindow_GetBorderSize(pObject: *mut c_void) -> c_int;
-    pub fn wxSplitterWindow_GetMinimumPaneSize(pObject: *mut c_void) -> c_int;
-    pub fn wxSplitterWindow_GetSashPosition(pObject: *mut c_void) -> c_int;
-    pub fn wxSplitterWindow_GetSashSize(pObject: *mut c_void) -> c_int;
-    pub fn wxSplitterWindow_GetSplitMode(pObject: *mut c_void) -> c_int;
-    pub fn wxSplitterWindow_GetWindow1(pObject: *mut c_void) -> *mut c_void;
-    pub fn wxSplitterWindow_GetWindow2(pObject: *mut c_void) -> *mut c_void;
-    pub fn wxSplitterWindow_Initialize(pObject: *mut c_void, window: *mut c_void);
-    pub fn wxSplitterWindow_IsSplit(pObject: *mut c_void) -> c_int;
-    pub fn wxSplitterWindow_ReplaceWindow(pObject: *mut c_void, winOld: *mut c_void, winNew: *mut c_void) -> c_int;
-    pub fn wxSplitterWindow_SetBorderSize(pObject: *mut c_void, width: c_int);
-    pub fn wxSplitterWindow_SetMinimumPaneSize(pObject: *mut c_void, min: c_int);
-    pub fn wxSplitterWindow_SetSashPosition(pObject: *mut c_void, position: c_int, redraw: c_int);
-    pub fn wxSplitterWindow_SetSplitMode(pObject: *mut c_void, mode: c_int);
-    pub fn wxSplitterWindow_SplitHorizontally(pObject: *mut c_void, window1: *mut c_void, window2: *mut c_void, sashPosition: c_int) -> c_int;
-    pub fn wxSplitterWindow_SplitVertically(pObject: *mut c_void, window1: *mut c_void, window2: *mut c_void, sashPosition: c_int) -> c_int;
-    pub fn wxSplitterWindow_Unsplit(pObject: *mut c_void, toRemove: *mut c_void) -> c_int;
-    pub fn wxSplitterWindow_GetSashGravity(pObject: *mut c_void) -> c_double;
-    pub fn wxSplitterWindow_SetSashGravity(pObject: *mut c_void, gravity: c_double);
-    pub fn wxSplitterWindow_UpdateSize(pObject: *mut c_void);
-    pub fn wxSplitterWindow_SetSashInvisible(pObject: *mut c_void, invisible: c_int);
-    pub fn wxSplitterWindow_IsSashInvisible(pObject: *mut c_void) -> c_int;
-    pub fn wxSplitterWindow_GetDefaultSashSize(pObject: *mut c_void) -> c_int;
-
     // wxStaticBitmap
     pub fn wxStaticBitmap_Create(parent: *mut c_void, id: c_int, bitmap: *mut c_void, left: c_int, top: c_int, width: c_int, height: c_int, style: c_int) -> *mut c_void;
+    pub fn wxStaticBitmap_CreateWithBundle(parent: *mut c_void, id: c_int, bitmap: *mut c_void, left: c_int, top: c_int, width: c_int, height: c_int, style: c_int) -> *mut c_void;
     pub fn wxStaticBitmap_Delete(pObject: *mut c_void);
     pub fn wxStaticBitmap_GetBitmap(pObject: *mut c_void, ref_: *mut c_void);
     pub fn wxStaticBitmap_GetIcon(pObject: *mut c_void, ref_: *mut c_void);
@@ -15187,14 +20379,6 @@ extern "C" {
     pub fn wxStaticText_Wrap(self_: *mut c_void, width: c_int);
     pub fn wxStaticText_IsEllipsized(self_: *mut c_void) -> c_int;
 
-    // wxStopWatch
-    pub fn wxStopWatch_Create() -> *mut c_void;
-    pub fn wxStopWatch_Delete(pObject: *mut c_void);
-    pub fn wxStopWatch_Start(pObject: *mut c_void, msec: c_int);
-    pub fn wxStopWatch_Pause(pObject: *mut c_void);
-    pub fn wxStopWatch_Resume(pObject: *mut c_void);
-    pub fn wxStopWatch_Time(pObject: *mut c_void) -> c_int;
-
     // wxStreamToTextRedirector
     pub fn wxStreamToTextRedirector_Create(textctrl: *mut c_void) -> *mut c_void;
     pub fn wxStreamToTextRedirector_Delete(pObject: *mut c_void);
@@ -15209,6 +20393,101 @@ extern "C" {
     pub fn wxString_ToLong(pObject: *mut c_void, value: *mut c_long) -> c_int;
     pub fn wxString_ToLongLong(pObject: *mut c_void, value: *mut i64) -> c_int;
     pub fn wxString_ToDouble(pObject: *mut c_void, value: *mut c_double) -> c_int;
+    pub fn wxString_CreateDefault() -> *mut c_void;
+    pub fn wxString_CreateFromChar(ch: c_int, count: c_int) -> *mut c_void;
+    pub fn wxString_CreateCopy(str: *mut c_void) -> *mut c_void;
+    pub fn wxString_CreateCopyLen(str: *mut c_void, len: c_int) -> *mut c_void;
+    pub fn wxString_CreateCopySub(str: *mut c_void, pos: c_int, len: c_int) -> *mut c_void;
+    pub fn wxString_CreateRange(first: *const c_char, last: *const c_char) -> *mut c_void;
+    pub fn wxString_CreateRepeat(count: c_int, ch: c_int) -> *mut c_void;
+    pub fn wxString_Len(pObject: *mut c_void) -> usize;
+    pub fn wxString_IsEmpty(pObject: *mut c_void) -> c_int;
+    pub fn wxString_IsNull(pObject: *mut c_void) -> c_int;
+    pub fn wxString_IsAscii(pObject: *mut c_void) -> c_int;
+    pub fn wxString_IsNumber(pObject: *mut c_void) -> c_int;
+    pub fn wxString_IsWord(pObject: *mut c_void) -> c_int;
+    pub fn wxString_Clear(pObject: *mut c_void);
+    pub fn wxString_Empty(pObject: *mut c_void);
+    pub fn wxString_Alloc(pObject: *mut c_void, len: c_int) -> c_int;
+    pub fn wxString_Shrink(pObject: *mut c_void) -> c_int;
+    pub fn wxString_Truncate(pObject: *mut c_void, len: c_int);
+    pub fn wxString_Mid(pObject: *mut c_void, first: c_int, count: c_int) -> *mut c_void;
+    pub fn wxString_Left(pObject: *mut c_void, count: c_int) -> *mut c_void;
+    pub fn wxString_Right(pObject: *mut c_void, count: c_int) -> *mut c_void;
+    pub fn wxString_SubString(pObject: *mut c_void, from: c_int, to: c_int) -> *mut c_void;
+    pub fn wxString_Strip(pObject: *mut c_void, where_: c_int) -> *mut c_void;
+    pub fn wxString_Clone(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxString_Find(pObject: *mut c_void, other: *mut c_void) -> c_int;
+    pub fn wxString_FindStr(pObject: *mut c_void, pattern: *const c_char) -> c_int;
+    pub fn wxString_FindChar(pObject: *mut c_void, ch: c_int, from_end: c_int) -> c_int;
+    pub fn wxString_First(pObject: *mut c_void, ch: c_int) -> c_int;
+    pub fn wxString_FirstStr(pObject: *mut c_void, str: *mut c_void) -> c_int;
+    pub fn wxString_Last(pObject: *mut c_void, ch: c_int) -> c_int;
+    pub fn wxString_LastChar(pObject: *mut c_void) -> c_int;
+    pub fn wxString_Index(pObject: *mut c_void, ch: c_int) -> c_int;
+    pub fn wxString_Freq(pObject: *mut c_void, ch: c_int) -> c_int;
+    pub fn wxString_Contains(pObject: *mut c_void, str: *mut c_void) -> c_int;
+    pub fn wxString_StartsWith(pObject: *mut c_void, prefix: *mut c_void, rest: *mut c_void) -> c_int;
+    pub fn wxString_EndsWith(pObject: *mut c_void, suffix: *mut c_void, rest: *mut c_void) -> c_int;
+    pub fn wxString_Matches(pObject: *mut c_void, mask: *mut c_void) -> c_int;
+    pub fn wxString_After(pObject: *mut c_void, ch: c_int) -> *mut c_void;
+    pub fn wxString_AfterFirst(pObject: *mut c_void, ch: c_int) -> *mut c_void;
+    pub fn wxString_AfterLast(pObject: *mut c_void, ch: c_int) -> *mut c_void;
+    pub fn wxString_Before(pObject: *mut c_void, ch: c_int) -> *mut c_void;
+    pub fn wxString_BeforeFirst(pObject: *mut c_void, ch: c_int, rest: *mut c_void) -> *mut c_void;
+    pub fn wxString_BeforeLast(pObject: *mut c_void, ch: c_int, rest: *mut c_void) -> *mut c_void;
+    pub fn wxString_GetChar(pObject: *mut c_void, index: c_int) -> c_int;
+    pub fn wxString_SetChar(pObject: *mut c_void, index: c_int, ch: c_int);
+    pub fn wxString_Cmp(pObject: *mut c_void, other: *mut c_void) -> c_int;
+    pub fn wxString_CmpStr(pObject: *mut c_void, text: *const c_char) -> c_int;
+    pub fn wxString_CmpNoCase(pObject: *mut c_void, other: *mut c_void) -> c_int;
+    pub fn wxString_IsSameAs(pObject: *mut c_void, str: *mut c_void, compare_with_case: c_int) -> c_int;
+    pub fn wxString_IsSameAsStr(pObject: *mut c_void, str: *const c_char, compare_with_case: c_int) -> c_int;
+    pub fn wxString_IsSameAsChar(pObject: *mut c_void, ch: c_int, compare_with_case: c_int) -> c_int;
+    pub fn wxString_Upper(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxString_Lower(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxString_Capitalize(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxString_MakeUpper(pObject: *mut c_void);
+    pub fn wxString_MakeLower(pObject: *mut c_void);
+    pub fn wxString_MakeCapitalized(pObject: *mut c_void);
+    pub fn wxString_UpperCase(pObject: *mut c_void);
+    pub fn wxString_LowerCase(pObject: *mut c_void);
+    pub fn wxString_Trim(pObject: *mut c_void, from_right: c_int);
+    pub fn wxString_Pad(pObject: *mut c_void, count: c_int, ch_pad: c_int, from_right: c_int);
+    pub fn wxString_Append(pObject: *mut c_void, str: *mut c_void);
+    pub fn wxString_AppendStr(pObject: *mut c_void, text: *const c_char);
+    pub fn wxString_AppendStrLen(pObject: *mut c_void, text: *const c_char, len: c_int);
+    pub fn wxString_AppendChar(pObject: *mut c_void, ch: c_int, count: c_int);
+    pub fn wxString_Prepend(pObject: *mut c_void, str: *mut c_void);
+    pub fn wxString_Replace(pObject: *mut c_void, old_text: *mut c_void, new_text: *mut c_void, replace_all: c_int) -> c_int;
+    pub fn wxString_Remove(pObject: *mut c_void, pos: c_int);
+    pub fn wxString_RemoveRange(pObject: *mut c_void, start: c_int, len: c_int);
+    pub fn wxString_RemoveLast(pObject: *mut c_void, count: c_int);
+    pub fn wxString_AssignFromUTF8(pObject: *mut c_void, utf8: *const c_char, len: c_int);
+    pub fn wxString_AssignFromUTF8Unchecked(pObject: *mut c_void, utf8: *const c_char, len: c_int);
+    pub fn wxString_ToInt(pObject: *mut c_void, value: *mut c_int) -> c_int;
+    pub fn wxString_ToUInt(pObject: *mut c_void, value: *mut c_uint) -> c_int;
+    pub fn wxString_ToULong(pObject: *mut c_void, value: *mut c_ulong) -> c_int;
+    pub fn wxString_ToULongLong(pObject: *mut c_void, value: *mut i64) -> c_int;
+    pub fn wxString_ToCLong(pObject: *mut c_void, value: *mut c_long) -> c_int;
+    pub fn wxString_ToCULong(pObject: *mut c_void, value: *mut c_ulong) -> c_int;
+    pub fn wxString_ToCDouble(pObject: *mut c_void, value: *mut c_double) -> c_int;
+    pub fn wxString_ToAscii(pObject: *mut c_void, replace_with: c_int) -> *mut c_void;
+    pub fn wxString_To8BitData(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxString_ToUTF8(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxString_From8BitData(data: *const c_char) -> *mut c_void;
+    pub fn wxString_From8BitDataLen(data: *const c_char, len: c_int) -> *mut c_void;
+    pub fn wxString_FromAscii(ascii: c_int) -> *mut c_void;
+    pub fn wxString_FromAsciiStr(ascii: *const c_char) -> *mut c_void;
+    pub fn wxString_FromAsciiStrLen(ascii: *const c_char, len: c_int) -> *mut c_void;
+    pub fn wxString_FromDouble(value: c_double) -> *mut c_void;
+    pub fn wxString_FromDoublePrecision(value: c_double, precision: c_int) -> *mut c_void;
+    pub fn wxString_FromCDouble(value: c_double) -> *mut c_void;
+    pub fn wxString_FromCDoublePrecision(value: c_double, precision: c_int) -> *mut c_void;
+    pub fn wxString_FromUTF8(utf8: *const c_char) -> *mut c_void;
+    pub fn wxString_FromUTF8Len(utf8: *const c_char, len: c_int) -> *mut c_void;
+    pub fn wxString_FromUTF8Unchecked(utf8: *const c_char) -> *mut c_void;
+    pub fn wxString_FromUTF8UncheckedLen(utf8: *const c_char, len: c_int) -> *mut c_void;
 
     // wxStringClientData
     pub fn wxStringClientData_Create() -> *mut c_void;
@@ -15233,6 +20512,7 @@ extern "C" {
     pub fn wxSystemSettings_GetFont(index: c_int, ref_: *mut c_void);
     pub fn wxSystemSettings_GetMetric(index: c_int) -> c_int;
     pub fn wxSystemSettings_GetScreenType() -> c_int;
+    pub fn wxSystemSettings_SetScreenType(screen: c_int);
     pub fn wxSystemSettings_SelectLightDark(colForLight: *mut c_void, colForDark: *mut c_void) -> *mut c_void;
 
     // wxSystemAppearance
@@ -15242,15 +20522,6 @@ extern "C" {
     pub fn wxSystemAppearance_IsUsingDarkBackground(pObject: *mut c_void) -> c_int;
     pub fn wxSystemAppearance_GetName(pObject: *mut c_void) -> *mut c_void;
     pub fn wxSystemAppearance_Delete(pObject: *mut c_void);
-
-    // wxTaskBarIcon
-    pub fn wxTaskBarIcon_Create() -> *mut c_void;
-    pub fn wxTaskBarIcon_Delete(pObject: *mut c_void);
-    pub fn wxTaskBarIcon_IsIconInstalled(pObject: *mut c_void) -> c_int;
-    pub fn wxTaskBarIcon_IsOk(pObject: *mut c_void) -> c_int;
-    pub fn wxTaskBarIcon_PopupMenu(pObject: *mut c_void, menu: *mut c_void) -> c_int;
-    pub fn wxTaskBarIcon_RemoveIcon(pObject: *mut c_void) -> c_int;
-    pub fn wxTaskBarIcon_SetIcon(pObject: *mut c_void, icon: *mut c_void, text: *mut c_void) -> c_int;
 
     // wxTextDataObject
     pub fn TextDataObject_Create(text: *mut c_void) -> *mut c_void;
@@ -15265,6 +20536,9 @@ extern "C" {
     pub fn wxTextEntryDialog_SetHint(pObject: *mut c_void, hint: *mut c_void);
     pub fn wxTextEntryDialog_GetValue(pObject: *mut c_void) -> *mut c_void;
     pub fn wxTextEntryDialog_SetValue(pObject: *mut c_void, value: *mut c_void);
+    pub fn wxTextEntryDialog_ForceUpper(pObject: *mut c_void);
+    pub fn wxTextEntryDialog_GetTextValidator(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxTextEntryDialog_SetMaxLength(pObject: *mut c_void, len: c_ulong);
 
     // wxPasswordEntryDialog
     pub fn wxPasswordEntryDialog_Create(parent: *mut c_void, message: *mut c_void, caption: *mut c_void, value: *mut c_void, style: c_long, x: c_int, y: c_int) -> *mut c_void;
@@ -15286,27 +20560,15 @@ extern "C" {
     pub fn wxTextValidator_GetStyle(pObject: *mut c_void) -> c_int;
     pub fn wxTextValidator_OnChar(pObject: *mut c_void, event: *mut c_void);
     pub fn wxTextValidator_SetStyle(pObject: *mut c_void, style: c_int);
-
-    // wxTimer
-    pub fn wxTimer_Create(parent: *mut c_void, id: c_int) -> *mut c_void;
-    pub fn wxTimer_SetOwner(pObject: *mut c_void, owner: *mut c_void, timerid: c_int);
-    pub fn wxTimer_StartOnce(pObject: *mut c_void, milliseconds: c_int) -> c_int;
-    pub fn wxTimer_Delete(pObject: *mut c_void);
-    pub fn wxTimer_GetInterval(pObject: *mut c_void) -> c_int;
-    pub fn wxTimer_IsOneShot(pObject: *mut c_void) -> c_int;
-    pub fn wxTimer_IsRunning(pObject: *mut c_void) -> c_int;
-    pub fn wxTimer_Start(pObject: *mut c_void, interval: c_int, oneShot: c_int) -> c_int;
-    pub fn wxTimer_Stop(pObject: *mut c_void);
-    pub fn wxTimer_SetOnNotify(pObject: *mut c_void, pFunction: *mut c_void);
+    pub fn wxTextValidator_AddCharExcludes(pObject: *mut c_void, chars: *mut c_void);
+    pub fn wxTextValidator_AddExclude(pObject: *mut c_void, exclude: *mut c_void);
+    pub fn wxTextValidator_AddInclude(pObject: *mut c_void, include: *mut c_void);
+    pub fn wxTextValidator_GetTextEntry(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxTextValidator_IsValid(pObject: *mut c_void, str: *mut c_void) -> *mut c_void;
 
     // wxTimerEvent
     pub fn wxTimerEvent_GetInterval(pObject: *mut c_void) -> c_int;
-
-    // wxTipWindow
-    pub fn wxTipWindow_Close(pObject: *mut c_void);
-    pub fn wxTipWindow_Create(parent: *mut c_void, text: *mut c_void, maxLength: c_int) -> *mut c_void;
-    pub fn wxTipWindow_SetBoundingRect(pObject: *mut c_void, x: c_int, y: c_int, width: c_int, height: c_int);
-    pub fn wxTipWindow_SetTipWindowPtr(pObject: *mut c_void, windowPtr: *mut c_void);
+    pub fn wxTimerEvent_GetTimer(pObject: *mut c_void) -> *mut c_void;
 
     // wxToggleButton
     pub fn wxToggleButton_Create(parent: *mut c_void, id: c_int, label: *mut c_void, x: c_int, y: c_int, width: c_int, height: c_int, style: c_int) -> *mut c_void;
@@ -15339,6 +20601,32 @@ extern "C" {
     pub fn wxToolBarBase_SetToolSeparation(pObject: *mut c_void, separation: c_int);
     pub fn wxToolBarBase_SetToolShortHelp(pObject: *mut c_void, toolid: c_int, helpString: *mut c_void);
     pub fn wxToolBarBase_ToggleTool(pObject: *mut c_void, toolid: c_int, toggle: c_int);
+    pub fn wxToolBarBase_FindById(pObject: *mut c_void, toolid: c_int) -> *mut c_void;
+    pub fn wxToolBarBase_GetToolByPos(pObject: *mut c_void, pos: c_int) -> *mut c_void;
+    pub fn wxToolBarBase_GetDirection(pObject: *mut c_void) -> c_int;
+    pub fn wxToolBarBase_GetMargins(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxToolBarBase_GetMaxCols(pObject: *mut c_void) -> c_int;
+    pub fn wxToolBarBase_GetMaxRows(pObject: *mut c_void) -> c_int;
+    pub fn wxToolBarBase_SetMaxRowsCols(pObject: *mut c_void, rows: c_int, cols: c_int);
+    pub fn wxToolBarBase_ClearTools(pObject: *mut c_void);
+    pub fn wxToolBarBase_DeleteToolByPos(pObject: *mut c_void, pos: usize) -> c_int;
+    pub fn wxToolBarBase_FindControl(pObject: *mut c_void, toolid: c_int) -> *mut c_void;
+    pub fn wxToolBarBase_GetToolBitmapSize(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxToolBarBase_GetToolClientData(pObject: *mut c_void, toolid: c_int) -> *mut c_void;
+    pub fn wxToolBarBase_GetToolLongHelp(pObject: *mut c_void, toolid: c_int) -> *mut c_void;
+    pub fn wxToolBarBase_GetToolMargins(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxToolBarBase_GetToolPos(pObject: *mut c_void, id: c_int) -> c_int;
+    pub fn wxToolBarBase_GetToolSeparation(pObject: *mut c_void) -> c_int;
+    pub fn wxToolBarBase_GetToolShortHelp(pObject: *mut c_void, toolid: c_int) -> *mut c_void;
+    pub fn wxToolBarBase_GetToolSize(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxToolBarBase_InsertSeparator(pObject: *mut c_void, pos: usize) -> *mut c_void;
+    pub fn wxToolBarBase_InsertStretchableSpace(pObject: *mut c_void, pos: usize) -> *mut c_void;
+    pub fn wxToolBarBase_OnLeftClick(pObject: *mut c_void, toolid: c_int, toggleDown: c_int) -> c_int;
+    pub fn wxToolBarBase_OnMouseEnter(pObject: *mut c_void, toolid: c_int);
+    pub fn wxToolBarBase_OnRightClick(pObject: *mut c_void, toolid: c_int, x: c_long, y: c_long);
+    pub fn wxToolBarBase_SetToggle(pObject: *mut c_void, toolid: c_int, toggle: c_int);
+    pub fn wxToolBarBase_SetToolLongHelp(pObject: *mut c_void, toolid: c_int, helpString: *mut c_void);
+    pub fn wxToolBarBase_SetToolPacking(pObject: *mut c_void, packing: c_int);
 
     // wxTreeItemData
     pub fn wxTreeItemData_Create() -> *mut c_void;
@@ -15351,6 +20639,7 @@ extern "C" {
     pub fn wxTreeListItem_Delete(pObject: *mut c_void);
     pub fn wxTreeListItem_IsOk(pObject: *mut c_void) -> c_int;
     pub fn wxTreeListItem_Clone(pObject: *mut c_void) -> *mut c_void;
+    pub fn wxTreeListItem_Unset(pObject: *mut c_void);
 
     // wxTreeListEvent
     pub fn wxTreeListEvent_GetItem(pObject: *mut c_void, result: *mut c_void);
@@ -15370,6 +20659,18 @@ extern "C" {
     pub fn wxUpdateUIEvent_GetSetText(pObject: *mut c_void) -> c_int;
     pub fn wxUpdateUIEvent_GetText(pObject: *mut c_void) -> *mut c_void;
     pub fn wxUpdateUIEvent_SetText(pObject: *mut c_void, text: *mut c_void);
+    pub fn wxUpdateUIEvent_Allow3rdState(pObject: *mut c_void, b: c_int);
+    pub fn wxUpdateUIEvent_DisallowCheck(pObject: *mut c_void);
+    pub fn wxUpdateUIEvent_Get3StateValue(pObject: *mut c_void) -> c_int;
+    pub fn wxUpdateUIEvent_GetSetShown(pObject: *mut c_void) -> c_int;
+    pub fn wxUpdateUIEvent_GetShown(pObject: *mut c_void) -> c_int;
+    pub fn wxUpdateUIEvent_Is3State(pObject: *mut c_void) -> c_int;
+    pub fn wxUpdateUIEvent_IsCheckable(pObject: *mut c_void) -> c_int;
+    pub fn wxUpdateUIEvent_Show(pObject: *mut c_void, show: c_int);
+    pub fn wxUpdateUIEvent_GetMode() -> c_int;
+    pub fn wxUpdateUIEvent_GetUpdateInterval() -> c_long;
+    pub fn wxUpdateUIEvent_ResetUpdateTime();
+    pub fn wxUpdateUIEvent_SetUpdateInterval(updateInterval: c_long);
 
     // wxValidator
     pub fn wxValidator_Create() -> *mut c_void;
@@ -15389,23 +20690,6 @@ extern "C" {
     // wxVariantData
     pub fn wxVariantData_SetOnEq(pObject: *mut c_void, pFunction: *mut c_void);
     pub fn wxVariantData_SetOnGetType(pObject: *mut c_void, pFunction: *mut c_void);
-
-    // wxView
-    pub fn wxView_SetOnOnDraw(pObject: *mut c_void, pFunction: *mut c_void);
-    pub fn wxView_SetOnOnClose(pObject: *mut c_void, pFunction: *mut c_void);
-    pub fn wxView_SetOnOnCreate(pObject: *mut c_void, pFunction: *mut c_void);
-    pub fn wxView_SetOnOnUpdate(pObject: *mut c_void, pFunction: *mut c_void);
-    pub fn wxView_SetOnOnCreateWithData(pObject: *mut c_void, pFunction: *mut c_void, data: *mut c_void);
-    pub fn wxView_SetOnCreateResult(pObject: *mut c_void, result: c_int);
-    pub fn wxView_SetOnOnCloseWithData(pObject: *mut c_void, pFunction: *mut c_void, data: *mut c_void);
-    pub fn wxView_SetOnCloseResult(pObject: *mut c_void, result: c_int);
-    pub fn wxView_Activate(pObject: *mut c_void, activate: c_int);
-    pub fn wxView_GetDocument(pObject: *mut c_void) -> *mut c_void;
-    pub fn wxView_GetFrame(pObject: *mut c_void) -> *mut c_void;
-    pub fn wxView_SetDocument(pObject: *mut c_void, doc: *mut c_void);
-    pub fn wxView_SetFrame(pObject: *mut c_void, frame: *mut c_void);
-    pub fn wxView_Close(pObject: *mut c_void, deleteWindow: c_int) -> c_int;
-    pub fn wxView_CloseDefault(pObject: *mut c_void) -> c_int;
 
     // wxWebViewEvent
     pub fn wxWebViewEvent_GetURL(pObject: *mut c_void) -> *mut c_void;

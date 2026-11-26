@@ -48,12 +48,100 @@ impl WxWindow for RibbonPanel {}
 impl WxEvtHandler for RibbonPanel {}
 impl WxRibbonPanel for RibbonPanel {}
 
+use crate::bitmap::Bitmap;
+use crate::bitmap_bundle::BitmapBundle;
 use crate::ribbon_art_provider::RibbonArtProvider;
 use crate::support::Rect;
 use crate::support::WxStr;
+use crate::support::take_cstring;
 use crate::support::take_string;
 
 impl RibbonPanel {
+    pub fn get_expanded_dummy(&self) -> Option<RibbonPanel> {
+        let ptr = unsafe { sys::wxRibbonPanel_GetExpandedDummy(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(RibbonPanel::from_raw(ptr))
+        }
+    }
+
+    pub fn get_expanded_panel(&self) -> Option<RibbonPanel> {
+        let ptr = unsafe { sys::wxRibbonPanel_GetExpandedPanel(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(RibbonPanel::from_raw(ptr))
+        }
+    }
+
+    pub fn get_flags(&self) -> i64 {
+        unsafe { sys::wxRibbonPanel_GetFlags(self.as_ptr()) as i64 }
+    }
+
+    pub fn hide_if_expanded(&self) {
+        unsafe { sys::wxRibbonPanel_HideIfExpanded(self.as_ptr()) }
+    }
+
+    pub fn has_ext_button(&self) -> bool {
+        unsafe { sys::wxRibbonPanel_HasExtButton(self.as_ptr()) != 0 }
+    }
+
+    pub fn set_key_tip(&self, keytip: impl AsRef<str>) {
+        let keytip_wx = WxStr::new(keytip.as_ref());
+        unsafe { sys::wxRibbonPanel_SetKeyTip(self.as_ptr(), keytip_wx.as_ptr()) }
+    }
+
+    pub fn get_key_tip(&self) -> String {
+        take_cstring(unsafe { sys::wxRibbonPanel_GetKeyTip(self.as_ptr()) })
+    }
+
+    pub fn get_ext_button_key_tip(&self) -> String {
+        take_cstring(unsafe { sys::wxRibbonPanel_GetExtButtonKeyTip(self.as_ptr()) })
+    }
+
+    pub fn get_ext_button_rect(&self, x: *mut i32, y: *mut i32, width: *mut i32, height: *mut i32) {
+        unsafe { sys::wxRibbonPanel_GetExtButtonRect(self.as_ptr(), x as *mut c_int, y as *mut c_int, width as *mut c_int, height as *mut c_int) }
+    }
+
+    pub fn get_minimised_icon(&self) -> Option<Bitmap> {
+        let ptr = unsafe { sys::wxRibbonPanel_GetMinimisedIcon(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Bitmap::from_raw(ptr))
+        }
+    }
+
+    pub fn get_minimised_icon_bundle(&self) -> Option<BitmapBundle> {
+        let ptr = unsafe { sys::wxRibbonPanel_GetMinimisedIconBundle(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(BitmapBundle::from_raw(ptr))
+        }
+    }
+
+    pub fn has_focusable_items(&self) -> bool {
+        unsafe { sys::wxRibbonPanel_HasFocusableItems(self.as_ptr()) != 0 }
+    }
+
+    pub fn focus_first_item(&self) -> bool {
+        unsafe { sys::wxRibbonPanel_FocusFirstItem(self.as_ptr()) != 0 }
+    }
+
+    pub fn focus_last_item(&self) -> bool {
+        unsafe { sys::wxRibbonPanel_FocusLastItem(self.as_ptr()) != 0 }
+    }
+
+    pub fn clear_focused_item(&self) {
+        unsafe { sys::wxRibbonPanel_ClearFocusedItem(self.as_ptr()) }
+    }
+
+    pub fn activate_focused_item(&self, dropdown: bool) {
+        unsafe { sys::wxRibbonPanel_ActivateFocusedItem(self.as_ptr(), dropdown as c_int) }
+    }
+
     pub fn new(parent: &impl WxWindow, label: impl AsRef<str>, icon: &impl WxBitmap) -> Self {
         let label_wx = WxStr::new(label.as_ref());
         let ptr = unsafe { sys::wxRibbonPanel_Create(parent.as_ptr(), -1, label_wx.as_ptr(), icon.as_ptr(), Rect::default().x as c_int, Rect::default().y as c_int, Rect::default().width as c_int, Rect::default().height as c_int, 0) };

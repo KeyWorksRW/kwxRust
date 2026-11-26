@@ -44,6 +44,10 @@ impl WxObject for StopWatch {
 
 impl WxStopWatch for StopWatch {}
 impl StopWatch {
+    pub fn time_in_micro(&self) -> i64 {
+        unsafe { sys::wxStopWatch_TimeInMicro(self.as_ptr()) as i64 }
+    }
+
     pub fn new() -> Self {
         let ptr = unsafe { sys::wxStopWatch_Create() };
         assert!(!ptr.is_null(), "wxStopWatch_Create returned null");

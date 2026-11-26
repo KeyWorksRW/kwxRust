@@ -44,6 +44,7 @@ impl WxObject for RichTextStyleOrganiserDialog {
 
 impl WxDialog for RichTextStyleOrganiserDialog {}
 impl WxTopLevelWindow for RichTextStyleOrganiserDialog {}
+impl WxNonOwnedWindow for RichTextStyleOrganiserDialog {}
 impl WxWindow for RichTextStyleOrganiserDialog {}
 impl WxEvtHandler for RichTextStyleOrganiserDialog {}
 impl WxRichTextStyleOrganiserDialog for RichTextStyleOrganiserDialog {}
@@ -142,6 +143,14 @@ impl RichTextStyleOrganiserDialog {
 
     pub fn apply_style(&self, ctrl: &impl WxRichTextCtrl) -> bool {
         unsafe { sys::wxRichTextStyleOrganiserDialog_ApplyStyle(self.as_ptr(), ctrl.as_ptr()) != 0 }
+    }
+
+    pub fn set_show_tool_tips(show: bool) {
+        unsafe { sys::wxRichTextStyleOrganiserDialog_SetShowToolTips(show as c_int) }
+    }
+
+    pub fn show_tool_tips() -> bool {
+        unsafe { sys::wxRichTextStyleOrganiserDialog_ShowToolTips() != 0 }
     }
 
 }

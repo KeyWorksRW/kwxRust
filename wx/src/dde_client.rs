@@ -61,5 +61,25 @@ impl DDEClient {
         }
     }
 
+    pub fn create_default() -> Self {
+        let ptr = unsafe { sys::wxDDEClient_CreateDefault() };
+        assert!(!ptr.is_null(), "wxDDEClient_CreateDefault returned null");
+        Self::from_raw(ptr)
+    }
+
+    pub fn valid_host(&self, host: impl AsRef<str>) -> bool {
+        let host_wx = WxStr::new(host.as_ref());
+        unsafe { sys::wxDDEClient_ValidHost(self.as_ptr(), host_wx.as_ptr()) != 0 }
+    }
+
+    pub fn on_make_connection(&self) -> Option<ConnectionBase> {
+        let ptr = unsafe { sys::wxDDEClient_OnMakeConnection(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(ConnectionBase::from_raw(ptr))
+        }
+    }
+
 }
 

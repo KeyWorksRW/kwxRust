@@ -111,5 +111,14 @@ impl RichTextStyleDefinition {
         unsafe { sys::wxRichTextStyleDefinition_SetProperties(self.as_ptr(), props.as_ptr()) }
     }
 
+    pub fn clone(&self) -> Option<RichTextStyleDefinition> {
+        let ptr = unsafe { sys::wxRichTextStyleDefinition_Clone(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(RichTextStyleDefinition::from_raw(ptr))
+        }
+    }
+
 }
 

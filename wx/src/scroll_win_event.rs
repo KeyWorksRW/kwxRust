@@ -62,5 +62,13 @@ impl ScrollWinEvent {
         unsafe { sys::wxScrollWinEvent_SetPosition(self.as_ptr(), pos as c_int) }
     }
 
+    pub fn get_pixel_offset(&self) -> i32 {
+        unsafe { sys::wxScrollWinEvent_GetPixelOffset(self.as_ptr()) as i32 }
+    }
+
+    pub fn set_pixel_offset(&self, pixel_offset: i32) {
+        unsafe { sys::wxScrollWinEvent_SetPixelOffset(self.as_ptr(), pixel_offset as c_int) }
+    }
+
 }
 

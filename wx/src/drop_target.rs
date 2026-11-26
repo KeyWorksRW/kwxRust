@@ -43,6 +43,7 @@ impl WxObject for DropTarget {
 }
 
 impl WxDropTarget for DropTarget {}
+use crate::data_format::DataFormat;
 use crate::data_object::DataObject;
 
 impl DropTarget {
@@ -61,6 +62,27 @@ impl DropTarget {
 
     pub fn set_data_object(&self, data_object: &impl WxDataObject) {
         unsafe { sys::wxDropTarget_SetDataObject(self.as_ptr(), data_object.as_ptr()) }
+    }
+
+    pub fn on_drop(&self, x_coord: i32, y_coord: i32) -> bool {
+        unsafe { sys::wxDropTarget_OnDrop(self.as_ptr(), x_coord as c_int, y_coord as c_int) != 0 }
+    }
+
+    pub fn get_default_action(&self) -> i32 {
+        unsafe { sys::wxDropTarget_GetDefaultAction(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_matching_pair(&self) -> Option<DataFormat> {
+        let ptr = unsafe { sys::wxDropTarget_GetMatchingPair(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(DataFormat::from_raw(ptr))
+        }
+    }
+
+    pub fn on_leave(&self) {
+        unsafe { sys::wxDropTarget_OnLeave(self.as_ptr()) }
     }
 
     pub fn new(p_object: *mut c_void) -> Self {

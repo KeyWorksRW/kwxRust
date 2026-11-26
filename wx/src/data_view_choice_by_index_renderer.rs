@@ -47,6 +47,8 @@ impl WxDataViewCustomRenderer for DataViewChoiceByIndexRenderer {}
 impl WxDataViewRenderer for DataViewChoiceByIndexRenderer {}
 impl WxDataViewChoiceByIndexRenderer for DataViewChoiceByIndexRenderer {}
 
+use crate::support::take_cstring;
+
 impl DataViewChoiceByIndexRenderer {
     pub fn new(choices: &impl WxArrayString, mode: i32, align: i32) -> Self {
         let ptr = unsafe { sys::wxDataViewChoiceByIndexRenderer_Create(choices.as_ptr(), mode as c_int, align as c_int) };
@@ -58,6 +60,10 @@ impl DataViewChoiceByIndexRenderer {
         let ptr = unsafe { sys::wxDataViewChoiceByIndexRenderer_Create(choices.as_ptr(), mode as c_int, align as c_int) };
         assert!(!ptr.is_null(), "wxDataViewChoiceByIndexRenderer_Create returned null");
         Self::from_raw(ptr)
+    }
+
+    pub fn get_default_type() -> String {
+        take_cstring(unsafe { sys::wxDataViewChoiceByIndexRenderer_GetDefaultType() })
     }
 
 }

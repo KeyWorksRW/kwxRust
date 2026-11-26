@@ -44,6 +44,7 @@ impl WxObject for NumberEntryDialog {
 
 impl WxDialog for NumberEntryDialog {}
 impl WxTopLevelWindow for NumberEntryDialog {}
+impl WxNonOwnedWindow for NumberEntryDialog {}
 impl WxWindow for NumberEntryDialog {}
 impl WxEvtHandler for NumberEntryDialog {}
 impl WxNumberEntryDialog for NumberEntryDialog {}

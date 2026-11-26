@@ -47,6 +47,7 @@ impl WxDataViewRenderer for DataViewChoiceRenderer {}
 impl WxDataViewChoiceRenderer for DataViewChoiceRenderer {}
 
 use crate::array_string::ArrayString;
+use crate::support::take_cstring;
 use crate::support::take_string;
 
 impl DataViewChoiceRenderer {
@@ -73,6 +74,10 @@ impl DataViewChoiceRenderer {
         } else {
             Some(ArrayString::from_raw(ptr))
         }
+    }
+
+    pub fn get_default_type() -> String {
+        take_cstring(unsafe { sys::wxDataViewChoiceRenderer_GetDefaultType() })
     }
 
 }

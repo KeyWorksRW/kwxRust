@@ -48,11 +48,13 @@ impl WxWindow for HtmlWindow {}
 impl WxEvtHandler for HtmlWindow {}
 impl WxHtmlWindow for HtmlWindow {}
 
+use crate::colour::Colour;
 use crate::frame::Frame;
 use crate::html_container_cell::HtmlContainerCell;
 use crate::support::Point;
 use crate::support::WxStr;
 use crate::support::take_string;
+use crate::window::Window;
 
 impl HtmlWindow {
     pub fn append_to_page(&self, source: impl AsRef<str>) -> bool {
@@ -167,6 +169,10 @@ impl HtmlWindow {
         unsafe { sys::wxHtmlWindow_GetParser(self.as_ptr()) }
     }
 
+    pub fn add_tag_handler(&self, handler: *mut c_void) {
+        unsafe { sys::wxHtmlWindow_AddTagHandler(self.as_ptr(), handler) }
+    }
+
     pub fn load_file(&self, filename: &impl WxFileName) -> bool {
         unsafe { sys::wxHtmlWindow_LoadFile(self.as_ptr(), filename.as_ptr()) != 0 }
     }
@@ -203,6 +209,38 @@ impl HtmlWindow {
 
     pub fn to_text(&self) -> String {
         take_string(unsafe { sys::wxHtmlWindow_ToText(self.as_ptr()) })
+    }
+
+    pub fn get_html_window(&self) -> Option<Window> {
+        let ptr = unsafe { sys::wxHtmlWindow_GetHTMLWindow(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Window::from_raw(ptr))
+        }
+    }
+
+    pub fn get_html_background_colour(&self) -> Option<Colour> {
+        let ptr = unsafe { sys::wxHtmlWindow_GetHTMLBackgroundColour(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Colour::from_raw(ptr))
+        }
+    }
+
+    pub fn set_html_status_text(&self, text: impl AsRef<str>) {
+        let text_wx = WxStr::new(text.as_ref());
+        unsafe { sys::wxHtmlWindow_SetHTMLStatusText(self.as_ptr(), text_wx.as_ptr()) }
+    }
+
+    pub fn set_html_window_title(&self, title: impl AsRef<str>) {
+        let title_wx = WxStr::new(title.as_ref());
+        unsafe { sys::wxHtmlWindow_SetHTMLWindowTitle(self.as_ptr(), title_wx.as_ptr()) }
+    }
+
+    pub fn add_processor(&self, processor: &impl WxHtmlProcessor) {
+        unsafe { sys::wxHtmlWindow_AddProcessor(self.as_ptr(), processor.as_ptr()) }
     }
 
     /// Alternative constructor wrapping `kwxHtmlWindow_Create`; takes every

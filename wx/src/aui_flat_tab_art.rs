@@ -45,6 +45,8 @@ impl WxObject for AuiFlatTabArt {
 impl WxAuiTabArt for AuiFlatTabArt {}
 impl WxAuiFlatTabArt for AuiFlatTabArt {}
 
+use crate::font::Font;
+
 impl AuiFlatTabArt {
     pub fn new() -> Self {
         let ptr = unsafe { sys::wxAuiFlatTabArt_Create() };
@@ -73,6 +75,39 @@ impl AuiFlatTabArt {
 
     pub fn set_active_colour(&self, colour: &impl WxColour) {
         unsafe { sys::wxAuiFlatTabArt_SetActiveColour(self.as_ptr(), colour.as_ptr()) }
+    }
+
+    /// Deletes the native object.  Call this only when this handle owns it, i.e.
+    /// for a value returned by a factory and not handed to wxWidgets; a
+    /// wx-owned window or child is destroyed by wx.
+    pub fn delete(&self) {
+        unsafe { sys::wxAuiFlatTabArt_Delete(self.as_ptr()) }
+    }
+
+    pub fn get_normal_font(&self) -> Option<Font> {
+        let ptr = unsafe { sys::wxAuiFlatTabArt_GetNormalFont(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Font::from_raw(ptr))
+        }
+    }
+
+    pub fn get_selected_font(&self) -> Option<Font> {
+        let ptr = unsafe { sys::wxAuiFlatTabArt_GetSelectedFont(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Font::from_raw(ptr))
+        }
+    }
+
+    pub fn update_colours_from_system(&self) {
+        unsafe { sys::wxAuiFlatTabArt_UpdateColoursFromSystem(self.as_ptr()) }
+    }
+
+    pub fn update_dpi(&self) {
+        unsafe { sys::wxAuiFlatTabArt_UpdateDpi(self.as_ptr()) }
     }
 
 }

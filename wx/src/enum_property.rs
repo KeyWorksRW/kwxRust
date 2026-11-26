@@ -79,5 +79,13 @@ impl EnumProperty {
         Self::from_raw(ptr)
     }
 
+    pub fn get_index_for_value(&self, value: i32) -> i32 {
+        unsafe { sys::wxEnumProperty_GetIndexForValue(self.as_ptr(), value as c_int) as i32 }
+    }
+
+    pub fn get_item_count(&self) -> usize {
+        unsafe { sys::wxEnumProperty_GetItemCount(self.as_ptr()) as usize }
+    }
+
 }
 

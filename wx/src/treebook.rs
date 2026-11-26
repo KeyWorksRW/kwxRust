@@ -57,6 +57,10 @@ use crate::tree_ctrl::TreeCtrl;
 use crate::window::Window;
 
 impl Treebook {
+    pub fn set_focus_ignoring_children(&self) {
+        unsafe { sys::wxTreebook_SetFocusIgnoringChildren(self.as_ptr()) }
+    }
+
     pub fn add_page(&self, p_page: &impl WxWindow, str_text: impl AsRef<str>, b_select: bool, image_id: i32) -> bool {
         let str_text_wx = WxStr::new(str_text.as_ref());
         unsafe { sys::wxTreebook_AddPage(self.as_ptr(), p_page.as_ptr(), str_text_wx.as_ptr(), b_select as c_int, image_id as c_int) != 0 }

@@ -44,6 +44,58 @@ impl WxObject for GridFitMode {
 
 impl WxGridFitMode for GridFitMode {}
 impl GridFitMode {
+    pub fn clip() -> Option<GridFitMode> {
+        let ptr = unsafe { sys::wxGridFitMode_Clip() };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(GridFitMode::from_raw(ptr))
+        }
+    }
+
+    pub fn ellipsize(ellipsize_mode: i32) -> Option<GridFitMode> {
+        let ptr = unsafe { sys::wxGridFitMode_Ellipsize(ellipsize_mode as c_int) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(GridFitMode::from_raw(ptr))
+        }
+    }
+
+    pub fn overflow() -> Option<GridFitMode> {
+        let ptr = unsafe { sys::wxGridFitMode_Overflow() };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(GridFitMode::from_raw(ptr))
+        }
+    }
+
+    pub fn from_overflow_flag(allow: bool) -> Option<GridFitMode> {
+        let ptr = unsafe { sys::wxGridFitMode_FromOverflowFlag(allow as c_int) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(GridFitMode::from_raw(ptr))
+        }
+    }
+
+    pub fn get_ellipsize_mode(&self) -> i32 {
+        unsafe { sys::wxGridFitMode_GetEllipsizeMode(self.as_ptr()) as i32 }
+    }
+
+    pub fn is_clip(&self) -> bool {
+        unsafe { sys::wxGridFitMode_IsClip(self.as_ptr()) != 0 }
+    }
+
+    pub fn is_overflow(&self) -> bool {
+        unsafe { sys::wxGridFitMode_IsOverflow(self.as_ptr()) != 0 }
+    }
+
+    pub fn is_specified(&self) -> bool {
+        unsafe { sys::wxGridFitMode_IsSpecified(self.as_ptr()) != 0 }
+    }
+
     pub fn new() -> Self {
         let ptr = unsafe { sys::wxGridFitMode_Create() };
         assert!(!ptr.is_null(), "wxGridFitMode_Create returned null");

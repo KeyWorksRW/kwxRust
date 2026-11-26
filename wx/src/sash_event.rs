@@ -4,16 +4,16 @@
 
 use std::os::raw::*;
 
-use crate::event::Event;
+use crate::command_event::CommandEvent;
 use crate::sys;
 use crate::traits::*;
 
 #[derive(Copy, Clone)]
-pub struct SashEvent(pub(crate) Event);
+pub struct SashEvent(pub(crate) CommandEvent);
 
 impl SashEvent {
     pub(crate) const fn from_raw(ptr: *mut c_void) -> Self {
-        Self(Event::from_raw(ptr))
+        Self(CommandEvent::from_raw(ptr))
     }
 
     /// Wraps a raw pointer without taking ownership of the native object.
@@ -29,9 +29,9 @@ impl SashEvent {
 }
 
 impl std::ops::Deref for SashEvent {
-    type Target = Event;
+    type Target = CommandEvent;
 
-    fn deref(&self) -> &Event {
+    fn deref(&self) -> &CommandEvent {
         &self.0
     }
 }
@@ -42,6 +42,7 @@ impl WxObject for SashEvent {
     }
 }
 
+impl WxCommandEvent for SashEvent {}
 impl WxEvent for SashEvent {}
 impl WxSashEvent for SashEvent {}
 

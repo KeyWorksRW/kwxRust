@@ -46,6 +46,8 @@ impl WxPGProperty for FloatProperty {}
 impl WxFloatProperty for FloatProperty {}
 
 use crate::support::WxStr;
+use crate::validator::Validator;
+use crate::variant::Variant;
 
 impl FloatProperty {
     /// Deletes the native object.  Call this only when this handle owns it, i.e.
@@ -53,6 +55,28 @@ impl FloatProperty {
     /// wx-owned window or child is destroyed by wx.
     pub fn delete(&self) {
         unsafe { sys::wxFloatProperty_Delete(self.as_ptr()) }
+    }
+
+    pub fn add_spin_step_value(&self, step_scale: i32) -> Option<Variant> {
+        let ptr = unsafe { sys::wxFloatProperty_AddSpinStepValue(self.as_ptr(), step_scale as c_long) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Variant::from_raw(ptr))
+        }
+    }
+
+    pub fn get_class_validator() -> Option<Validator> {
+        let ptr = unsafe { sys::wxFloatProperty_GetClassValidator() };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Validator::from_raw(ptr))
+        }
+    }
+
+    pub fn use_spin_motion(&self) -> bool {
+        unsafe { sys::wxFloatProperty_UseSpinMotion(self.as_ptr()) != 0 }
     }
 
     pub fn new(label: impl AsRef<str>, name: impl AsRef<str>, value: f32) -> Self {

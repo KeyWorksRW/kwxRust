@@ -45,6 +45,8 @@ impl WxObject for JPEGHandler {
 impl WxImageHandler for JPEGHandler {}
 impl WxJPEGHandler for JPEGHandler {}
 
+use crate::version_info::VersionInfo;
+
 impl JPEGHandler {
     pub fn new() -> Self {
         let ptr = unsafe { sys::wxJPEGHandler_Create() };
@@ -56,6 +58,15 @@ impl JPEGHandler {
         let ptr = unsafe { sys::wxJPEGHandler_Create() };
         assert!(!ptr.is_null(), "wxJPEGHandler_Create returned null");
         Self::from_raw(ptr)
+    }
+
+    pub fn get_library_version_info() -> Option<VersionInfo> {
+        let ptr = unsafe { sys::wxJPEGHandler_GetLibraryVersionInfo() };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(VersionInfo::from_raw(ptr))
+        }
     }
 
 }

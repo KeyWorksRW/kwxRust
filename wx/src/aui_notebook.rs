@@ -49,6 +49,7 @@ impl WxEvtHandler for AuiNotebook {}
 impl WxAuiNotebook for AuiNotebook {}
 
 use crate::array_int::ArrayInt;
+use crate::aui_manager::AuiManager;
 use crate::aui_tab_art::AuiTabArt;
 use crate::aui_tab_ctrl::AuiTabCtrl;
 use crate::aui_tab_ctrl_array::AuiTabCtrlArray;
@@ -345,6 +346,19 @@ impl AuiNotebook {
 
     pub fn find_tab_index(&self, page: &impl WxWindow) -> i32 {
         unsafe { sys::wxAuiNotebook_FindTabIndex(self.as_ptr(), page.as_ptr()) as i32 }
+    }
+
+    pub fn get_aui_manager(&self) -> Option<AuiManager> {
+        let ptr = unsafe { sys::wxAuiNotebook_GetAuiManager(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(AuiManager::from_raw(ptr))
+        }
+    }
+
+    pub fn set_focus_ignoring_children(&self) {
+        unsafe { sys::wxAuiNotebook_SetFocusIgnoringChildren(self.as_ptr()) }
     }
 
 }

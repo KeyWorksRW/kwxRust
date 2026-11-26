@@ -4,16 +4,16 @@
 
 use std::os::raw::*;
 
-use crate::list::List;
+use crate::array_string::ArrayString;
 use crate::sys;
 use crate::traits::*;
 
 #[derive(Copy, Clone)]
-pub struct PathList(pub(crate) List);
+pub struct PathList(pub(crate) ArrayString);
 
 impl PathList {
     pub(crate) const fn from_raw(ptr: *mut c_void) -> Self {
-        Self(List::from_raw(ptr))
+        Self(ArrayString::from_raw(ptr))
     }
 
     /// Wraps a raw pointer without taking ownership of the native object.
@@ -29,9 +29,9 @@ impl PathList {
 }
 
 impl std::ops::Deref for PathList {
-    type Target = List;
+    type Target = ArrayString;
 
-    fn deref(&self) -> &List {
+    fn deref(&self) -> &ArrayString {
         &self.0
     }
 }
@@ -42,10 +42,12 @@ impl WxObject for PathList {
     }
 }
 
-impl WxList for PathList {}
+impl WxArrayString for PathList {}
+impl WxArray for PathList {}
 impl WxPathList for PathList {}
 
 use crate::support::WxStr;
+use crate::support::take_cstring;
 use crate::support::take_string;
 
 impl PathList {
@@ -76,6 +78,21 @@ impl PathList {
     /// wx-owned window or child is destroyed by wx.
     pub fn delete(&self) {
         unsafe { sys::wxPathList_Delete(self.as_ptr()) }
+    }
+
+    pub fn add_env_list(&self, env_variable: impl AsRef<str>) {
+        let env_variable_wx = WxStr::new(env_variable.as_ref());
+        unsafe { sys::wxPathList_AddEnvList(self.as_ptr(), env_variable_wx.as_ptr()) }
+    }
+
+    pub fn ensure_file_accessible(&self, path: impl AsRef<str>) -> bool {
+        let path_wx = WxStr::new(path.as_ref());
+        unsafe { sys::wxPathList_EnsureFileAccessible(self.as_ptr(), path_wx.as_ptr()) != 0 }
+    }
+
+    pub fn find_absolute_valid_path(&self, filename: impl AsRef<str>) -> String {
+        let filename_wx = WxStr::new(filename.as_ref());
+        take_cstring(unsafe { sys::wxPathList_FindAbsoluteValidPath(self.as_ptr(), filename_wx.as_ptr()) })
     }
 
 }

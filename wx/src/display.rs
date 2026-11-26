@@ -152,5 +152,26 @@ impl Display {
         unsafe { sys::wxDisplay_IsPrimary(self.as_ptr()) != 0 }
     }
 
+    pub fn is_connected(&self) -> bool {
+        unsafe { sys::wxDisplay_IsConnected(self.as_ptr()) != 0 }
+    }
+
+    pub fn get_std_ppi() -> Option<crate::size::Size> {
+        let ptr = unsafe { sys::wxDisplay_GetStdPPI() };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(crate::size::Size::from_raw(ptr))
+        }
+    }
+
+    pub fn get_std_ppi_value() -> i32 {
+        unsafe { sys::wxDisplay_GetStdPPIValue() as i32 }
+    }
+
+    pub fn invalidate_cache() {
+        unsafe { sys::wxDisplay_InvalidateCache() }
+    }
+
 }
 

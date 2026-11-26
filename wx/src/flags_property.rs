@@ -46,6 +46,7 @@ impl WxPGProperty for FlagsProperty {}
 impl WxFlagsProperty for FlagsProperty {}
 
 use crate::support::WxStr;
+use crate::support::take_string;
 
 impl FlagsProperty {
     pub fn new(label: impl AsRef<str>, name: impl AsRef<str>, label_count: i32, labels: *mut c_void, value_count: i32, values: *mut c_void, value: i32) -> Self {
@@ -77,6 +78,14 @@ impl FlagsProperty {
         let ptr = unsafe { sys::wxFlagsProperty_CreateWithChoices(label_wx.as_ptr(), name_wx.as_ptr(), choices.as_ptr(), value as c_long) };
         assert!(!ptr.is_null(), "wxFlagsProperty_CreateWithChoices returned null");
         Self::from_raw(ptr)
+    }
+
+    pub fn get_item_count(&self) -> usize {
+        unsafe { sys::wxFlagsProperty_GetItemCount(self.as_ptr()) as usize }
+    }
+
+    pub fn get_label(&self, index: usize) -> String {
+        take_string(unsafe { sys::wxFlagsProperty_GetLabel(self.as_ptr(), index) })
     }
 
 }

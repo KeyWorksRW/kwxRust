@@ -44,11 +44,22 @@ impl WxObject for BitmapBundle {
 
 impl WxBitmapBundle for BitmapBundle {}
 use crate::bitmap::Bitmap;
+use crate::bitmap_bundle_impl::BitmapBundleImpl;
 use crate::icon::Icon;
 use crate::support::Size;
 use crate::support::WxStr;
 
 impl BitmapBundle {
+    pub fn from_svg(data: impl AsRef<str>, size: Size) -> Option<BitmapBundle> {
+        let data_c = std::ffi::CString::new(data.as_ref()).unwrap_or_else(|_| std::ffi::CString::new("").unwrap());
+        let ptr = unsafe { sys::wxBitmapBundle_FromSVG(data_c.as_ptr(), size.width as c_int, size.height as c_int) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(BitmapBundle::from_raw(ptr))
+        }
+    }
+
     /// Deletes the native object.  Call this only when this handle owns it, i.e.
     /// for a value returned by a factory and not handed to wxWidgets; a
     /// wx-owned window or child is destroyed by wx.
@@ -133,6 +144,59 @@ impl BitmapBundle {
     pub fn from_svg_file(file: impl AsRef<str>, size: Size) -> Option<BitmapBundle> {
         let file_wx = WxStr::new(file.as_ref());
         let ptr = unsafe { sys::wxBitmapBundle_FromSVGFile(file_wx.as_ptr(), size.width as c_int, size.height as c_int) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(BitmapBundle::from_raw(ptr))
+        }
+    }
+
+    pub fn clear(&self) {
+        unsafe { sys::wxBitmapBundle_Clear(self.as_ptr()) }
+    }
+
+    pub fn from_files(fullpathname: impl AsRef<str>) -> Option<BitmapBundle> {
+        let fullpathname_wx = WxStr::new(fullpathname.as_ref());
+        let ptr = unsafe { sys::wxBitmapBundle_FromFiles(fullpathname_wx.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(BitmapBundle::from_raw(ptr))
+        }
+    }
+
+    pub fn from_files_path(path: impl AsRef<str>, filename: impl AsRef<str>, extension: impl AsRef<str>) -> Option<BitmapBundle> {
+        let path_wx = WxStr::new(path.as_ref());
+        let filename_wx = WxStr::new(filename.as_ref());
+        let extension_wx = WxStr::new(extension.as_ref());
+        let ptr = unsafe { sys::wxBitmapBundle_FromFilesPath(path_wx.as_ptr(), filename_wx.as_ptr(), extension_wx.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(BitmapBundle::from_raw(ptr))
+        }
+    }
+
+    pub fn get_impl(&self) -> Option<BitmapBundleImpl> {
+        let ptr = unsafe { sys::wxBitmapBundle_GetImpl(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(BitmapBundleImpl::from_raw(ptr))
+        }
+    }
+
+    pub fn get_preferred_bitmap_size_at_scale(&self, scale: f64) -> Option<crate::size::Size> {
+        let ptr = unsafe { sys::wxBitmapBundle_GetPreferredBitmapSizeAtScale(self.as_ptr(), scale as c_double) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(crate::size::Size::from_raw(ptr))
+        }
+    }
+
+    pub fn make_disabled(&self) -> Option<BitmapBundle> {
+        let ptr = unsafe { sys::wxBitmapBundle_MakeDisabled(self.as_ptr()) };
         if ptr.is_null() {
             None
         } else {

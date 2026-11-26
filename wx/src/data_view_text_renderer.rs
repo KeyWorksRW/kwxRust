@@ -45,6 +45,8 @@ impl WxObject for DataViewTextRenderer {
 impl WxDataViewRenderer for DataViewTextRenderer {}
 impl WxDataViewTextRenderer for DataViewTextRenderer {}
 
+use crate::support::take_cstring;
+
 impl DataViewTextRenderer {
     pub fn create_default() -> Self {
         let ptr = unsafe { sys::wxDataViewTextRenderer_CreateDefault() };
@@ -68,6 +70,10 @@ impl DataViewTextRenderer {
 
     pub fn enable_markup(&self, enable: bool) {
         unsafe { sys::wxDataViewTextRenderer_EnableMarkup(self.as_ptr(), enable as c_int) }
+    }
+
+    pub fn get_default_type() -> String {
+        take_cstring(unsafe { sys::wxDataViewTextRenderer_GetDefaultType() })
     }
 
 }

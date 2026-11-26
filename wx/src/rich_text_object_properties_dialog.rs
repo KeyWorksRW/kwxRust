@@ -46,10 +46,12 @@ impl WxRichTextFormattingDialog for RichTextObjectPropertiesDialog {}
 impl WxPropertySheetDialog for RichTextObjectPropertiesDialog {}
 impl WxDialog for RichTextObjectPropertiesDialog {}
 impl WxTopLevelWindow for RichTextObjectPropertiesDialog {}
+impl WxNonOwnedWindow for RichTextObjectPropertiesDialog {}
 impl WxWindow for RichTextObjectPropertiesDialog {}
 impl WxEvtHandler for RichTextObjectPropertiesDialog {}
 impl WxRichTextObjectPropertiesDialog for RichTextObjectPropertiesDialog {}
 
+use crate::image_list::ImageList;
 use crate::support::Rect;
 use crate::support::WxStr;
 
@@ -73,6 +75,59 @@ impl RichTextObjectPropertiesDialog {
     /// wx-owned window or child is destroyed by wx.
     pub fn delete(&self) {
         unsafe { sys::wxRichTextObjectPropertiesDialog_Delete(self.as_ptr()) }
+    }
+
+    pub fn add_page_id(&self, id: i32) {
+        unsafe { sys::wxRichTextObjectPropertiesDialog_AddPageId(self.as_ptr(), id as c_int) }
+    }
+
+    pub fn get_colour_data(ref_: &impl WxColourData) {
+        unsafe { sys::wxRichTextObjectPropertiesDialog_GetColourData(ref_.as_ptr()) }
+    }
+
+    pub fn get_image_count(&self) -> i32 {
+        unsafe { sys::wxRichTextObjectPropertiesDialog_GetImageCount(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_image_list(&self) -> Option<ImageList> {
+        let ptr = unsafe { sys::wxRichTextObjectPropertiesDialog_GetImageList(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(ImageList::from_raw(ptr))
+        }
+    }
+
+    pub fn get_last_page() -> i32 {
+        unsafe { sys::wxRichTextObjectPropertiesDialog_GetLastPage() as i32 }
+    }
+
+    pub fn get_restore_last_page() -> i32 {
+        unsafe { sys::wxRichTextObjectPropertiesDialog_GetRestoreLastPage() as i32 }
+    }
+
+    pub fn has_images(&self) -> bool {
+        unsafe { sys::wxRichTextObjectPropertiesDialog_HasImages(self.as_ptr()) != 0 }
+    }
+
+    pub fn set_last_page(last_page: i32) {
+        unsafe { sys::wxRichTextObjectPropertiesDialog_SetLastPage(last_page as c_int) }
+    }
+
+    pub fn set_restore_last_page(restore: bool) {
+        unsafe { sys::wxRichTextObjectPropertiesDialog_SetRestoreLastPage(restore as c_int) }
+    }
+
+    pub fn set_show_tool_tips(show: bool) {
+        unsafe { sys::wxRichTextObjectPropertiesDialog_SetShowToolTips(show as c_int) }
+    }
+
+    pub fn show_tool_tips() -> bool {
+        unsafe { sys::wxRichTextObjectPropertiesDialog_ShowToolTips() != 0 }
+    }
+
+    pub fn take_ownership(&self) {
+        unsafe { sys::wxRichTextObjectPropertiesDialog_TakeOwnership(self.as_ptr()) }
     }
 
 }

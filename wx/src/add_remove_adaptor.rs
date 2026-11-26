@@ -43,7 +43,41 @@ impl WxObject for AddRemoveAdaptor {
 }
 
 impl WxAddRemoveAdaptor for AddRemoveAdaptor {}
+use crate::window::Window;
+
 impl AddRemoveAdaptor {
+    /// Deletes the native object.  Call this only when this handle owns it, i.e.
+    /// for a value returned by a factory and not handed to wxWidgets; a
+    /// wx-owned window or child is destroyed by wx.
+    pub fn delete(&self) {
+        unsafe { sys::wxAddRemoveAdaptor_Delete(self.as_ptr()) }
+    }
+
+    pub fn get_items_ctrl(&self) -> Option<Window> {
+        let ptr = unsafe { sys::wxAddRemoveAdaptor_GetItemsCtrl(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Window::from_raw(ptr))
+        }
+    }
+
+    pub fn can_add(&self) -> bool {
+        unsafe { sys::wxAddRemoveAdaptor_CanAdd(self.as_ptr()) != 0 }
+    }
+
+    pub fn can_remove(&self) -> bool {
+        unsafe { sys::wxAddRemoveAdaptor_CanRemove(self.as_ptr()) != 0 }
+    }
+
+    pub fn on_add(&self) {
+        unsafe { sys::wxAddRemoveAdaptor_OnAdd(self.as_ptr()) }
+    }
+
+    pub fn on_remove(&self) {
+        unsafe { sys::wxAddRemoveAdaptor_OnRemove(self.as_ptr()) }
+    }
+
     pub fn new(p_object: *mut c_void) -> Self {
         let ptr = unsafe { sys::kwxAddRemoveAdaptor_Create(p_object) };
         assert!(!ptr.is_null(), "kwxAddRemoveAdaptor_Create returned null");
@@ -86,13 +120,6 @@ impl AddRemoveAdaptor {
 
     pub fn set_can_remove(&self, value: bool) {
         unsafe { sys::kwxAddRemoveAdaptor_SetCanRemove(self.as_ptr(), value as c_int) }
-    }
-
-    /// Deletes the native object.  Call this only when this handle owns it, i.e.
-    /// for a value returned by a factory and not handed to wxWidgets; a
-    /// wx-owned window or child is destroyed by wx.
-    pub fn delete(&self) {
-        unsafe { sys::kwxAddRemoveAdaptor_Delete(self.as_ptr()) }
     }
 
 }

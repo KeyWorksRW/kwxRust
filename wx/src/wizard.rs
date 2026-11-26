@@ -44,6 +44,7 @@ impl WxObject for Wizard {
 
 impl WxDialog for Wizard {}
 impl WxTopLevelWindow for Wizard {}
+impl WxNonOwnedWindow for Wizard {}
 impl WxWindow for Wizard {}
 impl WxEvtHandler for Wizard {}
 impl WxWizard for Wizard {}

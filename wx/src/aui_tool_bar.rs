@@ -504,5 +504,17 @@ impl AuiToolBar {
         unsafe { sys::wxAuiToolBar_SetToolBitmapBundle(self.as_ptr(), tool_id as c_int, bitmap.as_ptr()) }
     }
 
+    pub fn can_stretch(&self) -> bool {
+        unsafe { sys::wxAuiToolBar_CanStretch(self.as_ptr()) != 0 }
+    }
+
+    pub fn get_tool_text_direction(&self) -> i32 {
+        unsafe { sys::wxAuiToolBar_GetToolTextDirection(self.as_ptr()) as i32 }
+    }
+
+    pub fn is_tool_text_vertical(&self) -> bool {
+        unsafe { sys::wxAuiToolBar_IsToolTextVertical(self.as_ptr()) != 0 }
+    }
+
 }
 

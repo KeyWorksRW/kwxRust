@@ -51,6 +51,7 @@ use crate::data_format::DataFormat;
 use crate::data_object::DataObject;
 use crate::data_view_column::DataViewColumn;
 use crate::data_view_model::DataViewModel;
+use crate::event::Event;
 use crate::support::Point;
 use crate::variant::Variant;
 
@@ -174,6 +175,31 @@ impl DataViewEvent {
         } else {
             Some(DataViewModel::from_raw(ptr))
         }
+    }
+
+    pub fn clone(&self) -> Option<Event> {
+        let ptr = unsafe { sys::wxDataViewEvent_Clone(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Event::from_raw(ptr))
+        }
+    }
+
+    pub fn get_cache_from(&self) -> i32 {
+        unsafe { sys::wxDataViewEvent_GetCacheFrom(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_cache_to(&self) -> i32 {
+        unsafe { sys::wxDataViewEvent_GetCacheTo(self.as_ptr()) as i32 }
+    }
+
+    pub fn set_cache(&self, from: i32, to: i32) {
+        unsafe { sys::wxDataViewEvent_SetCache(self.as_ptr(), from as c_int, to as c_int) }
+    }
+
+    pub fn set_column(&self, col: i32) {
+        unsafe { sys::wxDataViewEvent_SetColumn(self.as_ptr(), col as c_int) }
     }
 
 }

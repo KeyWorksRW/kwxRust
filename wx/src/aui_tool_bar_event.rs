@@ -74,5 +74,13 @@ impl AuiToolBarEvent {
         unsafe { sys::wxAuiToolBarEvent_GetToolId(self.as_ptr()) as i32 }
     }
 
+    pub fn set_drop_down_clicked(&self, c: bool) {
+        unsafe { sys::wxAuiToolBarEvent_SetDropDownClicked(self.as_ptr(), c as c_int) }
+    }
+
+    pub fn set_tool_id(&self, tool_id: i32) {
+        unsafe { sys::wxAuiToolBarEvent_SetToolId(self.as_ptr(), tool_id as c_int) }
+    }
+
 }
 

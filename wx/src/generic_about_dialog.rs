@@ -44,6 +44,7 @@ impl WxObject for GenericAboutDialog {
 
 impl WxDialog for GenericAboutDialog {}
 impl WxTopLevelWindow for GenericAboutDialog {}
+impl WxNonOwnedWindow for GenericAboutDialog {}
 impl WxWindow for GenericAboutDialog {}
 impl WxEvtHandler for GenericAboutDialog {}
 impl WxGenericAboutDialog for GenericAboutDialog {}

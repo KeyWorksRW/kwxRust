@@ -47,9 +47,20 @@ impl WxInputStream for BufferedInputStream {}
 impl WxStreamBase for BufferedInputStream {}
 impl WxBufferedInputStream for BufferedInputStream {}
 
+use crate::stream_buffer::StreamBuffer;
+
 impl BufferedInputStream {
     pub fn tell_i(&self) -> i32 {
         unsafe { sys::wxBufferedInputStream_TellI(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_input_stream_buffer(&self) -> Option<StreamBuffer> {
+        let ptr = unsafe { sys::wxBufferedInputStream_GetInputStreamBuffer(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(StreamBuffer::from_raw(ptr))
+        }
     }
 
 }

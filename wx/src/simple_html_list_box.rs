@@ -44,12 +44,12 @@ impl WxObject for SimpleHtmlListBox {
 
 impl WxHtmlListBox for SimpleHtmlListBox {}
 impl WxVListBox for SimpleHtmlListBox {}
-impl WxVScrolledWindow for SimpleHtmlListBox {}
-impl WxPanel for SimpleHtmlListBox {}
+impl WxVScrolledCanvas for SimpleHtmlListBox {}
 impl WxWindow for SimpleHtmlListBox {}
 impl WxEvtHandler for SimpleHtmlListBox {}
 impl WxSimpleHtmlListBox for SimpleHtmlListBox {}
 
+use crate::array_string::ArrayString;
 use crate::support::Rect;
 use crate::support::WxStr;
 use crate::support::take_string;
@@ -135,6 +135,15 @@ impl SimpleHtmlListBox {
 
     pub fn get_item_count(&self) -> usize {
         unsafe { sys::wxSimpleHtmlListBox_GetItemCount(self.as_ptr()) as usize }
+    }
+
+    pub fn get_strings(&self) -> Option<ArrayString> {
+        let ptr = unsafe { sys::wxSimpleHtmlListBox_GetStrings(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(ArrayString::from_raw(ptr))
+        }
     }
 
 }

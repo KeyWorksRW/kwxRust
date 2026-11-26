@@ -44,6 +44,7 @@ impl WxObject for DateTime {
 
 impl WxDateTime for DateTime {}
 use crate::support::WxStr;
+use crate::support::take_cstring;
 use crate::support::take_string;
 
 impl DateTime {
@@ -540,6 +541,49 @@ impl DateTime {
 
     pub fn wx_date_time(hi_long: i32, lo_long: i32) -> *mut c_void {
         unsafe { sys::wxDateTime_wxDateTime(hi_long as c_int, lo_long as c_int) }
+    }
+
+    pub fn get_jdn(&self) -> f64 {
+        unsafe { sys::wxDateTime_GetJDN(self.as_ptr()) as f64 }
+    }
+
+    pub fn get_mjd(&self) -> f64 {
+        unsafe { sys::wxDateTime_GetMJD(self.as_ptr()) as f64 }
+    }
+
+    pub fn parse_date_str(&self, date: impl AsRef<str>) -> String {
+        let date_c = std::ffi::CString::new(date.as_ref()).unwrap_or_else(|_| std::ffi::CString::new("").unwrap());
+        take_cstring(unsafe { sys::wxDateTime_ParseDateStr(self.as_ptr(), date_c.as_ptr()) })
+    }
+
+    pub fn parse_date_time_str(&self, datetime: impl AsRef<str>) -> String {
+        let datetime_c = std::ffi::CString::new(datetime.as_ref()).unwrap_or_else(|_| std::ffi::CString::new("").unwrap());
+        take_cstring(unsafe { sys::wxDateTime_ParseDateTimeStr(self.as_ptr(), datetime_c.as_ptr()) })
+    }
+
+    pub fn parse_rfc822date_str(&self, date: impl AsRef<str>) -> String {
+        let date_c = std::ffi::CString::new(date.as_ref()).unwrap_or_else(|_| std::ffi::CString::new("").unwrap());
+        take_cstring(unsafe { sys::wxDateTime_ParseRfc822DateStr(self.as_ptr(), date_c.as_ptr()) })
+    }
+
+    pub fn parse_time_str(&self, time: impl AsRef<str>) -> String {
+        let time_c = std::ffi::CString::new(time.as_ref()).unwrap_or_else(|_| std::ffi::CString::new("").unwrap());
+        take_cstring(unsafe { sys::wxDateTime_ParseTimeStr(self.as_ptr(), time_c.as_ptr()) })
+    }
+
+    pub fn get_am_pm_strings(am_string: impl AsRef<str>, pm_string: impl AsRef<str>) {
+        let am_string_wx = WxStr::new(am_string.as_ref());
+        let pm_string_wx = WxStr::new(pm_string.as_ref());
+        unsafe { sys::wxDateTime_GetAmPmStrings(am_string_wx.as_ptr(), pm_string_wx.as_ptr()) }
+    }
+
+    pub fn set_to_week_of_year(year: i32, num_week: i32, weekday: i32) -> Option<DateTime> {
+        let ptr = unsafe { sys::wxDateTime_SetToWeekOfYear(year as c_int, num_week as c_int, weekday as c_int) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(DateTime::from_raw(ptr))
+        }
     }
 
 }

@@ -44,6 +44,7 @@ impl WxObject for PrintAbortDialog {
 
 impl WxDialog for PrintAbortDialog {}
 impl WxTopLevelWindow for PrintAbortDialog {}
+impl WxNonOwnedWindow for PrintAbortDialog {}
 impl WxWindow for PrintAbortDialog {}
 impl WxEvtHandler for PrintAbortDialog {}
 impl WxPrintAbortDialog for PrintAbortDialog {}

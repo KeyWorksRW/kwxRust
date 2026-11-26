@@ -124,5 +124,9 @@ impl GenericHyperlinkCtrl {
         unsafe { sys::wxGenericHyperlinkCtrl_SetVisitedColour(self.as_ptr(), colour.as_ptr()) }
     }
 
+    pub fn send_event(&self) {
+        unsafe { sys::wxGenericHyperlinkCtrl_SendEvent(self.as_ptr()) }
+    }
+
 }
 

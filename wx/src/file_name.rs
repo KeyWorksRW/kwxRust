@@ -45,6 +45,7 @@ impl WxObject for FileName {
 impl WxFileName for FileName {}
 use crate::date_time::DateTime;
 use crate::support::WxStr;
+use crate::support::take_cstring;
 use crate::support::take_string;
 
 impl FileName {
@@ -493,6 +494,45 @@ impl FileName {
 
     pub fn is_case_sensitive(format: i32) -> bool {
         unsafe { sys::wxFileName_IsCaseSensitive(format as c_int) != 0 }
+    }
+
+    pub fn assign_temp_file_name(&self, prefix: impl AsRef<str>) {
+        let prefix_wx = WxStr::new(prefix.as_ref());
+        unsafe { sys::wxFileName_AssignTempFileName(self.as_ptr(), prefix_wx.as_ptr()) }
+    }
+
+    pub fn assign_temp_dir_name(&self, prefix: impl AsRef<str>) {
+        let prefix_wx = WxStr::new(prefix.as_ref());
+        unsafe { sys::wxFileName_AssignTempDirName(self.as_ptr(), prefix_wx.as_ptr()) }
+    }
+
+    pub fn get_short_path(&self) -> String {
+        take_cstring(unsafe { sys::wxFileName_GetShortPath(self.as_ptr()) })
+    }
+
+    pub fn get_long_path(&self) -> String {
+        take_cstring(unsafe { sys::wxFileName_GetLongPath(self.as_ptr()) })
+    }
+
+    pub fn get_shortcut_target(&self, shortcut_path: impl AsRef<str>, target_filename: impl AsRef<str>, arguments: impl AsRef<str>) -> bool {
+        let shortcut_path_wx = WxStr::new(shortcut_path.as_ref());
+        let target_filename_wx = WxStr::new(target_filename.as_ref());
+        let arguments_wx = WxStr::new(arguments.as_ref());
+        unsafe { sys::wxFileName_GetShortcutTarget(self.as_ptr(), shortcut_path_wx.as_ptr(), target_filename_wx.as_ptr(), arguments_wx.as_ptr()) != 0 }
+    }
+
+    pub fn get_size_for_path(file: impl AsRef<str>) -> i64 {
+        let file_wx = WxStr::new(file.as_ref());
+        unsafe { sys::wxFileName_GetSizeForPath(file_wx.as_ptr()) as i64 }
+    }
+
+    pub fn get_volume_string(drive: i32, flags: i32) -> String {
+        take_cstring(unsafe { sys::wxFileName_GetVolumeString(drive as c_int, flags as c_int) })
+    }
+
+    pub fn set_cwd(cwd_path: impl AsRef<str>) -> bool {
+        let cwd_path_wx = WxStr::new(cwd_path.as_ref());
+        unsafe { sys::wxFileName_SetCwd(cwd_path_wx.as_ptr()) != 0 }
     }
 
 }

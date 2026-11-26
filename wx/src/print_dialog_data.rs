@@ -45,6 +45,34 @@ impl WxObject for PrintDialogData {
 impl WxPrintDialogData for PrintDialogData {}
 
 impl PrintDialogData {
+    pub fn get_enable_current_page(&self) -> bool {
+        unsafe { sys::wxPrintDialogData_GetEnableCurrentPage(self.as_ptr()) != 0 }
+    }
+
+    pub fn get_max_page_ranges(&self) -> i32 {
+        unsafe { sys::wxPrintDialogData_GetMaxPageRanges(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_specified_pages(&self) -> bool {
+        unsafe { sys::wxPrintDialogData_GetSpecifiedPages(self.as_ptr()) != 0 }
+    }
+
+    pub fn is_ok(&self) -> bool {
+        unsafe { sys::wxPrintDialogData_IsOk(self.as_ptr()) != 0 }
+    }
+
+    pub fn ok(&self) -> bool {
+        unsafe { sys::wxPrintDialogData_Ok(self.as_ptr()) != 0 }
+    }
+
+    pub fn set_current_page(&self, flag: bool) {
+        unsafe { sys::wxPrintDialogData_SetCurrentPage(self.as_ptr(), flag as c_int) }
+    }
+
+    pub fn set_max_page_ranges(&self, max_page_ranges: i32) {
+        unsafe { sys::wxPrintDialogData_SetMaxPageRanges(self.as_ptr(), max_page_ranges as c_int) }
+    }
+
     pub fn assign(&self, data: &impl WxPrintDialogData) {
         unsafe { sys::wxPrintDialogData_Assign(self.as_ptr(), data.as_ptr()) }
     }

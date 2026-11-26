@@ -44,6 +44,7 @@ impl WxObject for FindReplaceDialog {
 
 impl WxDialog for FindReplaceDialog {}
 impl WxTopLevelWindow for FindReplaceDialog {}
+impl WxNonOwnedWindow for FindReplaceDialog {}
 impl WxWindow for FindReplaceDialog {}
 impl WxEvtHandler for FindReplaceDialog {}
 impl WxFindReplaceDialog for FindReplaceDialog {}

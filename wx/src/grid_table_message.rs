@@ -94,5 +94,13 @@ impl GridTableMessage {
         unsafe { sys::wxGridTableMessage_SetCommandInt2(self.as_ptr(), command_int2 as c_int) }
     }
 
+    pub fn get_id(&self) -> i32 {
+        unsafe { sys::wxGridTableMessage_GetId(self.as_ptr()) as i32 }
+    }
+
+    pub fn set_id(&self, id: i32) {
+        unsafe { sys::wxGridTableMessage_SetId(self.as_ptr(), id as c_int) }
+    }
+
 }
 

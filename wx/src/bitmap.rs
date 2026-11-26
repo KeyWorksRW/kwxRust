@@ -45,6 +45,7 @@ impl WxObject for Bitmap {
 impl WxGDIObject for Bitmap {}
 impl WxBitmap for Bitmap {}
 
+use crate::dc::DC;
 use crate::image::Image;
 use crate::mask::Mask;
 use crate::palette::Palette;
@@ -166,6 +167,14 @@ impl Bitmap {
         }
     }
 
+    pub fn rescale(&self, size: Size) {
+        unsafe { sys::wxBitmap_Rescale(self.as_ptr(), size.width as c_int, size.height as c_int) }
+    }
+
+    pub fn create_with_logical_size(&self, width: i32, height: i32, scale: f64) -> bool {
+        unsafe { sys::wxBitmap_CreateWithLogicalSize(self.as_ptr(), width as c_int, height as c_int, scale as c_double) != 0 }
+    }
+
     pub fn add_handler(handler: &impl WxImageHandler) {
         unsafe { sys::wxBitmap_AddHandler(handler.as_ptr()) }
     }
@@ -231,6 +240,18 @@ impl Bitmap {
     pub fn create_from_base64(base64: *mut c_void, len: usize, bitmap_type: i32) -> Self {
         let ptr = unsafe { sys::wxBitmap_CreateFromBase64(base64, len, bitmap_type as c_int) };
         assert!(!ptr.is_null(), "wxBitmap_CreateFromBase64 returned null");
+        Self::from_raw(ptr)
+    }
+
+    pub fn create_from_icon(icon: &impl WxIcon) -> Self {
+        let ptr = unsafe { sys::wxBitmap_CreateFromIcon(icon.as_ptr()) };
+        assert!(!ptr.is_null(), "wxBitmap_CreateFromIcon returned null");
+        Self::from_raw(ptr)
+    }
+
+    pub fn create_from_xbm_data(bits: *mut c_void, size: Size) -> Self {
+        let ptr = unsafe { sys::wxBitmap_CreateFromXBMData(bits, size.width as c_int, size.height as c_int) };
+        assert!(!ptr.is_null(), "wxBitmap_CreateFromXBMData returned null");
         Self::from_raw(ptr)
     }
 
@@ -308,6 +329,36 @@ impl Bitmap {
 
     pub fn set_mask(&self, mask: &impl WxMask) {
         unsafe { sys::wxBitmap_SetMask(self.as_ptr(), mask.as_ptr()) }
+    }
+
+    pub fn is_dib(&self) -> bool {
+        unsafe { sys::wxBitmap_IsDIB(self.as_ptr()) != 0 }
+    }
+
+    pub fn get_scaled_width(&self) -> f64 {
+        unsafe { sys::wxBitmap_GetScaledWidth(self.as_ptr()) as f64 }
+    }
+
+    pub fn get_scaled_height(&self) -> f64 {
+        unsafe { sys::wxBitmap_GetScaledHeight(self.as_ptr()) as f64 }
+    }
+
+    pub fn get_scaled_size(&self) -> Option<crate::size::Size> {
+        let ptr = unsafe { sys::wxBitmap_GetScaledSize(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(crate::size::Size::from_raw(ptr))
+        }
+    }
+
+    pub fn get_selected_into(&self) -> Option<DC> {
+        let ptr = unsafe { sys::wxBitmap_GetSelectedInto(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(DC::from_raw(ptr))
+        }
     }
 
 }

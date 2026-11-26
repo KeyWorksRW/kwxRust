@@ -232,5 +232,93 @@ impl MouseEvent {
         unsafe { sys::wxMouseEvent_ShiftDown(self.as_ptr()) != 0 }
     }
 
+    pub fn get_position_long(&self, x: *mut c_long, y: *mut c_long) {
+        unsafe { sys::wxMouseEvent_GetPositionLong(self.as_ptr(), x, y) }
+    }
+
+    pub fn cmd_down(&self) -> bool {
+        unsafe { sys::wxMouseEvent_CmdDown(self.as_ptr()) != 0 }
+    }
+
+    pub fn get_click_count(&self) -> i32 {
+        unsafe { sys::wxMouseEvent_GetClickCount(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_columns_per_action(&self) -> i32 {
+        unsafe { sys::wxMouseEvent_GetColumnsPerAction(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_lines_per_action(&self) -> i32 {
+        unsafe { sys::wxMouseEvent_GetLinesPerAction(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_magnification(&self) -> f32 {
+        unsafe { sys::wxMouseEvent_GetMagnification(self.as_ptr()) as f32 }
+    }
+
+    pub fn has_any_modifiers(&self) -> bool {
+        unsafe { sys::wxMouseEvent_HasAnyModifiers(self.as_ptr()) != 0 }
+    }
+
+    pub fn has_modifiers(&self) -> bool {
+        unsafe { sys::wxMouseEvent_HasModifiers(self.as_ptr()) != 0 }
+    }
+
+    pub fn is_page_scroll(&self) -> bool {
+        unsafe { sys::wxMouseEvent_IsPageScroll(self.as_ptr()) != 0 }
+    }
+
+    pub fn is_synthesized(&self) -> bool {
+        unsafe { sys::wxMouseEvent_IsSynthesized(self.as_ptr()) != 0 }
+    }
+
+    pub fn magnify(&self) -> bool {
+        unsafe { sys::wxMouseEvent_Magnify(self.as_ptr()) != 0 }
+    }
+
+    pub fn raw_control_down(&self) -> bool {
+        unsafe { sys::wxMouseEvent_RawControlDown(self.as_ptr()) != 0 }
+    }
+
+    pub fn set_alt_down(&self, down: bool) {
+        unsafe { sys::wxMouseEvent_SetAltDown(self.as_ptr(), down as c_int) }
+    }
+
+    pub fn set_aux1down(&self, down: bool) {
+        unsafe { sys::wxMouseEvent_SetAux1Down(self.as_ptr(), down as c_int) }
+    }
+
+    pub fn set_aux2down(&self, down: bool) {
+        unsafe { sys::wxMouseEvent_SetAux2Down(self.as_ptr(), down as c_int) }
+    }
+
+    pub fn set_control_down(&self, down: bool) {
+        unsafe { sys::wxMouseEvent_SetControlDown(self.as_ptr(), down as c_int) }
+    }
+
+    pub fn set_left_down(&self, down: bool) {
+        unsafe { sys::wxMouseEvent_SetLeftDown(self.as_ptr(), down as c_int) }
+    }
+
+    pub fn set_meta_down(&self, down: bool) {
+        unsafe { sys::wxMouseEvent_SetMetaDown(self.as_ptr(), down as c_int) }
+    }
+
+    pub fn set_middle_down(&self, down: bool) {
+        unsafe { sys::wxMouseEvent_SetMiddleDown(self.as_ptr(), down as c_int) }
+    }
+
+    pub fn set_raw_control_down(&self, down: bool) {
+        unsafe { sys::wxMouseEvent_SetRawControlDown(self.as_ptr(), down as c_int) }
+    }
+
+    pub fn set_right_down(&self, down: bool) {
+        unsafe { sys::wxMouseEvent_SetRightDown(self.as_ptr(), down as c_int) }
+    }
+
+    pub fn set_shift_down(&self, down: bool) {
+        unsafe { sys::wxMouseEvent_SetShiftDown(self.as_ptr(), down as c_int) }
+    }
+
 }
 

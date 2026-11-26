@@ -85,5 +85,9 @@ impl Palette {
         unsafe { sys::wxPalette_IsOk(self.as_ptr()) != 0 }
     }
 
+    pub fn get_colours_count(&self) -> i32 {
+        unsafe { sys::wxPalette_GetColoursCount(self.as_ptr()) as i32 }
+    }
+
 }
 

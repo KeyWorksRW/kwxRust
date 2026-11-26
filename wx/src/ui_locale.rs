@@ -43,6 +43,7 @@ impl WxObject for UILocale {
 }
 
 impl WxUILocale for UILocale {}
+use crate::array_string::ArrayString;
 use crate::support::WxStr;
 use crate::support::take_cstring;
 use crate::support::take_string;
@@ -162,6 +163,76 @@ impl UILocale {
 
     pub fn get_language_canonical_name(language: i32) -> String {
         take_string(unsafe { sys::wxUILocale_GetLanguageCanonicalName(language as c_int) })
+    }
+
+    pub fn get_preferred_ui_languages() -> Option<ArrayString> {
+        let ptr = unsafe { sys::wxUILocale_GetPreferredUILanguages() };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(ArrayString::from_raw(ptr))
+        }
+    }
+
+    pub fn find_language_info(locale: impl AsRef<str>) -> *mut c_void {
+        let locale_wx = WxStr::new(locale.as_ref());
+        unsafe { sys::wxUILocale_FindLanguageInfo(locale_wx.as_ptr()) }
+    }
+
+    pub fn get_locale_id_name(&self) -> String {
+        take_cstring(unsafe { sys::wxUILocale_GetLocaleIdName(self.as_ptr()) })
+    }
+
+    pub fn get_locale_id_tag(&self) -> String {
+        take_cstring(unsafe { sys::wxUILocale_GetLocaleIdTag(self.as_ptr()) })
+    }
+
+    pub fn get_system_locale_id_name() -> String {
+        take_cstring(unsafe { sys::wxUILocale_GetSystemLocaleIdName() })
+    }
+
+    pub fn get_system_locale_id_tag() -> String {
+        take_cstring(unsafe { sys::wxUILocale_GetSystemLocaleIdTag() })
+    }
+
+    pub fn get_number_formatting_group_separator(&self) -> String {
+        take_cstring(unsafe { sys::wxUILocale_GetNumberFormattingGroupSeparator(self.as_ptr()) })
+    }
+
+    pub fn get_number_formatting_decimal_separator(&self) -> String {
+        take_cstring(unsafe { sys::wxUILocale_GetNumberFormattingDecimalSeparator(self.as_ptr()) })
+    }
+
+    pub fn get_number_formatting_fractional_digits(&self) -> i32 {
+        unsafe { sys::wxUILocale_GetNumberFormattingFractionalDigits(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_number_formatting_grouping_count(&self) -> i32 {
+        unsafe { sys::wxUILocale_GetNumberFormattingGroupingCount(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_number_formatting_grouping_at(&self, index: i32) -> i32 {
+        unsafe { sys::wxUILocale_GetNumberFormattingGroupingAt(self.as_ptr(), index as c_int) as i32 }
+    }
+
+    pub fn get_currency_info_group_separator(&self) -> String {
+        take_cstring(unsafe { sys::wxUILocale_GetCurrencyInfoGroupSeparator(self.as_ptr()) })
+    }
+
+    pub fn get_currency_info_decimal_separator(&self) -> String {
+        take_cstring(unsafe { sys::wxUILocale_GetCurrencyInfoDecimalSeparator(self.as_ptr()) })
+    }
+
+    pub fn get_currency_info_fractional_digits(&self) -> i32 {
+        unsafe { sys::wxUILocale_GetCurrencyInfoFractionalDigits(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_currency_info_grouping_count(&self) -> i32 {
+        unsafe { sys::wxUILocale_GetCurrencyInfoGroupingCount(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_currency_info_grouping_at(&self, index: i32) -> i32 {
+        unsafe { sys::wxUILocale_GetCurrencyInfoGroupingAt(self.as_ptr(), index as c_int) as i32 }
     }
 
     pub fn get_info(index: i32, category: i32) -> String {

@@ -110,5 +110,25 @@ impl RibbonArtProvider {
         unsafe { sys::wxRibbonArtProvider_SetFont(self.as_ptr(), id as c_int, font.as_ptr()) }
     }
 
+    pub fn get_flags(&self) -> i64 {
+        unsafe { sys::wxRibbonArtProvider_GetFlags(self.as_ptr()) as i64 }
+    }
+
+    pub fn get_metric(&self, id: i32) -> i32 {
+        unsafe { sys::wxRibbonArtProvider_GetMetric(self.as_ptr(), id as c_int) as i32 }
+    }
+
+    pub fn set_flags(&self, flags: i32) {
+        unsafe { sys::wxRibbonArtProvider_SetFlags(self.as_ptr(), flags as c_long) }
+    }
+
+    pub fn set_metric(&self, id: i32, new_value: i32) {
+        unsafe { sys::wxRibbonArtProvider_SetMetric(self.as_ptr(), id as c_int, new_value as c_int) }
+    }
+
+    pub fn update_colours_from_system(&self) {
+        unsafe { sys::wxRibbonArtProvider_UpdateColoursFromSystem(self.as_ptr()) }
+    }
+
 }
 

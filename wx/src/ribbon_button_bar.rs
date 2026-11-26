@@ -48,12 +48,59 @@ impl WxWindow for RibbonButtonBar {}
 impl WxEvtHandler for RibbonButtonBar {}
 impl WxRibbonButtonBar for RibbonButtonBar {}
 
+use crate::bitmap::Bitmap;
 use crate::ribbon_art_provider::RibbonArtProvider;
 use crate::ribbon_button_bar_button_base::RibbonButtonBarButtonBase;
 use crate::support::Rect;
 use crate::support::WxStr;
 
 impl RibbonButtonBar {
+    pub fn get_button_bitmap(&self, image_index: i32, large: bool) -> Option<Bitmap> {
+        let ptr = unsafe { sys::wxRibbonButtonBar_GetButtonBitmap(self.as_ptr(), image_index as c_int, large as c_int) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Bitmap::from_raw(ptr))
+        }
+    }
+
+    pub fn get_button_enabled(&self, button_id: i32) -> bool {
+        unsafe { sys::wxRibbonButtonBar_GetButtonEnabled(self.as_ptr(), button_id as c_int) != 0 }
+    }
+
+    pub fn get_item_dropdown_rect(&self, button_id: i32, x: *mut i32, y: *mut i32, width: *mut i32, height: *mut i32) {
+        unsafe { sys::wxRibbonButtonBar_GetItemDropdownRect(self.as_ptr(), button_id as c_int, x as *mut c_int, y as *mut c_int, width as *mut c_int, height as *mut c_int) }
+    }
+
+    pub fn set_button_text_min_width_label(&self, button_id: i32, label: impl AsRef<str>) {
+        let label_wx = WxStr::new(label.as_ref());
+        unsafe { sys::wxRibbonButtonBar_SetButtonTextMinWidthLabel(self.as_ptr(), button_id as c_int, label_wx.as_ptr()) }
+    }
+
+    pub fn has_focusable_items(&self) -> bool {
+        unsafe { sys::wxRibbonButtonBar_HasFocusableItems(self.as_ptr()) != 0 }
+    }
+
+    pub fn focus_first_item(&self) -> bool {
+        unsafe { sys::wxRibbonButtonBar_FocusFirstItem(self.as_ptr()) != 0 }
+    }
+
+    pub fn focus_last_item(&self) -> bool {
+        unsafe { sys::wxRibbonButtonBar_FocusLastItem(self.as_ptr()) != 0 }
+    }
+
+    pub fn focus_next_item(&self, forward: bool) -> bool {
+        unsafe { sys::wxRibbonButtonBar_FocusNextItem(self.as_ptr(), forward as c_int) != 0 }
+    }
+
+    pub fn clear_focused_item(&self) {
+        unsafe { sys::wxRibbonButtonBar_ClearFocusedItem(self.as_ptr()) }
+    }
+
+    pub fn activate_focused_item(&self, dropdown: bool) {
+        unsafe { sys::wxRibbonButtonBar_ActivateFocusedItem(self.as_ptr(), dropdown as c_int) }
+    }
+
     pub fn new(parent: &impl WxWindow) -> Self {
         let ptr = unsafe { sys::wxRibbonButtonBar_Create(parent.as_ptr(), -1, Rect::default().x as c_int, Rect::default().y as c_int, Rect::default().width as c_int, Rect::default().height as c_int, 0) };
         assert!(!ptr.is_null(), "wxRibbonButtonBar_Create returned null");

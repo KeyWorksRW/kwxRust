@@ -90,5 +90,9 @@ impl TreeItemId {
         unsafe { sys::wxTreeItemId_IsOk(self.as_ptr()) != 0 }
     }
 
+    pub fn get_id(&self) -> *mut c_void {
+        unsafe { sys::wxTreeItemId_GetID(self.as_ptr()) }
+    }
+
 }
 

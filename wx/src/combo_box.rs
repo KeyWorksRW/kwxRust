@@ -48,12 +48,17 @@ impl WxWindow for ComboBox {}
 impl WxEvtHandler for ComboBox {}
 impl WxComboBox for ComboBox {}
 
+use crate::array_string::ArrayString;
 use crate::client_data::ClientData;
 use crate::support::Rect;
 use crate::support::WxStr;
 use crate::support::take_string;
 
 impl ComboBox {
+    pub fn is_text_empty(&self) -> bool {
+        unsafe { sys::wxComboBox_IsTextEmpty(self.as_ptr()) != 0 }
+    }
+
     pub fn append(&self, item: impl AsRef<str>) {
         let item_wx = WxStr::new(item.as_ref());
         unsafe { sys::wxComboBox_Append(self.as_ptr(), item_wx.as_ptr()) }
@@ -356,6 +361,15 @@ impl ComboBox {
 
     pub fn has_client_untyped_data(&self) -> bool {
         unsafe { sys::wxItemContainer_HasClientUntypedData(self.as_ptr()) != 0 }
+    }
+
+    pub fn get_strings(&self) -> Option<ArrayString> {
+        let ptr = unsafe { sys::wxItemContainer_GetStrings(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(ArrayString::from_raw(ptr))
+        }
     }
 
     pub fn set_string_selection(&self, s: impl AsRef<str>) -> bool {

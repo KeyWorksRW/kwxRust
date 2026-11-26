@@ -4,16 +4,16 @@
 
 use std::os::raw::*;
 
-use crate::object::Object;
+use crate::graphics_object::GraphicsObject;
 use crate::sys;
 use crate::traits::*;
 
 #[derive(Copy, Clone)]
-pub struct GraphicsPath(pub(crate) Object);
+pub struct GraphicsPath(pub(crate) GraphicsObject);
 
 impl GraphicsPath {
     pub(crate) const fn from_raw(ptr: *mut c_void) -> Self {
-        Self(Object::from_raw(ptr))
+        Self(GraphicsObject::from_raw(ptr))
     }
 
     /// Wraps a raw pointer without taking ownership of the native object.
@@ -29,9 +29,9 @@ impl GraphicsPath {
 }
 
 impl std::ops::Deref for GraphicsPath {
-    type Target = Object;
+    type Target = GraphicsObject;
 
-    fn deref(&self) -> &Object {
+    fn deref(&self) -> &GraphicsObject {
         &self.0
     }
 }
@@ -42,7 +42,9 @@ impl WxObject for GraphicsPath {
     }
 }
 
+impl WxGraphicsObject for GraphicsPath {}
 impl WxGraphicsPath for GraphicsPath {}
+
 impl GraphicsPath {
     pub fn add_arc(&self, x: f64, y: f64, r: f64, start_angle: f64, end_angle: f64, clockwise: bool) {
         unsafe { sys::wxGraphicsPath_AddArc(self.as_ptr(), x as c_double, y as c_double, r as c_double, start_angle as c_double, end_angle as c_double, clockwise as c_int) }

@@ -47,6 +47,92 @@ use crate::support::WxStr;
 use crate::support::take_string;
 
 impl FontInfo {
+    pub fn all_flags(&self, flags: i32) {
+        unsafe { sys::wxFontInfo_AllFlags(self.as_ptr(), flags as c_int) }
+    }
+
+    pub fn anti_aliased(&self, anti_aliased: bool) {
+        unsafe { sys::wxFontInfo_AntiAliased(self.as_ptr(), anti_aliased as c_int) }
+    }
+
+    pub fn bold(&self, bold: bool) {
+        unsafe { sys::wxFontInfo_Bold(self.as_ptr(), bold as c_int) }
+    }
+
+    pub fn encoding(&self, encoding: i32) {
+        unsafe { sys::wxFontInfo_Encoding(self.as_ptr(), encoding as c_int) }
+    }
+
+    pub fn face_name(&self, face_name: impl AsRef<str>) {
+        let face_name_wx = WxStr::new(face_name.as_ref());
+        unsafe { sys::wxFontInfo_FaceName(self.as_ptr(), face_name_wx.as_ptr()) }
+    }
+
+    pub fn family(&self, family: i32) {
+        unsafe { sys::wxFontInfo_Family(self.as_ptr(), family as c_int) }
+    }
+
+    pub fn italic(&self, italic: bool) {
+        unsafe { sys::wxFontInfo_Italic(self.as_ptr(), italic as c_int) }
+    }
+
+    pub fn light(&self, light: bool) {
+        unsafe { sys::wxFontInfo_Light(self.as_ptr(), light as c_int) }
+    }
+
+    pub fn slant(&self, slant: bool) {
+        unsafe { sys::wxFontInfo_Slant(self.as_ptr(), slant as c_int) }
+    }
+
+    pub fn style(&self, style: i32) {
+        unsafe { sys::wxFontInfo_Style(self.as_ptr(), style as c_int) }
+    }
+
+    pub fn strikethrough(&self, strikethrough: bool) {
+        unsafe { sys::wxFontInfo_Strikethrough(self.as_ptr(), strikethrough as c_int) }
+    }
+
+    pub fn underlined(&self, underlined: bool) {
+        unsafe { sys::wxFontInfo_Underlined(self.as_ptr(), underlined as c_int) }
+    }
+
+    pub fn weight(&self, weight: i32) {
+        unsafe { sys::wxFontInfo_Weight(self.as_ptr(), weight as c_int) }
+    }
+
+    pub fn get_pixel_size(&self) -> Option<crate::size::Size> {
+        let ptr = unsafe { sys::wxFontInfo_GetPixelSize(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(crate::size::Size::from_raw(ptr))
+        }
+    }
+
+    pub fn get_point_size(&self) -> i32 {
+        unsafe { sys::wxFontInfo_GetPointSize(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_weight(&self) -> i32 {
+        unsafe { sys::wxFontInfo_GetWeight(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_weight_closest_to_numeric_value(num_weight: i32) -> i32 {
+        unsafe { sys::wxFontInfo_GetWeightClosestToNumericValue(num_weight as c_int) as i32 }
+    }
+
+    pub fn has_face_name(&self) -> bool {
+        unsafe { sys::wxFontInfo_HasFaceName(self.as_ptr()) != 0 }
+    }
+
+    pub fn is_anti_aliased(&self) -> bool {
+        unsafe { sys::wxFontInfo_IsAntiAliased(self.as_ptr()) != 0 }
+    }
+
+    pub fn is_using_size_in_pixels(&self) -> bool {
+        unsafe { sys::wxFontInfo_IsUsingSizeInPixels(self.as_ptr()) != 0 }
+    }
+
     pub fn new(point_size: f64) -> Self {
         let ptr = unsafe { sys::wxFontInfo_Create(point_size as c_double) };
         assert!(!ptr.is_null(), "wxFontInfo_Create returned null");

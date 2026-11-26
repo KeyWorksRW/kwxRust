@@ -44,14 +44,62 @@ impl WxObject for MessageDialog {
 
 impl WxDialog for MessageDialog {}
 impl WxTopLevelWindow for MessageDialog {}
+impl WxNonOwnedWindow for MessageDialog {}
 impl WxWindow for MessageDialog {}
 impl WxEvtHandler for MessageDialog {}
 impl WxMessageDialog for MessageDialog {}
 
+use crate::font::Font;
 use crate::support::WxStr;
+use crate::support::take_cstring;
 use crate::support::take_string;
 
 impl MessageDialog {
+    pub fn get_cancel_label(&self) -> String {
+        take_cstring(unsafe { sys::wxMessageDialog_GetCancelLabel(self.as_ptr()) })
+    }
+
+    pub fn get_caption(&self) -> String {
+        take_cstring(unsafe { sys::wxMessageDialog_GetCaption(self.as_ptr()) })
+    }
+
+    pub fn get_help_label(&self) -> String {
+        take_cstring(unsafe { sys::wxMessageDialog_GetHelpLabel(self.as_ptr()) })
+    }
+
+    pub fn get_message_dialog_style(&self) -> i64 {
+        unsafe { sys::wxMessageDialog_GetMessageDialogStyle(self.as_ptr()) as i64 }
+    }
+
+    pub fn get_no_label(&self) -> String {
+        take_cstring(unsafe { sys::wxMessageDialog_GetNoLabel(self.as_ptr()) })
+    }
+
+    pub fn get_ok_label(&self) -> String {
+        take_cstring(unsafe { sys::wxMessageDialog_GetOKLabel(self.as_ptr()) })
+    }
+
+    pub fn get_yes_label(&self) -> String {
+        take_cstring(unsafe { sys::wxMessageDialog_GetYesLabel(self.as_ptr()) })
+    }
+
+    pub fn has_custom_labels(&self) -> bool {
+        unsafe { sys::wxMessageDialog_HasCustomLabels(self.as_ptr()) != 0 }
+    }
+
+    pub fn set_message_dialog_style(&self, style: i32) {
+        unsafe { sys::wxMessageDialog_SetMessageDialogStyle(self.as_ptr(), style as c_long) }
+    }
+
+    pub fn get_message_font() -> Option<Font> {
+        let ptr = unsafe { sys::wxMessageDialog_GetMessageFont() };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Font::from_raw(ptr))
+        }
+    }
+
     pub fn new(parent: &impl WxWindow, message: impl AsRef<str>, caption: impl AsRef<str>) -> Self {
         let message_wx = WxStr::new(message.as_ref());
         let caption_wx = WxStr::new(caption.as_ref());
@@ -124,6 +172,26 @@ impl MessageDialog {
     pub fn set_help_label(&self, label: impl AsRef<str>) -> bool {
         let label_wx = WxStr::new(label.as_ref());
         unsafe { sys::wxMessageDialog_SetHelpLabel(self.as_ptr(), label_wx.as_ptr()) != 0 }
+    }
+
+    pub fn set_ok_label_id(&self, label_id: i32) -> bool {
+        unsafe { sys::wxMessageDialog_SetOKLabelId(self.as_ptr(), label_id as c_int) != 0 }
+    }
+
+    pub fn set_ok_cancel_labels_id(&self, ok_id: i32, cancel_id: i32) -> bool {
+        unsafe { sys::wxMessageDialog_SetOKCancelLabelsId(self.as_ptr(), ok_id as c_int, cancel_id as c_int) != 0 }
+    }
+
+    pub fn set_yes_no_labels_id(&self, yes_id: i32, no_id: i32) -> bool {
+        unsafe { sys::wxMessageDialog_SetYesNoLabelsId(self.as_ptr(), yes_id as c_int, no_id as c_int) != 0 }
+    }
+
+    pub fn set_yes_no_cancel_labels_id(&self, yes_id: i32, no_id: i32, cancel_id: i32) -> bool {
+        unsafe { sys::wxMessageDialog_SetYesNoCancelLabelsId(self.as_ptr(), yes_id as c_int, no_id as c_int, cancel_id as c_int) != 0 }
+    }
+
+    pub fn set_help_label_id(&self, label_id: i32) -> bool {
+        unsafe { sys::wxMessageDialog_SetHelpLabelId(self.as_ptr(), label_id as c_int) != 0 }
     }
 
 }

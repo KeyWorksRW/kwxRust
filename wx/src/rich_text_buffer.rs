@@ -47,8 +47,10 @@ impl WxRichTextCompositeObject for RichTextBuffer {}
 impl WxRichTextObject for RichTextBuffer {}
 impl WxRichTextBuffer for RichTextBuffer {}
 
+use crate::command_processor::CommandProcessor;
 use crate::rich_text_drawing_handler::RichTextDrawingHandler;
 use crate::rich_text_field_type::RichTextFieldType;
+use crate::rich_text_file_handler::RichTextFileHandler;
 use crate::rich_text_style_sheet::RichTextStyleSheet;
 use crate::support::WxStr;
 use crate::support::take_string;
@@ -235,6 +237,257 @@ impl RichTextBuffer {
 
     pub fn get_ext_wildcard(combine: bool, save: bool, types: &impl WxArrayInt) -> String {
         take_string(unsafe { sys::wxRichTextBuffer_GetExtWildcard(combine as c_int, save as c_int, types.as_ptr()) })
+    }
+
+    pub fn begin_bold(&self) -> bool {
+        unsafe { sys::wxRichTextBuffer_BeginBold(self.as_ptr()) != 0 }
+    }
+
+    pub fn begin_character_style(&self, character_style: impl AsRef<str>) -> bool {
+        let character_style_wx = WxStr::new(character_style.as_ref());
+        unsafe { sys::wxRichTextBuffer_BeginCharacterStyle(self.as_ptr(), character_style_wx.as_ptr()) != 0 }
+    }
+
+    pub fn begin_font_size(&self, point_size: i32) -> bool {
+        unsafe { sys::wxRichTextBuffer_BeginFontSize(self.as_ptr(), point_size as c_int) != 0 }
+    }
+
+    pub fn begin_italic(&self) -> bool {
+        unsafe { sys::wxRichTextBuffer_BeginItalic(self.as_ptr()) != 0 }
+    }
+
+    pub fn begin_left_indent(&self, left_indent: i32, left_sub_indent: i32) -> bool {
+        unsafe { sys::wxRichTextBuffer_BeginLeftIndent(self.as_ptr(), left_indent as c_int, left_sub_indent as c_int) != 0 }
+    }
+
+    pub fn begin_line_spacing(&self, line_spacing: i32) -> bool {
+        unsafe { sys::wxRichTextBuffer_BeginLineSpacing(self.as_ptr(), line_spacing as c_int) != 0 }
+    }
+
+    pub fn begin_list_style(&self, list_style: impl AsRef<str>, level: i32, number: i32) -> bool {
+        let list_style_wx = WxStr::new(list_style.as_ref());
+        unsafe { sys::wxRichTextBuffer_BeginListStyle(self.as_ptr(), list_style_wx.as_ptr(), level as c_int, number as c_int) != 0 }
+    }
+
+    pub fn begin_numbered_bullet(&self, bullet_number: i32, left_indent: i32, left_sub_indent: i32, bullet_style: i32) -> bool {
+        unsafe { sys::wxRichTextBuffer_BeginNumberedBullet(self.as_ptr(), bullet_number as c_int, left_indent as c_int, left_sub_indent as c_int, bullet_style as c_int) != 0 }
+    }
+
+    pub fn begin_paragraph_spacing(&self, before: i32, after: i32) -> bool {
+        unsafe { sys::wxRichTextBuffer_BeginParagraphSpacing(self.as_ptr(), before as c_int, after as c_int) != 0 }
+    }
+
+    pub fn begin_paragraph_style(&self, paragraph_style: impl AsRef<str>) -> bool {
+        let paragraph_style_wx = WxStr::new(paragraph_style.as_ref());
+        unsafe { sys::wxRichTextBuffer_BeginParagraphStyle(self.as_ptr(), paragraph_style_wx.as_ptr()) != 0 }
+    }
+
+    pub fn begin_right_indent(&self, right_indent: i32) -> bool {
+        unsafe { sys::wxRichTextBuffer_BeginRightIndent(self.as_ptr(), right_indent as c_int) != 0 }
+    }
+
+    pub fn begin_standard_bullet(&self, bullet_name: impl AsRef<str>, left_indent: i32, left_sub_indent: i32, bullet_style: i32) -> bool {
+        let bullet_name_wx = WxStr::new(bullet_name.as_ref());
+        unsafe { sys::wxRichTextBuffer_BeginStandardBullet(self.as_ptr(), bullet_name_wx.as_ptr(), left_indent as c_int, left_sub_indent as c_int, bullet_style as c_int) != 0 }
+    }
+
+    pub fn begin_symbol_bullet(&self, symbol: impl AsRef<str>, left_indent: i32, left_sub_indent: i32, bullet_style: i32) -> bool {
+        let symbol_wx = WxStr::new(symbol.as_ref());
+        unsafe { sys::wxRichTextBuffer_BeginSymbolBullet(self.as_ptr(), symbol_wx.as_ptr(), left_indent as c_int, left_sub_indent as c_int, bullet_style as c_int) != 0 }
+    }
+
+    pub fn begin_url(&self, url: impl AsRef<str>, character_style: impl AsRef<str>) -> bool {
+        let url_wx = WxStr::new(url.as_ref());
+        let character_style_wx = WxStr::new(character_style.as_ref());
+        unsafe { sys::wxRichTextBuffer_BeginURL(self.as_ptr(), url_wx.as_ptr(), character_style_wx.as_ptr()) != 0 }
+    }
+
+    pub fn begin_underline(&self) -> bool {
+        unsafe { sys::wxRichTextBuffer_BeginUnderline(self.as_ptr()) != 0 }
+    }
+
+    pub fn end_alignment(&self) -> bool {
+        unsafe { sys::wxRichTextBuffer_EndAlignment(self.as_ptr()) != 0 }
+    }
+
+    pub fn end_bold(&self) -> bool {
+        unsafe { sys::wxRichTextBuffer_EndBold(self.as_ptr()) != 0 }
+    }
+
+    pub fn end_character_style(&self) -> bool {
+        unsafe { sys::wxRichTextBuffer_EndCharacterStyle(self.as_ptr()) != 0 }
+    }
+
+    pub fn end_font(&self) -> bool {
+        unsafe { sys::wxRichTextBuffer_EndFont(self.as_ptr()) != 0 }
+    }
+
+    pub fn end_font_size(&self) -> bool {
+        unsafe { sys::wxRichTextBuffer_EndFontSize(self.as_ptr()) != 0 }
+    }
+
+    pub fn end_italic(&self) -> bool {
+        unsafe { sys::wxRichTextBuffer_EndItalic(self.as_ptr()) != 0 }
+    }
+
+    pub fn end_left_indent(&self) -> bool {
+        unsafe { sys::wxRichTextBuffer_EndLeftIndent(self.as_ptr()) != 0 }
+    }
+
+    pub fn end_line_spacing(&self) -> bool {
+        unsafe { sys::wxRichTextBuffer_EndLineSpacing(self.as_ptr()) != 0 }
+    }
+
+    pub fn end_list_style(&self) -> bool {
+        unsafe { sys::wxRichTextBuffer_EndListStyle(self.as_ptr()) != 0 }
+    }
+
+    pub fn end_numbered_bullet(&self) -> bool {
+        unsafe { sys::wxRichTextBuffer_EndNumberedBullet(self.as_ptr()) != 0 }
+    }
+
+    pub fn end_paragraph_spacing(&self) -> bool {
+        unsafe { sys::wxRichTextBuffer_EndParagraphSpacing(self.as_ptr()) != 0 }
+    }
+
+    pub fn end_paragraph_style(&self) -> bool {
+        unsafe { sys::wxRichTextBuffer_EndParagraphStyle(self.as_ptr()) != 0 }
+    }
+
+    pub fn end_right_indent(&self) -> bool {
+        unsafe { sys::wxRichTextBuffer_EndRightIndent(self.as_ptr()) != 0 }
+    }
+
+    pub fn end_standard_bullet(&self) -> bool {
+        unsafe { sys::wxRichTextBuffer_EndStandardBullet(self.as_ptr()) != 0 }
+    }
+
+    pub fn end_symbol_bullet(&self) -> bool {
+        unsafe { sys::wxRichTextBuffer_EndSymbolBullet(self.as_ptr()) != 0 }
+    }
+
+    pub fn end_text_colour(&self) -> bool {
+        unsafe { sys::wxRichTextBuffer_EndTextColour(self.as_ptr()) != 0 }
+    }
+
+    pub fn end_url(&self) -> bool {
+        unsafe { sys::wxRichTextBuffer_EndURL(self.as_ptr()) != 0 }
+    }
+
+    pub fn end_underline(&self) -> bool {
+        unsafe { sys::wxRichTextBuffer_EndUnderline(self.as_ptr()) != 0 }
+    }
+
+    pub fn end_all_styles(&self) -> bool {
+        unsafe { sys::wxRichTextBuffer_EndAllStyles(self.as_ptr()) != 0 }
+    }
+
+    pub fn end_style(&self) -> bool {
+        unsafe { sys::wxRichTextBuffer_EndStyle(self.as_ptr()) != 0 }
+    }
+
+    pub fn clear_style_stack(&self) {
+        unsafe { sys::wxRichTextBuffer_ClearStyleStack(self.as_ptr()) }
+    }
+
+    pub fn get_style_stack_size(&self) -> usize {
+        unsafe { sys::wxRichTextBuffer_GetStyleStackSize(self.as_ptr()) as usize }
+    }
+
+    pub fn clear_event_handlers(&self) {
+        unsafe { sys::wxRichTextBuffer_ClearEventHandlers(self.as_ptr()) }
+    }
+
+    pub fn get_command_processor(&self) -> Option<CommandProcessor> {
+        let ptr = unsafe { sys::wxRichTextBuffer_GetCommandProcessor(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(CommandProcessor::from_raw(ptr))
+        }
+    }
+
+    pub fn get_scale(&self) -> f64 {
+        unsafe { sys::wxRichTextBuffer_GetScale(self.as_ptr()) as f64 }
+    }
+
+    pub fn set_scale(&self, scale: f64) {
+        unsafe { sys::wxRichTextBuffer_SetScale(self.as_ptr(), scale as c_double) }
+    }
+
+    pub fn is_dirty(&self) -> bool {
+        unsafe { sys::wxRichTextBuffer_IsDirty(self.as_ptr()) != 0 }
+    }
+
+    pub fn is_modified(&self) -> bool {
+        unsafe { sys::wxRichTextBuffer_IsModified(self.as_ptr()) != 0 }
+    }
+
+    pub fn modify(&self, modify: bool) {
+        unsafe { sys::wxRichTextBuffer_Modify(self.as_ptr(), modify as c_int) }
+    }
+
+    pub fn can_paste_from_clipboard(&self) -> bool {
+        unsafe { sys::wxRichTextBuffer_CanPasteFromClipboard(self.as_ptr()) != 0 }
+    }
+
+    pub fn paste_from_clipboard(&self, position: i32) -> bool {
+        unsafe { sys::wxRichTextBuffer_PasteFromClipboard(self.as_ptr(), position as c_long) != 0 }
+    }
+
+    pub fn clean_up_drawing_handlers() {
+        unsafe { sys::wxRichTextBuffer_CleanUpDrawingHandlers() }
+    }
+
+    pub fn clean_up_field_types() {
+        unsafe { sys::wxRichTextBuffer_CleanUpFieldTypes() }
+    }
+
+    pub fn clean_up_handlers() {
+        unsafe { sys::wxRichTextBuffer_CleanUpHandlers() }
+    }
+
+    pub fn find_handler(name: impl AsRef<str>) -> Option<RichTextFileHandler> {
+        let name_wx = WxStr::new(name.as_ref());
+        let ptr = unsafe { sys::wxRichTextBuffer_FindHandler(name_wx.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(RichTextFileHandler::from_raw(ptr))
+        }
+    }
+
+    pub fn remove_handler(name: impl AsRef<str>) -> bool {
+        let name_wx = WxStr::new(name.as_ref());
+        unsafe { sys::wxRichTextBuffer_RemoveHandler(name_wx.as_ptr()) != 0 }
+    }
+
+    pub fn init_standard_handlers() {
+        unsafe { sys::wxRichTextBuffer_InitStandardHandlers() }
+    }
+
+    pub fn get_bullet_proportion() -> f32 {
+        unsafe { sys::wxRichTextBuffer_GetBulletProportion() as f32 }
+    }
+
+    pub fn get_bullet_right_margin() -> i32 {
+        unsafe { sys::wxRichTextBuffer_GetBulletRightMargin() as i32 }
+    }
+
+    pub fn set_bullet_right_margin(margin: i32) {
+        unsafe { sys::wxRichTextBuffer_SetBulletRightMargin(margin as c_int) }
+    }
+
+    pub fn get_floating_layout_mode() -> bool {
+        unsafe { sys::wxRichTextBuffer_GetFloatingLayoutMode() != 0 }
+    }
+
+    pub fn set_floating_layout_mode(mode: bool) {
+        unsafe { sys::wxRichTextBuffer_SetFloatingLayoutMode(mode as c_int) }
+    }
+
+    pub fn get_renderer() -> *mut c_void {
+        unsafe { sys::wxRichTextBuffer_GetRenderer() }
     }
 
 }

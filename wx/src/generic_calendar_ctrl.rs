@@ -48,6 +48,7 @@ impl WxWindow for GenericCalendarCtrl {}
 impl WxEvtHandler for GenericCalendarCtrl {}
 impl WxGenericCalendarCtrl for GenericCalendarCtrl {}
 
+use crate::control::Control;
 use crate::support::Rect;
 
 impl GenericCalendarCtrl {
@@ -81,6 +82,24 @@ impl GenericCalendarCtrl {
 
     pub fn set_upper_date_limit(&self, date: *mut c_void) -> bool {
         unsafe { sys::wxGenericCalendarCtrl_SetUpperDateLimit(self.as_ptr(), date) != 0 }
+    }
+
+    pub fn get_month_control(&self) -> Option<Control> {
+        let ptr = unsafe { sys::wxGenericCalendarCtrl_GetMonthControl(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Control::from_raw(ptr))
+        }
+    }
+
+    pub fn get_year_control(&self) -> Option<Control> {
+        let ptr = unsafe { sys::wxGenericCalendarCtrl_GetYearControl(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Control::from_raw(ptr))
+        }
     }
 
 }

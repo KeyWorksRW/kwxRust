@@ -44,6 +44,8 @@ impl WxObject for ContextHelpButton {
 
 impl WxBitmapButton for ContextHelpButton {}
 impl WxButton for ContextHelpButton {}
+impl WxAnyButton for ContextHelpButton {}
+impl WxAnyButtonBase for ContextHelpButton {}
 impl WxControl for ContextHelpButton {}
 impl WxWindow for ContextHelpButton {}
 impl WxEvtHandler for ContextHelpButton {}

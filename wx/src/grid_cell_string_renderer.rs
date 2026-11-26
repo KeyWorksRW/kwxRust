@@ -49,6 +49,15 @@ impl WxGridCellStringRenderer for GridCellStringRenderer {}
 use crate::support::Rect;
 
 impl GridCellStringRenderer {
+    pub fn ctor() -> Option<GridCellStringRenderer> {
+        let ptr = unsafe { sys::wxGridCellStringRenderer_Ctor() };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(GridCellStringRenderer::from_raw(ptr))
+        }
+    }
+
     pub fn draw(&self, grid: &impl WxGrid, attr: &impl WxGridCellAttr, dc: &impl WxDC, rect: Rect, row: i32, col: i32, is_selected: bool) {
         unsafe { sys::wxGridCellStringRenderer_Draw(self.as_ptr(), grid.as_ptr(), attr.as_ptr(), dc.as_ptr(), rect.x as c_int, rect.y as c_int, rect.width as c_int, rect.height as c_int, row as c_int, col as c_int, is_selected as c_int) }
     }

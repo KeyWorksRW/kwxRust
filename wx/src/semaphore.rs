@@ -75,5 +75,13 @@ impl Semaphore {
         unsafe { sys::wxSemaphore_Post(self.as_ptr()) as i32 }
     }
 
+    pub fn is_ok(&self) -> bool {
+        unsafe { sys::wxSemaphore_IsOk(self.as_ptr()) != 0 }
+    }
+
+    pub fn try_wait(&self) -> i32 {
+        unsafe { sys::wxSemaphore_TryWait(self.as_ptr()) as i32 }
+    }
+
 }
 

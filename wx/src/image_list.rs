@@ -44,6 +44,8 @@ impl WxObject for ImageList {
 
 impl WxImageList for ImageList {}
 
+use crate::bitmap::Bitmap;
+use crate::icon::Icon;
 use crate::support::Point;
 use crate::support::Size;
 
@@ -109,6 +111,30 @@ impl ImageList {
 
     pub fn replace_icon(&self, index: i32, icon: &impl WxIcon) -> bool {
         unsafe { sys::wxImageList_ReplaceIcon(self.as_ptr(), index as c_int, icon.as_ptr()) != 0 }
+    }
+
+    pub fn create_default() -> Self {
+        let ptr = unsafe { sys::wxImageList_CreateDefault() };
+        assert!(!ptr.is_null(), "wxImageList_CreateDefault returned null");
+        Self::from_raw(ptr)
+    }
+
+    pub fn get_bitmap(&self, index: i32) -> Option<Bitmap> {
+        let ptr = unsafe { sys::wxImageList_GetBitmap(self.as_ptr(), index as c_int) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Bitmap::from_raw(ptr))
+        }
+    }
+
+    pub fn get_icon(&self, index: i32) -> Option<Icon> {
+        let ptr = unsafe { sys::wxImageList_GetIcon(self.as_ptr(), index as c_int) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Icon::from_raw(ptr))
+        }
     }
 
 }

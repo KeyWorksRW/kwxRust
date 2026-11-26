@@ -43,6 +43,8 @@ impl WxObject for BitmapButton {
 }
 
 impl WxButton for BitmapButton {}
+impl WxAnyButton for BitmapButton {}
+impl WxAnyButtonBase for BitmapButton {}
 impl WxControl for BitmapButton {}
 impl WxWindow for BitmapButton {}
 impl WxEvtHandler for BitmapButton {}

@@ -4,16 +4,16 @@
 
 use std::os::raw::*;
 
-use crate::pg_property::PGProperty;
+use crate::editor_dialog_property::EditorDialogProperty;
 use crate::sys;
 use crate::traits::*;
 
 #[derive(Copy, Clone)]
-pub struct LongStringProperty(pub(crate) PGProperty);
+pub struct LongStringProperty(pub(crate) EditorDialogProperty);
 
 impl LongStringProperty {
     pub(crate) const fn from_raw(ptr: *mut c_void) -> Self {
-        Self(PGProperty::from_raw(ptr))
+        Self(EditorDialogProperty::from_raw(ptr))
     }
 
     /// Wraps a raw pointer without taking ownership of the native object.
@@ -29,9 +29,9 @@ impl LongStringProperty {
 }
 
 impl std::ops::Deref for LongStringProperty {
-    type Target = PGProperty;
+    type Target = EditorDialogProperty;
 
-    fn deref(&self) -> &PGProperty {
+    fn deref(&self) -> &EditorDialogProperty {
         &self.0
     }
 }
@@ -42,6 +42,7 @@ impl WxObject for LongStringProperty {
     }
 }
 
+impl WxEditorDialogProperty for LongStringProperty {}
 impl WxPGProperty for LongStringProperty {}
 impl WxLongStringProperty for LongStringProperty {}
 

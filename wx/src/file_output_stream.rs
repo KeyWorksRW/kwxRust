@@ -46,6 +46,7 @@ impl WxOutputStream for FileOutputStream {}
 impl WxStreamBase for FileOutputStream {}
 impl WxFileOutputStream for FileOutputStream {}
 
+use crate::file::File;
 use crate::support::WxStr;
 
 impl FileOutputStream {
@@ -72,6 +73,25 @@ impl FileOutputStream {
 
     pub fn is_ok(&self) -> bool {
         unsafe { sys::wxFileOutputStream_IsOk(self.as_ptr()) != 0 }
+    }
+
+    pub fn create_from_fd(file_descriptor: i32) -> Self {
+        let ptr = unsafe { sys::wxFileOutputStream_CreateFromFd(file_descriptor as c_int) };
+        assert!(!ptr.is_null(), "wxFileOutputStream_CreateFromFd returned null");
+        Self::from_raw(ptr)
+    }
+
+    pub fn ok(&self) -> bool {
+        unsafe { sys::wxFileOutputStream_Ok(self.as_ptr()) != 0 }
+    }
+
+    pub fn get_file(&self) -> Option<File> {
+        let ptr = unsafe { sys::wxFileOutputStream_GetFile(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(File::from_raw(ptr))
+        }
     }
 
 }

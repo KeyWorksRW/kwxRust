@@ -44,6 +44,7 @@ impl WxObject for GenericColourDialog {
 
 impl WxDialog for GenericColourDialog {}
 impl WxTopLevelWindow for GenericColourDialog {}
+impl WxNonOwnedWindow for GenericColourDialog {}
 impl WxWindow for GenericColourDialog {}
 impl WxEvtHandler for GenericColourDialog {}
 impl WxGenericColourDialog for GenericColourDialog {}
@@ -70,6 +71,22 @@ impl GenericColourDialog {
     /// wx-owned window or child is destroyed by wx.
     pub fn delete(&self) {
         unsafe { sys::wxGenericColourDialog_Delete(self.as_ptr()) }
+    }
+
+    pub fn calculate_measurements(&self) {
+        unsafe { sys::wxGenericColourDialog_CalculateMeasurements(self.as_ptr()) }
+    }
+
+    pub fn initialize_colours(&self) {
+        unsafe { sys::wxGenericColourDialog_InitializeColours(self.as_ptr()) }
+    }
+
+    pub fn on_basic_colour_click(&self, which: i32) {
+        unsafe { sys::wxGenericColourDialog_OnBasicColourClick(self.as_ptr(), which as c_int) }
+    }
+
+    pub fn on_custom_colour_click(&self, which: i32) {
+        unsafe { sys::wxGenericColourDialog_OnCustomColourClick(self.as_ptr(), which as c_int) }
     }
 
 }

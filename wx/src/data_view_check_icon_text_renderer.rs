@@ -46,6 +46,8 @@ impl WxDataViewCustomRenderer for DataViewCheckIconTextRenderer {}
 impl WxDataViewRenderer for DataViewCheckIconTextRenderer {}
 impl WxDataViewCheckIconTextRenderer for DataViewCheckIconTextRenderer {}
 
+use crate::support::take_cstring;
+
 impl DataViewCheckIconTextRenderer {
     pub fn create_default() -> Self {
         let ptr = unsafe { sys::wxDataViewCheckIconTextRenderer_CreateDefault() };
@@ -67,6 +69,10 @@ impl DataViewCheckIconTextRenderer {
 
     pub fn allow3rd_state_for_user(&self, allow: bool) {
         unsafe { sys::wxDataViewCheckIconTextRenderer_Allow3rdStateForUser(self.as_ptr(), allow as c_int) }
+    }
+
+    pub fn get_default_type() -> String {
+        take_cstring(unsafe { sys::wxDataViewCheckIconTextRenderer_GetDefaultType() })
     }
 
 }

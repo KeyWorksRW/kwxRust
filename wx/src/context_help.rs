@@ -45,6 +45,14 @@ impl WxObject for ContextHelp {
 impl WxContextHelp for ContextHelp {}
 
 impl ContextHelp {
+    pub fn event_loop(&self) -> bool {
+        unsafe { sys::wxContextHelp_EventLoop(self.as_ptr()) != 0 }
+    }
+
+    pub fn set_status(&self, status: bool) {
+        unsafe { sys::wxContextHelp_SetStatus(self.as_ptr(), status as c_int) }
+    }
+
     pub fn begin_context_help(&self, win: &impl WxWindow) -> bool {
         unsafe { sys::wxContextHelp_BeginContextHelp(self.as_ptr(), win.as_ptr()) != 0 }
     }

@@ -65,5 +65,9 @@ impl GenericNotificationMessage {
         Self::from_raw(ptr)
     }
 
+    pub fn set_default_timeout(timeout: i32) {
+        unsafe { sys::wxGenericNotificationMessage_SetDefaultTimeout(timeout as c_int) }
+    }
+
 }
 

@@ -123,5 +123,9 @@ impl ArchiveEntry {
         unsafe { sys::wxArchiveEntry_SetName(self.as_ptr(), entry_name_wx.as_ptr(), path_format as c_int) }
     }
 
+    pub fn unset_notifier(&self) {
+        unsafe { sys::wxArchiveEntry_UnsetNotifier(self.as_ptr()) }
+    }
+
 }
 

@@ -75,5 +75,9 @@ impl DataObject {
         unsafe { sys::wxDataObject_SetData(self.as_ptr(), format.as_ptr(), length as c_int, buffer) != 0 }
     }
 
+    pub fn get_all_formats(&self, formats: &impl WxDataFormat, direction: i32) {
+        unsafe { sys::wxDataObject_GetAllFormats(self.as_ptr(), formats.as_ptr(), direction as c_int) }
+    }
+
 }
 

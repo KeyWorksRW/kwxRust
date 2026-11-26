@@ -44,12 +44,16 @@ impl WxObject for AuiMDIParentFrame {
 
 impl WxFrame for AuiMDIParentFrame {}
 impl WxTopLevelWindow for AuiMDIParentFrame {}
+impl WxNonOwnedWindow for AuiMDIParentFrame {}
 impl WxWindow for AuiMDIParentFrame {}
 impl WxEvtHandler for AuiMDIParentFrame {}
 impl WxAuiMDIParentFrame for AuiMDIParentFrame {}
 
 use crate::aui_mdi_child_frame::AuiMDIChildFrame;
+use crate::aui_mdi_client_window::AuiMDIClientWindow;
 use crate::aui_notebook::AuiNotebook;
+use crate::aui_tab_art::AuiTabArt;
+use crate::menu::Menu;
 use crate::menu_bar::MenuBar;
 use crate::status_bar::StatusBar;
 use crate::support::Rect;
@@ -155,6 +159,46 @@ impl AuiMDIParentFrame {
             None
         } else {
             Some(AuiNotebook::from_raw(ptr))
+        }
+    }
+
+    pub fn get_art_provider(&self) -> Option<AuiTabArt> {
+        let ptr = unsafe { sys::wxAuiMDIParentFrame_GetArtProvider(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(AuiTabArt::from_raw(ptr))
+        }
+    }
+
+    pub fn get_client_window(&self) -> Option<AuiMDIClientWindow> {
+        let ptr = unsafe { sys::wxAuiMDIParentFrame_GetClientWindow(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(AuiMDIClientWindow::from_raw(ptr))
+        }
+    }
+
+    pub fn get_window_menu(&self) -> Option<Menu> {
+        let ptr = unsafe { sys::wxAuiMDIParentFrame_GetWindowMenu(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Menu::from_raw(ptr))
+        }
+    }
+
+    pub fn arrange_icons(&self) {
+        unsafe { sys::wxAuiMDIParentFrame_ArrangeIcons(self.as_ptr()) }
+    }
+
+    pub fn on_create_client(&self) -> Option<AuiMDIClientWindow> {
+        let ptr = unsafe { sys::wxAuiMDIParentFrame_OnCreateClient(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(AuiMDIClientWindow::from_raw(ptr))
         }
     }
 

@@ -46,6 +46,7 @@ impl WxRichTextObject for RichTextPlainText {}
 impl WxRichTextPlainText for RichTextPlainText {}
 
 use crate::support::WxStr;
+use crate::support::take_cstring;
 
 impl RichTextPlainText {
     pub fn new(text: impl AsRef<str>) -> Self {
@@ -67,6 +68,19 @@ impl RichTextPlainText {
     /// wx-owned window or child is destroyed by wx.
     pub fn delete(&self) {
         unsafe { sys::wxRichTextPlainText_Delete(self.as_ptr()) }
+    }
+
+    pub fn get_text(&self) -> String {
+        take_cstring(unsafe { sys::wxRichTextPlainText_GetText(self.as_ptr()) })
+    }
+
+    pub fn set_text(&self, text: impl AsRef<str>) {
+        let text_wx = WxStr::new(text.as_ref());
+        unsafe { sys::wxRichTextPlainText_SetText(self.as_ptr(), text_wx.as_ptr()) }
+    }
+
+    pub fn get_first_line_break_position(&self, pos: i32) -> i64 {
+        unsafe { sys::wxRichTextPlainText_GetFirstLineBreakPosition(self.as_ptr(), pos as c_long) as i64 }
     }
 
 }

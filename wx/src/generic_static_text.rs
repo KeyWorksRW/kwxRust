@@ -69,5 +69,9 @@ impl GenericStaticText {
         unsafe { sys::wxGenericStaticText_Wrap(self.as_ptr(), width as c_int) }
     }
 
+    pub fn is_ellipsized(&self) -> bool {
+        unsafe { sys::wxGenericStaticText_IsEllipsized(self.as_ptr()) != 0 }
+    }
+
 }
 

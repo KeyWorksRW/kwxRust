@@ -48,6 +48,7 @@ impl WxControl for Control {}
 
 use crate::support::Rect;
 use crate::support::WxStr;
+use crate::support::take_cstring;
 use crate::support::take_string;
 
 impl Control {
@@ -58,6 +59,19 @@ impl Control {
 
     pub fn should_inherit_colours(&self) -> bool {
         unsafe { sys::wxControl_ShouldInheritColours(self.as_ptr()) != 0 }
+    }
+
+    pub fn get_label_text_of(label: impl AsRef<str>) -> String {
+        let label_wx = WxStr::new(label.as_ref());
+        take_cstring(unsafe { sys::wxControl_GetLabelTextOf(label_wx.as_ptr()) })
+    }
+
+    pub fn get_subcontrols_count(&self) -> i32 {
+        unsafe { sys::wxControl_GetSubcontrolsCount(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_subcontrol_at(&self, index: i32) -> i64 {
+        unsafe { sys::wxControl_GetSubcontrolAt(self.as_ptr(), index as c_int) as i64 }
     }
 
     pub fn new(parent: &impl WxWindow) -> Self {
@@ -110,6 +124,15 @@ impl Control {
 
     pub fn get_size_from_text_size(&self, xlen: i32, ylen: i32, width: *mut i32, height: *mut i32) {
         unsafe { sys::wxControl_GetSizeFromTextSize(self.as_ptr(), xlen as c_int, ylen as c_int, width as *mut c_int, height as *mut c_int) }
+    }
+
+    pub fn get_size_from_text_size_wh(&self, xlen: i32, ylen: i32) -> Option<crate::size::Size> {
+        let ptr = unsafe { sys::wxControl_GetSizeFromTextSizeWH(self.as_ptr(), xlen as c_int, ylen as c_int) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(crate::size::Size::from_raw(ptr))
+        }
     }
 
     pub fn remove_mnemonics(str: impl AsRef<str>) -> String {

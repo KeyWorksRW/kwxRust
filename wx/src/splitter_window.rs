@@ -49,6 +49,10 @@ impl WxSplitterWindow for SplitterWindow {}
 use crate::support::Rect;
 
 impl SplitterWindow {
+    pub fn set_focus_ignoring_children(&self) {
+        unsafe { sys::wxSplitterWindow_SetFocusIgnoringChildren(self.as_ptr()) }
+    }
+
     pub fn new(parent: &impl WxWindow) -> Self {
         let ptr = unsafe { sys::wxSplitterWindow_Create(parent.as_ptr(), -1, Rect::default().x as c_int, Rect::default().y as c_int, Rect::default().width as c_int, Rect::default().height as c_int, 0) };
         assert!(!ptr.is_null(), "wxSplitterWindow_Create returned null");

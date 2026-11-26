@@ -48,6 +48,8 @@ impl WxEvent for TreeEvent {}
 impl WxTreeEvent for TreeEvent {}
 
 use crate::key_event::KeyEvent;
+use crate::support::WxStr;
+use crate::support::take_cstring;
 use crate::support::take_string;
 
 impl TreeEvent {
@@ -91,6 +93,28 @@ impl TreeEvent {
         } else {
             Some(crate::point::Point::from_raw(ptr))
         }
+    }
+
+    pub fn get_key_code(&self) -> i32 {
+        unsafe { sys::wxTreeEvent_GetKeyCode(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_tool_tip(&self) -> String {
+        take_cstring(unsafe { sys::wxTreeEvent_GetToolTip(self.as_ptr()) })
+    }
+
+    pub fn set_edit_canceled(&self, edit_cancelled: bool) {
+        unsafe { sys::wxTreeEvent_SetEditCanceled(self.as_ptr(), edit_cancelled as c_int) }
+    }
+
+    pub fn set_label(&self, label: impl AsRef<str>) {
+        let label_wx = WxStr::new(label.as_ref());
+        unsafe { sys::wxTreeEvent_SetLabel(self.as_ptr(), label_wx.as_ptr()) }
+    }
+
+    pub fn set_tool_tip(&self, tool_tip: impl AsRef<str>) {
+        let tool_tip_wx = WxStr::new(tool_tip.as_ref());
+        unsafe { sys::wxTreeEvent_SetToolTip(self.as_ptr(), tool_tip_wx.as_ptr()) }
     }
 
 }

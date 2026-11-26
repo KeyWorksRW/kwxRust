@@ -108,5 +108,13 @@ impl RichTextHTMLHandler {
         }
     }
 
+    pub fn get_temporary_image_locations(&self, locations: &impl WxObject) {
+        unsafe { sys::wxRichTextHTMLHandler_GetTemporaryImageLocations(self.as_ptr(), locations.as_ptr()) }
+    }
+
+    pub fn set_file_counter(counter: i32) {
+        unsafe { sys::wxRichTextHTMLHandler_SetFileCounter(counter as c_int) }
+    }
+
 }
 

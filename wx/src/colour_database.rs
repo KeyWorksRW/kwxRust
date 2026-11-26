@@ -43,11 +43,21 @@ impl WxObject for ColourDatabase {
 }
 
 impl WxColourDatabase for ColourDatabase {}
+use crate::array_string::ArrayString;
 use crate::colour::Colour;
 use crate::support::WxStr;
 use crate::support::take_string;
 
 impl ColourDatabase {
+    pub fn get_all_names(&self) -> Option<ArrayString> {
+        let ptr = unsafe { sys::wxColourDatabase_GetAllNames(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(ArrayString::from_raw(ptr))
+        }
+    }
+
     pub fn get() -> Option<ColourDatabase> {
         let ptr = unsafe { sys::wxColourDatabase_Get() };
         if ptr.is_null() {
@@ -86,6 +96,25 @@ impl ColourDatabase {
 
     pub fn use_scheme(&self, scheme: i32) {
         unsafe { sys::wxColourDatabase_UseScheme(self.as_ptr(), scheme as c_int) }
+    }
+
+    pub fn new() -> Self {
+        let ptr = unsafe { sys::wxColourDatabase_Create() };
+        assert!(!ptr.is_null(), "wxColourDatabase_Create returned null");
+        Self::from_raw(ptr)
+    }
+
+    pub fn new_full() -> Self {
+        let ptr = unsafe { sys::wxColourDatabase_Create() };
+        assert!(!ptr.is_null(), "wxColourDatabase_Create returned null");
+        Self::from_raw(ptr)
+    }
+
+    /// Deletes the native object.  Call this only when this handle owns it, i.e.
+    /// for a value returned by a factory and not handed to wxWidgets; a
+    /// wx-owned window or child is destroyed by wx.
+    pub fn delete(&self) {
+        unsafe { sys::wxColourDatabase_Delete(self.as_ptr()) }
     }
 
 }

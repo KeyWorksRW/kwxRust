@@ -174,5 +174,13 @@ impl DataViewVirtualListModel {
         unsafe { sys::wxDataViewVirtualListModel_GetItem(self.as_ptr(), row as c_uint, result.as_ptr()) }
     }
 
+    pub fn get_count(&self) -> u32 {
+        unsafe { sys::wxDataViewVirtualListModel_GetCount(self.as_ptr()) as u32 }
+    }
+
+    pub fn is_enabled_by_row(&self, row: u32, col: u32) -> bool {
+        unsafe { sys::wxDataViewVirtualListModel_IsEnabledByRow(self.as_ptr(), row as c_uint, col as c_uint) != 0 }
+    }
+
 }
 

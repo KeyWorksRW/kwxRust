@@ -43,9 +43,18 @@ impl WxObject for FileType {
 }
 
 impl WxFileType for FileType {}
+use crate::support::WxStr;
+use crate::support::take_cstring;
 use crate::support::take_string;
 
 impl FileType {
+    pub fn get_expanded_command(&self, verb: impl AsRef<str>, filename: impl AsRef<str>, mime_type: impl AsRef<str>) -> String {
+        let verb_wx = WxStr::new(verb.as_ref());
+        let filename_wx = WxStr::new(filename.as_ref());
+        let mime_type_wx = WxStr::new(mime_type.as_ref());
+        take_cstring(unsafe { sys::wxFileType_GetExpandedCommand(self.as_ptr(), verb_wx.as_ptr(), filename_wx.as_ptr(), mime_type_wx.as_ptr()) })
+    }
+
     /// Deletes the native object.  Call this only when this handle owns it, i.e.
     /// for a value returned by a factory and not handed to wxWidgets; a
     /// wx-owned window or child is destroyed by wx.
@@ -83,6 +92,21 @@ impl FileType {
 
     pub fn get_print_command(&self, buffer: *mut c_void, params: *mut c_void) -> i32 {
         unsafe { sys::wxFileType_GetPrintCommand(self.as_ptr(), buffer, params) as i32 }
+    }
+
+    pub fn set_command(&self, cmd: impl AsRef<str>, verb: impl AsRef<str>, overwriteprompt: bool) -> bool {
+        let cmd_wx = WxStr::new(cmd.as_ref());
+        let verb_wx = WxStr::new(verb.as_ref());
+        unsafe { sys::wxFileType_SetCommand(self.as_ptr(), cmd_wx.as_ptr(), verb_wx.as_ptr(), overwriteprompt as c_int) != 0 }
+    }
+
+    pub fn set_default_icon(&self, cmd: impl AsRef<str>, index: i32) -> bool {
+        let cmd_wx = WxStr::new(cmd.as_ref());
+        unsafe { sys::wxFileType_SetDefaultIcon(self.as_ptr(), cmd_wx.as_ptr(), index as c_int) != 0 }
+    }
+
+    pub fn unassociate(&self) -> bool {
+        unsafe { sys::wxFileType_Unassociate(self.as_ptr()) != 0 }
     }
 
 }

@@ -45,7 +45,9 @@ impl WxObject for XmlDocument {
 impl WxXmlDocument for XmlDocument {}
 
 use crate::support::WxStr;
+use crate::support::take_cstring;
 use crate::support::take_string;
+use crate::version_info::VersionInfo;
 use crate::xml_node::XmlNode;
 
 impl XmlDocument {
@@ -186,6 +188,48 @@ impl XmlDocument {
 
     pub fn is_ok(&self) -> bool {
         unsafe { sys::wxXmlDocument_IsOk(self.as_ptr()) != 0 }
+    }
+
+    pub fn get_doctype_root_name(&self) -> String {
+        take_cstring(unsafe { sys::wxXmlDocument_GetDoctypeRootName(self.as_ptr()) })
+    }
+
+    pub fn get_doctype_system_id(&self) -> String {
+        take_cstring(unsafe { sys::wxXmlDocument_GetDoctypeSystemId(self.as_ptr()) })
+    }
+
+    pub fn get_doctype_public_id(&self) -> String {
+        take_cstring(unsafe { sys::wxXmlDocument_GetDoctypePublicId(self.as_ptr()) })
+    }
+
+    pub fn get_doctype_string(&self) -> String {
+        take_cstring(unsafe { sys::wxXmlDocument_GetDoctypeString(self.as_ptr()) })
+    }
+
+    pub fn get_eol(&self) -> String {
+        take_cstring(unsafe { sys::wxXmlDocument_GetEOL(self.as_ptr()) })
+    }
+
+    pub fn detach_document_node(&self) -> Option<XmlNode> {
+        let ptr = unsafe { sys::wxXmlDocument_DetachDocumentNode(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(XmlNode::from_raw(ptr))
+        }
+    }
+
+    pub fn un_share(&self) {
+        unsafe { sys::wxXmlDocument_UnShare(self.as_ptr()) }
+    }
+
+    pub fn get_library_version_info() -> Option<VersionInfo> {
+        let ptr = unsafe { sys::wxXmlDocument_GetLibraryVersionInfo() };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(VersionInfo::from_raw(ptr))
+        }
     }
 
 }

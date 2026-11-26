@@ -43,9 +43,21 @@ impl WxObject for TextCompleterSimple {
 }
 
 impl WxTextCompleterSimple for TextCompleterSimple {}
+use crate::support::WxStr;
+use crate::support::take_cstring;
+
 impl TextCompleterSimple {
     pub fn set_on_get_completions(&self, p_function: *mut c_void) {
         unsafe { sys::wxTextCompleterSimple_SetOnGetCompletions(self.as_ptr(), p_function) }
+    }
+
+    pub fn start(&self, prefix: impl AsRef<str>) -> bool {
+        let prefix_wx = WxStr::new(prefix.as_ref());
+        unsafe { sys::wxTextCompleterSimple_Start(self.as_ptr(), prefix_wx.as_ptr()) != 0 }
+    }
+
+    pub fn get_next(&self) -> String {
+        take_cstring(unsafe { sys::wxTextCompleterSimple_GetNext(self.as_ptr()) })
     }
 
     pub fn new(p_object: *mut c_void) -> Self {

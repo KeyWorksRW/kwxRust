@@ -45,6 +45,8 @@ impl WxObject for DataViewDateRenderer {
 impl WxDataViewRenderer for DataViewDateRenderer {}
 impl WxDataViewDateRenderer for DataViewDateRenderer {}
 
+use crate::support::take_cstring;
+
 impl DataViewDateRenderer {
     pub fn new(variant_type: impl AsRef<str>, mode: i32, align: i32) -> Self {
         let variant_type_c = std::ffi::CString::new(variant_type.as_ref()).unwrap_or_else(|_| std::ffi::CString::new("").unwrap());
@@ -58,6 +60,10 @@ impl DataViewDateRenderer {
         let ptr = unsafe { sys::wxDataViewDateRenderer_Create(variant_type_c.as_ptr(), mode as c_int, align as c_int) };
         assert!(!ptr.is_null(), "wxDataViewDateRenderer_Create returned null");
         Self::from_raw(ptr)
+    }
+
+    pub fn get_default_type() -> String {
+        take_cstring(unsafe { sys::wxDataViewDateRenderer_GetDefaultType() })
     }
 
 }

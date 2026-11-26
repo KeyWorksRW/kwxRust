@@ -44,11 +44,15 @@ impl WxObject for PGProperty {
 
 impl WxPGProperty for PGProperty {}
 
+use crate::bitmap::Bitmap;
 use crate::pg_cell::PGCell;
 use crate::pg_choices::PGChoices;
+use crate::pg_editor::PGEditor;
 use crate::property_grid::PropertyGrid;
+use crate::property_grid_page_state::PropertyGridPageState;
 use crate::support::WxStr;
 use crate::support::take_string;
+use crate::validator::Validator;
 use crate::variant::Variant;
 
 impl PGProperty {
@@ -63,6 +67,266 @@ impl PGProperty {
         } else {
             Some(PGChoices::from_raw(ptr))
         }
+    }
+
+    pub fn delete_children(&self) {
+        unsafe { sys::wxPGProperty_DeleteChildren(self.as_ptr()) }
+    }
+
+    pub fn fix_indices_of_children(&self, start_here: u32) {
+        unsafe { sys::wxPGProperty_FixIndicesOfChildren(self.as_ptr(), start_here as c_uint) }
+    }
+
+    pub fn generate_composed_value(&self) -> String {
+        take_string(unsafe { sys::wxPGProperty_GenerateComposedValue(self.as_ptr()) })
+    }
+
+    pub fn get_attribute(&self, name: impl AsRef<str>) -> Option<Variant> {
+        let name_wx = WxStr::new(name.as_ref());
+        let ptr = unsafe { sys::wxPGProperty_GetAttribute(self.as_ptr(), name_wx.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Variant::from_raw(ptr))
+        }
+    }
+
+    pub fn get_attribute_str(&self, name: impl AsRef<str>, default_value: impl AsRef<str>) -> String {
+        let name_wx = WxStr::new(name.as_ref());
+        let default_value_wx = WxStr::new(default_value.as_ref());
+        take_string(unsafe { sys::wxPGProperty_GetAttributeStr(self.as_ptr(), name_wx.as_ptr(), default_value_wx.as_ptr()) })
+    }
+
+    pub fn get_attribute_as_double(&self, name: impl AsRef<str>, default_value: f64) -> f64 {
+        let name_wx = WxStr::new(name.as_ref());
+        unsafe { sys::wxPGProperty_GetAttributeAsDouble(self.as_ptr(), name_wx.as_ptr(), default_value as c_double) as f64 }
+    }
+
+    pub fn get_attribute_as_long(&self, name: impl AsRef<str>, default_value: i32) -> i64 {
+        let name_wx = WxStr::new(name.as_ref());
+        unsafe { sys::wxPGProperty_GetAttributeAsLong(self.as_ptr(), name_wx.as_ptr(), default_value as c_long) as i64 }
+    }
+
+    pub fn get_attributes_as_list(&self) -> Option<Variant> {
+        let ptr = unsafe { sys::wxPGProperty_GetAttributesAsList(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Variant::from_raw(ptr))
+        }
+    }
+
+    pub fn get_children_height(&self, line_height: i32, max_children: i32) -> i32 {
+        unsafe { sys::wxPGProperty_GetChildrenHeight(self.as_ptr(), line_height as c_int, max_children as c_int) as i32 }
+    }
+
+    pub fn get_client_data(&self) -> *mut c_void {
+        unsafe { sys::wxPGProperty_GetClientData(self.as_ptr()) }
+    }
+
+    pub fn get_column_editor(&self, column: i32) -> Option<PGEditor> {
+        let ptr = unsafe { sys::wxPGProperty_GetColumnEditor(self.as_ptr(), column as c_int) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(PGEditor::from_raw(ptr))
+        }
+    }
+
+    pub fn get_common_value(&self) -> i32 {
+        unsafe { sys::wxPGProperty_GetCommonValue(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_default_value(&self) -> Option<Variant> {
+        let ptr = unsafe { sys::wxPGProperty_GetDefaultValue(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Variant::from_raw(ptr))
+        }
+    }
+
+    pub fn get_depth(&self) -> u32 {
+        unsafe { sys::wxPGProperty_GetDepth(self.as_ptr()) as u32 }
+    }
+
+    pub fn get_editor_class(&self) -> Option<PGEditor> {
+        let ptr = unsafe { sys::wxPGProperty_GetEditorClass(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(PGEditor::from_raw(ptr))
+        }
+    }
+
+    pub fn get_help_string(&self) -> String {
+        take_string(unsafe { sys::wxPGProperty_GetHelpString(self.as_ptr()) })
+    }
+
+    pub fn get_image_offset(&self, image_width: i32) -> i32 {
+        unsafe { sys::wxPGProperty_GetImageOffset(self.as_ptr(), image_width as c_int) as i32 }
+    }
+
+    pub fn get_item_at_y(&self, y: u32) -> Option<PGProperty> {
+        let ptr = unsafe { sys::wxPGProperty_GetItemAtY(self.as_ptr(), y as c_uint) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(PGProperty::from_raw(ptr))
+        }
+    }
+
+    pub fn get_item_at_y_with_line_height(&self, y: u32, line_height: u32, next_item_y: *mut u32) -> Option<PGProperty> {
+        let ptr = unsafe { sys::wxPGProperty_GetItemAtYWithLineHeight(self.as_ptr(), y as c_uint, line_height as c_uint, next_item_y as *mut c_uint) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(PGProperty::from_raw(ptr))
+        }
+    }
+
+    pub fn get_last_visible_sub_item(&self) -> Option<PGProperty> {
+        let ptr = unsafe { sys::wxPGProperty_GetLastVisibleSubItem(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(PGProperty::from_raw(ptr))
+        }
+    }
+
+    pub fn get_max_length(&self) -> i32 {
+        unsafe { sys::wxPGProperty_GetMaxLength(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_or_create_cell(&self, column: u32) -> Option<PGCell> {
+        let ptr = unsafe { sys::wxPGProperty_GetOrCreateCell(self.as_ptr(), column as c_uint) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(PGCell::from_raw(ptr))
+        }
+    }
+
+    pub fn get_parent_state(&self) -> Option<PropertyGridPageState> {
+        let ptr = unsafe { sys::wxPGProperty_GetParentState(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(PropertyGridPageState::from_raw(ptr))
+        }
+    }
+
+    pub fn get_property_by_name(&self, name: impl AsRef<str>) -> Option<PGProperty> {
+        let name_wx = WxStr::new(name.as_ref());
+        let ptr = unsafe { sys::wxPGProperty_GetPropertyByName(self.as_ptr(), name_wx.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(PGProperty::from_raw(ptr))
+        }
+    }
+
+    pub fn get_validator(&self) -> Option<Validator> {
+        let ptr = unsafe { sys::wxPGProperty_GetValidator(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Validator::from_raw(ptr))
+        }
+    }
+
+    pub fn get_value_image(&self) -> Option<Bitmap> {
+        let ptr = unsafe { sys::wxPGProperty_GetValueImage(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Bitmap::from_raw(ptr))
+        }
+    }
+
+    pub fn get_value_plain(&self) -> Option<Variant> {
+        let ptr = unsafe { sys::wxPGProperty_GetValuePlain(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Variant::from_raw(ptr))
+        }
+    }
+
+    pub fn has_visible_children(&self) -> bool {
+        unsafe { sys::wxPGProperty_HasVisibleChildren(self.as_ptr()) != 0 }
+    }
+
+    pub fn is_root(&self) -> bool {
+        unsafe { sys::wxPGProperty_IsRoot(self.as_ptr()) != 0 }
+    }
+
+    pub fn is_sub_property(&self) -> bool {
+        unsafe { sys::wxPGProperty_IsSubProperty(self.as_ptr()) != 0 }
+    }
+
+    pub fn is_text_editable(&self) -> bool {
+        unsafe { sys::wxPGProperty_IsTextEditable(self.as_ptr()) != 0 }
+    }
+
+    pub fn is_visible(&self) -> bool {
+        unsafe { sys::wxPGProperty_IsVisible(self.as_ptr()) != 0 }
+    }
+
+    pub fn last(&self) -> Option<PGProperty> {
+        let ptr = unsafe { sys::wxPGProperty_Last(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(PGProperty::from_raw(ptr))
+        }
+    }
+
+    pub fn recreate_editor(&self) -> bool {
+        unsafe { sys::wxPGProperty_RecreateEditor(self.as_ptr()) != 0 }
+    }
+
+    pub fn set_common_value(&self, common_value: i32) {
+        unsafe { sys::wxPGProperty_SetCommonValue(self.as_ptr(), common_value as c_int) }
+    }
+
+    pub fn set_editor(&self, editor_name: impl AsRef<str>) {
+        let editor_name_wx = WxStr::new(editor_name.as_ref());
+        unsafe { sys::wxPGProperty_SetEditor(self.as_ptr(), editor_name_wx.as_ptr()) }
+    }
+
+    pub fn set_flags_from_string(&self, flags: impl AsRef<str>) {
+        let flags_wx = WxStr::new(flags.as_ref());
+        unsafe { sys::wxPGProperty_SetFlagsFromString(self.as_ptr(), flags_wx.as_ptr()) }
+    }
+
+    pub fn set_max_length(&self, max_length: i32) -> bool {
+        unsafe { sys::wxPGProperty_SetMaxLength(self.as_ptr(), max_length as c_int) != 0 }
+    }
+
+    pub fn set_modified_status(&self, modified: bool) {
+        unsafe { sys::wxPGProperty_SetModifiedStatus(self.as_ptr(), modified as c_int) }
+    }
+
+    pub fn set_value_to_unspecified(&self) {
+        unsafe { sys::wxPGProperty_SetValueToUnspecified(self.as_ptr()) }
+    }
+
+    pub fn set_was_modified(&self, was_modified: bool) {
+        unsafe { sys::wxPGProperty_SetWasModified(self.as_ptr(), was_modified as c_int) }
+    }
+
+    pub fn update_parent_values(&self) -> Option<PGProperty> {
+        let ptr = unsafe { sys::wxPGProperty_UpdateParentValues(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(PGProperty::from_raw(ptr))
+        }
+    }
+
+    pub fn uses_auto_unspecified(&self) -> bool {
+        unsafe { sys::wxPGProperty_UsesAutoUnspecified(self.as_ptr()) != 0 }
     }
 
     pub fn get_base_name(&self) -> String {
@@ -243,6 +507,10 @@ impl PGProperty {
     pub fn set_name(&self, name: impl AsRef<str>) {
         let name_wx = WxStr::new(name.as_ref());
         unsafe { sys::wxPGProperty_SetName(self.as_ptr(), name_wx.as_ptr()) }
+    }
+
+    pub fn set_value(&self, value: &impl WxVariant) {
+        unsafe { sys::wxPGProperty_SetValue(self.as_ptr(), value.as_ptr()) }
     }
 
     pub fn get_label(&self) -> String {

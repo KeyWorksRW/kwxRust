@@ -4,16 +4,16 @@
 
 use std::os::raw::*;
 
-use crate::object::Object;
+use crate::panel::Panel;
 use crate::sys;
 use crate::traits::*;
 
 #[derive(Copy, Clone)]
-pub struct HScrolledWindow(pub(crate) Object);
+pub struct HScrolledWindow(pub(crate) Panel);
 
 impl HScrolledWindow {
     pub(crate) const fn from_raw(ptr: *mut c_void) -> Self {
-        Self(Object::from_raw(ptr))
+        Self(Panel::from_raw(ptr))
     }
 
     /// Wraps a raw pointer without taking ownership of the native object.
@@ -29,9 +29,9 @@ impl HScrolledWindow {
 }
 
 impl std::ops::Deref for HScrolledWindow {
-    type Target = Object;
+    type Target = Panel;
 
-    fn deref(&self) -> &Object {
+    fn deref(&self) -> &Panel {
         &self.0
     }
 }
@@ -42,8 +42,14 @@ impl WxObject for HScrolledWindow {
     }
 }
 
+impl WxPanel for HScrolledWindow {}
+impl WxWindow for HScrolledWindow {}
+impl WxEvtHandler for HScrolledWindow {}
 impl WxHScrolledWindow for HScrolledWindow {}
+
+use crate::support::Rect;
 use crate::support::WxStr;
+use crate::window::Window;
 
 impl HScrolledWindow {
     pub fn create(&self, parent: &impl WxWindow, id: i32, x: i32, y: i32, width: i32, height: i32, style: i32, name: impl AsRef<str>) -> bool {
@@ -89,6 +95,89 @@ impl HScrolledWindow {
 
     pub fn set_column_count(&self, column_count: usize) {
         unsafe { sys::wxHScrolledWindow_SetColumnCount(self.as_ptr(), column_count) }
+    }
+
+    pub fn create_with_hooks(p_object: *mut c_void, parent: &impl WxWindow, id: i32, rect: Rect, style: i32) -> Self {
+        let ptr = unsafe { sys::wxHScrolledWindow_CreateWithHooks(p_object, parent.as_ptr(), id as c_int, rect.x as c_int, rect.y as c_int, rect.width as c_int, rect.height as c_int, style as c_long) };
+        assert!(!ptr.is_null(), "wxHScrolledWindow_CreateWithHooks returned null");
+        Self::from_raw(ptr)
+    }
+
+    pub fn set_on_on_get_column_width(&self, p_function: *mut c_void) {
+        unsafe { sys::wxHScrolledWindow_SetOnOnGetColumnWidth(self.as_ptr(), p_function) }
+    }
+
+    pub fn set_on_on_get_column_width_with_data(&self, p_function: *mut c_void, data: *mut c_void) {
+        unsafe { sys::wxHScrolledWindow_SetOnOnGetColumnWidthWithData(self.as_ptr(), p_function, data) }
+    }
+
+    pub fn set_on_get_column_width_result(&self, result: i32) {
+        unsafe { sys::wxHScrolledWindow_SetOnGetColumnWidthResult(self.as_ptr(), result as c_int) }
+    }
+
+    pub fn get_pending_column(&self) -> u32 {
+        unsafe { sys::wxHScrolledWindow_GetPendingColumn(self.as_ptr()) as u32 }
+    }
+
+    pub fn get_visible_begin(&self) -> usize {
+        unsafe { sys::wxHScrolledWindow_GetVisibleBegin(self.as_ptr()) as usize }
+    }
+
+    pub fn get_visible_end(&self) -> usize {
+        unsafe { sys::wxHScrolledWindow_GetVisibleEnd(self.as_ptr()) as usize }
+    }
+
+    pub fn calc_scrolled_position(&self, coord: i32) -> i32 {
+        unsafe { sys::wxHScrolledWindow_CalcScrolledPosition(self.as_ptr(), coord as c_int) as i32 }
+    }
+
+    pub fn calc_unscrolled_position(&self, coord: i32) -> i32 {
+        unsafe { sys::wxHScrolledWindow_CalcUnscrolledPosition(self.as_ptr(), coord as c_int) as i32 }
+    }
+
+    pub fn disable_keyboard_scrolling(&self) {
+        unsafe { sys::wxHScrolledWindow_DisableKeyboardScrolling(self.as_ptr()) }
+    }
+
+    pub fn enable_physical_scrolling(&self, scrolling: bool) {
+        unsafe { sys::wxHScrolledWindow_EnablePhysicalScrolling(self.as_ptr(), scrolling as c_int) }
+    }
+
+    pub fn get_target_window(&self) -> Option<Window> {
+        let ptr = unsafe { sys::wxHScrolledWindow_GetTargetWindow(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Window::from_raw(ptr))
+        }
+    }
+
+    pub fn is_visible(&self, unit: usize) -> bool {
+        unsafe { sys::wxHScrolledWindow_IsVisible(self.as_ptr(), unit) != 0 }
+    }
+
+    pub fn remove_scrollbar(&self) {
+        unsafe { sys::wxHScrolledWindow_RemoveScrollbar(self.as_ptr()) }
+    }
+
+    pub fn get_orientation_target_size(&self) -> i32 {
+        unsafe { sys::wxHScrolledWindow_GetOrientationTargetSize(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_non_orientation_target_size(&self) -> i32 {
+        unsafe { sys::wxHScrolledWindow_GetNonOrientationTargetSize(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_orientation(&self) -> i32 {
+        unsafe { sys::wxHScrolledWindow_GetOrientation(self.as_ptr()) as i32 }
+    }
+
+    pub fn refresh_all(&self) {
+        unsafe { sys::wxHScrolledWindow_RefreshAll(self.as_ptr()) }
+    }
+
+    pub fn update_scrollbar(&self) {
+        unsafe { sys::wxHScrolledWindow_UpdateScrollbar(self.as_ptr()) }
     }
 
 }

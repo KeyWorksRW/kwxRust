@@ -45,6 +45,7 @@ impl WxObject for EncodingConverter {
 impl WxEncodingConverter for EncodingConverter {}
 
 use crate::support::WxStr;
+use crate::support::take_cstring;
 use crate::support::take_string;
 
 impl EncodingConverter {
@@ -86,6 +87,11 @@ impl EncodingConverter {
 
     pub fn init(&self, input_enc: i32, output_enc: i32, method: i32) -> i32 {
         unsafe { sys::wxEncodingConverter_Init(self.as_ptr(), input_enc as c_int, output_enc as c_int, method as c_int) as i32 }
+    }
+
+    pub fn convert_utf8(&self, input: impl AsRef<str>) -> String {
+        let input_wx = WxStr::new(input.as_ref());
+        take_cstring(unsafe { sys::wxEncodingConverter_ConvertUtf8(self.as_ptr(), input_wx.as_ptr()) })
     }
 
 }

@@ -43,6 +43,9 @@ impl WxObject for PreferencesPage {
 }
 
 impl WxPreferencesPage for PreferencesPage {}
+use crate::bitmap::Bitmap;
+use crate::bitmap_bundle::BitmapBundle;
+
 impl PreferencesPage {
     /// Deletes the native object.  Call this only when this handle owns it, i.e.
     /// for a value returned by a factory and not handed to wxWidgets; a
@@ -74,6 +77,24 @@ impl PreferencesPage {
 
     pub fn set_on_get_icon_result(&self, bundle: &impl WxBitmapBundle) {
         unsafe { sys::wxPreferencesPage_SetOnGetIconResult(self.as_ptr(), bundle.as_ptr()) }
+    }
+
+    pub fn get_icon(&self) -> Option<BitmapBundle> {
+        let ptr = unsafe { sys::wxPreferencesPage_GetIcon(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(BitmapBundle::from_raw(ptr))
+        }
+    }
+
+    pub fn get_large_icon(&self) -> Option<Bitmap> {
+        let ptr = unsafe { sys::wxPreferencesPage_GetLargeIcon(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Bitmap::from_raw(ptr))
+        }
     }
 
     pub fn new(p_object: *mut c_void) -> Self {

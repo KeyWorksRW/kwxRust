@@ -51,6 +51,49 @@ use crate::support::Size;
 use crate::window::Window;
 
 impl SizerItem {
+    pub fn detach_window(&self) {
+        unsafe { sys::wxSizerItem_DetachWindow(self.as_ptr()) }
+    }
+
+    pub fn get_id(&self) -> i32 {
+        unsafe { sys::wxSizerItem_GetId(self.as_ptr()) as i32 }
+    }
+
+    pub fn set_id(&self, id: i32) {
+        unsafe { sys::wxSizerItem_SetId(self.as_ptr(), id as c_int) }
+    }
+
+    pub fn get_max_size(&self) -> Option<crate::size::Size> {
+        let ptr = unsafe { sys::wxSizerItem_GetMaxSize(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(crate::size::Size::from_raw(ptr))
+        }
+    }
+
+    pub fn get_max_size_with_border(&self) -> Option<crate::size::Size> {
+        let ptr = unsafe { sys::wxSizerItem_GetMaxSizeWithBorder(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(crate::size::Size::from_raw(ptr))
+        }
+    }
+
+    pub fn get_min_size_with_border(&self) -> Option<crate::size::Size> {
+        let ptr = unsafe { sys::wxSizerItem_GetMinSizeWithBorder(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(crate::size::Size::from_raw(ptr))
+        }
+    }
+
+    pub fn inform_first_direction(&self, direction: i32, size: i32, available_other_dir: i32) -> bool {
+        unsafe { sys::wxSizerItem_InformFirstDirection(self.as_ptr(), direction as c_int, size as c_int, available_other_dir as c_int) != 0 }
+    }
+
     pub fn calc_min(&self) -> Option<crate::size::Size> {
         let ptr = unsafe { sys::wxSizerItem_CalcMin(self.as_ptr()) };
         if ptr.is_null() {

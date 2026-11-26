@@ -55,6 +55,14 @@ impl PropertyCategory {
         unsafe { sys::wxPropertyCategory_Delete(self.as_ptr()) }
     }
 
+    pub fn create_with_name(label: impl AsRef<str>, name: impl AsRef<str>) -> Self {
+        let label_wx = WxStr::new(label.as_ref());
+        let name_wx = WxStr::new(name.as_ref());
+        let ptr = unsafe { sys::wxPropertyCategory_CreateWithName(label_wx.as_ptr(), name_wx.as_ptr()) };
+        assert!(!ptr.is_null(), "wxPropertyCategory_CreateWithName returned null");
+        Self::from_raw(ptr)
+    }
+
     pub fn new(label: impl AsRef<str>) -> Self {
         let label_wx = WxStr::new(label.as_ref());
         let ptr = unsafe { sys::wxPropertyCategory_Create(label_wx.as_ptr()) };

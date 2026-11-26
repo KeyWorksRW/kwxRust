@@ -62,6 +62,10 @@ impl Object {
         }
     }
 
+    pub fn un_share(&self) {
+        unsafe { sys::wxObject_UnShare(self.as_ptr()) }
+    }
+
     pub fn get_client_closure(&self) -> Option<Closure> {
         let ptr = unsafe { sys::wxObject_GetClientClosure(self.as_ptr()) };
         if ptr.is_null() {

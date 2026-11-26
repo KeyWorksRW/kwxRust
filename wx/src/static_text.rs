@@ -73,5 +73,18 @@ impl StaticText {
         unsafe { sys::wxStaticText_IsEllipsized(self.as_ptr()) != 0 }
     }
 
+    pub fn get_min_size_from_known_direction(&self, direction: i32, size: i32, available_other_dir: i32) -> Option<crate::size::Size> {
+        let ptr = unsafe { sys::wxStaticTextBase_GetMinSizeFromKnownDirection(self.as_ptr(), direction as c_int, size as c_int, available_other_dir as c_int) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(crate::size::Size::from_raw(ptr))
+        }
+    }
+
+    pub fn set_window_style_flag(&self, style: i32) {
+        unsafe { sys::wxStaticTextBase_SetWindowStyleFlag(self.as_ptr(), style as c_long) }
+    }
+
 }
 

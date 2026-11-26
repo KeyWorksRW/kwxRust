@@ -43,6 +43,7 @@ impl WxObject for GraphicsObject {
 }
 
 impl WxGraphicsObject for GraphicsObject {}
+
 use crate::graphics_renderer::GraphicsRenderer;
 
 impl GraphicsObject {

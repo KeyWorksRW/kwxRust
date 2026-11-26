@@ -46,6 +46,19 @@ impl WxEvtHandler for Timer {}
 impl WxTimer for Timer {}
 
 impl Timer {
+    pub fn get_id(&self) -> i32 {
+        unsafe { sys::wxTimer_GetId(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_owner(&self) -> Option<EvtHandler> {
+        let ptr = unsafe { sys::wxTimer_GetOwner(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(EvtHandler::from_raw(ptr))
+        }
+    }
+
     pub fn new(parent: &impl WxWindow) -> Self {
         let ptr = unsafe { sys::wxTimer_Create(parent.as_ptr(), -1) };
         assert!(!ptr.is_null(), "wxTimer_Create returned null");

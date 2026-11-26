@@ -4,16 +4,16 @@
 
 use std::os::raw::*;
 
-use crate::object::Object;
+use crate::aui_dock_coords::AuiDockCoords;
 use crate::sys;
 use crate::traits::*;
 
 #[derive(Copy, Clone)]
-pub struct AuiPaneInfo(pub(crate) Object);
+pub struct AuiPaneInfo(pub(crate) AuiDockCoords);
 
 impl AuiPaneInfo {
     pub(crate) const fn from_raw(ptr: *mut c_void) -> Self {
-        Self(Object::from_raw(ptr))
+        Self(AuiDockCoords::from_raw(ptr))
     }
 
     /// Wraps a raw pointer without taking ownership of the native object.
@@ -29,9 +29,9 @@ impl AuiPaneInfo {
 }
 
 impl std::ops::Deref for AuiPaneInfo {
-    type Target = Object;
+    type Target = AuiDockCoords;
 
-    fn deref(&self) -> &Object {
+    fn deref(&self) -> &AuiDockCoords {
         &self.0
     }
 }
@@ -42,7 +42,9 @@ impl WxObject for AuiPaneInfo {
     }
 }
 
+impl WxAuiDockCoords for AuiPaneInfo {}
 impl WxAuiPaneInfo for AuiPaneInfo {}
+
 use crate::support::Point;
 use crate::support::Size;
 use crate::support::WxStr;
@@ -738,6 +740,34 @@ impl AuiPaneInfo {
         } else {
             Some(AuiPaneInfo::from_raw(ptr))
         }
+    }
+
+    pub fn is_destroy_on_close(&self) -> bool {
+        unsafe { sys::wxAuiPaneInfo_IsDestroyOnClose(self.as_ptr()) != 0 }
+    }
+
+    pub fn is_horizontal(&self) -> bool {
+        unsafe { sys::wxAuiPaneInfo_IsHorizontal(self.as_ptr()) != 0 }
+    }
+
+    pub fn is_valid(&self) -> bool {
+        unsafe { sys::wxAuiPaneInfo_IsValid(self.as_ptr()) != 0 }
+    }
+
+    pub fn is_vertical(&self) -> bool {
+        unsafe { sys::wxAuiPaneInfo_IsVertical(self.as_ptr()) != 0 }
+    }
+
+    pub fn is_vertical_or_center(&self) -> bool {
+        unsafe { sys::wxAuiPaneInfo_IsVerticalOrCenter(self.as_ptr()) != 0 }
+    }
+
+    pub fn maximize(&self) {
+        unsafe { sys::wxAuiPaneInfo_Maximize(self.as_ptr()) }
+    }
+
+    pub fn restore(&self) {
+        unsafe { sys::wxAuiPaneInfo_Restore(self.as_ptr()) }
     }
 
 }

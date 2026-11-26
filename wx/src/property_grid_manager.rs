@@ -54,6 +54,7 @@ use crate::colour::Colour;
 use crate::date_time::DateTime;
 use crate::pg_editor::PGEditor;
 use crate::pg_property::PGProperty;
+use crate::pgv_iterator::PGVIterator;
 use crate::property_category::PropertyCategory;
 use crate::property_grid::PropertyGrid;
 use crate::property_grid_page::PropertyGridPage;
@@ -84,6 +85,60 @@ impl PropertyGridManager {
         } else {
             Some(PropertyGridPage::from_raw(ptr))
         }
+    }
+
+    pub fn enable_categories(&self, enable: bool) -> bool {
+        unsafe { sys::wxPropertyGridManager_EnableCategories(self.as_ptr(), enable as c_int) != 0 }
+    }
+
+    pub fn get_page_by_label(&self, name: impl AsRef<str>) -> Option<PropertyGridPage> {
+        let name_wx = WxStr::new(name.as_ref());
+        let ptr = unsafe { sys::wxPropertyGridManager_GetPageByLabel(self.as_ptr(), name_wx.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(PropertyGridPage::from_raw(ptr))
+        }
+    }
+
+    pub fn get_page_root(&self, index: i32) -> Option<PGProperty> {
+        let ptr = unsafe { sys::wxPropertyGridManager_GetPageRoot(self.as_ptr(), index as c_int) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(PGProperty::from_raw(ptr))
+        }
+    }
+
+    pub fn get_selected_property(&self) -> Option<PGProperty> {
+        let ptr = unsafe { sys::wxPropertyGridManager_GetSelectedProperty(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(PGProperty::from_raw(ptr))
+        }
+    }
+
+    pub fn set_description(&self, label: impl AsRef<str>, content: impl AsRef<str>) {
+        let label_wx = WxStr::new(label.as_ref());
+        let content_wx = WxStr::new(content.as_ref());
+        unsafe { sys::wxPropertyGridManager_SetDescription(self.as_ptr(), label_wx.as_ptr(), content_wx.as_ptr()) }
+    }
+
+    pub fn set_page_splitter_left(&self, page: i32, sub_props: bool) {
+        unsafe { sys::wxPropertyGridManager_SetPageSplitterLeft(self.as_ptr(), page as c_int, sub_props as c_int) }
+    }
+
+    pub fn set_page_splitter_position(&self, page: i32, position: i32, column: i32) {
+        unsafe { sys::wxPropertyGridManager_SetPageSplitterPosition(self.as_ptr(), page as c_int, position as c_int, column as c_int) }
+    }
+
+    pub fn set_splitter_left(&self, sub_props: bool, all_pages: bool) {
+        unsafe { sys::wxPropertyGridManager_SetSplitterLeft(self.as_ptr(), sub_props as c_int, all_pages as c_int) }
+    }
+
+    pub fn set_splitter_position(&self, position: i32, column: i32) {
+        unsafe { sys::wxPropertyGridManager_SetSplitterPosition(self.as_ptr(), position as c_int, column as c_int) }
     }
 
     pub fn new(parent: &impl WxWindow) -> Self {
@@ -765,6 +820,36 @@ impl PropertyGridManager {
         let true_choice_wx = WxStr::new(true_choice.as_ref());
         let false_choice_wx = WxStr::new(false_choice.as_ref());
         unsafe { sys::wxPropertyGridInterface_SetBoolChoices(true_choice_wx.as_ptr(), false_choice_wx.as_ptr()) }
+    }
+
+    pub fn get_property_by_name_sub(&self, name: impl AsRef<str>, subname: impl AsRef<str>) -> Option<PGProperty> {
+        let name_wx = WxStr::new(name.as_ref());
+        let subname_wx = WxStr::new(subname.as_ref());
+        let ptr = unsafe { sys::wxPropertyGridInterface_GetPropertyByNameSub(self.as_ptr(), name_wx.as_ptr(), subname_wx.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(PGProperty::from_raw(ptr))
+        }
+    }
+
+    pub fn get_property_by_name_a(&self, name: impl AsRef<str>) -> Option<PGProperty> {
+        let name_wx = WxStr::new(name.as_ref());
+        let ptr = unsafe { sys::wxPropertyGridInterface_GetPropertyByNameA(self.as_ptr(), name_wx.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(PGProperty::from_raw(ptr))
+        }
+    }
+
+    pub fn get_v_iterator(&self, flags: i32) -> Option<PGVIterator> {
+        let ptr = unsafe { sys::wxPropertyGridInterface_GetVIterator(self.as_ptr(), flags as c_int) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(PGVIterator::from_raw(ptr))
+        }
     }
 
 }

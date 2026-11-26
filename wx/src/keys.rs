@@ -18,6 +18,41 @@ pub fn K_BACK() -> i32 {
 }
 
 #[inline]
+pub fn K_BROWSER_BACK() -> i32 {
+    unsafe { sys::expK_BROWSER_BACK() as i32 }
+}
+
+#[inline]
+pub fn K_BROWSER_FAVORITES() -> i32 {
+    unsafe { sys::expK_BROWSER_FAVORITES() as i32 }
+}
+
+#[inline]
+pub fn K_BROWSER_FORWARD() -> i32 {
+    unsafe { sys::expK_BROWSER_FORWARD() as i32 }
+}
+
+#[inline]
+pub fn K_BROWSER_HOME() -> i32 {
+    unsafe { sys::expK_BROWSER_HOME() as i32 }
+}
+
+#[inline]
+pub fn K_BROWSER_REFRESH() -> i32 {
+    unsafe { sys::expK_BROWSER_REFRESH() as i32 }
+}
+
+#[inline]
+pub fn K_BROWSER_SEARCH() -> i32 {
+    unsafe { sys::expK_BROWSER_SEARCH() as i32 }
+}
+
+#[inline]
+pub fn K_BROWSER_STOP() -> i32 {
+    unsafe { sys::expK_BROWSER_STOP() as i32 }
+}
+
+#[inline]
 pub fn K_CANCEL() -> i32 {
     unsafe { sys::expK_CANCEL() as i32 }
 }
@@ -25,6 +60,31 @@ pub fn K_CANCEL() -> i32 {
 #[inline]
 pub fn K_CAPITAL() -> i32 {
     unsafe { sys::expK_CAPITAL() as i32 }
+}
+
+#[inline]
+pub fn K_CATEGORY_ARROW() -> i32 {
+    unsafe { sys::expK_CATEGORY_ARROW() as i32 }
+}
+
+#[inline]
+pub fn K_CATEGORY_CUT() -> i32 {
+    unsafe { sys::expK_CATEGORY_CUT() as i32 }
+}
+
+#[inline]
+pub fn K_CATEGORY_JUMP() -> i32 {
+    unsafe { sys::expK_CATEGORY_JUMP() as i32 }
+}
+
+#[inline]
+pub fn K_CATEGORY_PAGING() -> i32 {
+    unsafe { sys::expK_CATEGORY_PAGING() as i32 }
+}
+
+#[inline]
+pub fn K_CATEGORY_TAB() -> i32 {
+    unsafe { sys::expK_CATEGORY_TAB() as i32 }
 }
 
 #[inline]
@@ -208,6 +268,21 @@ pub fn K_INSERT() -> i32 {
 }
 
 #[inline]
+pub fn K_LAUNCH_APP1() -> i32 {
+    unsafe { sys::expK_LAUNCH_APP1() as i32 }
+}
+
+#[inline]
+pub fn K_LAUNCH_APP2() -> i32 {
+    unsafe { sys::expK_LAUNCH_APP2() as i32 }
+}
+
+#[inline]
+pub fn K_LAUNCH_MAIL() -> i32 {
+    unsafe { sys::expK_LAUNCH_MAIL() as i32 }
+}
+
+#[inline]
 pub fn K_LBUTTON() -> i32 {
     unsafe { sys::expK_LBUTTON() as i32 }
 }
@@ -223,6 +298,26 @@ pub fn K_MBUTTON() -> i32 {
 }
 
 #[inline]
+pub fn K_MEDIA_NEXT_TRACK() -> i32 {
+    unsafe { sys::expK_MEDIA_NEXT_TRACK() as i32 }
+}
+
+#[inline]
+pub fn K_MEDIA_PLAY_PAUSE() -> i32 {
+    unsafe { sys::expK_MEDIA_PLAY_PAUSE() as i32 }
+}
+
+#[inline]
+pub fn K_MEDIA_PREV_TRACK() -> i32 {
+    unsafe { sys::expK_MEDIA_PREV_TRACK() as i32 }
+}
+
+#[inline]
+pub fn K_MEDIA_STOP() -> i32 {
+    unsafe { sys::expK_MEDIA_STOP() as i32 }
+}
+
+#[inline]
 pub fn K_MENU() -> i32 {
     unsafe { sys::expK_MENU() as i32 }
 }
@@ -230,6 +325,11 @@ pub fn K_MENU() -> i32 {
 #[inline]
 pub fn K_MULTIPLY() -> i32 {
     unsafe { sys::expK_MULTIPLY() as i32 }
+}
+
+#[inline]
+pub fn K_NONE() -> i32 {
+    unsafe { sys::expK_NONE() as i32 }
 }
 
 #[inline]
@@ -495,5 +595,20 @@ pub fn K_TAB() -> i32 {
 #[inline]
 pub fn K_UP() -> i32 {
     unsafe { sys::expK_UP() as i32 }
+}
+
+#[inline]
+pub fn K_VOLUME_DOWN() -> i32 {
+    unsafe { sys::expK_VOLUME_DOWN() as i32 }
+}
+
+#[inline]
+pub fn K_VOLUME_MUTE() -> i32 {
+    unsafe { sys::expK_VOLUME_MUTE() as i32 }
+}
+
+#[inline]
+pub fn K_VOLUME_UP() -> i32 {
+    unsafe { sys::expK_VOLUME_UP() as i32 }
 }
 

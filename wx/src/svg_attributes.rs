@@ -47,6 +47,16 @@ use crate::support::WxStr;
 use crate::support::take_string;
 
 impl SVGAttributes {
+    pub fn role(&self, role: impl AsRef<str>) {
+        let role_wx = WxStr::new(role.as_ref());
+        unsafe { sys::wxSVGAttributes_Role(self.as_ptr(), role_wx.as_ptr()) }
+    }
+
+    pub fn aria_label(&self, label: impl AsRef<str>) {
+        let label_wx = WxStr::new(label.as_ref());
+        unsafe { sys::wxSVGAttributes_AriaLabel(self.as_ptr(), label_wx.as_ptr()) }
+    }
+
     pub fn new() -> Self {
         let ptr = unsafe { sys::wxSVGAttributes_Create() };
         assert!(!ptr.is_null(), "wxSVGAttributes_Create returned null");
@@ -163,6 +173,40 @@ impl SVGAttributes {
 
     pub fn is_empty(&self) -> bool {
         unsafe { sys::wxSVGAttributes_IsEmpty(self.as_ptr()) != 0 }
+    }
+
+    pub fn aria_described_by(&self, id: impl AsRef<str>) {
+        let id_wx = WxStr::new(id.as_ref());
+        unsafe { sys::wxSVGAttributes_AriaDescribedBy(self.as_ptr(), id_wx.as_ptr()) }
+    }
+
+    pub fn aria_details(&self, id: impl AsRef<str>) {
+        let id_wx = WxStr::new(id.as_ref());
+        unsafe { sys::wxSVGAttributes_AriaDetails(self.as_ptr(), id_wx.as_ptr()) }
+    }
+
+    pub fn aria_hidden(&self, hidden: bool) {
+        unsafe { sys::wxSVGAttributes_AriaHidden(self.as_ptr(), hidden as c_int) }
+    }
+
+    pub fn aria_labelled_by(&self, id: impl AsRef<str>) {
+        let id_wx = WxStr::new(id.as_ref());
+        unsafe { sys::wxSVGAttributes_AriaLabelledBy(self.as_ptr(), id_wx.as_ptr()) }
+    }
+
+    pub fn aria_role_description(&self, desc: impl AsRef<str>) {
+        let desc_wx = WxStr::new(desc.as_ref());
+        unsafe { sys::wxSVGAttributes_AriaRoleDescription(self.as_ptr(), desc_wx.as_ptr()) }
+    }
+
+    pub fn class(&self, class_name: impl AsRef<str>) {
+        let class_name_wx = WxStr::new(class_name.as_ref());
+        unsafe { sys::wxSVGAttributes_Class(self.as_ptr(), class_name_wx.as_ptr()) }
+    }
+
+    pub fn id(&self, id: impl AsRef<str>) {
+        let id_wx = WxStr::new(id.as_ref());
+        unsafe { sys::wxSVGAttributes_Id(self.as_ptr(), id_wx.as_ptr()) }
     }
 
 }

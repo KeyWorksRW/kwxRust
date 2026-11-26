@@ -47,11 +47,41 @@ impl WxWindow for RadioBox {}
 impl WxEvtHandler for RadioBox {}
 impl WxRadioBox for RadioBox {}
 
+use crate::array_string::ArrayString;
 use crate::support::Rect;
 use crate::support::WxStr;
+use crate::support::take_cstring;
 use crate::support::take_string;
+use crate::tool_tip::ToolTip;
 
 impl RadioBox {
+    pub fn get_item_help_text(&self, n: u32) -> String {
+        take_cstring(unsafe { sys::wxRadioBox_GetItemHelpText(self.as_ptr(), n as c_uint) })
+    }
+
+    pub fn get_item_tool_tip(&self, item: u32) -> Option<ToolTip> {
+        let ptr = unsafe { sys::wxRadioBox_GetItemToolTip(self.as_ptr(), item as c_uint) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(ToolTip::from_raw(ptr))
+        }
+    }
+
+    pub fn has_tool_tips(&self) -> bool {
+        unsafe { sys::wxRadioBox_HasToolTips(self.as_ptr()) != 0 }
+    }
+
+    pub fn set_item_help_text(&self, n: u32, help_text: impl AsRef<str>) {
+        let help_text_wx = WxStr::new(help_text.as_ref());
+        unsafe { sys::wxRadioBox_SetItemHelpText(self.as_ptr(), n as c_uint, help_text_wx.as_ptr()) }
+    }
+
+    pub fn set_item_tool_tip(&self, item: u32, text: impl AsRef<str>) {
+        let text_wx = WxStr::new(text.as_ref());
+        unsafe { sys::wxRadioBox_SetItemToolTip(self.as_ptr(), item as c_uint, text_wx.as_ptr()) }
+    }
+
     pub fn new(parent: &impl WxWindow, text: impl AsRef<str>, n: i32, strings: *mut c_void, dimension: i32) -> Self {
         let text_wx = WxStr::new(text.as_ref());
         let ptr = unsafe { sys::wxRadioBox_Create(parent.as_ptr(), -1, text_wx.as_ptr(), Rect::default().x as c_int, Rect::default().y as c_int, Rect::default().width as c_int, Rect::default().height as c_int, n as c_int, strings, dimension as c_int, 0) };
@@ -143,6 +173,32 @@ impl RadioBox {
 
     pub fn get_count(&self) -> i32 {
         unsafe { sys::wxRadioBox_GetCount(self.as_ptr()) as i32 }
+    }
+
+    pub fn is_empty(&self) -> bool {
+        unsafe { sys::wxItemContainerImmutable_IsEmpty(self.as_ptr()) != 0 }
+    }
+
+    pub fn get_string(&self, n: u32) -> String {
+        take_cstring(unsafe { sys::wxItemContainerImmutable_GetString(self.as_ptr(), n as c_uint) })
+    }
+
+    pub fn get_strings(&self) -> Option<ArrayString> {
+        let ptr = unsafe { sys::wxItemContainerImmutable_GetStrings(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(ArrayString::from_raw(ptr))
+        }
+    }
+
+    pub fn set_string(&self, n: u32, text: impl AsRef<str>) {
+        let text_wx = WxStr::new(text.as_ref());
+        unsafe { sys::wxItemContainerImmutable_SetString(self.as_ptr(), n as c_uint, text_wx.as_ptr()) }
+    }
+
+    pub fn select(&self, n: i32) {
+        unsafe { sys::wxItemContainerImmutable_Select(self.as_ptr(), n as c_int) }
     }
 
 }

@@ -46,3 +46,22 @@ impl WxOutputStream for CountingOutputStream {}
 impl WxStreamBase for CountingOutputStream {}
 impl WxCountingOutputStream for CountingOutputStream {}
 
+impl CountingOutputStream {
+    pub fn new() -> Self {
+        let ptr = unsafe { sys::wxCountingOutputStream_Create() };
+        assert!(!ptr.is_null(), "wxCountingOutputStream_Create returned null");
+        Self::from_raw(ptr)
+    }
+
+    pub fn new_full() -> Self {
+        let ptr = unsafe { sys::wxCountingOutputStream_Create() };
+        assert!(!ptr.is_null(), "wxCountingOutputStream_Create returned null");
+        Self::from_raw(ptr)
+    }
+
+    pub fn ok(&self) -> bool {
+        unsafe { sys::wxCountingOutputStream_Ok(self.as_ptr()) != 0 }
+    }
+
+}
+

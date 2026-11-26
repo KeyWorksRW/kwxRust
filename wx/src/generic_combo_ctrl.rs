@@ -65,5 +65,9 @@ impl GenericComboCtrl {
         Self::from_raw(ptr)
     }
 
+    pub fn set_focus_ignoring_children(&self) {
+        unsafe { sys::wxGenericComboCtrl_SetFocusIgnoringChildren(self.as_ptr()) }
+    }
+
 }
 

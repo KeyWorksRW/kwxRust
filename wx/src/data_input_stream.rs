@@ -43,6 +43,7 @@ impl WxObject for DataInputStream {
 }
 
 impl WxDataInputStream for DataInputStream {}
+use crate::long_long::LongLong;
 use crate::support::take_string;
 
 impl DataInputStream {
@@ -56,6 +57,63 @@ impl DataInputStream {
 
     pub fn read_string(&self) -> String {
         take_string(unsafe { sys::wxDataInputStream_ReadString(self.as_ptr()) })
+    }
+
+    pub fn big_endian_ordered(&self, be_order: bool) {
+        unsafe { sys::wxDataInputStream_BigEndianOrdered(self.as_ptr(), be_order as c_int) }
+    }
+
+    pub fn is_ok(&self) -> bool {
+        unsafe { sys::wxDataInputStream_IsOk(self.as_ptr()) != 0 }
+    }
+
+    pub fn use_basic_precisions(&self) {
+        unsafe { sys::wxDataInputStream_UseBasicPrecisions(self.as_ptr()) }
+    }
+
+    pub fn read16buffer(&self, buffer: *mut c_void, size: usize) {
+        unsafe { sys::wxDataInputStream_Read16Buffer(self.as_ptr(), buffer, size) }
+    }
+
+    pub fn read32(&self) -> i32 {
+        unsafe { sys::wxDataInputStream_Read32(self.as_ptr()) as i32 }
+    }
+
+    pub fn read32buffer(&self, buffer: *mut c_void, size: usize) {
+        unsafe { sys::wxDataInputStream_Read32Buffer(self.as_ptr(), buffer, size) }
+    }
+
+    pub fn read64(&self) -> i64 {
+        unsafe { sys::wxDataInputStream_Read64(self.as_ptr()) as i64 }
+    }
+
+    pub fn read64buffer(&self, buffer: *mut c_void, size: usize) {
+        unsafe { sys::wxDataInputStream_Read64Buffer(self.as_ptr(), buffer, size) }
+    }
+
+    pub fn read_ll(&self) -> Option<LongLong> {
+        let ptr = unsafe { sys::wxDataInputStream_ReadLL(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(LongLong::from_raw(ptr))
+        }
+    }
+
+    pub fn read8(&self) -> u8 {
+        unsafe { sys::wxDataInputStream_Read8(self.as_ptr()) as u8 }
+    }
+
+    pub fn read8buffer(&self, buffer: *mut c_void, size: usize) {
+        unsafe { sys::wxDataInputStream_Read8Buffer(self.as_ptr(), buffer, size) }
+    }
+
+    pub fn read_double_buffer(&self, buffer: *mut c_void, size: usize) {
+        unsafe { sys::wxDataInputStream_ReadDoubleBuffer(self.as_ptr(), buffer, size) }
+    }
+
+    pub fn read_float(&self) -> f32 {
+        unsafe { sys::wxDataInputStream_ReadFloat(self.as_ptr()) as f32 }
     }
 
 }

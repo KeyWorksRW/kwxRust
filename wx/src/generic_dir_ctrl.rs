@@ -49,6 +49,7 @@ impl WxGenericDirCtrl for GenericDirCtrl {}
 
 use crate::support::WxStr;
 use crate::support::take_string;
+use crate::tree_item_id::TreeItemId;
 
 impl GenericDirCtrl {
     pub fn collapse_path(&self, path: impl AsRef<str>) -> bool {
@@ -159,6 +160,27 @@ impl GenericDirCtrl {
 
     pub fn get_path_for_item(&self, item: &impl WxTreeItemId) -> String {
         take_string(unsafe { sys::wxGenericDirCtrl_GetPathForItem(self.as_ptr(), item.as_ptr()) })
+    }
+
+    pub fn get_root_id(&self) -> Option<TreeItemId> {
+        let ptr = unsafe { sys::wxGenericDirCtrl_GetRootId(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(TreeItemId::from_raw(ptr))
+        }
+    }
+
+    pub fn get_show_hidden(&self) -> bool {
+        unsafe { sys::wxGenericDirCtrl_GetShowHidden(self.as_ptr()) != 0 }
+    }
+
+    pub fn init(&self) {
+        unsafe { sys::wxGenericDirCtrl_Init(self.as_ptr()) }
+    }
+
+    pub fn setup_sections(&self) {
+        unsafe { sys::wxGenericDirCtrl_SetupSections(self.as_ptr()) }
     }
 
 }

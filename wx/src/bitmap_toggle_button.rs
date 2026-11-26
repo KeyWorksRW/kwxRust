@@ -43,6 +43,8 @@ impl WxObject for BitmapToggleButton {
 }
 
 impl WxToggleButton for BitmapToggleButton {}
+impl WxAnyButton for BitmapToggleButton {}
+impl WxAnyButtonBase for BitmapToggleButton {}
 impl WxControl for BitmapToggleButton {}
 impl WxWindow for BitmapToggleButton {}
 impl WxEvtHandler for BitmapToggleButton {}

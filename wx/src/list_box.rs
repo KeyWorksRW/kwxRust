@@ -47,6 +47,7 @@ impl WxWindow for ListBox {}
 impl WxEvtHandler for ListBox {}
 impl WxListBox for ListBox {}
 
+use crate::array_string::ArrayString;
 use crate::client_data::ClientData;
 use crate::owner_drawn::OwnerDrawn;
 use crate::support::Point;
@@ -55,6 +56,37 @@ use crate::support::WxStr;
 use crate::support::take_string;
 
 impl ListBox {
+    pub fn append_and_ensure_visible(&self, item: impl AsRef<str>) {
+        let item_wx = WxStr::new(item.as_ref());
+        unsafe { sys::wxListBox_AppendAndEnsureVisible(self.as_ptr(), item_wx.as_ptr()) }
+    }
+
+    pub fn deselect(&self, n: i32) {
+        unsafe { sys::wxListBox_Deselect(self.as_ptr(), n as c_int) }
+    }
+
+    pub fn deselect_all(&self, item_to_leave_selected: i32) {
+        unsafe { sys::wxListBox_DeselectAll(self.as_ptr(), item_to_leave_selected as c_int) }
+    }
+
+    pub fn has_multiple_selection(&self) -> bool {
+        unsafe { sys::wxListBox_HasMultipleSelection(self.as_ptr()) != 0 }
+    }
+
+    pub fn refresh_item(&self, n: usize) -> bool {
+        unsafe { sys::wxListBox_RefreshItem(self.as_ptr(), n) != 0 }
+    }
+
+    pub fn set_first_item_string(&self, item: impl AsRef<str>) {
+        let item_wx = WxStr::new(item.as_ref());
+        unsafe { sys::wxListBox_SetFirstItemString(self.as_ptr(), item_wx.as_ptr()) }
+    }
+
+    pub fn set_horizontal_extent(&self, extent: impl AsRef<str>) {
+        let extent_wx = WxStr::new(extent.as_ref());
+        unsafe { sys::wxListBox_SetHorizontalExtent(self.as_ptr(), extent_wx.as_ptr()) }
+    }
+
     pub fn append(&self, item: impl AsRef<str>) {
         let item_wx = WxStr::new(item.as_ref());
         unsafe { sys::wxListBox_Append(self.as_ptr(), item_wx.as_ptr()) }
@@ -211,6 +243,15 @@ impl ListBox {
 
     pub fn has_client_untyped_data(&self) -> bool {
         unsafe { sys::wxItemContainer_HasClientUntypedData(self.as_ptr()) != 0 }
+    }
+
+    pub fn get_strings(&self) -> Option<ArrayString> {
+        let ptr = unsafe { sys::wxItemContainer_GetStrings(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(ArrayString::from_raw(ptr))
+        }
     }
 
     pub fn is_empty(&self) -> bool {

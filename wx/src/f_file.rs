@@ -43,6 +43,9 @@ impl WxObject for FFile {
 }
 
 impl WxFFile for FFile {}
+use crate::support::WxStr;
+use crate::support::take_cstring;
+
 impl FFile {
     pub fn is_opened(&self) -> bool {
         unsafe { sys::wxFFile_IsOpened(self.as_ptr()) != 0 }
@@ -50,6 +53,85 @@ impl FFile {
 
     pub fn read_all(&self, str: *mut c_void, conv: &impl WxMBConv) -> bool {
         unsafe { sys::wxFFile_ReadAll(self.as_ptr(), str, conv.as_ptr()) != 0 }
+    }
+
+    pub fn create_default() -> Self {
+        let ptr = unsafe { sys::wxFFile_CreateDefault() };
+        assert!(!ptr.is_null(), "wxFFile_CreateDefault returned null");
+        Self::from_raw(ptr)
+    }
+
+    pub fn new(file_name: impl AsRef<str>, mode: impl AsRef<str>) -> Self {
+        let file_name_wx = WxStr::new(file_name.as_ref());
+        let mode_wx = WxStr::new(mode.as_ref());
+        let ptr = unsafe { sys::wxFFile_Create(file_name_wx.as_ptr(), mode_wx.as_ptr()) };
+        assert!(!ptr.is_null(), "wxFFile_Create returned null");
+        Self::from_raw(ptr)
+    }
+
+    pub fn new_full(file_name: impl AsRef<str>, mode: impl AsRef<str>) -> Self {
+        let file_name_wx = WxStr::new(file_name.as_ref());
+        let mode_wx = WxStr::new(mode.as_ref());
+        let ptr = unsafe { sys::wxFFile_Create(file_name_wx.as_ptr(), mode_wx.as_ptr()) };
+        assert!(!ptr.is_null(), "wxFFile_Create returned null");
+        Self::from_raw(ptr)
+    }
+
+    /// Deletes the native object.  Call this only when this handle owns it, i.e.
+    /// for a value returned by a factory and not handed to wxWidgets; a
+    /// wx-owned window or child is destroyed by wx.
+    pub fn delete(&self) {
+        unsafe { sys::wxFFile_Delete(self.as_ptr()) }
+    }
+
+    pub fn open(&self, file_name: impl AsRef<str>, mode: impl AsRef<str>) -> bool {
+        let file_name_wx = WxStr::new(file_name.as_ref());
+        let mode_wx = WxStr::new(mode.as_ref());
+        unsafe { sys::wxFFile_Open(self.as_ptr(), file_name_wx.as_ptr(), mode_wx.as_ptr()) != 0 }
+    }
+
+    pub fn close(&self) -> bool {
+        unsafe { sys::wxFFile_Close(self.as_ptr()) != 0 }
+    }
+
+    pub fn detach(&self) -> *mut c_void {
+        unsafe { sys::wxFFile_Detach(self.as_ptr()) }
+    }
+
+    pub fn fp(&self) -> *mut c_void {
+        unsafe { sys::wxFFile_fp(self.as_ptr()) }
+    }
+
+    pub fn eof(&self) -> bool {
+        unsafe { sys::wxFFile_Eof(self.as_ptr()) != 0 }
+    }
+
+    pub fn error(&self) -> bool {
+        unsafe { sys::wxFFile_Error(self.as_ptr()) != 0 }
+    }
+
+    pub fn flush(&self) -> bool {
+        unsafe { sys::wxFFile_Flush(self.as_ptr()) != 0 }
+    }
+
+    pub fn flush_and_sync(&self) -> bool {
+        unsafe { sys::wxFFile_FlushAndSync(self.as_ptr()) != 0 }
+    }
+
+    pub fn get_kind(&self) -> i32 {
+        unsafe { sys::wxFFile_GetKind(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_name(&self) -> String {
+        take_cstring(unsafe { sys::wxFFile_GetName(self.as_ptr()) })
+    }
+
+    pub fn length(&self) -> i64 {
+        unsafe { sys::wxFFile_Length(self.as_ptr()) as i64 }
+    }
+
+    pub fn tell(&self) -> i64 {
+        unsafe { sys::wxFFile_Tell(self.as_ptr()) as i64 }
     }
 
 }

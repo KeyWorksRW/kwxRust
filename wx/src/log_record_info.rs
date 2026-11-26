@@ -43,6 +43,7 @@ impl WxObject for LogRecordInfo {
 }
 
 impl WxLogRecordInfo for LogRecordInfo {}
+use crate::support::WxStr;
 use crate::support::take_string;
 
 impl LogRecordInfo {
@@ -72,6 +73,18 @@ impl LogRecordInfo {
 
     pub fn get_mask(&self) -> String {
         take_string(unsafe { sys::wxLogRecordInfo_GetMask(self.as_ptr()) })
+    }
+
+    pub fn store_value(&self, key: impl AsRef<str>, value: impl AsRef<str>) {
+        let key_wx = WxStr::new(key.as_ref());
+        let value_wx = WxStr::new(value.as_ref());
+        unsafe { sys::wxLogRecordInfo_StoreValue(self.as_ptr(), key_wx.as_ptr(), value_wx.as_ptr()) }
+    }
+
+    pub fn get_str_value(&self, key: impl AsRef<str>, value: impl AsRef<str>) -> bool {
+        let key_wx = WxStr::new(key.as_ref());
+        let value_wx = WxStr::new(value.as_ref());
+        unsafe { sys::wxLogRecordInfo_GetStrValue(self.as_ptr(), key_wx.as_ptr(), value_wx.as_ptr()) != 0 }
     }
 
 }

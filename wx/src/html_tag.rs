@@ -48,6 +48,21 @@ use crate::support::WxStr;
 use crate::support::take_string;
 
 impl HtmlTag {
+    pub fn get_name(&self) -> String {
+        take_string(unsafe { sys::wxHtmlTag_GetName(self.as_ptr()) })
+    }
+
+    pub fn get_param_as_int(&self, par: impl AsRef<str>, value: *mut i32) -> bool {
+        let par_wx = WxStr::new(par.as_ref());
+        unsafe { sys::wxHtmlTag_GetParamAsInt(self.as_ptr(), par_wx.as_ptr(), value as *mut c_int) != 0 }
+    }
+
+    pub fn scan_param(&self, parameter: impl AsRef<str>, format: impl AsRef<str>, param: *mut c_void) -> i32 {
+        let parameter_wx = WxStr::new(parameter.as_ref());
+        let format_c = std::ffi::CString::new(format.as_ref()).unwrap_or_else(|_| std::ffi::CString::new("").unwrap());
+        unsafe { sys::wxHtmlTag_ScanParam(self.as_ptr(), parameter_wx.as_ptr(), format_c.as_ptr(), param) as i32 }
+    }
+
     pub fn get_param(&self, par: impl AsRef<str>, with_quotes: bool) -> String {
         let par_wx = WxStr::new(par.as_ref());
         take_string(unsafe { sys::wxHtmlTag_GetParam(self.as_ptr(), par_wx.as_ptr(), with_quotes as c_int) })

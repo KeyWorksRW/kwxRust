@@ -71,6 +71,10 @@ impl ModalDialogHook {
         unsafe { sys::wxModalDialogHook_Delete(self.as_ptr()) }
     }
 
+    pub fn get_open_count() -> i32 {
+        unsafe { sys::wxModalDialogHook_GetOpenCount() as i32 }
+    }
+
     pub fn new(p_object: *mut c_void) -> Self {
         let ptr = unsafe { sys::kwxModalDialogHook_Create(p_object) };
         assert!(!ptr.is_null(), "kwxModalDialogHook_Create returned null");

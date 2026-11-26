@@ -43,6 +43,7 @@ impl WxObject for PGChoices {
 }
 
 impl WxPGChoices for PGChoices {}
+use crate::array_string::ArrayString;
 use crate::pg_choice_entry::PGChoiceEntry;
 use crate::support::WxStr;
 use crate::support::take_string;
@@ -143,6 +144,19 @@ impl PGChoices {
             None
         } else {
             Some(PGChoices::from_raw(ptr))
+        }
+    }
+
+    pub fn get_id(&self) -> *mut c_void {
+        unsafe { sys::wxPGChoices_GetId(self.as_ptr()) }
+    }
+
+    pub fn get_labels(&self) -> Option<ArrayString> {
+        let ptr = unsafe { sys::wxPGChoices_GetLabels(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(ArrayString::from_raw(ptr))
         }
     }
 

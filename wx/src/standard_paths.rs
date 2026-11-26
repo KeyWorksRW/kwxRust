@@ -139,6 +139,10 @@ impl StandardPaths {
         unsafe { sys::wxStandardPaths_UseAppInfo(self.as_ptr(), info as c_int) }
     }
 
+    pub fn uses_app_info(&self, info: i32) -> bool {
+        unsafe { sys::wxStandardPaths_UsesAppInfo(self.as_ptr(), info as c_int) != 0 }
+    }
+
     pub fn get_install_prefix(&self) -> String {
         take_string(unsafe { sys::wxStandardPaths_GetInstallPrefix(self.as_ptr()) })
     }

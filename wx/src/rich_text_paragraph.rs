@@ -46,6 +46,12 @@ impl WxRichTextCompositeObject for RichTextParagraph {}
 impl WxRichTextObject for RichTextParagraph {}
 impl WxRichTextParagraph for RichTextParagraph {}
 
+use crate::array_int::ArrayInt;
+use crate::rich_text_attr::RichTextAttr;
+use crate::rich_text_object::RichTextObject;
+use crate::support::WxStr;
+use crate::support::take_cstring;
+
 impl RichTextParagraph {
     pub fn new() -> Self {
         let ptr = unsafe { sys::wxRichTextParagraph_Create() };
@@ -64,6 +70,74 @@ impl RichTextParagraph {
     /// wx-owned window or child is destroyed by wx.
     pub fn delete(&self) {
         unsafe { sys::wxRichTextParagraph_Delete(self.as_ptr()) }
+    }
+
+    pub fn allocate_line(&self, pos: i32) -> *mut c_void {
+        unsafe { sys::wxRichTextParagraph_AllocateLine(self.as_ptr(), pos as c_int) }
+    }
+
+    pub fn clear_lines(&self) {
+        unsafe { sys::wxRichTextParagraph_ClearLines(self.as_ptr()) }
+    }
+
+    pub fn clear_unused_lines(&self, line_count: i32) -> bool {
+        unsafe { sys::wxRichTextParagraph_ClearUnusedLines(self.as_ptr(), line_count as c_int) != 0 }
+    }
+
+    pub fn find_object_at_position(&self, position: i32) -> Option<RichTextObject> {
+        let ptr = unsafe { sys::wxRichTextParagraph_FindObjectAtPosition(self.as_ptr(), position as c_long) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(RichTextObject::from_raw(ptr))
+        }
+    }
+
+    pub fn get_bullet_text(&self) -> String {
+        take_cstring(unsafe { sys::wxRichTextParagraph_GetBulletText(self.as_ptr()) })
+    }
+
+    pub fn get_combined_attributes(&self, including_box_attr: bool) -> Option<RichTextAttr> {
+        let ptr = unsafe { sys::wxRichTextParagraph_GetCombinedAttributes(self.as_ptr(), including_box_attr as c_int) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(RichTextAttr::from_raw(ptr))
+        }
+    }
+
+    pub fn get_first_line_break_position(&self, pos: i32) -> i64 {
+        unsafe { sys::wxRichTextParagraph_GetFirstLineBreakPosition(self.as_ptr(), pos as c_long) as i64 }
+    }
+
+    pub fn get_impacted_by_floating_objects(&self) -> i32 {
+        unsafe { sys::wxRichTextParagraph_GetImpactedByFloatingObjects(self.as_ptr()) as i32 }
+    }
+
+    pub fn set_impacted_by_floating_objects(&self, impacted: i32) {
+        unsafe { sys::wxRichTextParagraph_SetImpactedByFloatingObjects(self.as_ptr(), impacted as c_int) }
+    }
+
+    pub fn insert_text(&self, pos: i32, text: impl AsRef<str>) -> bool {
+        let text_wx = WxStr::new(text.as_ref());
+        unsafe { sys::wxRichTextParagraph_InsertText(self.as_ptr(), pos as c_long, text_wx.as_ptr()) != 0 }
+    }
+
+    pub fn clear_default_tabs() {
+        unsafe { sys::wxRichTextParagraph_ClearDefaultTabs() }
+    }
+
+    pub fn get_default_tabs() -> Option<ArrayInt> {
+        let ptr = unsafe { sys::wxRichTextParagraph_GetDefaultTabs() };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(ArrayInt::from_raw(ptr))
+        }
+    }
+
+    pub fn init_default_tabs() {
+        unsafe { sys::wxRichTextParagraph_InitDefaultTabs() }
     }
 
 }

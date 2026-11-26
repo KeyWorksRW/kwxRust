@@ -117,5 +117,17 @@ impl Brush {
         unsafe { sys::wxBrush_SetStyle(self.as_ptr(), style as c_int) }
     }
 
+    pub fn is_hatch(&self) -> bool {
+        unsafe { sys::wxBrush_IsHatch(self.as_ptr()) != 0 }
+    }
+
+    pub fn is_transparent(&self) -> bool {
+        unsafe { sys::wxBrush_IsTransparent(self.as_ptr()) != 0 }
+    }
+
+    pub fn is_non_transparent(&self) -> bool {
+        unsafe { sys::wxBrush_IsNonTransparent(self.as_ptr()) != 0 }
+    }
+
 }
 

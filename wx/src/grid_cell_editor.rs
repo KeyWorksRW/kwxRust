@@ -46,10 +46,48 @@ impl WxGridCellWorker for GridCellEditor {}
 impl WxGridCellEditor for GridCellEditor {}
 
 use crate::control::Control;
+use crate::grid_cell_attr::GridCellAttr;
 use crate::support::Rect;
 use crate::support::WxStr;
+use crate::support::take_cstring;
+use crate::window::Window;
 
 impl GridCellEditor {
+    pub fn get_window(&self) -> Option<Window> {
+        let ptr = unsafe { sys::wxGridCellEditor_GetWindow(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Window::from_raw(ptr))
+        }
+    }
+
+    pub fn get_cell_attr(&self) -> Option<GridCellAttr> {
+        let ptr = unsafe { sys::wxGridCellEditor_GetCellAttr(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(GridCellAttr::from_raw(ptr))
+        }
+    }
+
+    pub fn accepts_text_input(&self) -> bool {
+        unsafe { sys::wxGridCellEditor_AcceptsTextInput(self.as_ptr()) != 0 }
+    }
+
+    pub fn get_value(&self) -> String {
+        take_cstring(unsafe { sys::wxGridCellEditor_GetValue(self.as_ptr()) })
+    }
+
+    pub fn clone(&self) -> Option<GridCellEditor> {
+        let ptr = unsafe { sys::wxGridCellEditor_Clone(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(GridCellEditor::from_raw(ptr))
+        }
+    }
+
     pub fn begin_edit(&self, row: i32, col: i32, grid: &impl WxGrid) {
         unsafe { sys::wxGridCellEditor_BeginEdit(self.as_ptr(), row as c_int, col as c_int, grid.as_ptr()) }
     }

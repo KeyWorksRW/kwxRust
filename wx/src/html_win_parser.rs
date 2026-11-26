@@ -47,8 +47,18 @@ impl WxHtmlWinParser for HtmlWinParser {}
 
 use crate::html_container_cell::HtmlContainerCell;
 use crate::html_window_interface::HtmlWindowInterface;
+use crate::window::Window;
 
 impl HtmlWinParser {
+    pub fn get_html_window(&self) -> Option<Window> {
+        let ptr = unsafe { sys::wxHtmlWinParser_GetHTMLWindow(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Window::from_raw(ptr))
+        }
+    }
+
     pub fn get_container(&self) -> Option<HtmlContainerCell> {
         let ptr = unsafe { sys::wxHtmlWinParser_GetContainer(self.as_ptr()) };
         if ptr.is_null() {

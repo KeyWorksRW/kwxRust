@@ -48,6 +48,66 @@ impl VarVScrollHelper {
         unsafe { sys::wxVarVScrollHelper_SetOnOnGetRowHeight(self.as_ptr(), p_function) }
     }
 
+    pub fn set_on_on_get_row_height_with_data(&self, p_function: *mut c_void, data: *mut c_void) {
+        unsafe { sys::wxVarVScrollHelper_SetOnOnGetRowHeightWithData(self.as_ptr(), p_function, data) }
+    }
+
+    pub fn set_on_get_row_height_result(&self, result: i32) {
+        unsafe { sys::wxVarVScrollHelper_SetOnGetRowHeightResult(self.as_ptr(), result as c_int) }
+    }
+
+    pub fn get_pending_row(&self) -> u32 {
+        unsafe { sys::wxVarVScrollHelper_GetPendingRow(self.as_ptr()) as u32 }
+    }
+
+    pub fn set_row_count(&self, row_count: usize) {
+        unsafe { sys::wxVarVScrollHelper_SetRowCount(self.as_ptr(), row_count) }
+    }
+
+    pub fn get_row_count(&self) -> usize {
+        unsafe { sys::wxVarVScrollHelper_GetRowCount(self.as_ptr()) as usize }
+    }
+
+    pub fn get_visible_begin(&self) -> usize {
+        unsafe { sys::wxVarVScrollHelper_GetVisibleBegin(self.as_ptr()) as usize }
+    }
+
+    pub fn get_visible_end(&self) -> usize {
+        unsafe { sys::wxVarVScrollHelper_GetVisibleEnd(self.as_ptr()) as usize }
+    }
+
+    pub fn is_row_visible(&self, row: usize) -> bool {
+        unsafe { sys::wxVarVScrollHelper_IsRowVisible(self.as_ptr(), row) != 0 }
+    }
+
+    pub fn refresh_row(&self, row: usize) {
+        unsafe { sys::wxVarVScrollHelper_RefreshRow(self.as_ptr(), row) }
+    }
+
+    pub fn refresh_rows(&self, from: usize, to: usize) {
+        unsafe { sys::wxVarVScrollHelper_RefreshRows(self.as_ptr(), from, to) }
+    }
+
+    pub fn scroll_rows(&self, rows: i32) -> bool {
+        unsafe { sys::wxVarVScrollHelper_ScrollRows(self.as_ptr(), rows as c_int) != 0 }
+    }
+
+    pub fn scroll_row_pages(&self, pages: i32) -> bool {
+        unsafe { sys::wxVarVScrollHelper_ScrollRowPages(self.as_ptr(), pages as c_int) != 0 }
+    }
+
+    pub fn scroll_to_row(&self, row: usize) -> bool {
+        unsafe { sys::wxVarVScrollHelper_ScrollToRow(self.as_ptr(), row) != 0 }
+    }
+
+    pub fn refresh_all(&self) {
+        unsafe { sys::wxVarVScrollHelper_RefreshAll(self.as_ptr()) }
+    }
+
+    pub fn enable_physical_scrolling(&self, scrolling: bool) {
+        unsafe { sys::wxVarVScrollHelper_EnablePhysicalScrolling(self.as_ptr(), scrolling as c_int) }
+    }
+
     pub fn new(win_to_scroll: &impl WxWindow, p_object: *mut c_void) -> Self {
         let ptr = unsafe { sys::kwxVarVScrollHelper_Create(win_to_scroll.as_ptr(), p_object) };
         assert!(!ptr.is_null(), "kwxVarVScrollHelper_Create returned null");

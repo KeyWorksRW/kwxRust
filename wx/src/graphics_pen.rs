@@ -4,16 +4,16 @@
 
 use std::os::raw::*;
 
-use crate::object::Object;
+use crate::graphics_object::GraphicsObject;
 use crate::sys;
 use crate::traits::*;
 
 #[derive(Copy, Clone)]
-pub struct GraphicsPen(pub(crate) Object);
+pub struct GraphicsPen(pub(crate) GraphicsObject);
 
 impl GraphicsPen {
     pub(crate) const fn from_raw(ptr: *mut c_void) -> Self {
-        Self(Object::from_raw(ptr))
+        Self(GraphicsObject::from_raw(ptr))
     }
 
     /// Wraps a raw pointer without taking ownership of the native object.
@@ -29,9 +29,9 @@ impl GraphicsPen {
 }
 
 impl std::ops::Deref for GraphicsPen {
-    type Target = Object;
+    type Target = GraphicsObject;
 
-    fn deref(&self) -> &Object {
+    fn deref(&self) -> &GraphicsObject {
         &self.0
     }
 }
@@ -42,7 +42,9 @@ impl WxObject for GraphicsPen {
     }
 }
 
+impl WxGraphicsObject for GraphicsPen {}
 impl WxGraphicsPen for GraphicsPen {}
+
 impl GraphicsPen {
     pub fn new() -> Self {
         let ptr = unsafe { sys::wxGraphicsPen_Create() };

@@ -45,6 +45,9 @@ impl WxObject for IPV4address {
 impl WxSockAddress for IPV4address {}
 impl WxIPV4address for IPV4address {}
 
+use crate::support::WxStr;
+use crate::support::take_cstring;
+
 impl IPV4address {
     pub fn new() -> Self {
         let ptr = unsafe { sys::wxIPV4address_Create() };
@@ -71,6 +74,47 @@ impl IPV4address {
 
     pub fn broadcast_address(&self) -> bool {
         unsafe { sys::wxIPV4address_BroadcastAddress(self.as_ptr()) != 0 }
+    }
+
+    pub fn hostname(&self) -> String {
+        take_cstring(unsafe { sys::wxIPV4address_Hostname(self.as_ptr()) })
+    }
+
+    pub fn hostname_set(&self, hostname: impl AsRef<str>) -> bool {
+        let hostname_wx = WxStr::new(hostname.as_ref());
+        unsafe { sys::wxIPV4address_HostnameSet(self.as_ptr(), hostname_wx.as_ptr()) != 0 }
+    }
+
+    pub fn service(&self) -> i32 {
+        unsafe { sys::wxIPV4address_Service(self.as_ptr()) as i32 }
+    }
+
+    pub fn service_set_port(&self, service: i32) -> bool {
+        unsafe { sys::wxIPV4address_ServiceSetPort(self.as_ptr(), service as c_int) != 0 }
+    }
+
+    pub fn ip_address(&self) -> String {
+        take_cstring(unsafe { sys::wxIPV4address_IPAddress(self.as_ptr()) })
+    }
+
+    pub fn any_address(&self) -> bool {
+        unsafe { sys::wxIPV4address_AnyAddress(self.as_ptr()) != 0 }
+    }
+
+    pub fn local_host(&self) -> bool {
+        unsafe { sys::wxIPV4address_LocalHost(self.as_ptr()) != 0 }
+    }
+
+    pub fn orig_hostname(&self) -> String {
+        take_cstring(unsafe { sys::wxIPV4address_OrigHostname(self.as_ptr()) })
+    }
+
+    pub fn is_local_host(&self) -> bool {
+        unsafe { sys::wxIPV4address_IsLocalHost(self.as_ptr()) != 0 }
+    }
+
+    pub fn type_(&self) -> i32 {
+        unsafe { sys::wxIPV4address_Type(self.as_ptr()) as i32 }
     }
 
 }

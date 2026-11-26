@@ -44,11 +44,16 @@ impl WxObject for RichTextObject {
 
 impl WxRichTextObject for RichTextObject {}
 
+use crate::rich_text_buffer::RichTextBuffer;
+use crate::rich_text_paragraph_layout_box::RichTextParagraphLayoutBox;
 use crate::rich_text_properties::RichTextProperties;
+use crate::rich_text_range::RichTextRange;
 use crate::support::Point;
 use crate::support::Size;
 use crate::support::WxStr;
+use crate::support::take_cstring;
 use crate::support::take_string;
+use crate::text_attr_size::TextAttrSize;
 
 impl RichTextObject {
     pub fn get_parent(&self) -> Option<RichTextObject> {
@@ -161,6 +166,198 @@ impl RichTextObject {
     /// wx-owned window or child is destroyed by wx.
     pub fn delete(&self) {
         unsafe { sys::wxRichTextObject_Delete(self.as_ptr()) }
+    }
+
+    pub fn clone(&self) -> Option<RichTextObject> {
+        let ptr = unsafe { sys::wxRichTextObject_Clone(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(RichTextObject::from_raw(ptr))
+        }
+    }
+
+    pub fn get_buffer(&self) -> Option<RichTextBuffer> {
+        let ptr = unsafe { sys::wxRichTextObject_GetBuffer(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(RichTextBuffer::from_raw(ptr))
+        }
+    }
+
+    pub fn get_descent(&self) -> i32 {
+        unsafe { sys::wxRichTextObject_GetDescent(self.as_ptr()) as i32 }
+    }
+
+    pub fn set_descent(&self, descent: i32) {
+        unsafe { sys::wxRichTextObject_SetDescent(self.as_ptr(), descent as c_int) }
+    }
+
+    pub fn get_own_range(&self) -> Option<RichTextRange> {
+        let ptr = unsafe { sys::wxRichTextObject_GetOwnRange(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(RichTextRange::from_raw(ptr))
+        }
+    }
+
+    pub fn get_own_range_if_top_level(&self) -> Option<RichTextRange> {
+        let ptr = unsafe { sys::wxRichTextObject_GetOwnRangeIfTopLevel(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(RichTextRange::from_raw(ptr))
+        }
+    }
+
+    pub fn convert_pixels_to_tenths_mm(ppi: i32, pixels: i32, scale: f64) -> i32 {
+        unsafe { sys::wxRichTextObject_ConvertPixelsToTenthsMM(ppi as c_int, pixels as c_int, scale as c_double) as i32 }
+    }
+
+    pub fn convert_tenths_mm_to_pixels(ppi: i32, units: i32, scale: f64) -> i32 {
+        unsafe { sys::wxRichTextObject_ConvertTenthsMMToPixels(ppi as c_int, units as c_int, scale as c_double) as i32 }
+    }
+
+    pub fn accepts_focus(&self) -> bool {
+        unsafe { sys::wxRichTextObject_AcceptsFocus(self.as_ptr()) != 0 }
+    }
+
+    pub fn calculate_range(&self, start: i32, end: *mut i64) {
+        unsafe { sys::wxRichTextObject_CalculateRange(self.as_ptr(), start as c_long, end as *mut c_long) }
+    }
+
+    pub fn can_edit_properties(&self) -> bool {
+        unsafe { sys::wxRichTextObject_CanEditProperties(self.as_ptr()) != 0 }
+    }
+
+    pub fn get_absolute_position(&self) -> Option<crate::point::Point> {
+        let ptr = unsafe { sys::wxRichTextObject_GetAbsolutePosition(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(crate::point::Point::from_raw(ptr))
+        }
+    }
+
+    pub fn get_best_size(&self) -> Option<crate::size::Size> {
+        let ptr = unsafe { sys::wxRichTextObject_GetBestSize(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(crate::size::Size::from_raw(ptr))
+        }
+    }
+
+    pub fn get_bottom_margin(&self) -> i32 {
+        unsafe { sys::wxRichTextObject_GetBottomMargin(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_cached_size(&self) -> Option<crate::size::Size> {
+        let ptr = unsafe { sys::wxRichTextObject_GetCachedSize(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(crate::size::Size::from_raw(ptr))
+        }
+    }
+
+    pub fn get_container(&self) -> Option<RichTextParagraphLayoutBox> {
+        let ptr = unsafe { sys::wxRichTextObject_GetContainer(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(RichTextParagraphLayoutBox::from_raw(ptr))
+        }
+    }
+
+    pub fn get_float_direction(&self) -> i32 {
+        unsafe { sys::wxRichTextObject_GetFloatDirection(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_left_margin(&self) -> i32 {
+        unsafe { sys::wxRichTextObject_GetLeftMargin(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_max_size(&self) -> Option<crate::size::Size> {
+        let ptr = unsafe { sys::wxRichTextObject_GetMaxSize(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(crate::size::Size::from_raw(ptr))
+        }
+    }
+
+    pub fn get_min_size(&self) -> Option<crate::size::Size> {
+        let ptr = unsafe { sys::wxRichTextObject_GetMinSize(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(crate::size::Size::from_raw(ptr))
+        }
+    }
+
+    pub fn get_natural_size(&self) -> Option<TextAttrSize> {
+        let ptr = unsafe { sys::wxRichTextObject_GetNaturalSize(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(TextAttrSize::from_raw(ptr))
+        }
+    }
+
+    pub fn get_parent_container(&self) -> Option<RichTextParagraphLayoutBox> {
+        let ptr = unsafe { sys::wxRichTextObject_GetParentContainer(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(RichTextParagraphLayoutBox::from_raw(ptr))
+        }
+    }
+
+    pub fn get_properties_menu_label(&self) -> String {
+        take_cstring(unsafe { sys::wxRichTextObject_GetPropertiesMenuLabel(self.as_ptr()) })
+    }
+
+    pub fn get_right_margin(&self) -> i32 {
+        unsafe { sys::wxRichTextObject_GetRightMargin(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_top_margin(&self) -> i32 {
+        unsafe { sys::wxRichTextObject_GetTopMargin(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_xml_node_name(&self) -> String {
+        take_string(unsafe { sys::wxRichTextObject_GetXMLNodeName(self.as_ptr()) })
+    }
+
+    pub fn handles_child_selections(&self) -> bool {
+        unsafe { sys::wxRichTextObject_HandlesChildSelections(self.as_ptr()) != 0 }
+    }
+
+    pub fn is_atomic(&self) -> bool {
+        unsafe { sys::wxRichTextObject_IsAtomic(self.as_ptr()) != 0 }
+    }
+
+    pub fn is_floatable(&self) -> bool {
+        unsafe { sys::wxRichTextObject_IsFloatable(self.as_ptr()) != 0 }
+    }
+
+    pub fn is_floating(&self) -> bool {
+        unsafe { sys::wxRichTextObject_IsFloating(self.as_ptr()) != 0 }
+    }
+
+    pub fn set_margins(&self, left_margin: i32, right_margin: i32, top_margin: i32, bottom_margin: i32) {
+        unsafe { sys::wxRichTextObject_SetMargins(self.as_ptr(), left_margin as c_int, right_margin as c_int, top_margin as c_int, bottom_margin as c_int) }
+    }
+
+    pub fn set_margins_ex(&self, margin: i32) {
+        unsafe { sys::wxRichTextObject_SetMarginsEx(self.as_ptr(), margin as c_int) }
+    }
+
+    pub fn uses_paragraph_attributes(&self) -> bool {
+        unsafe { sys::wxRichTextObject_UsesParagraphAttributes(self.as_ptr()) != 0 }
     }
 
 }

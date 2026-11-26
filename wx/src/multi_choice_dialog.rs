@@ -44,6 +44,7 @@ impl WxObject for MultiChoiceDialog {
 
 impl WxDialog for MultiChoiceDialog {}
 impl WxTopLevelWindow for MultiChoiceDialog {}
+impl WxNonOwnedWindow for MultiChoiceDialog {}
 impl WxWindow for MultiChoiceDialog {}
 impl WxEvtHandler for MultiChoiceDialog {}
 impl WxMultiChoiceDialog for MultiChoiceDialog {}

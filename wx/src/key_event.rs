@@ -115,5 +115,45 @@ impl KeyEvent {
         unsafe { sys::wxKeyEvent_ShiftDown(self.as_ptr()) != 0 }
     }
 
+    pub fn get_position_long(&self, x: *mut c_long, y: *mut c_long) {
+        unsafe { sys::wxKeyEvent_GetPositionLong(self.as_ptr(), x, y) }
+    }
+
+    pub fn cmd_down(&self) -> bool {
+        unsafe { sys::wxKeyEvent_CmdDown(self.as_ptr()) != 0 }
+    }
+
+    pub fn has_any_modifiers(&self) -> bool {
+        unsafe { sys::wxKeyEvent_HasAnyModifiers(self.as_ptr()) != 0 }
+    }
+
+    pub fn raw_control_down(&self) -> bool {
+        unsafe { sys::wxKeyEvent_RawControlDown(self.as_ptr()) != 0 }
+    }
+
+    pub fn set_alt_down(&self, down: bool) {
+        unsafe { sys::wxKeyEvent_SetAltDown(self.as_ptr(), down as c_int) }
+    }
+
+    pub fn set_control_down(&self, down: bool) {
+        unsafe { sys::wxKeyEvent_SetControlDown(self.as_ptr(), down as c_int) }
+    }
+
+    pub fn set_meta_down(&self, down: bool) {
+        unsafe { sys::wxKeyEvent_SetMetaDown(self.as_ptr(), down as c_int) }
+    }
+
+    pub fn set_raw_control_down(&self, down: bool) {
+        unsafe { sys::wxKeyEvent_SetRawControlDown(self.as_ptr(), down as c_int) }
+    }
+
+    pub fn set_shift_down(&self, down: bool) {
+        unsafe { sys::wxKeyEvent_SetShiftDown(self.as_ptr(), down as c_int) }
+    }
+
+    pub fn set_unicode_char(&self, uc: i32) {
+        unsafe { sys::wxKeyEvent_SetUnicodeChar(self.as_ptr(), uc as c_int) }
+    }
+
 }
 

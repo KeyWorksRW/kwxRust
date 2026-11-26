@@ -45,6 +45,8 @@ impl WxObject for Accessible {
 impl WxAccessibleBase for Accessible {}
 impl WxAccessible for Accessible {}
 
+use crate::support::WxStr;
+use crate::support::take_cstring;
 use crate::window::Window;
 
 impl Accessible {
@@ -266,6 +268,15 @@ impl Accessible {
 
     pub fn set_get_focus_result(&self, child_id: i32, child: *mut c_void) {
         unsafe { sys::wxAccessible_SetGetFocusResult(self.as_ptr(), child_id as c_int, child) }
+    }
+
+    pub fn get_name_override(&self) -> String {
+        take_cstring(unsafe { sys::wxAccessible_GetNameOverride(self.as_ptr()) })
+    }
+
+    pub fn set_name_override(&self, name: impl AsRef<str>) {
+        let name_wx = WxStr::new(name.as_ref());
+        unsafe { sys::wxAccessible_SetNameOverride(self.as_ptr(), name_wx.as_ptr()) }
     }
 
 }

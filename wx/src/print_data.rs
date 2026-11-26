@@ -50,6 +50,38 @@ use crate::support::WxStr;
 use crate::support::take_string;
 
 impl PrintData {
+    pub fn get_bin(&self) -> i32 {
+        unsafe { sys::wxPrintData_GetBin(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_media(&self) -> i32 {
+        unsafe { sys::wxPrintData_GetMedia(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_priv_data_len(&self) -> i32 {
+        unsafe { sys::wxPrintData_GetPrivDataLen(self.as_ptr()) as i32 }
+    }
+
+    pub fn is_ok(&self) -> bool {
+        unsafe { sys::wxPrintData_IsOk(self.as_ptr()) != 0 }
+    }
+
+    pub fn is_orientation_reversed(&self) -> bool {
+        unsafe { sys::wxPrintData_IsOrientationReversed(self.as_ptr()) != 0 }
+    }
+
+    pub fn ok(&self) -> bool {
+        unsafe { sys::wxPrintData_Ok(self.as_ptr()) != 0 }
+    }
+
+    pub fn set_media(&self, media: i32) {
+        unsafe { sys::wxPrintData_SetMedia(self.as_ptr(), media as c_int) }
+    }
+
+    pub fn set_orientation_reversed(&self, reversed: bool) {
+        unsafe { sys::wxPrintData_SetOrientationReversed(self.as_ptr(), reversed as c_int) }
+    }
+
     pub fn assign(&self, data: &impl WxPrintData) {
         unsafe { sys::wxPrintData_Assign(self.as_ptr(), data.as_ptr()) }
     }

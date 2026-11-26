@@ -44,6 +44,10 @@ impl WxObject for FileSystemHandler {
 
 impl WxFileSystemHandler for FileSystemHandler {}
 
+use crate::support::WxStr;
+use crate::support::take_cstring;
+use crate::support::take_string;
+
 impl FileSystemHandler {
     pub fn set_on_can_open(&self, p_function: *mut c_void) {
         unsafe { sys::wxFileSystemHandler_SetOnCanOpen(self.as_ptr(), p_function) }
@@ -51,6 +55,20 @@ impl FileSystemHandler {
 
     pub fn set_on_open_file(&self, p_function: *mut c_void) {
         unsafe { sys::wxFileSystemHandler_SetOnOpenFile(self.as_ptr(), p_function) }
+    }
+
+    pub fn get_mime_type_from_ext(location: impl AsRef<str>) -> String {
+        let location_wx = WxStr::new(location.as_ref());
+        take_cstring(unsafe { sys::wxFileSystemHandler_GetMimeTypeFromExt(location_wx.as_ptr()) })
+    }
+
+    pub fn find_first(&self, spec: impl AsRef<str>, flags: i32) -> String {
+        let spec_wx = WxStr::new(spec.as_ref());
+        take_string(unsafe { sys::wxFileSystemHandler_FindFirst(self.as_ptr(), spec_wx.as_ptr(), flags as c_int) })
+    }
+
+    pub fn find_next(&self) -> String {
+        take_string(unsafe { sys::wxFileSystemHandler_FindNext(self.as_ptr()) })
     }
 
     pub fn new(p_object: *mut c_void) -> Self {

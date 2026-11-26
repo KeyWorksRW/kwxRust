@@ -347,9 +347,9 @@ impl Font {
         unsafe { sys::wxFont_SetEncoding(self.as_ptr(), encoding as c_int) }
     }
 
-    pub fn set_face_name(&self, face_name: impl AsRef<str>) {
+    pub fn set_face_name(&self, face_name: impl AsRef<str>) -> bool {
         let face_name_wx = WxStr::new(face_name.as_ref());
-        unsafe { sys::wxFont_SetFaceName(self.as_ptr(), face_name_wx.as_ptr()) }
+        unsafe { sys::wxFont_SetFaceName(self.as_ptr(), face_name_wx.as_ptr()) != 0 }
     }
 
     pub fn set_family(&self, family: i32) {

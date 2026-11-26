@@ -43,6 +43,7 @@ impl WxObject for Frame {
 }
 
 impl WxTopLevelWindow for Frame {}
+impl WxNonOwnedWindow for Frame {}
 impl WxWindow for Frame {}
 impl WxEvtHandler for Frame {}
 impl WxFrame for Frame {}
@@ -137,6 +138,19 @@ impl Frame {
         unsafe { sys::wxFrame_IsClientAreaChild(self.as_ptr(), child.as_ptr()) != 0 }
     }
 
+    pub fn do_give_help(&self, text: impl AsRef<str>, show: bool) {
+        let text_c = std::ffi::CString::new(text.as_ref()).unwrap_or_else(|_| std::ffi::CString::new("").unwrap());
+        unsafe { sys::wxFrame_DoGiveHelp(self.as_ptr(), text_c.as_ptr(), show as c_int) }
+    }
+
+    pub fn use_native_status_bar(use_native: bool) {
+        unsafe { sys::wxFrame_UseNativeStatusBar(use_native as c_int) }
+    }
+
+    pub fn uses_native_status_bar() -> bool {
+        unsafe { sys::wxFrame_UsesNativeStatusBar() != 0 }
+    }
+
     pub fn new(parent: &impl WxWindow, text: impl AsRef<str>) -> Self {
         let text_wx = WxStr::new(text.as_ref());
         let ptr = unsafe { sys::wxFrame_Create(parent.as_ptr(), -1, text_wx.as_ptr(), Rect::default().x as c_int, Rect::default().y as c_int, Rect::default().width as c_int, Rect::default().height as c_int, 0) };
@@ -148,6 +162,13 @@ impl Frame {
         let text_wx = WxStr::new(text.as_ref());
         let ptr = unsafe { sys::wxFrame_Create(parent.as_ptr(), id as c_int, text_wx.as_ptr(), rect.x as c_int, rect.y as c_int, rect.width as c_int, rect.height as c_int, style as c_int) };
         assert!(!ptr.is_null(), "wxFrame_Create returned null");
+        Self::from_raw(ptr)
+    }
+
+    pub fn create_with_background_style(parent: &impl WxWindow, id: i32, text: impl AsRef<str>, rect: Rect, style: i32, background_style: i32) -> Self {
+        let text_wx = WxStr::new(text.as_ref());
+        let ptr = unsafe { sys::wxFrame_CreateWithBackgroundStyle(parent.as_ptr(), id as c_int, text_wx.as_ptr(), rect.x as c_int, rect.y as c_int, rect.width as c_int, rect.height as c_int, style as c_int, background_style as c_int) };
+        assert!(!ptr.is_null(), "wxFrame_CreateWithBackgroundStyle returned null");
         Self::from_raw(ptr)
     }
 

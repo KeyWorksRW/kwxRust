@@ -52,8 +52,37 @@ use crate::ribbon_art_provider::RibbonArtProvider;
 use crate::ribbon_gallery_item::RibbonGalleryItem;
 use crate::support::Rect;
 use crate::support::WxStr;
+use crate::support::take_cstring;
 
 impl RibbonGallery {
+    pub fn get_key_tip(&self) -> String {
+        take_cstring(unsafe { sys::wxRibbonGallery_GetKeyTip(self.as_ptr()) })
+    }
+
+    pub fn has_focusable_items(&self) -> bool {
+        unsafe { sys::wxRibbonGallery_HasFocusableItems(self.as_ptr()) != 0 }
+    }
+
+    pub fn focus_first_item(&self) -> bool {
+        unsafe { sys::wxRibbonGallery_FocusFirstItem(self.as_ptr()) != 0 }
+    }
+
+    pub fn focus_last_item(&self) -> bool {
+        unsafe { sys::wxRibbonGallery_FocusLastItem(self.as_ptr()) != 0 }
+    }
+
+    pub fn focus_next_item(&self, forward: bool) -> bool {
+        unsafe { sys::wxRibbonGallery_FocusNextItem(self.as_ptr(), forward as c_int) != 0 }
+    }
+
+    pub fn clear_focused_item(&self) {
+        unsafe { sys::wxRibbonGallery_ClearFocusedItem(self.as_ptr()) }
+    }
+
+    pub fn activate_focused_item(&self, dropdown: bool) {
+        unsafe { sys::wxRibbonGallery_ActivateFocusedItem(self.as_ptr(), dropdown as c_int) }
+    }
+
     pub fn new(parent: &impl WxWindow) -> Self {
         let ptr = unsafe { sys::wxRibbonGallery_Create(parent.as_ptr(), -1, Rect::default().x as c_int, Rect::default().y as c_int, Rect::default().width as c_int, Rect::default().height as c_int, 0) };
         assert!(!ptr.is_null(), "wxRibbonGallery_Create returned null");

@@ -48,12 +48,139 @@ impl WxWindow for RibbonBar {}
 impl WxEvtHandler for RibbonBar {}
 impl WxRibbonBar for RibbonBar {}
 
+use crate::colour::Colour;
 use crate::ribbon_art_provider::RibbonArtProvider;
 use crate::ribbon_page::RibbonPage;
 use crate::support::Rect;
 use crate::support::WxStr;
 
 impl RibbonBar {
+    pub fn are_key_tips_shown(&self) -> bool {
+        unsafe { sys::wxRibbonBar_AreKeyTipsShown(self.as_ptr()) != 0 }
+    }
+
+    pub fn show_key_tips(&self) -> bool {
+        unsafe { sys::wxRibbonBar_ShowKeyTips(self.as_ptr()) != 0 }
+    }
+
+    pub fn hide_key_tips(&self) {
+        unsafe { sys::wxRibbonBar_HideKeyTips(self.as_ptr()) }
+    }
+
+    pub fn set_key_tips_trigger_key(&self, key_code: i32, modifiers: i32) {
+        unsafe { sys::wxRibbonBar_SetKeyTipsTriggerKey(self.as_ptr(), key_code as c_int, modifiers as c_int) }
+    }
+
+    pub fn add_key_tips_trigger_key(&self, key_code: i32, modifiers: i32) {
+        unsafe { sys::wxRibbonBar_AddKeyTipsTriggerKey(self.as_ptr(), key_code as c_int, modifiers as c_int) }
+    }
+
+    pub fn clear_key_tips_trigger_keys(&self) {
+        unsafe { sys::wxRibbonBar_ClearKeyTipsTriggerKeys(self.as_ptr()) }
+    }
+
+    pub fn get_display_mode(&self) -> i32 {
+        unsafe { sys::wxRibbonBar_GetDisplayMode(self.as_ptr()) as i32 }
+    }
+
+    pub fn hide_panels(&self) {
+        unsafe { sys::wxRibbonBar_HidePanels(self.as_ptr()) }
+    }
+
+    pub fn is_page_shown(&self, page: usize) -> bool {
+        unsafe { sys::wxRibbonBar_IsPageShown(self.as_ptr(), page) != 0 }
+    }
+
+    pub fn is_page_highlighted(&self, page: usize) -> bool {
+        unsafe { sys::wxRibbonBar_IsPageHighlighted(self.as_ptr(), page) != 0 }
+    }
+
+    pub fn remove_page_highlight(&self, page: usize) {
+        unsafe { sys::wxRibbonBar_RemovePageHighlight(self.as_ptr(), page) }
+    }
+
+    pub fn set_active_page_index(&self, page: usize) -> bool {
+        unsafe { sys::wxRibbonBar_SetActivePageIndex(self.as_ptr(), page) != 0 }
+    }
+
+    pub fn show_backstage(&self, show: bool) {
+        unsafe { sys::wxRibbonBar_ShowBackstage(self.as_ptr(), show as c_int) }
+    }
+
+    pub fn is_backstage_shown(&self) -> bool {
+        unsafe { sys::wxRibbonBar_IsBackstageShown(self.as_ptr()) != 0 }
+    }
+
+    pub fn style_backstage_tab(&self, style: bool) {
+        unsafe { sys::wxRibbonBar_StyleBackstageTab(self.as_ptr(), style as c_int) }
+    }
+
+    pub fn is_backstage_tab_styled(&self) -> bool {
+        unsafe { sys::wxRibbonBar_IsBackstageTabStyled(self.as_ptr()) != 0 }
+    }
+
+    pub fn get_backstage_tab_colour(&self) -> Option<Colour> {
+        let ptr = unsafe { sys::wxRibbonBar_GetBackstageTabColour(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Colour::from_raw(ptr))
+        }
+    }
+
+    pub fn update_backstage_colours(&self) {
+        unsafe { sys::wxRibbonBar_UpdateBackstageColours(self.as_ptr()) }
+    }
+
+    pub fn get_backstage_page(&self) -> Option<RibbonPage> {
+        let ptr = unsafe { sys::wxRibbonBar_GetBackstagePage(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(RibbonPage::from_raw(ptr))
+        }
+    }
+
+    pub fn set_backstage_page(&self, page: &impl WxRibbonPage) {
+        unsafe { sys::wxRibbonBar_SetBackstagePage(self.as_ptr(), page.as_ptr()) }
+    }
+
+    pub fn set_backstage(&self, backstage: &impl WxBackstage, content: &impl WxWindow) {
+        unsafe { sys::wxRibbonBar_SetBackstage(self.as_ptr(), backstage.as_ptr(), content.as_ptr()) }
+    }
+
+    pub fn is_toggle_button_hovered(&self) -> bool {
+        unsafe { sys::wxRibbonBar_IsToggleButtonHovered(self.as_ptr()) != 0 }
+    }
+
+    pub fn is_help_button_hovered(&self) -> bool {
+        unsafe { sys::wxRibbonBar_IsHelpButtonHovered(self.as_ptr()) != 0 }
+    }
+
+    pub fn is_tab_row_focused(&self) -> bool {
+        unsafe { sys::wxRibbonBar_IsTabRowFocused(self.as_ptr()) != 0 }
+    }
+
+    pub fn hide_if_expanded(&self) {
+        unsafe { sys::wxRibbonBar_HideIfExpanded(self.as_ptr()) }
+    }
+
+    pub fn has_focusable_items(&self) -> bool {
+        unsafe { sys::wxRibbonBar_HasFocusableItems(self.as_ptr()) != 0 }
+    }
+
+    pub fn focus_first_item(&self) -> bool {
+        unsafe { sys::wxRibbonBar_FocusFirstItem(self.as_ptr()) != 0 }
+    }
+
+    pub fn focus_last_item(&self) -> bool {
+        unsafe { sys::wxRibbonBar_FocusLastItem(self.as_ptr()) != 0 }
+    }
+
+    pub fn clear_focused_item(&self) {
+        unsafe { sys::wxRibbonBar_ClearFocusedItem(self.as_ptr()) }
+    }
+
     pub fn new(parent: &impl WxWindow) -> Self {
         let ptr = unsafe { sys::wxRibbonBar_Create(parent.as_ptr(), -1, Rect::default().x as c_int, Rect::default().y as c_int, Rect::default().width as c_int, Rect::default().height as c_int, 0) };
         assert!(!ptr.is_null(), "wxRibbonBar_Create returned null");

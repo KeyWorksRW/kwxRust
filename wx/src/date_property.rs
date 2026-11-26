@@ -45,7 +45,9 @@ impl WxObject for DateProperty {
 impl WxPGProperty for DateProperty {}
 impl WxDateProperty for DateProperty {}
 
+use crate::date_time::DateTime;
 use crate::support::WxStr;
+use crate::support::take_string;
 
 impl DateProperty {
     /// Deletes the native object.  Call this only when this handle owns it, i.e.
@@ -53,6 +55,28 @@ impl DateProperty {
     /// wx-owned window or child is destroyed by wx.
     pub fn delete(&self) {
         unsafe { sys::wxDateProperty_Delete(self.as_ptr()) }
+    }
+
+    pub fn get_date_picker_style(&self) -> i64 {
+        unsafe { sys::wxDateProperty_GetDatePickerStyle(self.as_ptr()) as i64 }
+    }
+
+    pub fn get_date_value(&self) -> Option<DateTime> {
+        let ptr = unsafe { sys::wxDateProperty_GetDateValue(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(DateTime::from_raw(ptr))
+        }
+    }
+
+    pub fn get_format(&self) -> String {
+        take_string(unsafe { sys::wxDateProperty_GetFormat(self.as_ptr()) })
+    }
+
+    pub fn set_format(&self, format: impl AsRef<str>) {
+        let format_wx = WxStr::new(format.as_ref());
+        unsafe { sys::wxDateProperty_SetFormat(self.as_ptr(), format_wx.as_ptr()) }
     }
 
     pub fn new(label: impl AsRef<str>, name: impl AsRef<str>, value: &impl WxDateTime) -> Self {

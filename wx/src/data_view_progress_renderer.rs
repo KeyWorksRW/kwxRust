@@ -46,6 +46,7 @@ impl WxDataViewRenderer for DataViewProgressRenderer {}
 impl WxDataViewProgressRenderer for DataViewProgressRenderer {}
 
 use crate::support::WxStr;
+use crate::support::take_cstring;
 
 impl DataViewProgressRenderer {
     pub fn new(label: impl AsRef<str>, variant_type: impl AsRef<str>, mode: i32, align: i32) -> Self {
@@ -62,6 +63,10 @@ impl DataViewProgressRenderer {
         let ptr = unsafe { sys::wxDataViewProgressRenderer_Create(label_wx.as_ptr(), variant_type_c.as_ptr(), mode as c_int, align as c_int) };
         assert!(!ptr.is_null(), "wxDataViewProgressRenderer_Create returned null");
         Self::from_raw(ptr)
+    }
+
+    pub fn get_default_type() -> String {
+        take_cstring(unsafe { sys::wxDataViewProgressRenderer_GetDefaultType() })
     }
 
 }

@@ -44,6 +44,7 @@ impl WxObject for ColourDialog {
 
 impl WxDialog for ColourDialog {}
 impl WxTopLevelWindow for ColourDialog {}
+impl WxNonOwnedWindow for ColourDialog {}
 impl WxWindow for ColourDialog {}
 impl WxEvtHandler for ColourDialog {}
 impl WxColourDialog for ColourDialog {}

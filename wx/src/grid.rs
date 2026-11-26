@@ -48,16 +48,495 @@ impl WxWindow for Grid {}
 impl WxEvtHandler for Grid {}
 impl WxGrid for Grid {}
 
+use crate::colour::Colour;
+use crate::grid_block_coords_array::GridBlockCoordsArray;
+use crate::grid_cell_attr::GridCellAttr;
+use crate::grid_cell_coords::GridCellCoords;
 use crate::grid_cell_editor::GridCellEditor;
 use crate::grid_cell_renderer::GridCellRenderer;
+use crate::grid_fit_mode::GridFitMode;
+use crate::grid_sizes_info::GridSizesInfo;
 use crate::grid_table_base::GridTableBase;
+use crate::header_ctrl::HeaderCtrl;
+use crate::pen::Pen;
 use crate::support::Point;
 use crate::support::Rect;
 use crate::support::Size;
 use crate::support::WxStr;
+use crate::support::take_cstring;
 use crate::support::take_string;
+use crate::window::Window;
 
 impl Grid {
+    pub fn are_horz_grid_lines_clipped(&self) -> bool {
+        unsafe { sys::wxGrid_AreHorzGridLinesClipped(self.as_ptr()) != 0 }
+    }
+
+    pub fn are_vert_grid_lines_clipped(&self) -> bool {
+        unsafe { sys::wxGrid_AreVertGridLinesClipped(self.as_ptr()) != 0 }
+    }
+
+    pub fn can_drag_cell(&self) -> bool {
+        unsafe { sys::wxGrid_CanDragCell(self.as_ptr()) != 0 }
+    }
+
+    pub fn can_drag_col_label_size(&self) -> bool {
+        unsafe { sys::wxGrid_CanDragColLabelSize(self.as_ptr()) != 0 }
+    }
+
+    pub fn can_drag_col_move(&self) -> bool {
+        unsafe { sys::wxGrid_CanDragColMove(self.as_ptr()) != 0 }
+    }
+
+    pub fn can_drag_grid_col_edges(&self) -> bool {
+        unsafe { sys::wxGrid_CanDragGridColEdges(self.as_ptr()) != 0 }
+    }
+
+    pub fn can_drag_grid_row_edges(&self) -> bool {
+        unsafe { sys::wxGrid_CanDragGridRowEdges(self.as_ptr()) != 0 }
+    }
+
+    pub fn can_drag_row_label_size(&self) -> bool {
+        unsafe { sys::wxGrid_CanDragRowLabelSize(self.as_ptr()) != 0 }
+    }
+
+    pub fn can_drag_row_move(&self) -> bool {
+        unsafe { sys::wxGrid_CanDragRowMove(self.as_ptr()) != 0 }
+    }
+
+    pub fn cancel_mouse_capture(&self) {
+        unsafe { sys::wxGrid_CancelMouseCapture(self.as_ptr()) }
+    }
+
+    pub fn clip_horz_grid_lines(&self, clip: bool) {
+        unsafe { sys::wxGrid_ClipHorzGridLines(self.as_ptr(), clip as c_int) }
+    }
+
+    pub fn clip_vert_grid_lines(&self, clip: bool) {
+        unsafe { sys::wxGrid_ClipVertGridLines(self.as_ptr(), clip as c_int) }
+    }
+
+    pub fn copy_selection(&self) -> bool {
+        unsafe { sys::wxGrid_CopySelection(self.as_ptr()) != 0 }
+    }
+
+    pub fn disable_col_resize(&self, col: i32) {
+        unsafe { sys::wxGrid_DisableColResize(self.as_ptr(), col as c_int) }
+    }
+
+    pub fn disable_drag_cell(&self) {
+        unsafe { sys::wxGrid_DisableDragCell(self.as_ptr()) }
+    }
+
+    pub fn disable_drag_col_label_size(&self) {
+        unsafe { sys::wxGrid_DisableDragColLabelSize(self.as_ptr()) }
+    }
+
+    pub fn disable_drag_col_move(&self) {
+        unsafe { sys::wxGrid_DisableDragColMove(self.as_ptr()) }
+    }
+
+    pub fn disable_drag_row_label_size(&self) {
+        unsafe { sys::wxGrid_DisableDragRowLabelSize(self.as_ptr()) }
+    }
+
+    pub fn disable_drag_row_move(&self) {
+        unsafe { sys::wxGrid_DisableDragRowMove(self.as_ptr()) }
+    }
+
+    pub fn disable_hiding_columns(&self) {
+        unsafe { sys::wxGrid_DisableHidingColumns(self.as_ptr()) }
+    }
+
+    pub fn enable_col_resize(&self, col: i32) {
+        unsafe { sys::wxGrid_EnableColResize(self.as_ptr(), col as c_int) }
+    }
+
+    pub fn enable_row_resize(&self, row: i32) {
+        unsafe { sys::wxGrid_EnableRowResize(self.as_ptr(), row as c_int) }
+    }
+
+    pub fn get_cell_fit_mode(&self, row: i32, col: i32) -> Option<GridFitMode> {
+        let ptr = unsafe { sys::wxGrid_GetCellFitMode(self.as_ptr(), row as c_int, col as c_int) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(GridFitMode::from_raw(ptr))
+        }
+    }
+
+    pub fn get_cell_overflow(&self, row: i32, col: i32) -> bool {
+        unsafe { sys::wxGrid_GetCellOverflow(self.as_ptr(), row as c_int, col as c_int) != 0 }
+    }
+
+    pub fn get_col_label_minimal_size(&self) -> i32 {
+        unsafe { sys::wxGrid_GetColLabelMinimalSize(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_col_label_text_orientation(&self) -> i32 {
+        unsafe { sys::wxGrid_GetColLabelTextOrientation(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_col_minimal_acceptable_width(&self) -> i32 {
+        unsafe { sys::wxGrid_GetColMinimalAcceptableWidth(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_col_sizes(&self) -> Option<GridSizesInfo> {
+        let ptr = unsafe { sys::wxGrid_GetColSizes(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(GridSizesInfo::from_raw(ptr))
+        }
+    }
+
+    pub fn get_corner_label_value(&self) -> String {
+        take_cstring(unsafe { sys::wxGrid_GetCornerLabelValue(self.as_ptr()) })
+    }
+
+    pub fn get_default_cell_fit_mode(&self) -> Option<GridFitMode> {
+        let ptr = unsafe { sys::wxGrid_GetDefaultCellFitMode(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(GridFitMode::from_raw(ptr))
+        }
+    }
+
+    pub fn get_default_cell_overflow(&self) -> bool {
+        unsafe { sys::wxGrid_GetDefaultCellOverflow(self.as_ptr()) != 0 }
+    }
+
+    pub fn get_first_fully_visible_column(&self) -> i32 {
+        unsafe { sys::wxGrid_GetFirstFullyVisibleColumn(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_first_fully_visible_row(&self) -> i32 {
+        unsafe { sys::wxGrid_GetFirstFullyVisibleRow(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_frozen_col_grid_window(&self) -> Option<Window> {
+        let ptr = unsafe { sys::wxGrid_GetFrozenColGridWindow(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Window::from_raw(ptr))
+        }
+    }
+
+    pub fn get_frozen_col_label_window(&self) -> Option<Window> {
+        let ptr = unsafe { sys::wxGrid_GetFrozenColLabelWindow(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Window::from_raw(ptr))
+        }
+    }
+
+    pub fn get_frozen_corner_grid_window(&self) -> Option<Window> {
+        let ptr = unsafe { sys::wxGrid_GetFrozenCornerGridWindow(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Window::from_raw(ptr))
+        }
+    }
+
+    pub fn get_frozen_row_grid_window(&self) -> Option<Window> {
+        let ptr = unsafe { sys::wxGrid_GetFrozenRowGridWindow(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Window::from_raw(ptr))
+        }
+    }
+
+    pub fn get_frozen_row_label_window(&self) -> Option<Window> {
+        let ptr = unsafe { sys::wxGrid_GetFrozenRowLabelWindow(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Window::from_raw(ptr))
+        }
+    }
+
+    pub fn get_grid_col_header(&self) -> Option<HeaderCtrl> {
+        let ptr = unsafe { sys::wxGrid_GetGridColHeader(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(HeaderCtrl::from_raw(ptr))
+        }
+    }
+
+    pub fn get_grid_col_label_window(&self) -> Option<Window> {
+        let ptr = unsafe { sys::wxGrid_GetGridColLabelWindow(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Window::from_raw(ptr))
+        }
+    }
+
+    pub fn get_grid_corner_label_window(&self) -> Option<Window> {
+        let ptr = unsafe { sys::wxGrid_GetGridCornerLabelWindow(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Window::from_raw(ptr))
+        }
+    }
+
+    pub fn get_grid_cursor_coords(&self) -> Option<GridCellCoords> {
+        let ptr = unsafe { sys::wxGrid_GetGridCursorCoords(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(GridCellCoords::from_raw(ptr))
+        }
+    }
+
+    pub fn get_grid_frozen_border_colour(&self) -> Option<Colour> {
+        let ptr = unsafe { sys::wxGrid_GetGridFrozenBorderColour(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Colour::from_raw(ptr))
+        }
+    }
+
+    pub fn get_grid_frozen_border_pen_width(&self) -> i32 {
+        unsafe { sys::wxGrid_GetGridFrozenBorderPenWidth(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_grid_row_label_window(&self) -> Option<Window> {
+        let ptr = unsafe { sys::wxGrid_GetGridRowLabelWindow(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Window::from_raw(ptr))
+        }
+    }
+
+    pub fn get_grid_window(&self) -> Option<Window> {
+        let ptr = unsafe { sys::wxGrid_GetGridWindow(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Window::from_raw(ptr))
+        }
+    }
+
+    pub fn get_number_frozen_cols(&self) -> i32 {
+        unsafe { sys::wxGrid_GetNumberFrozenCols(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_number_frozen_rows(&self) -> i32 {
+        unsafe { sys::wxGrid_GetNumberFrozenRows(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_or_create_cell_attr(&self, row: i32, col: i32) -> Option<GridCellAttr> {
+        let ptr = unsafe { sys::wxGrid_GetOrCreateCellAttr(self.as_ptr(), row as c_int, col as c_int) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(GridCellAttr::from_raw(ptr))
+        }
+    }
+
+    pub fn get_row_height(&self, row: i32) -> i32 {
+        unsafe { sys::wxGrid_GetRowHeight(self.as_ptr(), row as c_int) as i32 }
+    }
+
+    pub fn get_row_label_minimal_size(&self) -> i32 {
+        unsafe { sys::wxGrid_GetRowLabelMinimalSize(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_row_minimal_acceptable_height(&self) -> i32 {
+        unsafe { sys::wxGrid_GetRowMinimalAcceptableHeight(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_row_sizes(&self) -> Option<GridSizesInfo> {
+        let ptr = unsafe { sys::wxGrid_GetRowSizes(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(GridSizesInfo::from_raw(ptr))
+        }
+    }
+
+    pub fn get_scroll_line_x(&self) -> i32 {
+        unsafe { sys::wxGrid_GetScrollLineX(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_scroll_line_y(&self) -> i32 {
+        unsafe { sys::wxGrid_GetScrollLineY(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_selected_col_blocks(&self) -> Option<GridBlockCoordsArray> {
+        let ptr = unsafe { sys::wxGrid_GetSelectedColBlocks(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(GridBlockCoordsArray::from_raw(ptr))
+        }
+    }
+
+    pub fn get_selected_row_blocks(&self) -> Option<GridBlockCoordsArray> {
+        let ptr = unsafe { sys::wxGrid_GetSelectedRowBlocks(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(GridBlockCoordsArray::from_raw(ptr))
+        }
+    }
+
+    pub fn go_to_cell(&self, row: i32, col: i32) {
+        unsafe { sys::wxGrid_GoToCell(self.as_ptr(), row as c_int, col as c_int) }
+    }
+
+    pub fn hide_col_labels(&self) {
+        unsafe { sys::wxGrid_HideColLabels(self.as_ptr()) }
+    }
+
+    pub fn invalidate_overlay_selection(&self) {
+        unsafe { sys::wxGrid_InvalidateOverlaySelection(self.as_ptr()) }
+    }
+
+    pub fn is_col_label_highlighted(&self, col: i32) -> bool {
+        unsafe { sys::wxGrid_IsColLabelHighlighted(self.as_ptr(), col as c_int) != 0 }
+    }
+
+    pub fn is_col_shown(&self, col: i32) -> bool {
+        unsafe { sys::wxGrid_IsColShown(self.as_ptr(), col as c_int) != 0 }
+    }
+
+    pub fn is_row_label_highlighted(&self, row: i32) -> bool {
+        unsafe { sys::wxGrid_IsRowLabelHighlighted(self.as_ptr(), row as c_int) != 0 }
+    }
+
+    pub fn is_row_shown(&self, row: i32) -> bool {
+        unsafe { sys::wxGrid_IsRowShown(self.as_ptr(), row as c_int) != 0 }
+    }
+
+    pub fn is_using_native_header(&self) -> bool {
+        unsafe { sys::wxGrid_IsUsingNativeHeader(self.as_ptr()) != 0 }
+    }
+
+    pub fn refresh_area(&self, areas: i32) {
+        unsafe { sys::wxGrid_RefreshArea(self.as_ptr(), areas as c_int) }
+    }
+
+    pub fn refresh_attr(&self, row: i32, col: i32) {
+        unsafe { sys::wxGrid_RefreshAttr(self.as_ptr(), row as c_int, col as c_int) }
+    }
+
+    pub fn refresh_block(&self, top_row: i32, left_col: i32, bottom_row: i32, right_col: i32) {
+        unsafe { sys::wxGrid_RefreshBlock(self.as_ptr(), top_row as c_int, left_col as c_int, bottom_row as c_int, right_col as c_int) }
+    }
+
+    pub fn reset_row_pos(&self) {
+        unsafe { sys::wxGrid_ResetRowPos(self.as_ptr()) }
+    }
+
+    pub fn set_col_label_minimal_size(&self, height: i32) {
+        unsafe { sys::wxGrid_SetColLabelMinimalSize(self.as_ptr(), height as c_int) }
+    }
+
+    pub fn set_col_label_text_orientation(&self, text_orientation: i32) {
+        unsafe { sys::wxGrid_SetColLabelTextOrientation(self.as_ptr(), text_orientation as c_int) }
+    }
+
+    pub fn set_col_minimal_acceptable_width(&self, width: i32) {
+        unsafe { sys::wxGrid_SetColMinimalAcceptableWidth(self.as_ptr(), width as c_int) }
+    }
+
+    pub fn set_corner_label_value(&self, value: impl AsRef<str>) {
+        let value_wx = WxStr::new(value.as_ref());
+        unsafe { sys::wxGrid_SetCornerLabelValue(self.as_ptr(), value_wx.as_ptr()) }
+    }
+
+    pub fn set_grid_frozen_border_pen_width(&self, width: i32) {
+        unsafe { sys::wxGrid_SetGridFrozenBorderPenWidth(self.as_ptr(), width as c_int) }
+    }
+
+    pub fn set_row_label_minimal_size(&self, width: i32) {
+        unsafe { sys::wxGrid_SetRowLabelMinimalSize(self.as_ptr(), width as c_int) }
+    }
+
+    pub fn set_row_minimal_acceptable_height(&self, width: i32) {
+        unsafe { sys::wxGrid_SetRowMinimalAcceptableHeight(self.as_ptr(), width as c_int) }
+    }
+
+    pub fn set_row_pos(&self, idx: i32, pos: i32) {
+        unsafe { sys::wxGrid_SetRowPos(self.as_ptr(), idx as c_int, pos as c_int) }
+    }
+
+    pub fn set_scroll_line_x(&self, x_pos: i32) {
+        unsafe { sys::wxGrid_SetScrollLineX(self.as_ptr(), x_pos as c_int) }
+    }
+
+    pub fn set_scroll_line_y(&self, y_pos: i32) {
+        unsafe { sys::wxGrid_SetScrollLineY(self.as_ptr(), y_pos as c_int) }
+    }
+
+    pub fn unset_sorting_column(&self) {
+        unsafe { sys::wxGrid_UnsetSortingColumn(self.as_ptr()) }
+    }
+
+    pub fn update_grid_windows(&self) {
+        unsafe { sys::wxGrid_UpdateGridWindows(self.as_ptr()) }
+    }
+
+    pub fn uses_overlay_selection(&self) -> bool {
+        unsafe { sys::wxGrid_UsesOverlaySelection(self.as_ptr()) != 0 }
+    }
+
+    pub fn get_col_grid_line_pen(&self, col: i32) -> Option<Pen> {
+        let ptr = unsafe { sys::wxGrid_GetColGridLinePen(self.as_ptr(), col as c_int) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Pen::from_raw(ptr))
+        }
+    }
+
+    pub fn get_row_grid_line_pen(&self, row: i32) -> Option<Pen> {
+        let ptr = unsafe { sys::wxGrid_GetRowGridLinePen(self.as_ptr(), row as c_int) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Pen::from_raw(ptr))
+        }
+    }
+
+    pub fn get_default_grid_line_pen(&self) -> Option<Pen> {
+        let ptr = unsafe { sys::wxGrid_GetDefaultGridLinePen(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Pen::from_raw(ptr))
+        }
+    }
+
+    pub fn cell_to_grid_window(&self, row: i32, col: i32) -> Option<Window> {
+        let ptr = unsafe { sys::wxGrid_CellToGridWindow(self.as_ptr(), row as c_int, col as c_int) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Window::from_raw(ptr))
+        }
+    }
+
+    pub fn device_pos_to_grid_window(&self, x_pos: i32, y_pos: i32) -> Option<Window> {
+        let ptr = unsafe { sys::wxGrid_DevicePosToGridWindow(self.as_ptr(), x_pos as c_int, y_pos as c_int) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Window::from_raw(ptr))
+        }
+    }
+
     pub fn append_cols(&self, num_cols: i32, update_labels: bool) -> bool {
         unsafe { sys::wxGrid_AppendCols(self.as_ptr(), num_cols as c_int, update_labels as c_int) != 0 }
     }

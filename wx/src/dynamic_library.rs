@@ -43,7 +43,9 @@ impl WxObject for DynamicLibrary {
 }
 
 impl WxDynamicLibrary for DynamicLibrary {}
+use crate::dynamic_library_list::DynamicLibraryList;
 use crate::support::WxStr;
+use crate::support::take_cstring;
 use crate::support::take_string;
 
 impl DynamicLibrary {
@@ -95,6 +97,58 @@ impl DynamicLibrary {
 
     pub fn get_name(&self) -> String {
         take_string(unsafe { sys::wxDynamicLibrary_GetName(self.as_ptr()) })
+    }
+
+    pub fn list_loaded() -> Option<DynamicLibraryList> {
+        let ptr = unsafe { sys::wxDynamicLibrary_ListLoaded() };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(DynamicLibraryList::from_raw(ptr))
+        }
+    }
+
+    pub fn msw_get_module_handle(name: impl AsRef<str>, address: *mut c_void) -> *mut c_void {
+        let name_wx = WxStr::new(name.as_ref());
+        unsafe { sys::wxDynamicLibrary_MSWGetModuleHandle(name_wx.as_ptr(), address) }
+    }
+
+    pub fn create_from_name(libname: impl AsRef<str>, flags: i32) -> Self {
+        let libname_wx = WxStr::new(libname.as_ref());
+        let ptr = unsafe { sys::wxDynamicLibrary_CreateFromName(libname_wx.as_ptr(), flags as c_int) };
+        assert!(!ptr.is_null(), "wxDynamicLibrary_CreateFromName returned null");
+        Self::from_raw(ptr)
+    }
+
+    pub fn get_by_ordinal(&self, ordinal: i32) -> *mut c_void {
+        unsafe { sys::wxDynamicLibrary_GetByOrdinal(self.as_ptr(), ordinal as c_int) }
+    }
+
+    pub fn get_lib_handle(&self) -> *mut c_void {
+        unsafe { sys::wxDynamicLibrary_GetLibHandle(self.as_ptr()) }
+    }
+
+    pub fn get_symbol_aor_w(&self, name: impl AsRef<str>) -> *mut c_void {
+        let name_wx = WxStr::new(name.as_ref());
+        unsafe { sys::wxDynamicLibrary_GetSymbolAorW(self.as_ptr(), name_wx.as_ptr()) }
+    }
+
+    pub fn raw_get_symbol(&self, name: impl AsRef<str>) -> *mut c_void {
+        let name_wx = WxStr::new(name.as_ref());
+        unsafe { sys::wxDynamicLibrary_RawGetSymbol(self.as_ptr(), name_wx.as_ptr()) }
+    }
+
+    pub fn get_plugins_directory() -> String {
+        take_cstring(unsafe { sys::wxDynamicLibrary_GetPluginsDirectory() })
+    }
+
+    pub fn get_program_handle() -> *mut c_void {
+        unsafe { sys::wxDynamicLibrary_GetProgramHandle() }
+    }
+
+    pub fn raw_load(libname: impl AsRef<str>, flags: i32) -> *mut c_void {
+        let libname_wx = WxStr::new(libname.as_ref());
+        unsafe { sys::wxDynamicLibrary_RawLoad(libname_wx.as_ptr(), flags as c_int) }
     }
 
 }

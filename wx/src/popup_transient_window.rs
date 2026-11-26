@@ -43,6 +43,7 @@ impl WxObject for PopupTransientWindow {
 }
 
 impl WxPopupWindow for PopupTransientWindow {}
+impl WxNonOwnedWindow for PopupTransientWindow {}
 impl WxWindow for PopupTransientWindow {}
 impl WxEvtHandler for PopupTransientWindow {}
 impl WxPopupTransientWindow for PopupTransientWindow {}
@@ -82,6 +83,14 @@ impl PopupTransientWindow {
 
     pub fn set_on_on_dismiss(&self, p_function: *mut c_void) {
         unsafe { sys::wxPopupTransientWindow_SetOnOnDismiss(self.as_ptr(), p_function) }
+    }
+
+    pub fn process_left_down(&self, event: &impl WxMouseEvent) -> bool {
+        unsafe { sys::wxPopupTransientWindow_ProcessLeftDown(self.as_ptr(), event.as_ptr()) != 0 }
+    }
+
+    pub fn can_dismiss(&self) -> bool {
+        unsafe { sys::wxPopupTransientWindow_CanDismiss(self.as_ptr()) != 0 }
     }
 
     /// Alternative constructor wrapping `kwxPopupTransientWindow_Create`; takes every

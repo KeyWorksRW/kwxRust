@@ -50,6 +50,7 @@ impl WxTextCtrl for TextCtrl {}
 use crate::support::Point;
 use crate::support::Rect;
 use crate::support::WxStr;
+use crate::support::take_cstring;
 use crate::support::take_string;
 use crate::text_attr::TextAttr;
 
@@ -98,6 +99,38 @@ impl TextCtrl {
 
     pub fn should_inherit_colours(&self) -> bool {
         unsafe { sys::wxTextCtrl_ShouldInheritColours(self.as_ptr()) != 0 }
+    }
+
+    pub fn is_rich(&self) -> bool {
+        unsafe { sys::wxTextCtrl_IsRich(self.as_ptr()) != 0 }
+    }
+
+    pub fn get_rich_version(&self) -> i32 {
+        unsafe { sys::wxTextCtrl_GetRichVersion(self.as_ptr()) as i32 }
+    }
+
+    pub fn is_ink_edit(&self) -> bool {
+        unsafe { sys::wxTextCtrl_IsInkEdit(self.as_ptr()) != 0 }
+    }
+
+    pub fn show_native_caret(&self) -> bool {
+        unsafe { sys::wxTextCtrl_ShowNativeCaret(self.as_ptr()) != 0 }
+    }
+
+    pub fn hide_native_caret(&self) -> bool {
+        unsafe { sys::wxTextCtrl_HideNativeCaret(self.as_ptr()) != 0 }
+    }
+
+    pub fn get_proof_check_options(&self) -> i32 {
+        unsafe { sys::wxTextCtrl_GetProofCheckOptions(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_proof_check_language(&self) -> String {
+        take_cstring(unsafe { sys::wxTextCtrl_GetProofCheckLanguage(self.as_ptr()) })
+    }
+
+    pub fn enable_proof_check(&self) -> bool {
+        unsafe { sys::wxTextCtrl_EnableProofCheck(self.as_ptr()) != 0 }
     }
 
     pub fn append_text(&self, text: impl AsRef<str>) {

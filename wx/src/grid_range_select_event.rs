@@ -47,7 +47,58 @@ impl WxCommandEvent for GridRangeSelectEvent {}
 impl WxEvent for GridRangeSelectEvent {}
 impl WxGridRangeSelectEvent for GridRangeSelectEvent {}
 
+use crate::event::Event;
+
 impl GridRangeSelectEvent {
+    pub fn clone(&self) -> Option<Event> {
+        let ptr = unsafe { sys::wxGridRangeSelectEvent_Clone(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Event::from_raw(ptr))
+        }
+    }
+
+    pub fn cmd_down(&self) -> bool {
+        unsafe { sys::wxGridRangeSelectEvent_CmdDown(self.as_ptr()) != 0 }
+    }
+
+    pub fn get_modifiers(&self) -> i32 {
+        unsafe { sys::wxGridRangeSelectEvent_GetModifiers(self.as_ptr()) as i32 }
+    }
+
+    pub fn has_any_modifiers(&self) -> bool {
+        unsafe { sys::wxGridRangeSelectEvent_HasAnyModifiers(self.as_ptr()) != 0 }
+    }
+
+    pub fn has_modifiers(&self) -> bool {
+        unsafe { sys::wxGridRangeSelectEvent_HasModifiers(self.as_ptr()) != 0 }
+    }
+
+    pub fn raw_control_down(&self) -> bool {
+        unsafe { sys::wxGridRangeSelectEvent_RawControlDown(self.as_ptr()) != 0 }
+    }
+
+    pub fn set_alt_down(&self, down: bool) {
+        unsafe { sys::wxGridRangeSelectEvent_SetAltDown(self.as_ptr(), down as c_int) }
+    }
+
+    pub fn set_control_down(&self, down: bool) {
+        unsafe { sys::wxGridRangeSelectEvent_SetControlDown(self.as_ptr(), down as c_int) }
+    }
+
+    pub fn set_meta_down(&self, down: bool) {
+        unsafe { sys::wxGridRangeSelectEvent_SetMetaDown(self.as_ptr(), down as c_int) }
+    }
+
+    pub fn set_raw_control_down(&self, down: bool) {
+        unsafe { sys::wxGridRangeSelectEvent_SetRawControlDown(self.as_ptr(), down as c_int) }
+    }
+
+    pub fn set_shift_down(&self, down: bool) {
+        unsafe { sys::wxGridRangeSelectEvent_SetShiftDown(self.as_ptr(), down as c_int) }
+    }
+
     pub fn get_top_left_coords(&self, col: *mut c_void, row: *mut c_void) {
         unsafe { sys::wxGridRangeSelectEvent_GetTopLeftCoords(self.as_ptr(), col, row) }
     }

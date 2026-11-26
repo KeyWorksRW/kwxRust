@@ -55,5 +55,20 @@ impl MoveEvent {
         }
     }
 
+    pub fn create_default() -> Self {
+        let ptr = unsafe { sys::wxMoveEvent_CreateDefault() };
+        assert!(!ptr.is_null(), "wxMoveEvent_CreateDefault returned null");
+        Self::from_raw(ptr)
+    }
+
+    pub fn get_rect(&self) -> Option<crate::rect::Rect> {
+        let ptr = unsafe { sys::wxMoveEvent_GetRect(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(crate::rect::Rect::from_raw(ptr))
+        }
+    }
+
 }
 

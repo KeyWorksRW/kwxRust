@@ -44,6 +44,7 @@ impl WxObject for Sizer {
 
 impl WxSizer for Sizer {}
 
+use crate::client_data::ClientData;
 use crate::sizer_item::SizerItem;
 use crate::support::Rect;
 use crate::support::Size;
@@ -124,6 +125,37 @@ impl Sizer {
 
     pub fn set_containing_window(&self, window: &impl WxWindow) {
         unsafe { sys::wxSizer_SetContainingWindow(self.as_ptr(), window.as_ptr()) }
+    }
+
+    pub fn detach_item(&self, index: usize) -> Option<SizerItem> {
+        let ptr = unsafe { sys::wxSizer_DetachItem(self.as_ptr(), index) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(SizerItem::from_raw(ptr))
+        }
+    }
+
+    pub fn get_client_object(&self) -> Option<ClientData> {
+        let ptr = unsafe { sys::wxSizer_GetClientObject(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(ClientData::from_raw(ptr))
+        }
+    }
+
+    pub fn get_client_data(&self) -> *mut c_void {
+        unsafe { sys::wxSizer_GetClientData(self.as_ptr()) }
+    }
+
+    pub fn calc_min_size_from_known_direction(&self, direction: i32, size: i32, available_other_dir: i32) -> Option<crate::size::Size> {
+        let ptr = unsafe { sys::wxSizer_CalcMinSizeFromKnownDirection(self.as_ptr(), direction as c_int, size as c_int, available_other_dir as c_int) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(crate::size::Size::from_raw(ptr))
+        }
     }
 
     pub fn add_sized_spacer(&self, size: Size, option: i32, flag: i32, border: i32, user_data: *mut c_void) {

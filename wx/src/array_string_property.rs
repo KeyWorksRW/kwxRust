@@ -4,16 +4,16 @@
 
 use std::os::raw::*;
 
-use crate::pg_property::PGProperty;
+use crate::editor_dialog_property::EditorDialogProperty;
 use crate::sys;
 use crate::traits::*;
 
 #[derive(Copy, Clone)]
-pub struct ArrayStringProperty(pub(crate) PGProperty);
+pub struct ArrayStringProperty(pub(crate) EditorDialogProperty);
 
 impl ArrayStringProperty {
     pub(crate) const fn from_raw(ptr: *mut c_void) -> Self {
-        Self(PGProperty::from_raw(ptr))
+        Self(EditorDialogProperty::from_raw(ptr))
     }
 
     /// Wraps a raw pointer without taking ownership of the native object.
@@ -29,9 +29,9 @@ impl ArrayStringProperty {
 }
 
 impl std::ops::Deref for ArrayStringProperty {
-    type Target = PGProperty;
+    type Target = EditorDialogProperty;
 
-    fn deref(&self) -> &PGProperty {
+    fn deref(&self) -> &EditorDialogProperty {
         &self.0
     }
 }
@@ -42,6 +42,7 @@ impl WxObject for ArrayStringProperty {
     }
 }
 
+impl WxEditorDialogProperty for ArrayStringProperty {}
 impl WxPGProperty for ArrayStringProperty {}
 impl WxArrayStringProperty for ArrayStringProperty {}
 

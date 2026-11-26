@@ -82,10 +82,9 @@ impl OwnerDrawnComboBox {
         Self::from_raw(ptr)
     }
 
-    pub fn create_with_choices(parent: &impl WxWindow, id: i32, value: impl AsRef<str>, x: i32, y: i32, width: i32, height: i32, count: i32, choices: impl AsRef<str>, style: i32) -> Self {
+    pub fn create_with_choices(parent: &impl WxWindow, id: i32, value: impl AsRef<str>, x: i32, y: i32, width: i32, height: i32, count: i32, choices: *mut c_void, style: i32) -> Self {
         let value_wx = WxStr::new(value.as_ref());
-        let choices_wx = WxStr::new(choices.as_ref());
-        let ptr = unsafe { sys::wxOwnerDrawnComboBox_CreateWithChoices(parent.as_ptr(), id as c_int, value_wx.as_ptr(), x as c_int, y as c_int, width as c_int, height as c_int, count as c_int, choices_wx.as_ptr(), style as c_long) };
+        let ptr = unsafe { sys::wxOwnerDrawnComboBox_CreateWithChoices(parent.as_ptr(), id as c_int, value_wx.as_ptr(), x as c_int, y as c_int, width as c_int, height as c_int, count as c_int, choices, style as c_long) };
         assert!(!ptr.is_null(), "wxOwnerDrawnComboBox_CreateWithChoices returned null");
         Self::from_raw(ptr)
     }
@@ -158,6 +157,18 @@ impl OwnerDrawnComboBox {
     pub fn set_string_selection(&self, str: impl AsRef<str>) {
         let str_wx = WxStr::new(str.as_ref());
         unsafe { sys::wxOwnerDrawnComboBox_SetStringSelection(self.as_ptr(), str_wx.as_ptr()) }
+    }
+
+    pub fn get_widest_item(&self) -> i32 {
+        unsafe { sys::wxOwnerDrawnComboBox_GetWidestItem(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_widest_item_width(&self) -> i32 {
+        unsafe { sys::wxOwnerDrawnComboBox_GetWidestItemWidth(self.as_ptr()) as i32 }
+    }
+
+    pub fn is_sorted(&self) -> bool {
+        unsafe { sys::wxOwnerDrawnComboBox_IsSorted(self.as_ptr()) != 0 }
     }
 
     pub fn create_default(p_object: *mut c_void) -> Self {

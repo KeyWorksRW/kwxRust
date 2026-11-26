@@ -56,6 +56,38 @@ use crate::support::WxStr;
 use crate::support::take_string;
 
 impl RibbonToolBar {
+    pub fn toggle_tool(&self, tool_id: i32, checked: bool) {
+        unsafe { sys::wxRibbonToolBar_ToggleTool(self.as_ptr(), tool_id as c_int, checked as c_int) }
+    }
+
+    pub fn get_tool_dropdown_rect(&self, tool_id: i32, x: *mut i32, y: *mut i32, width: *mut i32, height: *mut i32) {
+        unsafe { sys::wxRibbonToolBar_GetToolDropdownRect(self.as_ptr(), tool_id as c_int, x as *mut c_int, y as *mut c_int, width as *mut c_int, height as *mut c_int) }
+    }
+
+    pub fn has_focusable_items(&self) -> bool {
+        unsafe { sys::wxRibbonToolBar_HasFocusableItems(self.as_ptr()) != 0 }
+    }
+
+    pub fn focus_first_item(&self) -> bool {
+        unsafe { sys::wxRibbonToolBar_FocusFirstItem(self.as_ptr()) != 0 }
+    }
+
+    pub fn focus_last_item(&self) -> bool {
+        unsafe { sys::wxRibbonToolBar_FocusLastItem(self.as_ptr()) != 0 }
+    }
+
+    pub fn focus_next_item(&self, forward: bool) -> bool {
+        unsafe { sys::wxRibbonToolBar_FocusNextItem(self.as_ptr(), forward as c_int) != 0 }
+    }
+
+    pub fn clear_focused_item(&self) {
+        unsafe { sys::wxRibbonToolBar_ClearFocusedItem(self.as_ptr()) }
+    }
+
+    pub fn activate_focused_item(&self, dropdown: bool) {
+        unsafe { sys::wxRibbonToolBar_ActivateFocusedItem(self.as_ptr(), dropdown as c_int) }
+    }
+
     pub fn new(parent: &impl WxWindow) -> Self {
         let ptr = unsafe { sys::wxRibbonToolBar_Create(parent.as_ptr(), -1, Rect::default().x as c_int, Rect::default().y as c_int, Rect::default().width as c_int, Rect::default().height as c_int, 0) };
         assert!(!ptr.is_null(), "wxRibbonToolBar_Create returned null");

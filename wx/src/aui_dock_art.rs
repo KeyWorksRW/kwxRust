@@ -124,5 +124,9 @@ impl AuiDockArt {
         unsafe { sys::wxAuiDockArt_SetMetric(self.as_ptr(), id as c_int, new_val as c_int) }
     }
 
+    pub fn update_colours_from_system(&self) {
+        unsafe { sys::wxAuiDockArt_UpdateColoursFromSystem(self.as_ptr()) }
+    }
+
 }
 

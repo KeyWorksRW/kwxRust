@@ -49,9 +49,26 @@ impl WxEvtHandler for DirPickerCtrl {}
 impl WxDirPickerCtrl for DirPickerCtrl {}
 
 use crate::support::WxStr;
+use crate::support::take_cstring;
 use crate::support::take_string;
 
 impl DirPickerCtrl {
+    pub fn set_focus_ignoring_children(&self) {
+        unsafe { sys::wxDirPickerCtrl_SetFocusIgnoringChildren(self.as_ptr()) }
+    }
+
+    pub fn get_event_type(&self) -> i32 {
+        unsafe { sys::wxDirPickerCtrl_GetEventType(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_text_ctrl_value(&self) -> String {
+        take_cstring(unsafe { sys::wxDirPickerCtrl_GetTextCtrlValue(self.as_ptr()) })
+    }
+
+    pub fn is_cwd_to_update(&self) -> bool {
+        unsafe { sys::wxDirPickerCtrl_IsCwdToUpdate(self.as_ptr()) != 0 }
+    }
+
     pub fn new(parent: &impl WxWindow, x: i32, y: i32, width: i32, height: i32, path: impl AsRef<str>, message: impl AsRef<str>) -> Self {
         let path_wx = WxStr::new(path.as_ref());
         let message_wx = WxStr::new(message.as_ref());
