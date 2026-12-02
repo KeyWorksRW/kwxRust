@@ -51,7 +51,7 @@ impl DateTime {
     /// Deletes the native object.  Call this only when this handle owns it, i.e.
     /// for a value returned by a factory and not handed to wxWidgets; a
     /// wx-owned window or child is destroyed by wx.
-    pub fn delete(&self) {
+    pub unsafe fn delete(&self) {
         unsafe { sys::wxDateTime_Delete(self.as_ptr()) }
     }
 
@@ -422,8 +422,9 @@ impl DateTime {
         unsafe { sys::wxDateTime_Now(self.as_ptr()) }
     }
 
-    pub fn parse_date(&self, date: *mut c_void) -> *mut c_void {
-        unsafe { sys::wxDateTime_ParseDate(self.as_ptr(), date) }
+    pub fn parse_date(&self, date: impl AsRef<str>) -> *mut c_void {
+        let date_c = std::ffi::CString::new(date.as_ref()).unwrap_or_else(|_| std::ffi::CString::new("").unwrap());
+        unsafe { sys::wxDateTime_ParseDate(self.as_ptr(), date_c.as_ptr()) }
     }
 
     pub fn parse_date_time(&self, datetime: *mut c_void) -> *mut c_void {

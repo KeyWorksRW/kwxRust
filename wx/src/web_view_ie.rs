@@ -54,10 +54,10 @@ use crate::support::WxStr;
 use crate::support::take_string;
 
 impl WebViewIE {
-    pub fn create(&self, parent: &impl WxWindow, id: i32, url: impl AsRef<str>, point: Point, size: Size, style: i32, name: impl AsRef<str>) -> bool {
+    pub fn create(&self, parent: &impl WxWindow, id: i32, url: impl AsRef<str>, point: Point, size: Size, style: c_long, name: impl AsRef<str>) -> bool {
         let url_wx = WxStr::new(url.as_ref());
         let name_wx = WxStr::new(name.as_ref());
-        unsafe { sys::wxWebViewIE_Create(self.as_ptr(), parent.as_ptr(), id as c_int, url_wx.as_ptr(), point.x as c_int, point.y as c_int, size.width as c_int, size.height as c_int, style as c_long, name_wx.as_ptr()) != 0 }
+        unsafe { sys::wxWebViewIE_Create(self.as_ptr(), parent.as_ptr(), id as c_int, url_wx.as_ptr(), point.x as c_int, point.y as c_int, size.width as c_int, size.height as c_int, style, name_wx.as_ptr()) != 0 }
     }
 
     pub fn load_url(&self, url: impl AsRef<str>) {

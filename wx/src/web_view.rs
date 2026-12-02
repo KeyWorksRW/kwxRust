@@ -105,15 +105,12 @@ impl WebView {
         unsafe { sys::wxWebView_RunScriptAsync(self.as_ptr(), javascript_wx.as_ptr()) }
     }
 
-    pub fn new(parent: &impl WxWindow, id: i32, url: impl AsRef<str>, rect: Rect, backend: impl AsRef<str>, style: i32) -> Option<WebView> {
+    pub fn new_wx(parent: &impl WxWindow, id: i32, url: impl AsRef<str>, rect: Rect, backend: impl AsRef<str>, style: i32) -> Self {
         let url_wx = WxStr::new(url.as_ref());
         let backend_wx = WxStr::new(backend.as_ref());
         let ptr = unsafe { sys::wxWebView_New(parent.as_ptr(), id as c_int, url_wx.as_ptr(), rect.x as c_int, rect.y as c_int, rect.width as c_int, rect.height as c_int, backend_wx.as_ptr(), style as c_int) };
-        if ptr.is_null() {
-            None
-        } else {
-            Some(WebView::from_raw(ptr))
-        }
+        assert!(!ptr.is_null(), "wxWebView_New returned null");
+        Self::from_raw(ptr)
     }
 
     pub fn add_script_message_handler(&self, name: impl AsRef<str>) -> bool {

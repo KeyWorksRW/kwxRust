@@ -52,14 +52,14 @@ impl WxSplashScreen for SplashScreen {}
 use crate::support::Rect;
 
 impl SplashScreen {
-    pub fn new(bitmap: &impl WxBitmap, splash_style: i32, milliseconds: i32, parent: &impl WxWindow) -> Self {
-        let ptr = unsafe { sys::wxSplashScreen_Create(bitmap.as_ptr(), splash_style as c_long, milliseconds as c_int, parent.as_ptr(), -1, Rect::default().x as c_int, Rect::default().y as c_int, Rect::default().width as c_int, Rect::default().height as c_int, 0) };
+    pub fn new(bitmap: &impl WxBitmap, splash_style: c_long, milliseconds: i32, parent: &impl WxWindow) -> Self {
+        let ptr = unsafe { sys::wxSplashScreen_Create(bitmap.as_ptr(), splash_style, milliseconds as c_int, parent.as_ptr(), -1, Rect::default().x as c_int, Rect::default().y as c_int, Rect::default().width as c_int, Rect::default().height as c_int, 0) };
         assert!(!ptr.is_null(), "wxSplashScreen_Create returned null");
         Self::from_raw(ptr)
     }
 
-    pub fn new_full(bitmap: &impl WxBitmap, splash_style: i32, milliseconds: i32, parent: &impl WxWindow, id: i32, rect: Rect, style: i32) -> Self {
-        let ptr = unsafe { sys::wxSplashScreen_Create(bitmap.as_ptr(), splash_style as c_long, milliseconds as c_int, parent.as_ptr(), id as c_int, rect.x as c_int, rect.y as c_int, rect.width as c_int, rect.height as c_int, style as c_long) };
+    pub fn new_full(bitmap: &impl WxBitmap, splash_style: c_long, milliseconds: i32, parent: &impl WxWindow, id: i32, rect: Rect, style: c_long) -> Self {
+        let ptr = unsafe { sys::wxSplashScreen_Create(bitmap.as_ptr(), splash_style, milliseconds as c_int, parent.as_ptr(), id as c_int, rect.x as c_int, rect.y as c_int, rect.width as c_int, rect.height as c_int, style) };
         assert!(!ptr.is_null(), "wxSplashScreen_Create returned null");
         Self::from_raw(ptr)
     }

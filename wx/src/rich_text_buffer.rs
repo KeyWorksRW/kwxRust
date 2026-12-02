@@ -117,7 +117,7 @@ impl RichTextBuffer {
     /// Deletes the native object.  Call this only when this handle owns it, i.e.
     /// for a value returned by a factory and not handed to wxWidgets; a
     /// wx-owned window or child is destroyed by wx.
-    pub fn delete(&self) {
+    pub unsafe fn delete(&self) {
         unsafe { sys::wxRichTextBuffer_Delete(self.as_ptr()) }
     }
 
@@ -126,8 +126,8 @@ impl RichTextBuffer {
         unsafe { sys::wxRichTextBuffer_AddParagraph(self.as_ptr(), text_wx.as_ptr(), para_style.as_ptr(), start as *mut c_long, end as *mut c_long) }
     }
 
-    pub fn delete_range(&self, start: i32, end: i32) -> bool {
-        unsafe { sys::wxRichTextBuffer_DeleteRange(self.as_ptr(), start as c_long, end as c_long) != 0 }
+    pub fn delete_range(&self, start: c_long, end: c_long) -> bool {
+        unsafe { sys::wxRichTextBuffer_DeleteRange(self.as_ptr(), start, end) != 0 }
     }
 
     pub fn get_range(&self, start: *mut i64, end: *mut i64) {
@@ -431,8 +431,8 @@ impl RichTextBuffer {
         unsafe { sys::wxRichTextBuffer_CanPasteFromClipboard(self.as_ptr()) != 0 }
     }
 
-    pub fn paste_from_clipboard(&self, position: i32) -> bool {
-        unsafe { sys::wxRichTextBuffer_PasteFromClipboard(self.as_ptr(), position as c_long) != 0 }
+    pub fn paste_from_clipboard(&self, position: c_long) -> bool {
+        unsafe { sys::wxRichTextBuffer_PasteFromClipboard(self.as_ptr(), position) != 0 }
     }
 
     pub fn clean_up_drawing_handlers() {

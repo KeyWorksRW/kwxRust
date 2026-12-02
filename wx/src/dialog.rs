@@ -191,8 +191,8 @@ impl Dialog {
         unsafe { sys::wxDialog_GetEscapeId(self.as_ptr()) as i32 }
     }
 
-    pub fn create_button_sizer(&self, flags: i32) -> Option<Sizer> {
-        let ptr = unsafe { sys::wxDialog_CreateButtonSizer(self.as_ptr(), flags as c_long) };
+    pub fn create_button_sizer(&self, flags: c_long) -> Option<Sizer> {
+        let ptr = unsafe { sys::wxDialog_CreateButtonSizer(self.as_ptr(), flags) };
         if ptr.is_null() {
             None
         } else {
@@ -200,8 +200,8 @@ impl Dialog {
         }
     }
 
-    pub fn create_separated_button_sizer(&self, flags: i32) -> Option<Sizer> {
-        let ptr = unsafe { sys::wxDialog_CreateSeparatedButtonSizer(self.as_ptr(), flags as c_long) };
+    pub fn create_separated_button_sizer(&self, flags: c_long) -> Option<Sizer> {
+        let ptr = unsafe { sys::wxDialog_CreateSeparatedButtonSizer(self.as_ptr(), flags) };
         if ptr.is_null() {
             None
         } else {
@@ -209,8 +209,8 @@ impl Dialog {
         }
     }
 
-    pub fn create_std_button_sizer(&self, flags: i32) -> Option<StdDialogButtonSizer> {
-        let ptr = unsafe { sys::wxDialog_CreateStdDialogButtonSizer(self.as_ptr(), flags as c_long) };
+    pub fn create_std_button_sizer(&self, flags: c_long) -> Option<StdDialogButtonSizer> {
+        let ptr = unsafe { sys::wxDialog_CreateStdDialogButtonSizer(self.as_ptr(), flags) };
         if ptr.is_null() {
             None
         } else {
@@ -220,9 +220,9 @@ impl Dialog {
 
     /// Alternative constructor wrapping `kwxDialog_Create`; takes every
     /// declared parameter.  `new`/`new_full` wrap the wxWidgets-own constructor.
-    pub fn new_with_state(p_object: *mut c_void, parent: &impl WxWindow, id: i32, title: impl AsRef<str>, rect: Rect, style: i32) -> Self {
+    pub fn new_with_state(p_object: *mut c_void, parent: &impl WxWindow, id: i32, title: impl AsRef<str>, rect: Rect, style: c_long) -> Self {
         let title_wx = WxStr::new(title.as_ref());
-        let ptr = unsafe { sys::kwxDialog_Create(p_object, parent.as_ptr(), id as c_int, title_wx.as_ptr(), rect.x as c_int, rect.y as c_int, rect.width as c_int, rect.height as c_int, style as c_long) };
+        let ptr = unsafe { sys::kwxDialog_Create(p_object, parent.as_ptr(), id as c_int, title_wx.as_ptr(), rect.x as c_int, rect.y as c_int, rect.width as c_int, rect.height as c_int, style) };
         assert!(!ptr.is_null(), "kwxDialog_Create returned null");
         Self::from_raw(ptr)
     }

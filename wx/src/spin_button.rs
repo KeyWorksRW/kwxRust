@@ -76,8 +76,8 @@ impl SpinButton {
         Self::from_raw(ptr)
     }
 
-    pub fn new_full(parent: &impl WxWindow, id: i32, rect: Rect, style: i32) -> Self {
-        let ptr = unsafe { sys::wxSpinButton_Create(parent.as_ptr(), id as c_int, rect.x as c_int, rect.y as c_int, rect.width as c_int, rect.height as c_int, style as c_long) };
+    pub fn new_full(parent: &impl WxWindow, id: i32, rect: Rect, style: c_long) -> Self {
+        let ptr = unsafe { sys::wxSpinButton_Create(parent.as_ptr(), id as c_int, rect.x as c_int, rect.y as c_int, rect.width as c_int, rect.height as c_int, style) };
         assert!(!ptr.is_null(), "wxSpinButton_Create returned null");
         Self::from_raw(ptr)
     }

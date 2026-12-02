@@ -1766,9 +1766,9 @@ impl StyledTextCtrl {
         unsafe { sys::wxStyledTextCtrl_DoDragLeave(self.as_ptr()) }
     }
 
-    pub fn do_drop_text(&self, x: i32, y: i32, data: impl AsRef<str>) -> bool {
+    pub fn do_drop_text(&self, x: c_long, y: c_long, data: impl AsRef<str>) -> bool {
         let data_wx = WxStr::new(data.as_ref());
-        unsafe { sys::wxStyledTextCtrl_DoDropText(self.as_ptr(), x as c_long, y as c_long, data_wx.as_ptr()) != 0 }
+        unsafe { sys::wxStyledTextCtrl_DoDropText(self.as_ptr(), x, y, data_wx.as_ptr()) != 0 }
     }
 
     pub fn document_end(&self) {
@@ -2591,8 +2591,8 @@ impl StyledTextCtrl {
         unsafe { sys::wxStyledTextCtrl_PositionRelativeCodeUnits(self.as_ptr(), pos as c_int, relative as c_int) as i32 }
     }
 
-    pub fn position_to_coords(&self, pos: i32) -> Option<crate::point::Point> {
-        let ptr = unsafe { sys::wxStyledTextCtrl_PositionToCoords(self.as_ptr(), pos as c_long) };
+    pub fn position_to_coords(&self, pos: c_long) -> Option<crate::point::Point> {
+        let ptr = unsafe { sys::wxStyledTextCtrl_PositionToCoords(self.as_ptr(), pos) };
         if ptr.is_null() {
             None
         } else {
@@ -3152,12 +3152,12 @@ impl StyledTextCtrl {
         unsafe { sys::wxStyledTextCtrl_DiscardEdits(self.as_ptr()) }
     }
 
-    pub fn get_line_length(&self, line_no: i32) -> i32 {
-        unsafe { sys::wxStyledTextCtrl_GetLineLength(self.as_ptr(), line_no as c_long) as i32 }
+    pub fn get_line_length(&self, line_no: c_long) -> i32 {
+        unsafe { sys::wxStyledTextCtrl_GetLineLength(self.as_ptr(), line_no) as i32 }
     }
 
-    pub fn get_line_text(&self, line_no: i32) -> String {
-        take_cstring(unsafe { sys::wxStyledTextCtrl_GetLineText(self.as_ptr(), line_no as c_long) })
+    pub fn get_line_text(&self, line_no: c_long) -> String {
+        take_cstring(unsafe { sys::wxStyledTextCtrl_GetLineText(self.as_ptr(), line_no) })
     }
 
     pub fn get_number_of_lines(&self) -> i32 {
@@ -3172,16 +3172,16 @@ impl StyledTextCtrl {
         unsafe { sys::wxStyledTextCtrl_MarkDirty(self.as_ptr()) }
     }
 
-    pub fn position_to_xy(&self, pos: i32, x: *mut i64, y: *mut i64) -> bool {
-        unsafe { sys::wxStyledTextCtrl_PositionToXY(self.as_ptr(), pos as c_long, x as *mut c_long, y as *mut c_long) != 0 }
+    pub fn position_to_xy(&self, pos: c_long, x: *mut i64, y: *mut i64) -> bool {
+        unsafe { sys::wxStyledTextCtrl_PositionToXY(self.as_ptr(), pos, x as *mut c_long, y as *mut c_long) != 0 }
     }
 
-    pub fn show_position(&self, pos: i32) {
-        unsafe { sys::wxStyledTextCtrl_ShowPosition(self.as_ptr(), pos as c_long) }
+    pub fn show_position(&self, pos: c_long) {
+        unsafe { sys::wxStyledTextCtrl_ShowPosition(self.as_ptr(), pos) }
     }
 
-    pub fn xy_to_position(&self, x: i32, y: i32) -> i64 {
-        unsafe { sys::wxStyledTextCtrl_XYToPosition(self.as_ptr(), x as c_long, y as c_long) as i64 }
+    pub fn xy_to_position(&self, x: c_long, y: c_long) -> i64 {
+        unsafe { sys::wxStyledTextCtrl_XYToPosition(self.as_ptr(), x, y) as i64 }
     }
 
     pub fn convert_to_upper_case(&self) {
@@ -3206,8 +3206,8 @@ impl StyledTextCtrl {
         take_string(unsafe { sys::wxTextEntry_GetValue(self.as_ptr()) })
     }
 
-    pub fn get_range(&self, from: i32, to: i32) -> String {
-        take_string(unsafe { sys::wxTextEntry_GetRange(self.as_ptr(), from as c_long, to as c_long) })
+    pub fn get_range(&self, from: c_long, to: c_long) -> String {
+        take_string(unsafe { sys::wxTextEntry_GetRange(self.as_ptr(), from, to) })
     }
 
     pub fn is_empty(&self) -> bool {
@@ -3219,13 +3219,13 @@ impl StyledTextCtrl {
         unsafe { sys::wxTextEntry_WriteText(self.as_ptr(), text_wx.as_ptr()) }
     }
 
-    pub fn replace(&self, from: i32, to: i32, value: impl AsRef<str>) {
+    pub fn replace(&self, from: c_long, to: c_long, value: impl AsRef<str>) {
         let value_wx = WxStr::new(value.as_ref());
-        unsafe { sys::wxTextEntry_Replace(self.as_ptr(), from as c_long, to as c_long, value_wx.as_ptr()) }
+        unsafe { sys::wxTextEntry_Replace(self.as_ptr(), from, to, value_wx.as_ptr()) }
     }
 
-    pub fn remove(&self, from: i32, to: i32) {
-        unsafe { sys::wxTextEntry_Remove(self.as_ptr(), from as c_long, to as c_long) }
+    pub fn remove(&self, from: c_long, to: c_long) {
+        unsafe { sys::wxTextEntry_Remove(self.as_ptr(), from, to) }
     }
 
     pub fn remove_selection(&self) {
@@ -3240,8 +3240,8 @@ impl StyledTextCtrl {
         unsafe { sys::wxTextEntry_CanCut(self.as_ptr()) != 0 }
     }
 
-    pub fn set_insertion_point(&self, pos: i32) {
-        unsafe { sys::wxTextEntry_SetInsertionPoint(self.as_ptr(), pos as c_long) }
+    pub fn set_insertion_point(&self, pos: c_long) {
+        unsafe { sys::wxTextEntry_SetInsertionPoint(self.as_ptr(), pos) }
     }
 
     pub fn set_insertion_point_end(&self) {
@@ -3315,6 +3315,10 @@ impl StyledTextCtrl {
 
     pub fn auto_complete_completer(&self, completer: &impl WxTextCompleterSimple) -> bool {
         unsafe { sys::wxTextEntry_AutoCompleteCompleter(self.as_ptr(), completer.as_ptr()) != 0 }
+    }
+
+    pub fn set_completer(&self, completer: &impl WxTextCompleterSimple) {
+        unsafe { sys::wxTextEntry_SetCompleter(self.as_ptr(), completer.as_ptr()) }
     }
 
 }

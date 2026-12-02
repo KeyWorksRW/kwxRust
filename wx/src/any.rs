@@ -55,7 +55,7 @@ impl Any {
     /// Deletes the native object.  Call this only when this handle owns it, i.e.
     /// for a value returned by a factory and not handed to wxWidgets; a
     /// wx-owned window or child is destroyed by wx.
-    pub fn delete(&self) {
+    pub unsafe fn delete(&self) {
         unsafe { sys::wxAny_Delete(self.as_ptr()) }
     }
 
@@ -131,8 +131,8 @@ impl Any {
         unsafe { sys::wxAny_GetAsLong(self.as_ptr(), value as *mut c_long) != 0 }
     }
 
-    pub fn set_long(&self, value: i32) {
-        unsafe { sys::wxAny_SetLong(self.as_ptr(), value as c_long) }
+    pub fn set_long(&self, value: c_long) {
+        unsafe { sys::wxAny_SetLong(self.as_ptr(), value) }
     }
 
     pub fn get_as_double(&self, value: *mut f64) -> bool {

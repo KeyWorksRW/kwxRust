@@ -48,8 +48,8 @@ impl WxGridCellWorker for GridCellNumberRenderer {}
 impl WxGridCellNumberRenderer for GridCellNumberRenderer {}
 
 impl GridCellNumberRenderer {
-    pub fn ctor_range(min_value: i32, max_value: i32) -> Option<GridCellNumberRenderer> {
-        let ptr = unsafe { sys::wxGridCellNumberRenderer_CtorRange(min_value as c_long, max_value as c_long) };
+    pub fn ctor_range(min_value: c_long, max_value: c_long) -> Option<GridCellNumberRenderer> {
+        let ptr = unsafe { sys::wxGridCellNumberRenderer_CtorRange(min_value, max_value) };
         if ptr.is_null() {
             None
         } else {

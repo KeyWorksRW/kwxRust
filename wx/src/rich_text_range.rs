@@ -56,8 +56,8 @@ impl RichTextRange {
         Self::from_raw(ptr)
     }
 
-    pub fn create_range(start: i32, end: i32) -> Self {
-        let ptr = unsafe { sys::wxRichTextRange_CreateRange(start as c_long, end as c_long) };
+    pub fn create_range(start: c_long, end: c_long) -> Self {
+        let ptr = unsafe { sys::wxRichTextRange_CreateRange(start, end) };
         assert!(!ptr.is_null(), "wxRichTextRange_CreateRange returned null");
         Self::from_raw(ptr)
     }
@@ -65,12 +65,12 @@ impl RichTextRange {
     /// Deletes the native object.  Call this only when this handle owns it, i.e.
     /// for a value returned by a factory and not handed to wxWidgets; a
     /// wx-owned window or child is destroyed by wx.
-    pub fn delete(&self) {
+    pub unsafe fn delete(&self) {
         unsafe { sys::wxRichTextRange_Delete(self.as_ptr()) }
     }
 
-    pub fn contains(&self, pos: i32) -> bool {
-        unsafe { sys::wxRichTextRange_Contains(self.as_ptr(), pos as c_long) != 0 }
+    pub fn contains(&self, pos: c_long) -> bool {
+        unsafe { sys::wxRichTextRange_Contains(self.as_ptr(), pos) != 0 }
     }
 
     pub fn from_internal(&self) -> Option<RichTextRange> {
@@ -82,16 +82,16 @@ impl RichTextRange {
         }
     }
 
-    pub fn set_end(&self, end: i32) {
-        unsafe { sys::wxRichTextRange_SetEnd(self.as_ptr(), end as c_long) }
+    pub fn set_end(&self, end: c_long) {
+        unsafe { sys::wxRichTextRange_SetEnd(self.as_ptr(), end) }
     }
 
-    pub fn set_range(&self, start: i32, end: i32) {
-        unsafe { sys::wxRichTextRange_SetRange(self.as_ptr(), start as c_long, end as c_long) }
+    pub fn set_range(&self, start: c_long, end: c_long) {
+        unsafe { sys::wxRichTextRange_SetRange(self.as_ptr(), start, end) }
     }
 
-    pub fn set_start(&self, start: i32) {
-        unsafe { sys::wxRichTextRange_SetStart(self.as_ptr(), start as c_long) }
+    pub fn set_start(&self, start: c_long) {
+        unsafe { sys::wxRichTextRange_SetStart(self.as_ptr(), start) }
     }
 
     pub fn swap(&self) {

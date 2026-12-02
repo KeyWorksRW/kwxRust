@@ -157,8 +157,8 @@ impl WebRequest {
         unsafe { sys::wxWebRequest_SetMethod(self.as_ptr(), method_wx.as_ptr()) }
     }
 
-    pub fn set_timeouts(&self, connection_timeout_ms: i32, data_timeout_ms: i32) {
-        unsafe { sys::wxWebRequest_SetTimeouts(self.as_ptr(), connection_timeout_ms as c_long, data_timeout_ms as c_long) }
+    pub fn set_timeouts(&self, connection_timeout_ms: c_long, data_timeout_ms: c_long) {
+        unsafe { sys::wxWebRequest_SetTimeouts(self.as_ptr(), connection_timeout_ms, data_timeout_ms) }
     }
 
 }

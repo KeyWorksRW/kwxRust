@@ -59,11 +59,11 @@ impl MediaCtrl {
         Self::from_raw(ptr)
     }
 
-    pub fn new_full(parent: *mut c_void, id: i32, file_name: impl AsRef<str>, x: i32, y: i32, width: i32, height: i32, style: i32, sz_backend: impl AsRef<str>, name: impl AsRef<str>) -> Self {
+    pub fn new_full(parent: *mut c_void, id: i32, file_name: impl AsRef<str>, x: i32, y: i32, width: i32, height: i32, style: c_long, sz_backend: impl AsRef<str>, name: impl AsRef<str>) -> Self {
         let file_name_wx = WxStr::new(file_name.as_ref());
         let sz_backend_wx = WxStr::new(sz_backend.as_ref());
         let name_wx = WxStr::new(name.as_ref());
-        let ptr = unsafe { sys::wxMediaCtrl_Create(parent, id as c_int, file_name_wx.as_ptr(), x as c_int, y as c_int, width as c_int, height as c_int, style as c_long, sz_backend_wx.as_ptr(), name_wx.as_ptr()) };
+        let ptr = unsafe { sys::wxMediaCtrl_Create(parent, id as c_int, file_name_wx.as_ptr(), x as c_int, y as c_int, width as c_int, height as c_int, style, sz_backend_wx.as_ptr(), name_wx.as_ptr()) };
         assert!(!ptr.is_null(), "wxMediaCtrl_Create returned null");
         Self::from_raw(ptr)
     }
@@ -79,7 +79,7 @@ impl MediaCtrl {
     /// Deletes the native object.  Call this only when this handle owns it, i.e.
     /// for a value returned by a factory and not handed to wxWidgets; a
     /// wx-owned window or child is destroyed by wx.
-    pub fn delete(&self) {
+    pub unsafe fn delete(&self) {
         unsafe { sys::wxMediaCtrl_Delete(self.as_ptr()) }
     }
 

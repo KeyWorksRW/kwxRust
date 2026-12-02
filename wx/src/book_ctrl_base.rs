@@ -117,9 +117,9 @@ impl BookCtrlBase {
         unsafe { sys::wxBookCtrlBase_TakeOwnership(self.as_ptr()) }
     }
 
-    pub fn create_from_default(&self, parent: &impl WxWindow, winid: i32, point: Point, size: Size, style: i32, name: impl AsRef<str>) -> bool {
+    pub fn create_from_default(&self, parent: &impl WxWindow, winid: i32, point: Point, size: Size, style: c_long, name: impl AsRef<str>) -> bool {
         let name_wx = WxStr::new(name.as_ref());
-        unsafe { sys::wxBookCtrlBase_CreateFromDefault(self.as_ptr(), parent.as_ptr(), winid as c_int, point.x as c_int, point.y as c_int, size.width as c_int, size.height as c_int, style as c_long, name_wx.as_ptr()) != 0 }
+        unsafe { sys::wxBookCtrlBase_CreateFromDefault(self.as_ptr(), parent.as_ptr(), winid as c_int, point.x as c_int, point.y as c_int, size.width as c_int, size.height as c_int, style, name_wx.as_ptr()) != 0 }
     }
 
     pub fn set_page_size(&self, size: Size) {

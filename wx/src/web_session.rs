@@ -78,6 +78,13 @@ impl WebSession {
         }
     }
 
+    pub fn new_wx(backend: impl AsRef<str>) -> Self {
+        let backend_wx = WxStr::new(backend.as_ref());
+        let ptr = unsafe { sys::wxWebSession_New(backend_wx.as_ptr()) };
+        assert!(!ptr.is_null(), "wxWebSession_New returned null");
+        Self::from_raw(ptr)
+    }
+
     pub fn create_request(&self, handler: &impl WxEvtHandler, url: impl AsRef<str>, id: i32) -> Option<WebRequest> {
         let url_wx = WxStr::new(url.as_ref());
         let ptr = unsafe { sys::wxWebSession_CreateRequest(self.as_ptr(), handler.as_ptr(), url_wx.as_ptr(), id as c_int) };

@@ -69,9 +69,9 @@ impl HtmlWindow {
         Self::from_raw(ptr)
     }
 
-    pub fn new_full(parent: &impl WxWindow, id: i32, x: i32, y: i32, width: i32, height: i32, style: i32, name: impl AsRef<str>) -> Self {
+    pub fn new_full(parent: &impl WxWindow, id: i32, x: i32, y: i32, width: i32, height: i32, style: c_long, name: impl AsRef<str>) -> Self {
         let name_wx = WxStr::new(name.as_ref());
-        let ptr = unsafe { sys::wxHtmlWindow_Create(parent.as_ptr(), id as c_int, x as c_int, y as c_int, width as c_int, height as c_int, style as c_long, name_wx.as_ptr()) };
+        let ptr = unsafe { sys::wxHtmlWindow_Create(parent.as_ptr(), id as c_int, x as c_int, y as c_int, width as c_int, height as c_int, style, name_wx.as_ptr()) };
         assert!(!ptr.is_null(), "wxHtmlWindow_Create returned null");
         Self::from_raw(ptr)
     }
@@ -245,9 +245,9 @@ impl HtmlWindow {
 
     /// Alternative constructor wrapping `kwxHtmlWindow_Create`; takes every
     /// declared parameter.  `new`/`new_full` wrap the wxWidgets-own constructor.
-    pub fn new_with_state(parent: &impl WxWindow, id: i32, x: i32, y: i32, width: i32, height: i32, style: i32, name: impl AsRef<str>) -> Self {
+    pub fn new_with_state(parent: &impl WxWindow, id: i32, x: i32, y: i32, width: i32, height: i32, style: c_long, name: impl AsRef<str>) -> Self {
         let name_wx = WxStr::new(name.as_ref());
-        let ptr = unsafe { sys::kwxHtmlWindow_Create(parent.as_ptr(), id as c_int, x as c_int, y as c_int, width as c_int, height as c_int, style as c_long, name_wx.as_ptr()) };
+        let ptr = unsafe { sys::kwxHtmlWindow_Create(parent.as_ptr(), id as c_int, x as c_int, y as c_int, width as c_int, height as c_int, style, name_wx.as_ptr()) };
         assert!(!ptr.is_null(), "kwxHtmlWindow_Create returned null");
         Self::from_raw(ptr)
     }

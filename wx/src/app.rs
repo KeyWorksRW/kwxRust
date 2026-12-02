@@ -47,6 +47,7 @@ impl WxApp for App {}
 
 use crate::app_console::AppConsole;
 use crate::app_traits::AppTraits;
+use crate::array_string::ArrayString;
 use crate::event_loop_base::EventLoopBase;
 use crate::support::WxStr;
 use crate::support::take_cstring;
@@ -258,6 +259,23 @@ impl App {
         unsafe { sys::wxApp_ExitMainLoop(self.as_ptr()) }
     }
 
+    pub fn get_argc(&self) -> i32 {
+        unsafe { sys::wxApp_GetArgc(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_command_line(&self) -> String {
+        take_string(unsafe { sys::wxApp_GetCommandLine(self.as_ptr()) })
+    }
+
+    pub fn get_argv_array(&self) -> Option<ArrayString> {
+        let ptr = unsafe { sys::wxApp_GetArgvArray(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(ArrayString::from_raw(ptr))
+        }
+    }
+
     pub fn on_init(&self) -> bool {
         unsafe { sys::wxApp_OnInit(self.as_ptr()) != 0 }
     }
@@ -361,7 +379,7 @@ impl App {
     /// Deletes the native object.  Call this only when this handle owns it, i.e.
     /// for a value returned by a factory and not handed to wxWidgets; a
     /// wx-owned window or child is destroyed by wx.
-    pub fn delete(&self) {
+    pub unsafe fn delete(&self) {
         unsafe { sys::kwxApp_Delete(self.as_ptr()) }
     }
 

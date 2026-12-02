@@ -46,6 +46,61 @@ pub fn GridActivationShowEditor() -> i32 {
 }
 
 #[inline]
+pub fn LOG_Debug() -> i32 {
+    unsafe { sys::expLOG_Debug() as i32 }
+}
+
+#[inline]
+pub fn LOG_Error() -> i32 {
+    unsafe { sys::expLOG_Error() as i32 }
+}
+
+#[inline]
+pub fn LOG_FatalError() -> i32 {
+    unsafe { sys::expLOG_FatalError() as i32 }
+}
+
+#[inline]
+pub fn LOG_Info() -> i32 {
+    unsafe { sys::expLOG_Info() as i32 }
+}
+
+#[inline]
+pub fn LOG_Max() -> i32 {
+    unsafe { sys::expLOG_Max() as i32 }
+}
+
+#[inline]
+pub fn LOG_Message() -> i32 {
+    unsafe { sys::expLOG_Message() as i32 }
+}
+
+#[inline]
+pub fn LOG_Progress() -> i32 {
+    unsafe { sys::expLOG_Progress() as i32 }
+}
+
+#[inline]
+pub fn LOG_Status() -> i32 {
+    unsafe { sys::expLOG_Status() as i32 }
+}
+
+#[inline]
+pub fn LOG_Trace() -> i32 {
+    unsafe { sys::expLOG_Trace() as i32 }
+}
+
+#[inline]
+pub fn LOG_User() -> i32 {
+    unsafe { sys::expLOG_User() as i32 }
+}
+
+#[inline]
+pub fn LOG_Warning() -> i32 {
+    unsafe { sys::expLOG_Warning() as i32 }
+}
+
+#[inline]
 pub fn PGMAN_DEFAULT_STYLE() -> i32 {
     unsafe { sys::expPGMAN_DEFAULT_STYLE() as i32 }
 }
@@ -11363,6 +11418,11 @@ pub fn SL_RIGHT() -> i32 {
 #[inline]
 pub fn SL_SELRANGE() -> i32 {
     unsafe { sys::expwxSL_SELRANGE() as i32 }
+}
+
+#[inline]
+pub fn SL_TICKS() -> i32 {
+    unsafe { sys::expwxSL_TICKS() as i32 }
 }
 
 #[inline]

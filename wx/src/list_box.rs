@@ -126,7 +126,7 @@ impl ListBox {
         Self::from_raw(ptr)
     }
 
-    pub fn delete(&self, index: i32) {
+    pub fn delete_wx(&self, index: i32) {
         unsafe { sys::wxListBox_Delete(self.as_ptr(), index as c_int) }
     }
 
@@ -206,6 +206,18 @@ impl ListBox {
         unsafe { sys::wxListBox_GetCountPerPage(self.as_ptr()) as i32 }
     }
 
+    pub fn sort(&self) {
+        unsafe { sys::wxListBox_Sort(self.as_ptr()) }
+    }
+
+    pub fn set_strings(&self, strings: &impl WxArrayString) {
+        unsafe { sys::wxListBox_SetStrings(self.as_ptr(), strings.as_ptr()) }
+    }
+
+    pub fn set(&self, items: &impl WxArrayString) {
+        unsafe { sys::wxListBox_Set(self.as_ptr(), items.as_ptr()) }
+    }
+
     pub fn append_string(&self, item: impl AsRef<str>) {
         let item_wx = WxStr::new(item.as_ref());
         unsafe { sys::wxItemContainer_AppendString(self.as_ptr(), item_wx.as_ptr()) }
@@ -270,13 +282,21 @@ impl ListBox {
         unsafe { sys::wxItemContainer_AppendItems(self.as_ptr(), count as c_int, items) as i32 }
     }
 
+    pub fn append_items_with_data(&self, count: i32, items: *mut c_void, data: *mut c_void) -> i32 {
+        unsafe { sys::wxItemContainer_AppendItemsWithData(self.as_ptr(), count as c_int, items, data) as i32 }
+    }
+
+    pub fn append_items_with_client_object(&self, count: i32, items: *mut c_void, client_objects: *mut c_void) -> i32 {
+        unsafe { sys::wxItemContainer_AppendItemsWithClientObject(self.as_ptr(), count as c_int, items, client_objects) as i32 }
+    }
+
     pub fn insert(&self, item: impl AsRef<str>, pos: u32) -> i32 {
         let item_wx = WxStr::new(item.as_ref());
         unsafe { sys::wxItemContainer_Insert(self.as_ptr(), item_wx.as_ptr(), pos as c_uint) as i32 }
     }
 
-    pub fn set(&self, count: i32, items: *mut c_void) {
-        unsafe { sys::wxItemContainer_Set(self.as_ptr(), count as c_int, items) }
+    pub fn insert_strings(&self, count: i32, items: *mut c_void, pos: u32) {
+        unsafe { sys::wxItemContainer_InsertStrings(self.as_ptr(), count as c_int, items, pos as c_uint) }
     }
 
     pub fn is_sorted(&self) -> bool {

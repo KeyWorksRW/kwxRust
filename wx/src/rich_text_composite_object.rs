@@ -59,8 +59,8 @@ impl RichTextCompositeObject {
         }
     }
 
-    pub fn get_child_at_position(&self, position: i32) -> Option<RichTextObject> {
-        let ptr = unsafe { sys::wxRichTextCompositeObject_GetChildAtPosition(self.as_ptr(), position as c_long) };
+    pub fn get_child_at_position(&self, position: c_long) -> Option<RichTextObject> {
+        let ptr = unsafe { sys::wxRichTextCompositeObject_GetChildAtPosition(self.as_ptr(), position) };
         if ptr.is_null() {
             None
         } else {
@@ -87,7 +87,7 @@ impl RichTextCompositeObject {
     /// Deletes the native object.  Call this only when this handle owns it, i.e.
     /// for a value returned by a factory and not handed to wxWidgets; a
     /// wx-owned window or child is destroyed by wx.
-    pub fn delete(&self) {
+    pub unsafe fn delete(&self) {
         unsafe { sys::wxRichTextCompositeObject_Delete(self.as_ptr()) }
     }
 

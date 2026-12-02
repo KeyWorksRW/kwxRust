@@ -185,7 +185,7 @@ impl TreeCtrl {
         Self::from_raw(ptr)
     }
 
-    pub fn delete(&self, item: &impl WxTreeItemId) {
+    pub fn delete_wx(&self, item: &impl WxTreeItemId) {
         unsafe { sys::wxTreeCtrl_Delete(self.as_ptr(), item.as_ptr()) }
     }
 

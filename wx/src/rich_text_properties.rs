@@ -70,7 +70,7 @@ impl RichTextProperties {
     /// Deletes the native object.  Call this only when this handle owns it, i.e.
     /// for a value returned by a factory and not handed to wxWidgets; a
     /// wx-owned window or child is destroyed by wx.
-    pub fn delete(&self) {
+    pub unsafe fn delete(&self) {
         unsafe { sys::wxRichTextProperties_Delete(self.as_ptr()) }
     }
 
@@ -127,9 +127,9 @@ impl RichTextProperties {
         unsafe { sys::wxRichTextProperties_SetPropertyString(self.as_ptr(), name_wx.as_ptr(), value_wx.as_ptr()) }
     }
 
-    pub fn set_property_long(&self, name: impl AsRef<str>, value: i32) {
+    pub fn set_property_long(&self, name: impl AsRef<str>, value: c_long) {
         let name_wx = WxStr::new(name.as_ref());
-        unsafe { sys::wxRichTextProperties_SetPropertyLong(self.as_ptr(), name_wx.as_ptr(), value as c_long) }
+        unsafe { sys::wxRichTextProperties_SetPropertyLong(self.as_ptr(), name_wx.as_ptr(), value) }
     }
 
     pub fn set_property_bool(&self, name: impl AsRef<str>, value: bool) {

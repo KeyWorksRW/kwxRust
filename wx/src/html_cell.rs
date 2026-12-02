@@ -64,7 +64,7 @@ impl HtmlCell {
     /// Deletes the native object.  Call this only when this handle owns it, i.e.
     /// for a value returned by a factory and not handed to wxWidgets; a
     /// wx-owned window or child is destroyed by wx.
-    pub fn delete(&self) {
+    pub unsafe fn delete(&self) {
         unsafe { sys::wxHtmlCell_Delete(self.as_ptr()) }
     }
 
@@ -112,8 +112,8 @@ impl HtmlCell {
         unsafe { sys::wxHtmlCell_IsTerminalCell(self.as_ptr()) != 0 }
     }
 
-    pub fn set_script_mode(&self, mode: i32, previous_base: i32) {
-        unsafe { sys::wxHtmlCell_SetScriptMode(self.as_ptr(), mode as c_int, previous_base as c_long) }
+    pub fn set_script_mode(&self, mode: i32, previous_base: c_long) {
+        unsafe { sys::wxHtmlCell_SetScriptMode(self.as_ptr(), mode as c_int, previous_base) }
     }
 
     pub fn get_script_mode(&self) -> i32 {

@@ -138,8 +138,8 @@ impl AutomationObject {
         unsafe { sys::wxAutomationObject_GetConvertVariantFlags(self.as_ptr()) as i64 }
     }
 
-    pub fn set_convert_variant_flags(&self, flags: i32) {
-        unsafe { sys::wxAutomationObject_SetConvertVariantFlags(self.as_ptr(), flags as c_long) }
+    pub fn set_convert_variant_flags(&self, flags: c_long) {
+        unsafe { sys::wxAutomationObject_SetConvertVariantFlags(self.as_ptr(), flags) }
     }
 
 }

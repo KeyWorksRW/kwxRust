@@ -48,12 +48,12 @@ use crate::support::take_cstring;
 use crate::support::take_string;
 
 impl NumberFormatter {
-    pub fn to_string_long(value: i32, style: i32) -> String {
-        take_string(unsafe { sys::wxNumberFormatter_ToStringLong(value as c_long, style as c_int) })
+    pub fn to_string_long(value: c_long, style: i32) -> String {
+        take_string(unsafe { sys::wxNumberFormatter_ToStringLong(value, style as c_int) })
     }
 
-    pub fn to_string(val: i32, style: i32) -> String {
-        take_string(unsafe { sys::wxNumberFormatter_ToString(val as c_long, style as c_int) })
+    pub fn to_string(val: c_long, style: i32) -> String {
+        take_string(unsafe { sys::wxNumberFormatter_ToString(val, style as c_int) })
     }
 
     pub fn format(format: impl AsRef<str>, value: f64) -> String {

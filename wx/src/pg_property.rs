@@ -102,9 +102,9 @@ impl PGProperty {
         unsafe { sys::wxPGProperty_GetAttributeAsDouble(self.as_ptr(), name_wx.as_ptr(), default_value as c_double) as f64 }
     }
 
-    pub fn get_attribute_as_long(&self, name: impl AsRef<str>, default_value: i32) -> i64 {
+    pub fn get_attribute_as_long(&self, name: impl AsRef<str>, default_value: c_long) -> i64 {
         let name_wx = WxStr::new(name.as_ref());
-        unsafe { sys::wxPGProperty_GetAttributeAsLong(self.as_ptr(), name_wx.as_ptr(), default_value as c_long) as i64 }
+        unsafe { sys::wxPGProperty_GetAttributeAsLong(self.as_ptr(), name_wx.as_ptr(), default_value) as i64 }
     }
 
     pub fn get_attributes_as_list(&self) -> Option<Variant> {
@@ -553,7 +553,7 @@ impl PGProperty {
     /// Deletes the native object.  Call this only when this handle owns it, i.e.
     /// for a value returned by a factory and not handed to wxWidgets; a
     /// wx-owned window or child is destroyed by wx.
-    pub fn delete(&self) {
+    pub unsafe fn delete(&self) {
         unsafe { sys::kwxPGProperty_Delete(self.as_ptr()) }
     }
 

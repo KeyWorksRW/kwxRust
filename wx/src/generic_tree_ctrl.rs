@@ -59,9 +59,9 @@ use crate::tree_item_id::TreeItemId;
 use crate::window::Window;
 
 impl GenericTreeCtrl {
-    pub fn create(&self, parent: &impl WxWindow, id: i32, point: Point, size: Size, style: i32, validator: &impl WxValidator, name: impl AsRef<str>) -> bool {
+    pub fn create(&self, parent: &impl WxWindow, id: i32, point: Point, size: Size, style: c_long, validator: &impl WxValidator, name: impl AsRef<str>) -> bool {
         let name_wx = WxStr::new(name.as_ref());
-        unsafe { sys::wxGenericTreeCtrl_Create(self.as_ptr(), parent.as_ptr(), id as c_int, point.x as c_int, point.y as c_int, size.width as c_int, size.height as c_int, style as c_long, validator.as_ptr(), name_wx.as_ptr()) != 0 }
+        unsafe { sys::wxGenericTreeCtrl_Create(self.as_ptr(), parent.as_ptr(), id as c_int, point.x as c_int, point.y as c_int, size.width as c_int, size.height as c_int, style, validator.as_ptr(), name_wx.as_ptr()) != 0 }
     }
 
     pub fn get_count(&self) -> u32 {
@@ -319,7 +319,7 @@ impl GenericTreeCtrl {
         }
     }
 
-    pub fn delete(&self, item: &impl WxTreeItemId) {
+    pub fn delete_wx(&self, item: &impl WxTreeItemId) {
         unsafe { sys::wxGenericTreeCtrl_Delete(self.as_ptr(), item.as_ptr()) }
     }
 
@@ -455,8 +455,8 @@ impl GenericTreeCtrl {
         unsafe { sys::wxGenericTreeCtrl_SetFont(self.as_ptr(), font.as_ptr()) != 0 }
     }
 
-    pub fn set_window_style_flag(&self, styles: i32) {
-        unsafe { sys::wxGenericTreeCtrl_SetWindowStyleFlag(self.as_ptr(), styles as c_long) }
+    pub fn set_window_style_flag(&self, styles: c_long) {
+        unsafe { sys::wxGenericTreeCtrl_SetWindowStyleFlag(self.as_ptr(), styles) }
     }
 
     pub fn on_paint(&self, event: &impl WxPaintEvent) {

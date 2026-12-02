@@ -69,8 +69,8 @@ impl StaticTextBase {
         unsafe { sys::wxStaticTextBase_HasTransparentBackground(self.as_ptr()) != 0 }
     }
 
-    pub fn set_window_style_flag(&self, style: i32) {
-        unsafe { sys::wxStaticTextBase_SetWindowStyleFlag(self.as_ptr(), style as c_long) }
+    pub fn set_window_style_flag(&self, style: c_long) {
+        unsafe { sys::wxStaticTextBase_SetWindowStyleFlag(self.as_ptr(), style) }
     }
 
     pub fn is_ellipsized(&self) -> bool {

@@ -54,9 +54,9 @@ use crate::support::Size;
 use crate::support::WxStr;
 
 impl ColourPickerCtrl {
-    pub fn create(&self, parent: &impl WxWindow, id: i32, col: &impl WxColour, point: Point, size: Size, style: i32, validator: &impl WxValidator, name: impl AsRef<str>) -> bool {
+    pub fn create(&self, parent: &impl WxWindow, id: i32, col: &impl WxColour, point: Point, size: Size, style: c_long, validator: &impl WxValidator, name: impl AsRef<str>) -> bool {
         let name_wx = WxStr::new(name.as_ref());
-        unsafe { sys::wxColourPickerCtrl_Create(self.as_ptr(), parent.as_ptr(), id as c_int, col.as_ptr(), point.x as c_int, point.y as c_int, size.width as c_int, size.height as c_int, style as c_long, validator.as_ptr(), name_wx.as_ptr()) != 0 }
+        unsafe { sys::wxColourPickerCtrl_Create(self.as_ptr(), parent.as_ptr(), id as c_int, col.as_ptr(), point.x as c_int, point.y as c_int, size.width as c_int, size.height as c_int, style, validator.as_ptr(), name_wx.as_ptr()) != 0 }
     }
 
     pub fn get_colour(&self) -> Option<Colour> {
@@ -91,6 +91,12 @@ impl ColourPickerCtrl {
 
     pub fn set_focus_ignoring_children(&self) {
         unsafe { sys::wxColourPickerCtrl_SetFocusIgnoringChildren(self.as_ptr()) }
+    }
+
+    pub fn new_wx(parent: &impl WxWindow, id: i32, col: &impl WxColour, point: Point, size: Size, style: c_long) -> Self {
+        let ptr = unsafe { sys::wxColourPickerCtrl_New(parent.as_ptr(), id as c_int, col.as_ptr(), point.x as c_int, point.y as c_int, size.width as c_int, size.height as c_int, style) };
+        assert!(!ptr.is_null(), "wxColourPickerCtrl_New returned null");
+        Self::from_raw(ptr)
     }
 
 }

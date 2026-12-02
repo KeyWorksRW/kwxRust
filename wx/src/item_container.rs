@@ -149,6 +149,14 @@ impl ItemContainer {
         unsafe { sys::wxItemContainer_AppendItems(self_.as_ptr(), count as c_int, items) as i32 }
     }
 
+    pub fn append_items_with_data(&self, self_: &impl WxItemContainer, count: i32, items: *mut c_void, data: *mut c_void) -> i32 {
+        unsafe { sys::wxItemContainer_AppendItemsWithData(self_.as_ptr(), count as c_int, items, data) as i32 }
+    }
+
+    pub fn append_items_with_client_object(&self, self_: &impl WxItemContainer, count: i32, items: *mut c_void, client_objects: *mut c_void) -> i32 {
+        unsafe { sys::wxItemContainer_AppendItemsWithClientObject(self_.as_ptr(), count as c_int, items, client_objects) as i32 }
+    }
+
     pub fn insert(&self, self_: &impl WxItemContainer, item: impl AsRef<str>, pos: u32) -> i32 {
         let item_wx = WxStr::new(item.as_ref());
         unsafe { sys::wxItemContainer_Insert(self_.as_ptr(), item_wx.as_ptr(), pos as c_uint) as i32 }
@@ -158,15 +166,23 @@ impl ItemContainer {
         unsafe { sys::wxItemContainer_InsertItems(self_.as_ptr(), count as c_int, items, pos as c_uint) as i32 }
     }
 
+    pub fn insert_strings(&self, self_: &impl WxItemContainer, count: i32, items: *mut c_void, pos: u32) {
+        unsafe { sys::wxItemContainer_InsertStrings(self_.as_ptr(), count as c_int, items, pos as c_uint) }
+    }
+
     pub fn set(&self, self_: &impl WxItemContainer, count: i32, items: *mut c_void) {
         unsafe { sys::wxItemContainer_Set(self_.as_ptr(), count as c_int, items) }
+    }
+
+    pub fn set_strings(&self, self_: &impl WxItemContainer, count: i32, items: *mut c_void) {
+        unsafe { sys::wxItemContainer_SetStrings(self_.as_ptr(), count as c_int, items) }
     }
 
     pub fn clear(&self, self_: &impl WxItemContainer) {
         unsafe { sys::wxItemContainer_Clear(self_.as_ptr()) }
     }
 
-    pub fn delete(&self, self_: &impl WxItemContainer, pos: u32) {
+    pub fn delete_wx(&self, self_: &impl WxItemContainer, pos: u32) {
         unsafe { sys::wxItemContainer_Delete(self_.as_ptr(), pos as c_uint) }
     }
 

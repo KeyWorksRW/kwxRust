@@ -72,8 +72,8 @@ impl Slider {
         Self::from_raw(ptr)
     }
 
-    pub fn new_full(parent: &impl WxWindow, id: i32, init: i32, min_val: i32, max_val: i32, rect: Rect, style: i32) -> Self {
-        let ptr = unsafe { sys::wxSlider_Create(parent.as_ptr(), id as c_int, init as c_int, min_val as c_int, max_val as c_int, rect.x as c_int, rect.y as c_int, rect.width as c_int, rect.height as c_int, style as c_long) };
+    pub fn new_full(parent: &impl WxWindow, id: i32, init: i32, min_val: i32, max_val: i32, rect: Rect, style: c_long) -> Self {
+        let ptr = unsafe { sys::wxSlider_Create(parent.as_ptr(), id as c_int, init as c_int, min_val as c_int, max_val as c_int, rect.x as c_int, rect.y as c_int, rect.width as c_int, rect.height as c_int, style) };
         assert!(!ptr.is_null(), "wxSlider_Create returned null");
         Self::from_raw(ptr)
     }

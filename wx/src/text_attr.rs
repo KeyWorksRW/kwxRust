@@ -89,8 +89,8 @@ impl TextAttr {
         unsafe { sys::wxTextAttr_SetAlignment(self.as_ptr(), alignment as c_int) }
     }
 
-    pub fn set_flags(&self, flags: i32) {
-        unsafe { sys::wxTextAttr_SetFlags(self.as_ptr(), flags as c_long) }
+    pub fn set_flags(&self, flags: c_long) {
+        unsafe { sys::wxTextAttr_SetFlags(self.as_ptr(), flags) }
     }
 
     pub fn set_font_face_name(&self, face_name: impl AsRef<str>) {
@@ -139,7 +139,7 @@ impl TextAttr {
     /// Deletes the native object.  Call this only when this handle owns it, i.e.
     /// for a value returned by a factory and not handed to wxWidgets; a
     /// wx-owned window or child is destroyed by wx.
-    pub fn delete(&self) {
+    pub unsafe fn delete(&self) {
         unsafe { sys::wxTextAttr_Delete(self.as_ptr()) }
     }
 
@@ -196,8 +196,8 @@ impl TextAttr {
         }
     }
 
-    pub fn add_flag(&self, flag: i32) {
-        unsafe { sys::wxTextAttr_AddFlag(self.as_ptr(), flag as c_long) }
+    pub fn add_flag(&self, flag: c_long) {
+        unsafe { sys::wxTextAttr_AddFlag(self.as_ptr(), flag) }
     }
 
     pub fn get_bullet_font(&self) -> String {
@@ -333,8 +333,8 @@ impl TextAttr {
         unsafe { sys::wxTextAttr_HasCharacterStyleName(self.as_ptr()) != 0 }
     }
 
-    pub fn has_flag(&self, flag: i32) -> bool {
-        unsafe { sys::wxTextAttr_HasFlag(self.as_ptr(), flag as c_long) != 0 }
+    pub fn has_flag(&self, flag: c_long) -> bool {
+        unsafe { sys::wxTextAttr_HasFlag(self.as_ptr(), flag) != 0 }
     }
 
     pub fn has_font_encoding(&self) -> bool {
@@ -433,8 +433,8 @@ impl TextAttr {
         unsafe { sys::wxTextAttr_IsParagraphStyle(self.as_ptr()) != 0 }
     }
 
-    pub fn remove_flag(&self, flag: i32) {
-        unsafe { sys::wxTextAttr_RemoveFlag(self.as_ptr(), flag as c_long) }
+    pub fn remove_flag(&self, flag: c_long) {
+        unsafe { sys::wxTextAttr_RemoveFlag(self.as_ptr(), flag) }
     }
 
     pub fn set_bullet_font(&self, bullet_font: impl AsRef<str>) {

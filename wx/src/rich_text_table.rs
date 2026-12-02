@@ -66,7 +66,7 @@ impl RichTextTable {
     /// Deletes the native object.  Call this only when this handle owns it, i.e.
     /// for a value returned by a factory and not handed to wxWidgets; a
     /// wx-owned window or child is destroyed by wx.
-    pub fn delete(&self) {
+    pub unsafe fn delete(&self) {
         unsafe { sys::wxRichTextTable_Delete(self.as_ptr()) }
     }
 
@@ -95,8 +95,8 @@ impl RichTextTable {
         }
     }
 
-    pub fn get_cell_at_position(&self, pos: i32) -> Option<RichTextCell> {
-        let ptr = unsafe { sys::wxRichTextTable_GetCellAtPosition(self.as_ptr(), pos as c_long) };
+    pub fn get_cell_at_position(&self, pos: c_long) -> Option<RichTextCell> {
+        let ptr = unsafe { sys::wxRichTextTable_GetCellAtPosition(self.as_ptr(), pos) };
         if ptr.is_null() {
             None
         } else {
@@ -104,8 +104,8 @@ impl RichTextTable {
         }
     }
 
-    pub fn get_cell_row_column_position(&self, pos: i32, row: *mut i32, col: *mut i32) -> bool {
-        unsafe { sys::wxRichTextTable_GetCellRowColumnPosition(self.as_ptr(), pos as c_long, row as *mut c_int, col as *mut c_int) != 0 }
+    pub fn get_cell_row_column_position(&self, pos: c_long, row: *mut i32, col: *mut i32) -> bool {
+        unsafe { sys::wxRichTextTable_GetCellRowColumnPosition(self.as_ptr(), pos, row as *mut c_int, col as *mut c_int) != 0 }
     }
 
     pub fn get_focused_cell(&self, row: *mut i32, col: *mut i32) {

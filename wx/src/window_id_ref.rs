@@ -62,8 +62,8 @@ impl WindowIDRef {
         Self::from_raw(ptr)
     }
 
-    pub fn create2(id: i32) -> Self {
-        let ptr = unsafe { sys::wxWindowIDRef_Create2(id as c_long) };
+    pub fn create2(id: c_long) -> Self {
+        let ptr = unsafe { sys::wxWindowIDRef_Create2(id) };
         assert!(!ptr.is_null(), "wxWindowIDRef_Create2 returned null");
         Self::from_raw(ptr)
     }
@@ -77,7 +77,7 @@ impl WindowIDRef {
     /// Deletes the native object.  Call this only when this handle owns it, i.e.
     /// for a value returned by a factory and not handed to wxWidgets; a
     /// wx-owned window or child is destroyed by wx.
-    pub fn delete(&self) {
+    pub unsafe fn delete(&self) {
         unsafe { sys::wxWindowIDRef_Delete(self.as_ptr()) }
     }
 

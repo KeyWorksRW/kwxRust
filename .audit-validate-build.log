@@ -1,0 +1,12 @@
+warning: linker stderr: ld.lld: duplicate symbol: std::out_of_range::~out_of_range()
+         >>> defined at libc++abi.a(stdlib_stdexcept.cpp.obj)
+         >>> defined at libc++.dll.a(libc++.dll)
+         
+         ld.lld: duplicate symbol: std::exception::~exception()
+         >>> defined at libc++abi.a(stdlib_exception.cpp.obj)
+         >>> defined at libc++.dll.a(libc++.dll)
+  |
+  = note: `#[warn(linker_messages)]` on by default
+
+warning: `validate` (bin "validate") generated 1 warning
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.04s

@@ -90,8 +90,8 @@ impl AuiNotebook {
         unsafe { sys::wxAuiNotebook_SetPageKind(self.as_ptr(), page_idx as c_int, kind as c_int) != 0 }
     }
 
-    pub fn set_window_style_flag(&self, style: i32) {
-        unsafe { sys::wxAuiNotebook_SetWindowStyleFlag(self.as_ptr(), style as c_long) }
+    pub fn set_window_style_flag(&self, style: c_long) {
+        unsafe { sys::wxAuiNotebook_SetWindowStyleFlag(self.as_ptr(), style) }
     }
 
     pub fn unsplit_all(&self) {
@@ -104,14 +104,14 @@ impl AuiNotebook {
         Self::from_raw(ptr)
     }
 
-    pub fn new_full(parent: &impl WxWindow, id: i32, point: Point, size: Size, style: i32) -> Self {
-        let ptr = unsafe { sys::wxAuiNotebook_Create(parent.as_ptr(), id as c_int, point.x as c_int, point.y as c_int, size.width as c_int, size.height as c_int, style as c_long) };
+    pub fn new_full(parent: &impl WxWindow, id: i32, point: Point, size: Size, style: c_long) -> Self {
+        let ptr = unsafe { sys::wxAuiNotebook_Create(parent.as_ptr(), id as c_int, point.x as c_int, point.y as c_int, size.width as c_int, size.height as c_int, style) };
         assert!(!ptr.is_null(), "wxAuiNotebook_Create returned null");
         Self::from_raw(ptr)
     }
 
-    pub fn create_from_default(&self, parent: &impl WxWindow, id: i32, point: Point, size: Size, style: i32) -> bool {
-        unsafe { sys::wxAuiNotebook_CreateFromDefault(self.as_ptr(), parent.as_ptr(), id as c_int, point.x as c_int, point.y as c_int, size.width as c_int, size.height as c_int, style as c_long) != 0 }
+    pub fn create_from_default(&self, parent: &impl WxWindow, id: i32, point: Point, size: Size, style: c_long) -> bool {
+        unsafe { sys::wxAuiNotebook_CreateFromDefault(self.as_ptr(), parent.as_ptr(), id as c_int, point.x as c_int, point.y as c_int, size.width as c_int, size.height as c_int, style) != 0 }
     }
 
     pub fn add_page_with_bitmap(&self, page: &impl WxWindow, caption: impl AsRef<str>, select: bool, bitmap: &impl WxBitmap) -> bool {

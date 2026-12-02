@@ -75,8 +75,8 @@ impl Platform {
         Self::from_raw(ptr)
     }
 
-    pub fn create3(def_value: i32) -> Self {
-        let ptr = unsafe { sys::wxPlatform_Create3(def_value as c_long) };
+    pub fn create3(def_value: c_long) -> Self {
+        let ptr = unsafe { sys::wxPlatform_Create3(def_value) };
         assert!(!ptr.is_null(), "wxPlatform_Create3 returned null");
         Self::from_raw(ptr)
     }
@@ -94,8 +94,8 @@ impl Platform {
         Self::from_raw(ptr)
     }
 
-    pub fn if_(platform: i32, value: i32) -> Option<Platform> {
-        let ptr = unsafe { sys::wxPlatform_If(platform as c_int, value as c_long) };
+    pub fn if_(platform: i32, value: c_long) -> Option<Platform> {
+        let ptr = unsafe { sys::wxPlatform_If(platform as c_int, value) };
         if ptr.is_null() {
             None
         } else {
@@ -103,8 +103,8 @@ impl Platform {
         }
     }
 
-    pub fn if_not(platform: i32, value: i32) -> Option<Platform> {
-        let ptr = unsafe { sys::wxPlatform_IfNot(platform as c_int, value as c_long) };
+    pub fn if_not(platform: i32, value: c_long) -> Option<Platform> {
+        let ptr = unsafe { sys::wxPlatform_IfNot(platform as c_int, value) };
         if ptr.is_null() {
             None
         } else {
@@ -112,8 +112,8 @@ impl Platform {
         }
     }
 
-    pub fn else_if(&self, platform: i32, value: i32) -> Option<Platform> {
-        let ptr = unsafe { sys::wxPlatform_ElseIf(self.as_ptr(), platform as c_int, value as c_long) };
+    pub fn else_if(&self, platform: i32, value: c_long) -> Option<Platform> {
+        let ptr = unsafe { sys::wxPlatform_ElseIf(self.as_ptr(), platform as c_int, value) };
         if ptr.is_null() {
             None
         } else {
@@ -121,8 +121,8 @@ impl Platform {
         }
     }
 
-    pub fn else_if_not(&self, platform: i32, value: i32) -> Option<Platform> {
-        let ptr = unsafe { sys::wxPlatform_ElseIfNot(self.as_ptr(), platform as c_int, value as c_long) };
+    pub fn else_if_not(&self, platform: i32, value: c_long) -> Option<Platform> {
+        let ptr = unsafe { sys::wxPlatform_ElseIfNot(self.as_ptr(), platform as c_int, value) };
         if ptr.is_null() {
             None
         } else {
@@ -130,8 +130,8 @@ impl Platform {
         }
     }
 
-    pub fn else_(&self, value: i32) -> Option<Platform> {
-        let ptr = unsafe { sys::wxPlatform_Else(self.as_ptr(), value as c_long) };
+    pub fn else_(&self, value: c_long) -> Option<Platform> {
+        let ptr = unsafe { sys::wxPlatform_Else(self.as_ptr(), value) };
         if ptr.is_null() {
             None
         } else {

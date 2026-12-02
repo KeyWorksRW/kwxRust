@@ -64,9 +64,9 @@ impl Icon {
         Self::from_raw(ptr)
     }
 
-    pub fn create_load(name: impl AsRef<str>, type_: i32, size: Size) -> Self {
+    pub fn create_load(name: impl AsRef<str>, type_: c_long, size: Size) -> Self {
         let name_wx = WxStr::new(name.as_ref());
-        let ptr = unsafe { sys::wxIcon_CreateLoad(name_wx.as_ptr(), type_ as c_long, size.width as c_int, size.height as c_int) };
+        let ptr = unsafe { sys::wxIcon_CreateLoad(name_wx.as_ptr(), type_, size.width as c_int, size.height as c_int) };
         assert!(!ptr.is_null(), "wxIcon_CreateLoad returned null");
         Self::from_raw(ptr)
     }
@@ -74,7 +74,7 @@ impl Icon {
     /// Deletes the native object.  Call this only when this handle owns it, i.e.
     /// for a value returned by a factory and not handed to wxWidgets; a
     /// wx-owned window or child is destroyed by wx.
-    pub fn delete(&self) {
+    pub unsafe fn delete(&self) {
         unsafe { sys::wxIcon_Delete(self.as_ptr()) }
     }
 
@@ -125,9 +125,9 @@ impl Icon {
         unsafe { sys::wxIcon_IsEqual(self.as_ptr(), other.as_ptr()) != 0 }
     }
 
-    pub fn load(&self, name: impl AsRef<str>, type_: i32, size: Size) -> i32 {
+    pub fn load(&self, name: impl AsRef<str>, type_: c_long, size: Size) -> i32 {
         let name_wx = WxStr::new(name.as_ref());
-        unsafe { sys::wxIcon_Load(self.as_ptr(), name_wx.as_ptr(), type_ as c_long, size.width as c_int, size.height as c_int) as i32 }
+        unsafe { sys::wxIcon_Load(self.as_ptr(), name_wx.as_ptr(), type_, size.width as c_int, size.height as c_int) as i32 }
     }
 
     pub fn is_ok(&self) -> bool {

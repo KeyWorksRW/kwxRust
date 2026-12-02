@@ -79,7 +79,7 @@ impl String {
     /// Deletes the native object.  Call this only when this handle owns it, i.e.
     /// for a value returned by a factory and not handed to wxWidgets; a
     /// wx-owned window or child is destroyed by wx.
-    pub fn delete(&self) {
+    pub unsafe fn delete(&self) {
         unsafe { sys::wxString_Delete(self.as_ptr()) }
     }
 
@@ -262,16 +262,16 @@ impl String {
         unsafe { sys::wxString_Contains(self.as_ptr(), str_wx.as_ptr()) != 0 }
     }
 
-    pub fn starts_with(&self, prefix: impl AsRef<str>, rest: impl AsRef<str>) -> bool {
+    pub fn starts_with(&self, prefix: impl AsRef<str>, rest: Option<&str>) -> bool {
         let prefix_wx = WxStr::new(prefix.as_ref());
-        let rest_wx = WxStr::new(rest.as_ref());
-        unsafe { sys::wxString_StartsWith(self.as_ptr(), prefix_wx.as_ptr(), rest_wx.as_ptr()) != 0 }
+        let rest_wx = rest.map(WxStr::new);
+        unsafe { sys::wxString_StartsWith(self.as_ptr(), prefix_wx.as_ptr(), rest_wx.as_ref().map_or(std::ptr::null_mut(), |value| value.as_ptr())) != 0 }
     }
 
-    pub fn ends_with(&self, suffix: impl AsRef<str>, rest: impl AsRef<str>) -> bool {
+    pub fn ends_with(&self, suffix: impl AsRef<str>, rest: Option<&str>) -> bool {
         let suffix_wx = WxStr::new(suffix.as_ref());
-        let rest_wx = WxStr::new(rest.as_ref());
-        unsafe { sys::wxString_EndsWith(self.as_ptr(), suffix_wx.as_ptr(), rest_wx.as_ptr()) != 0 }
+        let rest_wx = rest.map(WxStr::new);
+        unsafe { sys::wxString_EndsWith(self.as_ptr(), suffix_wx.as_ptr(), rest_wx.as_ref().map_or(std::ptr::null_mut(), |value| value.as_ptr())) != 0 }
     }
 
     pub fn matches(&self, mask: impl AsRef<str>) -> bool {
@@ -295,14 +295,14 @@ impl String {
         take_cstring(unsafe { sys::wxString_Before(self.as_ptr(), ch as c_int) })
     }
 
-    pub fn before_first(&self, ch: i32, rest: impl AsRef<str>) -> ::std::string::String {
-        let rest_wx = WxStr::new(rest.as_ref());
-        take_cstring(unsafe { sys::wxString_BeforeFirst(self.as_ptr(), ch as c_int, rest_wx.as_ptr()) })
+    pub fn before_first(&self, ch: i32, rest: Option<&str>) -> ::std::string::String {
+        let rest_wx = rest.map(WxStr::new);
+        take_cstring(unsafe { sys::wxString_BeforeFirst(self.as_ptr(), ch as c_int, rest_wx.as_ref().map_or(std::ptr::null_mut(), |value| value.as_ptr())) })
     }
 
-    pub fn before_last(&self, ch: i32, rest: impl AsRef<str>) -> ::std::string::String {
-        let rest_wx = WxStr::new(rest.as_ref());
-        take_cstring(unsafe { sys::wxString_BeforeLast(self.as_ptr(), ch as c_int, rest_wx.as_ptr()) })
+    pub fn before_last(&self, ch: i32, rest: Option<&str>) -> ::std::string::String {
+        let rest_wx = rest.map(WxStr::new);
+        take_cstring(unsafe { sys::wxString_BeforeLast(self.as_ptr(), ch as c_int, rest_wx.as_ref().map_or(std::ptr::null_mut(), |value| value.as_ptr())) })
     }
 
     pub fn get_char(&self, index: i32) -> i32 {

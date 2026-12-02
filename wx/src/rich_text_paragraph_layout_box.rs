@@ -68,8 +68,8 @@ impl RichTextParagraphLayoutBox {
         Self::from_raw(ptr)
     }
 
-    pub fn get_leaf_object_at_position(&self, position: i32) -> Option<RichTextObject> {
-        let ptr = unsafe { sys::wxRichTextParagraphLayoutBox_GetLeafObjectAtPosition(self.as_ptr(), position as c_long) };
+    pub fn get_leaf_object_at_position(&self, position: c_long) -> Option<RichTextObject> {
+        let ptr = unsafe { sys::wxRichTextParagraphLayoutBox_GetLeafObjectAtPosition(self.as_ptr(), position) };
         if ptr.is_null() {
             None
         } else {
@@ -80,7 +80,7 @@ impl RichTextParagraphLayoutBox {
     /// Deletes the native object.  Call this only when this handle owns it, i.e.
     /// for a value returned by a factory and not handed to wxWidgets; a
     /// wx-owned window or child is destroyed by wx.
-    pub fn delete(&self) {
+    pub unsafe fn delete(&self) {
         unsafe { sys::wxRichTextParagraphLayoutBox_Delete(self.as_ptr()) }
     }
 
@@ -110,40 +110,40 @@ impl RichTextParagraphLayoutBox {
         take_string(unsafe { sys::wxRichTextParagraphLayoutBox_GetText(self.as_ptr()) })
     }
 
-    pub fn delete_range(&self, start: i32, end: i32) -> bool {
-        unsafe { sys::wxRichTextParagraphLayoutBox_DeleteRange(self.as_ptr(), start as c_long, end as c_long) != 0 }
+    pub fn delete_range(&self, start: c_long, end: c_long) -> bool {
+        unsafe { sys::wxRichTextParagraphLayoutBox_DeleteRange(self.as_ptr(), start, end) != 0 }
     }
 
-    pub fn set_style(&self, start: i32, end: i32, style: &impl WxRichTextAttr, flags: i32) -> bool {
-        unsafe { sys::wxRichTextParagraphLayoutBox_SetStyle(self.as_ptr(), start as c_long, end as c_long, style.as_ptr(), flags as c_int) != 0 }
+    pub fn set_style(&self, start: c_long, end: c_long, style: &impl WxRichTextAttr, flags: i32) -> bool {
+        unsafe { sys::wxRichTextParagraphLayoutBox_SetStyle(self.as_ptr(), start, end, style.as_ptr(), flags as c_int) != 0 }
     }
 
-    pub fn get_style(&self, position: i32, style: &impl WxRichTextAttr) -> bool {
-        unsafe { sys::wxRichTextParagraphLayoutBox_GetStyle(self.as_ptr(), position as c_long, style.as_ptr()) != 0 }
+    pub fn get_style(&self, position: c_long, style: &impl WxRichTextAttr) -> bool {
+        unsafe { sys::wxRichTextParagraphLayoutBox_GetStyle(self.as_ptr(), position, style.as_ptr()) != 0 }
     }
 
-    pub fn get_uncombined_style(&self, position: i32, style: &impl WxRichTextAttr) -> bool {
-        unsafe { sys::wxRichTextParagraphLayoutBox_GetUncombinedStyle(self.as_ptr(), position as c_long, style.as_ptr()) != 0 }
+    pub fn get_uncombined_style(&self, position: c_long, style: &impl WxRichTextAttr) -> bool {
+        unsafe { sys::wxRichTextParagraphLayoutBox_GetUncombinedStyle(self.as_ptr(), position, style.as_ptr()) != 0 }
     }
 
     pub fn get_paragraph_count(&self) -> i32 {
         unsafe { sys::wxRichTextParagraphLayoutBox_GetParagraphCount(self.as_ptr()) as i32 }
     }
 
-    pub fn get_paragraph_text(&self, paragraph_number: i32) -> String {
-        take_string(unsafe { sys::wxRichTextParagraphLayoutBox_GetParagraphText(self.as_ptr(), paragraph_number as c_long) })
+    pub fn get_paragraph_text(&self, paragraph_number: c_long) -> String {
+        take_string(unsafe { sys::wxRichTextParagraphLayoutBox_GetParagraphText(self.as_ptr(), paragraph_number) })
     }
 
-    pub fn get_paragraph_length(&self, paragraph_number: i32) -> i32 {
-        unsafe { sys::wxRichTextParagraphLayoutBox_GetParagraphLength(self.as_ptr(), paragraph_number as c_long) as i32 }
+    pub fn get_paragraph_length(&self, paragraph_number: c_long) -> i32 {
+        unsafe { sys::wxRichTextParagraphLayoutBox_GetParagraphLength(self.as_ptr(), paragraph_number) as i32 }
     }
 
-    pub fn xy_to_position(&self, x: i32, y: i32) -> i64 {
-        unsafe { sys::wxRichTextParagraphLayoutBox_XYToPosition(self.as_ptr(), x as c_long, y as c_long) as i64 }
+    pub fn xy_to_position(&self, x: c_long, y: c_long) -> i64 {
+        unsafe { sys::wxRichTextParagraphLayoutBox_XYToPosition(self.as_ptr(), x, y) as i64 }
     }
 
-    pub fn position_to_xy(&self, position: i32, x: *mut c_long, y: *mut c_long) -> bool {
-        unsafe { sys::wxRichTextParagraphLayoutBox_PositionToXY(self.as_ptr(), position as c_long, x, y) != 0 }
+    pub fn position_to_xy(&self, position: c_long, x: *mut c_long, y: *mut c_long) -> bool {
+        unsafe { sys::wxRichTextParagraphLayoutBox_PositionToXY(self.as_ptr(), position, x, y) != 0 }
     }
 
     pub fn set_default_style(&self, style: &impl WxRichTextAttr) -> bool {
@@ -222,8 +222,8 @@ impl RichTextParagraphLayoutBox {
         unsafe { sys::wxRichTextParagraphLayoutBox_IsDirty(self.as_ptr()) != 0 }
     }
 
-    pub fn get_line_at_position(&self, pos: i32, caret_position: bool) -> *mut c_void {
-        unsafe { sys::wxRichTextParagraphLayoutBox_GetLineAtPosition(self.as_ptr(), pos as c_long, caret_position as c_int) }
+    pub fn get_line_at_position(&self, pos: c_long, caret_position: bool) -> *mut c_void {
+        unsafe { sys::wxRichTextParagraphLayoutBox_GetLineAtPosition(self.as_ptr(), pos, caret_position as c_int) }
     }
 
     pub fn get_line_at_y_position(&self, y: i32) -> *mut c_void {
@@ -234,12 +234,12 @@ impl RichTextParagraphLayoutBox {
         unsafe { sys::wxRichTextParagraphLayoutBox_GetLineCount(self.as_ptr()) as i32 }
     }
 
-    pub fn get_line_for_visible_line_number(&self, line_number: i32) -> *mut c_void {
-        unsafe { sys::wxRichTextParagraphLayoutBox_GetLineForVisibleLineNumber(self.as_ptr(), line_number as c_long) }
+    pub fn get_line_for_visible_line_number(&self, line_number: c_long) -> *mut c_void {
+        unsafe { sys::wxRichTextParagraphLayoutBox_GetLineForVisibleLineNumber(self.as_ptr(), line_number) }
     }
 
-    pub fn get_line_size_at_position(&self, pos: i32, caret_position: bool) -> Option<crate::size::Size> {
-        let ptr = unsafe { sys::wxRichTextParagraphLayoutBox_GetLineSizeAtPosition(self.as_ptr(), pos as c_long, caret_position as c_int) };
+    pub fn get_line_size_at_position(&self, pos: c_long, caret_position: bool) -> Option<crate::size::Size> {
+        let ptr = unsafe { sys::wxRichTextParagraphLayoutBox_GetLineSizeAtPosition(self.as_ptr(), pos, caret_position as c_int) };
         if ptr.is_null() {
             None
         } else {
@@ -247,8 +247,8 @@ impl RichTextParagraphLayoutBox {
         }
     }
 
-    pub fn get_paragraph_at_line(&self, paragraph_number: i32) -> Option<RichTextParagraph> {
-        let ptr = unsafe { sys::wxRichTextParagraphLayoutBox_GetParagraphAtLine(self.as_ptr(), paragraph_number as c_long) };
+    pub fn get_paragraph_at_line(&self, paragraph_number: c_long) -> Option<RichTextParagraph> {
+        let ptr = unsafe { sys::wxRichTextParagraphLayoutBox_GetParagraphAtLine(self.as_ptr(), paragraph_number) };
         if ptr.is_null() {
             None
         } else {
@@ -256,8 +256,8 @@ impl RichTextParagraphLayoutBox {
         }
     }
 
-    pub fn get_paragraph_at_position(&self, pos: i32, caret_position: bool) -> Option<RichTextParagraph> {
-        let ptr = unsafe { sys::wxRichTextParagraphLayoutBox_GetParagraphAtPosition(self.as_ptr(), pos as c_long, caret_position as c_int) };
+    pub fn get_paragraph_at_position(&self, pos: c_long, caret_position: bool) -> Option<RichTextParagraph> {
+        let ptr = unsafe { sys::wxRichTextParagraphLayoutBox_GetParagraphAtPosition(self.as_ptr(), pos, caret_position as c_int) };
         if ptr.is_null() {
             None
         } else {
@@ -265,8 +265,8 @@ impl RichTextParagraphLayoutBox {
         }
     }
 
-    pub fn get_visible_line_number(&self, pos: i32, caret_position: bool, start_of_line: bool) -> i64 {
-        unsafe { sys::wxRichTextParagraphLayoutBox_GetVisibleLineNumber(self.as_ptr(), pos as c_long, caret_position as c_int, start_of_line as c_int) as i64 }
+    pub fn get_visible_line_number(&self, pos: c_long, caret_position: bool, start_of_line: bool) -> i64 {
+        unsafe { sys::wxRichTextParagraphLayoutBox_GetVisibleLineNumber(self.as_ptr(), pos, caret_position as c_int, start_of_line as c_int) as i64 }
     }
 
 }

@@ -61,10 +61,10 @@ impl MultiChoiceDialog {
         Self::from_raw(ptr)
     }
 
-    pub fn new_full(parent: &impl WxWindow, message: impl AsRef<str>, caption: impl AsRef<str>, n: i32, choices: *mut c_void, style: i32, point: Point) -> Self {
+    pub fn new_full(parent: &impl WxWindow, message: impl AsRef<str>, caption: impl AsRef<str>, n: i32, choices: *mut c_void, style: c_long, point: Point) -> Self {
         let message_wx = WxStr::new(message.as_ref());
         let caption_wx = WxStr::new(caption.as_ref());
-        let ptr = unsafe { sys::wxMultiChoiceDialog_Create(parent.as_ptr(), message_wx.as_ptr(), caption_wx.as_ptr(), n as c_int, choices, style as c_long, point.x as c_int, point.y as c_int) };
+        let ptr = unsafe { sys::wxMultiChoiceDialog_Create(parent.as_ptr(), message_wx.as_ptr(), caption_wx.as_ptr(), n as c_int, choices, style, point.x as c_int, point.y as c_int) };
         assert!(!ptr.is_null(), "wxMultiChoiceDialog_Create returned null");
         Self::from_raw(ptr)
     }
@@ -84,7 +84,7 @@ impl MultiChoiceDialog {
     /// Deletes the native object.  Call this only when this handle owns it, i.e.
     /// for a value returned by a factory and not handed to wxWidgets; a
     /// wx-owned window or child is destroyed by wx.
-    pub fn delete(&self) {
+    pub unsafe fn delete(&self) {
         unsafe { sys::wxMultiChoiceDialog_Delete(self.as_ptr()) }
     }
 

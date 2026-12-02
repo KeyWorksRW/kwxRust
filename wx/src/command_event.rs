@@ -65,7 +65,7 @@ impl CommandEvent {
     /// Deletes the native object.  Call this only when this handle owns it, i.e.
     /// for a value returned by a factory and not handed to wxWidgets; a
     /// wx-owned window or child is destroyed by wx.
-    pub fn delete(&self) {
+    pub unsafe fn delete(&self) {
         unsafe { sys::wxCommandEvent_Delete(self.as_ptr()) }
     }
 
@@ -119,8 +119,8 @@ impl CommandEvent {
         unsafe { sys::wxCommandEvent_SetClientObject(self.as_ptr(), client_object.as_ptr()) }
     }
 
-    pub fn set_extra_long(&self, extra_long: i32) {
-        unsafe { sys::wxCommandEvent_SetExtraLong(self.as_ptr(), extra_long as c_long) }
+    pub fn set_extra_long(&self, extra_long: c_long) {
+        unsafe { sys::wxCommandEvent_SetExtraLong(self.as_ptr(), extra_long) }
     }
 
     pub fn set_int(&self, int_value: i32) {

@@ -64,11 +64,11 @@ impl TextEntryDialog {
         Self::from_raw(ptr)
     }
 
-    pub fn new_full(parent: &impl WxWindow, message: impl AsRef<str>, caption: impl AsRef<str>, value: impl AsRef<str>, style: i32, x: i32, y: i32, size: Size) -> Self {
+    pub fn new_full(parent: &impl WxWindow, message: impl AsRef<str>, caption: impl AsRef<str>, value: impl AsRef<str>, style: c_long, x: i32, y: i32, size: Size) -> Self {
         let message_wx = WxStr::new(message.as_ref());
         let caption_wx = WxStr::new(caption.as_ref());
         let value_wx = WxStr::new(value.as_ref());
-        let ptr = unsafe { sys::wxTextEntryDialog_Create(parent.as_ptr(), message_wx.as_ptr(), caption_wx.as_ptr(), value_wx.as_ptr(), style as c_long, x as c_int, y as c_int, size.width as c_int, size.height as c_int) };
+        let ptr = unsafe { sys::wxTextEntryDialog_Create(parent.as_ptr(), message_wx.as_ptr(), caption_wx.as_ptr(), value_wx.as_ptr(), style, x as c_int, y as c_int, size.width as c_int, size.height as c_int) };
         assert!(!ptr.is_null(), "wxTextEntryDialog_Create returned null");
         Self::from_raw(ptr)
     }

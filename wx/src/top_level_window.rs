@@ -69,8 +69,8 @@ impl TopLevelWindow {
         }
     }
 
-    pub fn enable_full_screen_view(&self, enable: bool, style: i32) -> bool {
-        unsafe { sys::wxTopLevelWindow_EnableFullScreenView(self.as_ptr(), enable as c_int, style as c_long) != 0 }
+    pub fn enable_full_screen_view(&self, enable: bool, style: c_long) -> bool {
+        unsafe { sys::wxTopLevelWindow_EnableFullScreenView(self.as_ptr(), enable as c_int, style) != 0 }
     }
 
     pub fn get_content_protection(&self) -> i32 {
@@ -203,8 +203,8 @@ impl TopLevelWindow {
         unsafe { sys::wxTopLevelWindow_Restore(self.as_ptr()) }
     }
 
-    pub fn show_full_screen(&self, show: bool, style: i32) -> bool {
-        unsafe { sys::wxTopLevelWindow_ShowFullScreen(self.as_ptr(), show as c_int, style as c_long) != 0 }
+    pub fn show_full_screen(&self, show: bool, style: c_long) -> bool {
+        unsafe { sys::wxTopLevelWindow_ShowFullScreen(self.as_ptr(), show as c_int, style) != 0 }
     }
 
     pub fn is_full_screen(&self) -> bool {

@@ -59,8 +59,8 @@ impl HeaderCtrlSimple {
         Self::from_raw(ptr)
     }
 
-    pub fn new_full(parent: &impl WxWindow, id: i32, x: i32, y: i32, width: i32, height: i32, style: i32) -> Self {
-        let ptr = unsafe { sys::wxHeaderCtrlSimple_Create(parent.as_ptr(), id as c_int, x as c_int, y as c_int, width as c_int, height as c_int, style as c_long) };
+    pub fn new_full(parent: &impl WxWindow, id: i32, x: i32, y: i32, width: i32, height: i32, style: c_long) -> Self {
+        let ptr = unsafe { sys::wxHeaderCtrlSimple_Create(parent.as_ptr(), id as c_int, x as c_int, y as c_int, width as c_int, height as c_int, style) };
         assert!(!ptr.is_null(), "wxHeaderCtrlSimple_Create returned null");
         Self::from_raw(ptr)
     }
@@ -79,6 +79,14 @@ impl HeaderCtrlSimple {
 
     pub fn remove_sort_indicator(&self) {
         unsafe { sys::wxHeaderCtrlSimple_RemoveSortIndicator(self.as_ptr()) }
+    }
+
+    pub fn add_column(&self, col: &impl WxHeaderColumnSimple) {
+        unsafe { sys::wxHeaderCtrlSimple_AddColumn(self.as_ptr(), col.as_ptr()) }
+    }
+
+    pub fn set_column(&self, idx: u32, col: &impl WxHeaderColumnSimple) {
+        unsafe { sys::wxHeaderCtrlSimple_SetColumn(self.as_ptr(), idx as c_uint, col.as_ptr()) }
     }
 
     pub fn show_column(&self, idx: u32, show: bool) {

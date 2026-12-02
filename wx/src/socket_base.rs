@@ -54,7 +54,7 @@ impl SocketBase {
     /// Deletes the native object.  Call this only when this handle owns it, i.e.
     /// for a value returned by a factory and not handed to wxWidgets; a
     /// wx-owned window or child is destroyed by wx.
-    pub fn delete(&self) {
+    pub unsafe fn delete(&self) {
         unsafe { sys::wxSocketBase_Delete(self.as_ptr()) }
     }
 
@@ -191,20 +191,20 @@ impl SocketBase {
         }
     }
 
-    pub fn wait(&self, seconds: i32, millisecond: i32) -> bool {
-        unsafe { sys::wxSocketBase_Wait(self.as_ptr(), seconds as c_long, millisecond as c_long) != 0 }
+    pub fn wait(&self, seconds: c_long, millisecond: c_long) -> bool {
+        unsafe { sys::wxSocketBase_Wait(self.as_ptr(), seconds, millisecond) != 0 }
     }
 
-    pub fn wait_for_lost(&self, seconds: i32, millisecond: i32) -> bool {
-        unsafe { sys::wxSocketBase_WaitForLost(self.as_ptr(), seconds as c_long, millisecond as c_long) != 0 }
+    pub fn wait_for_lost(&self, seconds: c_long, millisecond: c_long) -> bool {
+        unsafe { sys::wxSocketBase_WaitForLost(self.as_ptr(), seconds, millisecond) != 0 }
     }
 
-    pub fn wait_for_read(&self, seconds: i32, millisecond: i32) -> bool {
-        unsafe { sys::wxSocketBase_WaitForRead(self.as_ptr(), seconds as c_long, millisecond as c_long) != 0 }
+    pub fn wait_for_read(&self, seconds: c_long, millisecond: c_long) -> bool {
+        unsafe { sys::wxSocketBase_WaitForRead(self.as_ptr(), seconds, millisecond) != 0 }
     }
 
-    pub fn wait_for_write(&self, seconds: i32, millisecond: i32) -> bool {
-        unsafe { sys::wxSocketBase_WaitForWrite(self.as_ptr(), seconds as c_long, millisecond as c_long) != 0 }
+    pub fn wait_for_write(&self, seconds: c_long, millisecond: c_long) -> bool {
+        unsafe { sys::wxSocketBase_WaitForWrite(self.as_ptr(), seconds, millisecond) != 0 }
     }
 
     pub fn write(&self, buffer: *mut c_void, nbytes: i32) -> Option<SocketBase> {

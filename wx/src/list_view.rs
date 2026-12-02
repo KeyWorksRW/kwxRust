@@ -71,8 +71,8 @@ impl ListView {
         unsafe { sys::wxListView_ClearColumnImage(self.as_ptr(), col as c_int) }
     }
 
-    pub fn focus(&self, index: i32) {
-        unsafe { sys::wxListView_Focus(self.as_ptr(), index as c_long) }
+    pub fn focus(&self, index: c_long) {
+        unsafe { sys::wxListView_Focus(self.as_ptr(), index) }
     }
 
     pub fn get_first_selected(&self) -> i64 {
@@ -83,16 +83,16 @@ impl ListView {
         unsafe { sys::wxListView_GetFocusedItem(self.as_ptr()) as i64 }
     }
 
-    pub fn get_next_selected(&self, item: i32) -> i64 {
-        unsafe { sys::wxListView_GetNextSelected(self.as_ptr(), item as c_long) as i64 }
+    pub fn get_next_selected(&self, item: c_long) -> i64 {
+        unsafe { sys::wxListView_GetNextSelected(self.as_ptr(), item) as i64 }
     }
 
-    pub fn is_selected(&self, index: i32) -> bool {
-        unsafe { sys::wxListView_IsSelected(self.as_ptr(), index as c_long) != 0 }
+    pub fn is_selected(&self, index: c_long) -> bool {
+        unsafe { sys::wxListView_IsSelected(self.as_ptr(), index) != 0 }
     }
 
-    pub fn select(&self, index: i32, select: bool) {
-        unsafe { sys::wxListView_Select(self.as_ptr(), index as c_long, select as c_int) }
+    pub fn select(&self, index: c_long, select: bool) {
+        unsafe { sys::wxListView_Select(self.as_ptr(), index, select as c_int) }
     }
 
     pub fn set_column_image(&self, col: i32, image: i32) {

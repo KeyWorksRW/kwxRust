@@ -68,14 +68,14 @@ impl FlagsProperty {
     /// Deletes the native object.  Call this only when this handle owns it, i.e.
     /// for a value returned by a factory and not handed to wxWidgets; a
     /// wx-owned window or child is destroyed by wx.
-    pub fn delete(&self) {
+    pub unsafe fn delete(&self) {
         unsafe { sys::wxFlagsProperty_Delete(self.as_ptr()) }
     }
 
-    pub fn create_with_choices(label: impl AsRef<str>, name: impl AsRef<str>, choices: &impl WxPGChoices, value: i32) -> Self {
+    pub fn create_with_choices(label: impl AsRef<str>, name: impl AsRef<str>, choices: &impl WxPGChoices, value: c_long) -> Self {
         let label_wx = WxStr::new(label.as_ref());
         let name_wx = WxStr::new(name.as_ref());
-        let ptr = unsafe { sys::wxFlagsProperty_CreateWithChoices(label_wx.as_ptr(), name_wx.as_ptr(), choices.as_ptr(), value as c_long) };
+        let ptr = unsafe { sys::wxFlagsProperty_CreateWithChoices(label_wx.as_ptr(), name_wx.as_ptr(), choices.as_ptr(), value) };
         assert!(!ptr.is_null(), "wxFlagsProperty_CreateWithChoices returned null");
         Self::from_raw(ptr)
     }

@@ -71,7 +71,7 @@ impl SimpleHtmlListBox {
         unsafe { sys::wxSimpleHtmlListBox_Clear(self.as_ptr()) }
     }
 
-    pub fn delete(&self, index: i32) {
+    pub fn delete_wx(&self, index: i32) {
         unsafe { sys::wxSimpleHtmlListBox_Delete(self.as_ptr(), index as c_int) }
     }
 

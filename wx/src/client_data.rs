@@ -44,6 +44,10 @@ impl WxObject for ClientData {
 
 impl WxClientData for ClientData {}
 impl ClientData {
+    pub fn set_on_delete(&self, p_function: *mut c_void) {
+        unsafe { sys::wxClientData_SetOnDelete(self.as_ptr(), p_function) }
+    }
+
     pub fn new() -> Self {
         let ptr = unsafe { sys::wxClientData_Create() };
         assert!(!ptr.is_null(), "wxClientData_Create returned null");
@@ -59,8 +63,18 @@ impl ClientData {
     /// Deletes the native object.  Call this only when this handle owns it, i.e.
     /// for a value returned by a factory and not handed to wxWidgets; a
     /// wx-owned window or child is destroyed by wx.
-    pub fn delete(&self) {
+    pub unsafe fn delete(&self) {
         unsafe { sys::wxClientData_Delete(self.as_ptr()) }
+    }
+
+    pub fn create_tracked(p_object: *mut c_void) -> Self {
+        let ptr = unsafe { sys::kwxClientData_CreateTracked(p_object) };
+        assert!(!ptr.is_null(), "kwxClientData_CreateTracked returned null");
+        Self::from_raw(ptr)
+    }
+
+    pub fn delete_tracked(&self) {
+        unsafe { sys::kwxClientData_DeleteTracked(self.as_ptr()) }
     }
 
 }

@@ -53,7 +53,7 @@ impl Cursor {
     /// Deletes the native object.  Call this only when this handle owns it, i.e.
     /// for a value returned by a factory and not handed to wxWidgets; a
     /// wx-owned window or child is destroyed by wx.
-    pub fn delete(&self) {
+    pub unsafe fn delete(&self) {
         unsafe { sys::wxCursor_Delete(self.as_ptr()) }
     }
 
@@ -69,9 +69,9 @@ impl Cursor {
         Self::from_raw(ptr)
     }
 
-    pub fn create_load(name: impl AsRef<str>, type_: i32, size: Size) -> Self {
+    pub fn create_load(name: impl AsRef<str>, type_: c_long, size: Size) -> Self {
         let name_wx = WxStr::new(name.as_ref());
-        let ptr = unsafe { sys::Cursor_CreateLoad(name_wx.as_ptr(), type_ as c_long, size.width as c_int, size.height as c_int) };
+        let ptr = unsafe { sys::Cursor_CreateLoad(name_wx.as_ptr(), type_, size.width as c_int, size.height as c_int) };
         assert!(!ptr.is_null(), "Cursor_CreateLoad returned null");
         Self::from_raw(ptr)
     }

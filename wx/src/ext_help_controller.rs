@@ -60,8 +60,8 @@ impl ExtHelpController {
         Self::from_raw(ptr)
     }
 
-    pub fn display_block(&self, block_no: i32) -> bool {
-        unsafe { sys::wxExtHelpController_DisplayBlock(self.as_ptr(), block_no as c_long) != 0 }
+    pub fn display_block(&self, block_no: c_long) -> bool {
+        unsafe { sys::wxExtHelpController_DisplayBlock(self.as_ptr(), block_no) != 0 }
     }
 
     pub fn display_contents(&self) -> bool {
@@ -96,15 +96,15 @@ impl ExtHelpController {
         unsafe { sys::wxExtHelpController_Quit(self.as_ptr()) != 0 }
     }
 
-    pub fn set_viewer(&self, viewer: impl AsRef<str>, flags: i32) {
+    pub fn set_viewer(&self, viewer: impl AsRef<str>, flags: c_long) {
         let viewer_wx = WxStr::new(viewer.as_ref());
-        unsafe { sys::wxExtHelpController_SetViewer(self.as_ptr(), viewer_wx.as_ptr(), flags as c_long) }
+        unsafe { sys::wxExtHelpController_SetViewer(self.as_ptr(), viewer_wx.as_ptr(), flags) }
     }
 
     /// Deletes the native object.  Call this only when this handle owns it, i.e.
     /// for a value returned by a factory and not handed to wxWidgets; a
     /// wx-owned window or child is destroyed by wx.
-    pub fn delete(&self) {
+    pub unsafe fn delete(&self) {
         unsafe { sys::wxExtHelpController_Delete(self.as_ptr()) }
     }
 

@@ -115,12 +115,12 @@ impl ListEvent {
         take_string(unsafe { sys::wxListEvent_GetText(self.as_ptr()) })
     }
 
-    pub fn set_cache_from(&self, cache_from: i32) {
-        unsafe { sys::wxListEvent_SetCacheFrom(self.as_ptr(), cache_from as c_long) }
+    pub fn set_cache_from(&self, cache_from: c_long) {
+        unsafe { sys::wxListEvent_SetCacheFrom(self.as_ptr(), cache_from) }
     }
 
-    pub fn set_cache_to(&self, cache_to: i32) {
-        unsafe { sys::wxListEvent_SetCacheTo(self.as_ptr(), cache_to as c_long) }
+    pub fn set_cache_to(&self, cache_to: c_long) {
+        unsafe { sys::wxListEvent_SetCacheTo(self.as_ptr(), cache_to) }
     }
 
     pub fn set_column(&self, col: i32) {
@@ -131,8 +131,8 @@ impl ListEvent {
         unsafe { sys::wxListEvent_SetEditCanceled(self.as_ptr(), edit_cancelled as c_int) }
     }
 
-    pub fn set_index(&self, index: i32) {
-        unsafe { sys::wxListEvent_SetIndex(self.as_ptr(), index as c_long) }
+    pub fn set_index(&self, index: c_long) {
+        unsafe { sys::wxListEvent_SetIndex(self.as_ptr(), index) }
     }
 
     pub fn set_key_code(&self, code: i32) {

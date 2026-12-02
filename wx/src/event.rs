@@ -53,6 +53,14 @@ impl Event {
         unsafe { sys::wxEvent_SetCallbackUserData(self.as_ptr(), obj.as_ptr()) }
     }
 
+    pub fn alt_down(&self) -> bool {
+        unsafe { sys::wxEvent_AltDown(self.as_ptr()) != 0 }
+    }
+
+    pub fn control_down(&self) -> bool {
+        unsafe { sys::wxEvent_ControlDown(self.as_ptr()) != 0 }
+    }
+
     pub fn get_event_object(&self) -> Option<Object> {
         let ptr = unsafe { sys::wxEvent_GetEventObject(self.as_ptr()) };
         if ptr.is_null() {
@@ -87,6 +95,10 @@ impl Event {
         unsafe { sys::wxEvent_IsOfClass(self.as_ptr(), class_name_c.as_ptr()) != 0 }
     }
 
+    pub fn meta_down(&self) -> bool {
+        unsafe { sys::wxEvent_MetaDown(self.as_ptr()) != 0 }
+    }
+
     pub fn new_event_type() -> i32 {
         unsafe { sys::wxEvent_NewEventType() as i32 }
     }
@@ -105,6 +117,10 @@ impl Event {
 
     pub fn set_timestamp(&self, timestamp: i32) {
         unsafe { sys::wxEvent_SetTimestamp(self.as_ptr(), timestamp as c_int) }
+    }
+
+    pub fn shift_down(&self) -> bool {
+        unsafe { sys::wxEvent_ShiftDown(self.as_ptr()) != 0 }
     }
 
     pub fn skip(&self, skip: bool) {
@@ -138,7 +154,7 @@ impl Event {
     /// Deletes the native object.  Call this only when this handle owns it, i.e.
     /// for a value returned by a factory and not handed to wxWidgets; a
     /// wx-owned window or child is destroyed by wx.
-    pub fn delete(&self) {
+    pub unsafe fn delete(&self) {
         unsafe { sys::kwxEvent_Delete(self.as_ptr()) }
     }
 

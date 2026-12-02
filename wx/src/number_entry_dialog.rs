@@ -53,20 +53,20 @@ use crate::support::Point;
 use crate::support::WxStr;
 
 impl NumberEntryDialog {
-    pub fn new(parent: &impl WxWindow, message: impl AsRef<str>, prompt: impl AsRef<str>, caption: impl AsRef<str>, value: i32, min_value: i32, max_value: i32, point: Point) -> Self {
+    pub fn new(parent: &impl WxWindow, message: impl AsRef<str>, prompt: impl AsRef<str>, caption: impl AsRef<str>, value: c_long, min_value: c_long, max_value: c_long, point: Point) -> Self {
         let message_wx = WxStr::new(message.as_ref());
         let prompt_wx = WxStr::new(prompt.as_ref());
         let caption_wx = WxStr::new(caption.as_ref());
-        let ptr = unsafe { sys::wxNumberEntryDialog_Create(parent.as_ptr(), message_wx.as_ptr(), prompt_wx.as_ptr(), caption_wx.as_ptr(), value as c_long, min_value as c_long, max_value as c_long, point.x as c_int, point.y as c_int) };
+        let ptr = unsafe { sys::wxNumberEntryDialog_Create(parent.as_ptr(), message_wx.as_ptr(), prompt_wx.as_ptr(), caption_wx.as_ptr(), value, min_value, max_value, point.x as c_int, point.y as c_int) };
         assert!(!ptr.is_null(), "wxNumberEntryDialog_Create returned null");
         Self::from_raw(ptr)
     }
 
-    pub fn new_full(parent: &impl WxWindow, message: impl AsRef<str>, prompt: impl AsRef<str>, caption: impl AsRef<str>, value: i32, min_value: i32, max_value: i32, point: Point) -> Self {
+    pub fn new_full(parent: &impl WxWindow, message: impl AsRef<str>, prompt: impl AsRef<str>, caption: impl AsRef<str>, value: c_long, min_value: c_long, max_value: c_long, point: Point) -> Self {
         let message_wx = WxStr::new(message.as_ref());
         let prompt_wx = WxStr::new(prompt.as_ref());
         let caption_wx = WxStr::new(caption.as_ref());
-        let ptr = unsafe { sys::wxNumberEntryDialog_Create(parent.as_ptr(), message_wx.as_ptr(), prompt_wx.as_ptr(), caption_wx.as_ptr(), value as c_long, min_value as c_long, max_value as c_long, point.x as c_int, point.y as c_int) };
+        let ptr = unsafe { sys::wxNumberEntryDialog_Create(parent.as_ptr(), message_wx.as_ptr(), prompt_wx.as_ptr(), caption_wx.as_ptr(), value, min_value, max_value, point.x as c_int, point.y as c_int) };
         assert!(!ptr.is_null(), "wxNumberEntryDialog_Create returned null");
         Self::from_raw(ptr)
     }
@@ -78,7 +78,7 @@ impl NumberEntryDialog {
     /// Deletes the native object.  Call this only when this handle owns it, i.e.
     /// for a value returned by a factory and not handed to wxWidgets; a
     /// wx-owned window or child is destroyed by wx.
-    pub fn delete(&self) {
+    pub unsafe fn delete(&self) {
         unsafe { sys::wxNumberEntryDialog_Delete(self.as_ptr()) }
     }
 

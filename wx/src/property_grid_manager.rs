@@ -557,8 +557,8 @@ impl PropertyGridManager {
         unsafe { sys::wxPropertyGridInterface_SetPropertyValueString(self.as_ptr(), id.as_ptr(), value_wx.as_ptr()) }
     }
 
-    pub fn set_property_value_long(&self, id: &impl WxPGProperty, value: i32) {
-        unsafe { sys::wxPropertyGridInterface_SetPropertyValueLong(self.as_ptr(), id.as_ptr(), value as c_long) }
+    pub fn set_property_value_long(&self, id: &impl WxPGProperty, value: c_long) {
+        unsafe { sys::wxPropertyGridInterface_SetPropertyValueLong(self.as_ptr(), id.as_ptr(), value) }
     }
 
     pub fn set_property_value_int(&self, id: &impl WxPGProperty, value: i32) {

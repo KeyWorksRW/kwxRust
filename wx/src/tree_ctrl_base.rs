@@ -392,7 +392,7 @@ impl TreeCtrlBase {
         }
     }
 
-    pub fn delete(&self, item: &impl WxTreeItemId) {
+    pub fn delete_wx(&self, item: &impl WxTreeItemId) {
         unsafe { sys::wxTreeCtrlBase_Delete(self.as_ptr(), item.as_ptr()) }
     }
 

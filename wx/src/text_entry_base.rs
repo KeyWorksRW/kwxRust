@@ -51,7 +51,7 @@ impl TextEntryBase {
     /// Deletes the native object.  Call this only when this handle owns it, i.e.
     /// for a value returned by a factory and not handed to wxWidgets; a
     /// wx-owned window or child is destroyed by wx.
-    pub fn delete(&self) {
+    pub unsafe fn delete(&self) {
         unsafe { sys::wxTextEntryBase_Delete(self.as_ptr()) }
     }
 
@@ -79,21 +79,21 @@ impl TextEntryBase {
         take_string(unsafe { sys::wxTextEntryBase_GetValue(self.as_ptr()) })
     }
 
-    pub fn get_range(&self, from: i32, to: i32) -> String {
-        take_string(unsafe { sys::wxTextEntryBase_GetRange(self.as_ptr(), from as c_long, to as c_long) })
+    pub fn get_range(&self, from: c_long, to: c_long) -> String {
+        take_string(unsafe { sys::wxTextEntryBase_GetRange(self.as_ptr(), from, to) })
     }
 
     pub fn is_empty(&self) -> bool {
         unsafe { sys::wxTextEntryBase_IsEmpty(self.as_ptr()) != 0 }
     }
 
-    pub fn replace(&self, from: i32, to: i32, value: impl AsRef<str>) {
+    pub fn replace(&self, from: c_long, to: c_long, value: impl AsRef<str>) {
         let value_wx = WxStr::new(value.as_ref());
-        unsafe { sys::wxTextEntryBase_Replace(self.as_ptr(), from as c_long, to as c_long, value_wx.as_ptr()) }
+        unsafe { sys::wxTextEntryBase_Replace(self.as_ptr(), from, to, value_wx.as_ptr()) }
     }
 
-    pub fn remove(&self, from: i32, to: i32) {
-        unsafe { sys::wxTextEntryBase_Remove(self.as_ptr(), from as c_long, to as c_long) }
+    pub fn remove(&self, from: c_long, to: c_long) {
+        unsafe { sys::wxTextEntryBase_Remove(self.as_ptr(), from, to) }
     }
 
     pub fn clear(&self) {
@@ -144,8 +144,8 @@ impl TextEntryBase {
         unsafe { sys::wxTextEntryBase_CanRedo(self.as_ptr()) != 0 }
     }
 
-    pub fn set_insertion_point(&self, pos: i32) {
-        unsafe { sys::wxTextEntryBase_SetInsertionPoint(self.as_ptr(), pos as c_long) }
+    pub fn set_insertion_point(&self, pos: c_long) {
+        unsafe { sys::wxTextEntryBase_SetInsertionPoint(self.as_ptr(), pos) }
     }
 
     pub fn set_insertion_point_end(&self) {
@@ -160,8 +160,8 @@ impl TextEntryBase {
         unsafe { sys::wxTextEntryBase_GetLastPosition(self.as_ptr()) as i64 }
     }
 
-    pub fn set_selection(&self, from: i32, to: i32) {
-        unsafe { sys::wxTextEntryBase_SetSelection(self.as_ptr(), from as c_long, to as c_long) }
+    pub fn set_selection(&self, from: c_long, to: c_long) {
+        unsafe { sys::wxTextEntryBase_SetSelection(self.as_ptr(), from, to) }
     }
 
     pub fn select_all(&self) {

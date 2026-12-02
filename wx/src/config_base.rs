@@ -84,9 +84,9 @@ impl ConfigBase {
         unsafe { sys::wxConfigBase_DontCreateOnDemand() }
     }
 
-    pub fn read_long(&self, key: impl AsRef<str>, def_val: i32) -> i64 {
+    pub fn read_long(&self, key: impl AsRef<str>, def_val: c_long) -> i64 {
         let key_wx = WxStr::new(key.as_ref());
-        unsafe { sys::wxConfigBase_ReadLong(self.as_ptr(), key_wx.as_ptr(), def_val as c_long) as i64 }
+        unsafe { sys::wxConfigBase_ReadLong(self.as_ptr(), key_wx.as_ptr(), def_val) as i64 }
     }
 
     pub fn read_as_bool(&self, key: impl AsRef<str>, value: *mut i32) -> bool {
@@ -109,14 +109,14 @@ impl ConfigBase {
         unsafe { sys::wxConfigBase_ReadAsIntDefault(self.as_ptr(), key_wx.as_ptr(), value as *mut c_int, def_val as c_int) != 0 }
     }
 
-    pub fn read_as_long_default(&self, key: impl AsRef<str>, value: *mut i64, def_val: i32) -> bool {
+    pub fn read_as_long_default(&self, key: impl AsRef<str>, value: *mut i64, def_val: c_long) -> bool {
         let key_wx = WxStr::new(key.as_ref());
-        unsafe { sys::wxConfigBase_ReadAsLongDefault(self.as_ptr(), key_wx.as_ptr(), value as *mut c_long, def_val as c_long) != 0 }
+        unsafe { sys::wxConfigBase_ReadAsLongDefault(self.as_ptr(), key_wx.as_ptr(), value as *mut c_long, def_val) != 0 }
     }
 
-    pub fn read_as_long(&self, key: impl AsRef<str>, def_val: i32) -> i64 {
+    pub fn read_as_long(&self, key: impl AsRef<str>, def_val: c_long) -> i64 {
         let key_wx = WxStr::new(key.as_ref());
-        unsafe { sys::wxConfigBase_ReadAsLong(self.as_ptr(), key_wx.as_ptr(), def_val as c_long) as i64 }
+        unsafe { sys::wxConfigBase_ReadAsLong(self.as_ptr(), key_wx.as_ptr(), def_val) as i64 }
     }
 
     pub fn read_as_double(&self, key: impl AsRef<str>, value: *mut f64) -> bool {
@@ -201,7 +201,7 @@ impl ConfigBase {
     /// Deletes the native object.  Call this only when this handle owns it, i.e.
     /// for a value returned by a factory and not handed to wxWidgets; a
     /// wx-owned window or child is destroyed by wx.
-    pub fn delete(&self) {
+    pub unsafe fn delete(&self) {
         unsafe { sys::wxConfigBase_Delete(self.as_ptr()) }
     }
 
@@ -371,9 +371,9 @@ impl ConfigBase {
         unsafe { sys::wxConfigBase_WriteInteger(self.as_ptr(), key_wx.as_ptr(), value as c_int) != 0 }
     }
 
-    pub fn write_long(&self, key: impl AsRef<str>, value: i32) -> bool {
+    pub fn write_long(&self, key: impl AsRef<str>, value: c_long) -> bool {
         let key_wx = WxStr::new(key.as_ref());
-        unsafe { sys::wxConfigBase_WriteLong(self.as_ptr(), key_wx.as_ptr(), value as c_long) != 0 }
+        unsafe { sys::wxConfigBase_WriteLong(self.as_ptr(), key_wx.as_ptr(), value) != 0 }
     }
 
     pub fn write_string(&self, key: impl AsRef<str>, value: impl AsRef<str>) -> bool {

@@ -67,8 +67,8 @@ impl SearchCtrl {
         Self::from_raw(ptr)
     }
 
-    pub fn set_menu(&self, menu: &impl WxMenu) {
-        unsafe { sys::wxSearchCtrl_SetMenu(self.as_ptr(), menu.as_ptr()) }
+    pub fn set_menu(&self, menu: Option<&dyn WxMenu>) {
+        unsafe { sys::wxSearchCtrl_SetMenu(self.as_ptr(), menu.map_or(std::ptr::null_mut(), |handle| handle.as_ptr())) }
     }
 
     pub fn get_menu(&self) -> Option<Menu> {
@@ -127,8 +127,8 @@ impl SearchCtrl {
         take_string(unsafe { sys::wxTextEntry_GetValue(self.as_ptr()) })
     }
 
-    pub fn get_range(&self, from: i32, to: i32) -> String {
-        take_string(unsafe { sys::wxTextEntry_GetRange(self.as_ptr(), from as c_long, to as c_long) })
+    pub fn get_range(&self, from: c_long, to: c_long) -> String {
+        take_string(unsafe { sys::wxTextEntry_GetRange(self.as_ptr(), from, to) })
     }
 
     pub fn is_empty(&self) -> bool {
@@ -145,13 +145,13 @@ impl SearchCtrl {
         unsafe { sys::wxTextEntry_AppendText(self.as_ptr(), text_wx.as_ptr()) }
     }
 
-    pub fn replace(&self, from: i32, to: i32, value: impl AsRef<str>) {
+    pub fn replace(&self, from: c_long, to: c_long, value: impl AsRef<str>) {
         let value_wx = WxStr::new(value.as_ref());
-        unsafe { sys::wxTextEntry_Replace(self.as_ptr(), from as c_long, to as c_long, value_wx.as_ptr()) }
+        unsafe { sys::wxTextEntry_Replace(self.as_ptr(), from, to, value_wx.as_ptr()) }
     }
 
-    pub fn remove(&self, from: i32, to: i32) {
-        unsafe { sys::wxTextEntry_Remove(self.as_ptr(), from as c_long, to as c_long) }
+    pub fn remove(&self, from: c_long, to: c_long) {
+        unsafe { sys::wxTextEntry_Remove(self.as_ptr(), from, to) }
     }
 
     pub fn clear(&self) {
@@ -202,8 +202,8 @@ impl SearchCtrl {
         unsafe { sys::wxTextEntry_CanRedo(self.as_ptr()) != 0 }
     }
 
-    pub fn set_insertion_point(&self, pos: i32) {
-        unsafe { sys::wxTextEntry_SetInsertionPoint(self.as_ptr(), pos as c_long) }
+    pub fn set_insertion_point(&self, pos: c_long) {
+        unsafe { sys::wxTextEntry_SetInsertionPoint(self.as_ptr(), pos) }
     }
 
     pub fn set_insertion_point_end(&self) {
@@ -218,8 +218,8 @@ impl SearchCtrl {
         unsafe { sys::wxTextEntry_GetLastPosition(self.as_ptr()) as i64 }
     }
 
-    pub fn set_selection(&self, from: i32, to: i32) {
-        unsafe { sys::wxTextEntry_SetSelection(self.as_ptr(), from as c_long, to as c_long) }
+    pub fn set_selection(&self, from: c_long, to: c_long) {
+        unsafe { sys::wxTextEntry_SetSelection(self.as_ptr(), from, to) }
     }
 
     pub fn select_all(&self) {
@@ -293,6 +293,10 @@ impl SearchCtrl {
 
     pub fn auto_complete_completer(&self, completer: &impl WxTextCompleterSimple) -> bool {
         unsafe { sys::wxTextEntry_AutoCompleteCompleter(self.as_ptr(), completer.as_ptr()) != 0 }
+    }
+
+    pub fn set_completer(&self, completer: &impl WxTextCompleterSimple) {
+        unsafe { sys::wxTextEntry_SetCompleter(self.as_ptr(), completer.as_ptr()) }
     }
 
 }

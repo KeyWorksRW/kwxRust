@@ -57,8 +57,8 @@ impl RichTextEvent {
         unsafe { sys::wxRichTextEvent_GetPosition(self.as_ptr()) as i64 }
     }
 
-    pub fn set_position(&self, position: i32) {
-        unsafe { sys::wxRichTextEvent_SetPosition(self.as_ptr(), position as c_long) }
+    pub fn set_position(&self, position: c_long) {
+        unsafe { sys::wxRichTextEvent_SetPosition(self.as_ptr(), position) }
     }
 
     pub fn get_flags(&self) -> i32 {
@@ -99,8 +99,8 @@ impl RichTextEvent {
         unsafe { sys::wxRichTextEvent_GetRange(self.as_ptr(), start as *mut c_long, end as *mut c_long) }
     }
 
-    pub fn set_range(&self, start: i32, end: i32) {
-        unsafe { sys::wxRichTextEvent_SetRange(self.as_ptr(), start as c_long, end as c_long) }
+    pub fn set_range(&self, start: c_long, end: c_long) {
+        unsafe { sys::wxRichTextEvent_SetRange(self.as_ptr(), start, end) }
     }
 
     pub fn get_character(&self) -> i32 {

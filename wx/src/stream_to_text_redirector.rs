@@ -59,8 +59,13 @@ impl StreamToTextRedirector {
     /// Deletes the native object.  Call this only when this handle owns it, i.e.
     /// for a value returned by a factory and not handed to wxWidgets; a
     /// wx-owned window or child is destroyed by wx.
-    pub fn delete(&self) {
+    pub unsafe fn delete(&self) {
         unsafe { sys::wxStreamToTextRedirector_Delete(self.as_ptr()) }
+    }
+
+    pub fn write_string(&self, buffer: impl AsRef<str>, len: i32) {
+        let buffer_c = std::ffi::CString::new(buffer.as_ref()).unwrap_or_else(|_| std::ffi::CString::new("").unwrap());
+        unsafe { sys::wxStreamToTextRedirector_WriteString(self.as_ptr(), buffer_c.as_ptr(), len as c_int) }
     }
 
 }

@@ -61,8 +61,8 @@ impl RichTextStyleComboCtrl {
         Self::from_raw(ptr)
     }
 
-    pub fn new_full(parent: &impl WxWindow, id: i32, point: Point, size: Size, style: i32) -> Self {
-        let ptr = unsafe { sys::wxRichTextStyleComboCtrl_Create(parent.as_ptr(), id as c_int, point.x as c_int, point.y as c_int, size.width as c_int, size.height as c_int, style as c_long) };
+    pub fn new_full(parent: &impl WxWindow, id: i32, point: Point, size: Size, style: c_long) -> Self {
+        let ptr = unsafe { sys::wxRichTextStyleComboCtrl_Create(parent.as_ptr(), id as c_int, point.x as c_int, point.y as c_int, size.width as c_int, size.height as c_int, style) };
         assert!(!ptr.is_null(), "wxRichTextStyleComboCtrl_Create returned null");
         Self::from_raw(ptr)
     }
@@ -70,7 +70,7 @@ impl RichTextStyleComboCtrl {
     /// Deletes the native object.  Call this only when this handle owns it, i.e.
     /// for a value returned by a factory and not handed to wxWidgets; a
     /// wx-owned window or child is destroyed by wx.
-    pub fn delete(&self) {
+    pub unsafe fn delete(&self) {
         unsafe { sys::wxRichTextStyleComboCtrl_Delete(self.as_ptr()) }
     }
 

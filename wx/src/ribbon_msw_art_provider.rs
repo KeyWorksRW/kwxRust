@@ -61,8 +61,8 @@ impl RibbonMSWArtProvider {
         }
     }
 
-    pub fn set_flags(&self, flags: i32) {
-        unsafe { sys::wxRibbonMSWArtProvider_SetFlags(self.as_ptr(), flags as c_long) }
+    pub fn set_flags(&self, flags: c_long) {
+        unsafe { sys::wxRibbonMSWArtProvider_SetFlags(self.as_ptr(), flags) }
     }
 
     pub fn get_flags(&self) -> i64 {
@@ -135,8 +135,8 @@ impl RibbonMSWArtProvider {
         unsafe { sys::wxRibbonMSWArtProvider_DrawPageBackground(self.as_ptr(), dc.as_ptr(), wnd.as_ptr(), rect.x as c_int, rect.y as c_int, rect.width as c_int, rect.height as c_int) }
     }
 
-    pub fn draw_scroll_button(&self, dc: &impl WxDC, wnd: &impl WxWindow, rect: Rect, style: i32) {
-        unsafe { sys::wxRibbonMSWArtProvider_DrawScrollButton(self.as_ptr(), dc.as_ptr(), wnd.as_ptr(), rect.x as c_int, rect.y as c_int, rect.width as c_int, rect.height as c_int, style as c_long) }
+    pub fn draw_scroll_button(&self, dc: &impl WxDC, wnd: &impl WxWindow, rect: Rect, style: c_long) {
+        unsafe { sys::wxRibbonMSWArtProvider_DrawScrollButton(self.as_ptr(), dc.as_ptr(), wnd.as_ptr(), rect.x as c_int, rect.y as c_int, rect.width as c_int, rect.height as c_int, style) }
     }
 
     pub fn draw_panel_background(&self, dc: &impl WxDC, wnd: &impl WxRibbonPanel, rect: Rect) {
@@ -159,9 +159,9 @@ impl RibbonMSWArtProvider {
         unsafe { sys::wxRibbonMSWArtProvider_DrawButtonBarBackground(self.as_ptr(), dc.as_ptr(), wnd.as_ptr(), rect.x as c_int, rect.y as c_int, rect.width as c_int, rect.height as c_int) }
     }
 
-    pub fn draw_button_bar_button(&self, dc: &impl WxDC, wnd: &impl WxWindow, rect: Rect, kind: i32, state: i32, label: impl AsRef<str>, bitmap_large: &impl WxBitmap, bitmap_small: &impl WxBitmap) {
+    pub fn draw_button_bar_button(&self, dc: &impl WxDC, wnd: &impl WxWindow, rect: Rect, kind: i32, state: c_long, label: impl AsRef<str>, bitmap_large: &impl WxBitmap, bitmap_small: &impl WxBitmap) {
         let label_wx = WxStr::new(label.as_ref());
-        unsafe { sys::wxRibbonMSWArtProvider_DrawButtonBarButton(self.as_ptr(), dc.as_ptr(), wnd.as_ptr(), rect.x as c_int, rect.y as c_int, rect.width as c_int, rect.height as c_int, kind as c_int, state as c_long, label_wx.as_ptr(), bitmap_large.as_ptr(), bitmap_small.as_ptr()) }
+        unsafe { sys::wxRibbonMSWArtProvider_DrawButtonBarButton(self.as_ptr(), dc.as_ptr(), wnd.as_ptr(), rect.x as c_int, rect.y as c_int, rect.width as c_int, rect.height as c_int, kind as c_int, state, label_wx.as_ptr(), bitmap_large.as_ptr(), bitmap_small.as_ptr()) }
     }
 
     pub fn draw_tool_bar_background(&self, dc: &impl WxDC, wnd: &impl WxWindow, rect: Rect) {
@@ -172,8 +172,8 @@ impl RibbonMSWArtProvider {
         unsafe { sys::wxRibbonMSWArtProvider_DrawToolGroupBackground(self.as_ptr(), dc.as_ptr(), wnd.as_ptr(), rect.x as c_int, rect.y as c_int, rect.width as c_int, rect.height as c_int) }
     }
 
-    pub fn draw_tool(&self, dc: &impl WxDC, wnd: &impl WxWindow, rect: Rect, bitmap: &impl WxBitmap, kind: i32, state: i32) {
-        unsafe { sys::wxRibbonMSWArtProvider_DrawTool(self.as_ptr(), dc.as_ptr(), wnd.as_ptr(), rect.x as c_int, rect.y as c_int, rect.width as c_int, rect.height as c_int, bitmap.as_ptr(), kind as c_int, state as c_long) }
+    pub fn draw_tool(&self, dc: &impl WxDC, wnd: &impl WxWindow, rect: Rect, bitmap: &impl WxBitmap, kind: i32, state: c_long) {
+        unsafe { sys::wxRibbonMSWArtProvider_DrawTool(self.as_ptr(), dc.as_ptr(), wnd.as_ptr(), rect.x as c_int, rect.y as c_int, rect.width as c_int, rect.height as c_int, bitmap.as_ptr(), kind as c_int, state) }
     }
 
     pub fn draw_toggle_button(&self, dc: &impl WxDC, wnd: &impl WxRibbonBar, rect: Rect, mode: i32) {
@@ -194,8 +194,8 @@ impl RibbonMSWArtProvider {
         unsafe { sys::wxRibbonMSWArtProvider_GetBarTabWidth(self.as_ptr(), dc.as_ptr(), wnd.as_ptr(), label_wx.as_ptr(), bitmap.as_ptr(), ideal as *mut c_int, small_begin_need_separator as *mut c_int, small_must_have_separator as *mut c_int, minimum as *mut c_int) }
     }
 
-    pub fn get_scroll_button_minimum_size(&self, dc: &impl WxObject, wnd: &impl WxWindow, style: i32) -> Option<crate::size::Size> {
-        let ptr = unsafe { sys::wxRibbonMSWArtProvider_GetScrollButtonMinimumSize(self.as_ptr(), dc.as_ptr(), wnd.as_ptr(), style as c_long) };
+    pub fn get_scroll_button_minimum_size(&self, dc: &impl WxObject, wnd: &impl WxWindow, style: c_long) -> Option<crate::size::Size> {
+        let ptr = unsafe { sys::wxRibbonMSWArtProvider_GetScrollButtonMinimumSize(self.as_ptr(), dc.as_ptr(), wnd.as_ptr(), style) };
         if ptr.is_null() {
             None
         } else {

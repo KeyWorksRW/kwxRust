@@ -102,7 +102,7 @@ impl RegKey {
     /// Deletes the native object.  Call this only when this handle owns it, i.e.
     /// for a value returned by a factory and not handed to wxWidgets; a
     /// wx-owned window or child is destroyed by wx.
-    pub fn delete(&self) {
+    pub unsafe fn delete(&self) {
         unsafe { sys::wxRegKey_Delete(self.as_ptr()) }
     }
 
@@ -239,9 +239,9 @@ impl RegKey {
         unsafe { sys::wxRegKey_QueryValue2(self.as_ptr(), sz_value_wx.as_ptr(), str_value_wx.as_ptr(), raw as c_int) != 0 }
     }
 
-    pub fn set_value2(&self, sz_value: impl AsRef<str>, l_value: i32) -> bool {
+    pub fn set_value2(&self, sz_value: impl AsRef<str>, l_value: c_long) -> bool {
         let sz_value_wx = WxStr::new(sz_value.as_ref());
-        unsafe { sys::wxRegKey_SetValue2(self.as_ptr(), sz_value_wx.as_ptr(), l_value as c_long) != 0 }
+        unsafe { sys::wxRegKey_SetValue2(self.as_ptr(), sz_value_wx.as_ptr(), l_value) != 0 }
     }
 
     pub fn query_value3(&self, sz_value: impl AsRef<str>, pl_value: *mut i64) -> bool {
@@ -335,9 +335,9 @@ impl RegKey {
         unsafe { sys::wxRegKey_QueryValueSigned(self.as_ptr(), sz_value_wx.as_ptr(), pl_value as *mut c_long) != 0 }
     }
 
-    pub fn set_value_long(&self, sz_value: impl AsRef<str>, l_value: i32) -> bool {
+    pub fn set_value_long(&self, sz_value: impl AsRef<str>, l_value: c_long) -> bool {
         let sz_value_wx = WxStr::new(sz_value.as_ref());
-        unsafe { sys::wxRegKey_SetValueLong(self.as_ptr(), sz_value_wx.as_ptr(), l_value as c_long) != 0 }
+        unsafe { sys::wxRegKey_SetValueLong(self.as_ptr(), sz_value_wx.as_ptr(), l_value) != 0 }
     }
 
 }

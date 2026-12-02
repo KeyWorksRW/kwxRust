@@ -66,12 +66,12 @@ impl SymbolPickerDialog {
         Self::from_raw(ptr)
     }
 
-    pub fn new_full(symbol: impl AsRef<str>, font_name: impl AsRef<str>, normal_text_font: impl AsRef<str>, parent: &impl WxWindow, id: i32, caption: impl AsRef<str>, rect: Rect, style: i32) -> Self {
+    pub fn new_full(symbol: impl AsRef<str>, font_name: impl AsRef<str>, normal_text_font: impl AsRef<str>, parent: &impl WxWindow, id: i32, caption: impl AsRef<str>, rect: Rect, style: c_long) -> Self {
         let symbol_wx = WxStr::new(symbol.as_ref());
         let font_name_wx = WxStr::new(font_name.as_ref());
         let normal_text_font_wx = WxStr::new(normal_text_font.as_ref());
         let caption_wx = WxStr::new(caption.as_ref());
-        let ptr = unsafe { sys::wxSymbolPickerDialog_Create(symbol_wx.as_ptr(), font_name_wx.as_ptr(), normal_text_font_wx.as_ptr(), parent.as_ptr(), id as c_int, caption_wx.as_ptr(), rect.x as c_int, rect.y as c_int, rect.width as c_int, rect.height as c_int, style as c_long) };
+        let ptr = unsafe { sys::wxSymbolPickerDialog_Create(symbol_wx.as_ptr(), font_name_wx.as_ptr(), normal_text_font_wx.as_ptr(), parent.as_ptr(), id as c_int, caption_wx.as_ptr(), rect.x as c_int, rect.y as c_int, rect.width as c_int, rect.height as c_int, style) };
         assert!(!ptr.is_null(), "wxSymbolPickerDialog_Create returned null");
         Self::from_raw(ptr)
     }
@@ -79,7 +79,7 @@ impl SymbolPickerDialog {
     /// Deletes the native object.  Call this only when this handle owns it, i.e.
     /// for a value returned by a factory and not handed to wxWidgets; a
     /// wx-owned window or child is destroyed by wx.
-    pub fn delete(&self) {
+    pub unsafe fn delete(&self) {
         unsafe { sys::wxSymbolPickerDialog_Delete(self.as_ptr()) }
     }
 

@@ -90,8 +90,8 @@ impl FontPickerCtrl {
         Self::from_raw(ptr)
     }
 
-    pub fn new_full(parent: &impl WxWindow, id: i32, initial: &impl WxFont, x: i32, y: i32, width: i32, height: i32, style: i32) -> Self {
-        let ptr = unsafe { sys::wxFontPickerCtrl_Create(parent.as_ptr(), id as c_int, initial.as_ptr(), x as c_int, y as c_int, width as c_int, height as c_int, style as c_long) };
+    pub fn new_full(parent: &impl WxWindow, id: i32, initial: &impl WxFont, x: i32, y: i32, width: i32, height: i32, style: c_long) -> Self {
+        let ptr = unsafe { sys::wxFontPickerCtrl_Create(parent.as_ptr(), id as c_int, initial.as_ptr(), x as c_int, y as c_int, width as c_int, height as c_int, style) };
         assert!(!ptr.is_null(), "wxFontPickerCtrl_Create returned null");
         Self::from_raw(ptr)
     }

@@ -106,8 +106,8 @@ impl View {
         unsafe { sys::wxView_OnClose(self.as_ptr(), delete_window as c_int) != 0 }
     }
 
-    pub fn on_create(&self, document: &impl WxDocument, flags: i32) -> bool {
-        unsafe { sys::wxView_OnCreate(self.as_ptr(), document.as_ptr(), flags as c_long) != 0 }
+    pub fn on_create(&self, document: &impl WxDocument, flags: c_long) -> bool {
+        unsafe { sys::wxView_OnCreate(self.as_ptr(), document.as_ptr(), flags) != 0 }
     }
 
     pub fn on_update(&self, sender: &impl WxView, hint: &impl WxObject) {
@@ -167,7 +167,7 @@ impl View {
     /// Deletes the native object.  Call this only when this handle owns it, i.e.
     /// for a value returned by a factory and not handed to wxWidgets; a
     /// wx-owned window or child is destroyed by wx.
-    pub fn delete(&self) {
+    pub unsafe fn delete(&self) {
         unsafe { sys::kwxView_Delete(self.as_ptr()) }
     }
 

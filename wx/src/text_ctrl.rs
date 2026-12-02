@@ -59,16 +59,16 @@ impl TextCtrl {
         unsafe { sys::wxTextCtrl_EmulateKeyPress(self.as_ptr(), keyevent.as_ptr()) as i32 }
     }
 
-    pub fn get_range(&self, from: i32, to_pos: i32) -> String {
-        take_string(unsafe { sys::wxTextCtrl_GetRange(self.as_ptr(), from as c_long, to_pos as c_long) })
+    pub fn get_range(&self, from: c_long, to_pos: c_long) -> String {
+        take_string(unsafe { sys::wxTextCtrl_GetRange(self.as_ptr(), from, to_pos) })
     }
 
     pub fn get_string_selection(&self) -> String {
         take_string(unsafe { sys::wxTextCtrl_GetStringSelection(self.as_ptr()) })
     }
 
-    pub fn position_to_coords(&self, pos: i32) -> Option<crate::point::Point> {
-        let ptr = unsafe { sys::wxTextCtrl_PositionToCoords(self.as_ptr(), pos as c_long) };
+    pub fn position_to_coords(&self, pos: c_long) -> Option<crate::point::Point> {
+        let ptr = unsafe { sys::wxTextCtrl_PositionToCoords(self.as_ptr(), pos) };
         if ptr.is_null() {
             None
         } else {
@@ -178,9 +178,9 @@ impl TextCtrl {
         Self::from_raw(ptr)
     }
 
-    pub fn new_full(parent: &impl WxWindow, id: i32, text: impl AsRef<str>, rect: Rect, style: i32) -> Self {
+    pub fn new_full(parent: &impl WxWindow, id: i32, text: impl AsRef<str>, rect: Rect, style: c_long) -> Self {
         let text_wx = WxStr::new(text.as_ref());
-        let ptr = unsafe { sys::wxTextCtrl_Create(parent.as_ptr(), id as c_int, text_wx.as_ptr(), rect.x as c_int, rect.y as c_int, rect.width as c_int, rect.height as c_int, style as c_long) };
+        let ptr = unsafe { sys::wxTextCtrl_Create(parent.as_ptr(), id as c_int, text_wx.as_ptr(), rect.x as c_int, rect.y as c_int, rect.width as c_int, rect.height as c_int, style) };
         assert!(!ptr.is_null(), "wxTextCtrl_Create returned null");
         Self::from_raw(ptr)
     }
@@ -201,12 +201,12 @@ impl TextCtrl {
         unsafe { sys::wxTextCtrl_GetLastPosition(self.as_ptr()) as i64 }
     }
 
-    pub fn get_line_length(&self, line_no: i32) -> i32 {
-        unsafe { sys::wxTextCtrl_GetLineLength(self.as_ptr(), line_no as c_long) as i32 }
+    pub fn get_line_length(&self, line_no: c_long) -> i32 {
+        unsafe { sys::wxTextCtrl_GetLineLength(self.as_ptr(), line_no) as i32 }
     }
 
-    pub fn get_line_text(&self, line_no: i32) -> String {
-        take_string(unsafe { sys::wxTextCtrl_GetLineText(self.as_ptr(), line_no as c_long) })
+    pub fn get_line_text(&self, line_no: c_long) -> String {
+        take_string(unsafe { sys::wxTextCtrl_GetLineText(self.as_ptr(), line_no) })
     }
 
     pub fn get_number_of_lines(&self) -> i32 {
@@ -238,21 +238,21 @@ impl TextCtrl {
         unsafe { sys::wxTextCtrl_Paste(self.as_ptr()) }
     }
 
-    pub fn position_to_xy(&self, pos: i32, x: *mut c_long, y: *mut c_long) -> i32 {
-        unsafe { sys::wxTextCtrl_PositionToXY(self.as_ptr(), pos as c_long, x, y) as i32 }
+    pub fn position_to_xy(&self, pos: c_long, x: *mut c_long, y: *mut c_long) -> i32 {
+        unsafe { sys::wxTextCtrl_PositionToXY(self.as_ptr(), pos, x, y) as i32 }
     }
 
     pub fn redo(&self) {
         unsafe { sys::wxTextCtrl_Redo(self.as_ptr()) }
     }
 
-    pub fn remove(&self, from: i32, to_pos: i32) {
-        unsafe { sys::wxTextCtrl_Remove(self.as_ptr(), from as c_long, to_pos as c_long) }
+    pub fn remove(&self, from: c_long, to_pos: c_long) {
+        unsafe { sys::wxTextCtrl_Remove(self.as_ptr(), from, to_pos) }
     }
 
-    pub fn replace(&self, from: i32, to_pos: i32, value: impl AsRef<str>) {
+    pub fn replace(&self, from: c_long, to_pos: c_long, value: impl AsRef<str>) {
         let value_wx = WxStr::new(value.as_ref());
-        unsafe { sys::wxTextCtrl_Replace(self.as_ptr(), from as c_long, to_pos as c_long, value_wx.as_ptr()) }
+        unsafe { sys::wxTextCtrl_Replace(self.as_ptr(), from, to_pos, value_wx.as_ptr()) }
     }
 
     pub fn save_file(&self, file: impl AsRef<str>, file_type: i32) -> bool {
@@ -293,32 +293,32 @@ impl TextCtrl {
         }
     }
 
-    pub fn get_style(&self, position: i32, style: &impl WxTextAttr) -> bool {
-        unsafe { sys::wxTextCtrl_GetStyle(self.as_ptr(), position as c_long, style.as_ptr()) != 0 }
+    pub fn get_style(&self, position: c_long, style: &impl WxTextAttr) -> bool {
+        unsafe { sys::wxTextCtrl_GetStyle(self.as_ptr(), position, style.as_ptr()) != 0 }
     }
 
     pub fn set_default_style(&self, style: &impl WxTextAttr) -> bool {
         unsafe { sys::wxTextCtrl_SetDefaultStyle(self.as_ptr(), style.as_ptr()) != 0 }
     }
 
-    pub fn set_max_length(&self, len: i32) {
-        unsafe { sys::wxTextCtrl_SetMaxLength(self.as_ptr(), len as c_long) }
+    pub fn set_max_length(&self, len: c_long) {
+        unsafe { sys::wxTextCtrl_SetMaxLength(self.as_ptr(), len) }
     }
 
-    pub fn set_style(&self, start: i32, end: i32, style: &impl WxTextAttr) -> bool {
-        unsafe { sys::wxTextCtrl_SetStyle(self.as_ptr(), start as c_long, end as c_long, style.as_ptr()) != 0 }
+    pub fn set_style(&self, start: c_long, end: c_long, style: &impl WxTextAttr) -> bool {
+        unsafe { sys::wxTextCtrl_SetStyle(self.as_ptr(), start, end, style.as_ptr()) != 0 }
     }
 
-    pub fn set_insertion_point(&self, pos: i32) {
-        unsafe { sys::wxTextCtrl_SetInsertionPoint(self.as_ptr(), pos as c_long) }
+    pub fn set_insertion_point(&self, pos: c_long) {
+        unsafe { sys::wxTextCtrl_SetInsertionPoint(self.as_ptr(), pos) }
     }
 
     pub fn set_insertion_point_end(&self) {
         unsafe { sys::wxTextCtrl_SetInsertionPointEnd(self.as_ptr()) }
     }
 
-    pub fn set_selection(&self, from: i32, to_pos: i32) {
-        unsafe { sys::wxTextCtrl_SetSelection(self.as_ptr(), from as c_long, to_pos as c_long) }
+    pub fn set_selection(&self, from: c_long, to_pos: c_long) {
+        unsafe { sys::wxTextCtrl_SetSelection(self.as_ptr(), from, to_pos) }
     }
 
     pub fn set_value(&self, value: impl AsRef<str>) {
@@ -326,8 +326,8 @@ impl TextCtrl {
         unsafe { sys::wxTextCtrl_SetValue(self.as_ptr(), value_wx.as_ptr()) }
     }
 
-    pub fn show_position(&self, pos: i32) {
-        unsafe { sys::wxTextCtrl_ShowPosition(self.as_ptr(), pos as c_long) }
+    pub fn show_position(&self, pos: c_long) {
+        unsafe { sys::wxTextCtrl_ShowPosition(self.as_ptr(), pos) }
     }
 
     pub fn undo(&self) {
@@ -410,6 +410,10 @@ impl TextCtrl {
 
     pub fn auto_complete_completer(&self, completer: &impl WxTextCompleterSimple) -> bool {
         unsafe { sys::wxTextEntry_AutoCompleteCompleter(self.as_ptr(), completer.as_ptr()) != 0 }
+    }
+
+    pub fn set_completer(&self, completer: &impl WxTextCompleterSimple) {
+        unsafe { sys::wxTextEntry_SetCompleter(self.as_ptr(), completer.as_ptr()) }
     }
 
 }

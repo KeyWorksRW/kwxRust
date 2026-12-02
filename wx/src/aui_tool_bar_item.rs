@@ -72,7 +72,7 @@ impl AuiToolBarItem {
     /// Deletes the native object.  Call this only when this handle owns it, i.e.
     /// for a value returned by a factory and not handed to wxWidgets; a
     /// wx-owned window or child is destroyed by wx.
-    pub fn delete(&self) {
+    pub unsafe fn delete(&self) {
         unsafe { sys::wxAuiToolBarItem_Delete(self.as_ptr()) }
     }
 
@@ -243,8 +243,8 @@ impl AuiToolBarItem {
         unsafe { sys::wxAuiToolBarItem_IsSticky(self.as_ptr()) != 0 }
     }
 
-    pub fn set_user_data(&self, user_data: i32) {
-        unsafe { sys::wxAuiToolBarItem_SetUserData(self.as_ptr(), user_data as c_long) }
+    pub fn set_user_data(&self, user_data: c_long) {
+        unsafe { sys::wxAuiToolBarItem_SetUserData(self.as_ptr(), user_data) }
     }
 
     pub fn get_user_data(&self) -> i64 {

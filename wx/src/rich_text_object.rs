@@ -116,8 +116,8 @@ impl RichTextObject {
         unsafe { sys::wxRichTextObject_GetRange(self.as_ptr(), start as *mut c_long, end as *mut c_long) }
     }
 
-    pub fn set_range(&self, start: i32, end: i32) {
-        unsafe { sys::wxRichTextObject_SetRange(self.as_ptr(), start as c_long, end as c_long) }
+    pub fn set_range(&self, start: c_long, end: c_long) {
+        unsafe { sys::wxRichTextObject_SetRange(self.as_ptr(), start, end) }
     }
 
     pub fn get_attributes(&self, attr: &impl WxRichTextAttr) {
@@ -137,8 +137,8 @@ impl RichTextObject {
         unsafe { sys::wxRichTextObject_SetName(self.as_ptr(), name_wx.as_ptr()) }
     }
 
-    pub fn get_text_for_range(&self, start: i32, end: i32) -> String {
-        take_string(unsafe { sys::wxRichTextObject_GetTextForRange(self.as_ptr(), start as c_long, end as c_long) })
+    pub fn get_text_for_range(&self, start: c_long, end: c_long) -> String {
+        take_string(unsafe { sys::wxRichTextObject_GetTextForRange(self.as_ptr(), start, end) })
     }
 
     pub fn is_composite(&self) -> bool {
@@ -164,7 +164,7 @@ impl RichTextObject {
     /// Deletes the native object.  Call this only when this handle owns it, i.e.
     /// for a value returned by a factory and not handed to wxWidgets; a
     /// wx-owned window or child is destroyed by wx.
-    pub fn delete(&self) {
+    pub unsafe fn delete(&self) {
         unsafe { sys::wxRichTextObject_Delete(self.as_ptr()) }
     }
 
@@ -224,8 +224,8 @@ impl RichTextObject {
         unsafe { sys::wxRichTextObject_AcceptsFocus(self.as_ptr()) != 0 }
     }
 
-    pub fn calculate_range(&self, start: i32, end: *mut i64) {
-        unsafe { sys::wxRichTextObject_CalculateRange(self.as_ptr(), start as c_long, end as *mut c_long) }
+    pub fn calculate_range(&self, start: c_long, end: *mut i64) {
+        unsafe { sys::wxRichTextObject_CalculateRange(self.as_ptr(), start, end as *mut c_long) }
     }
 
     pub fn can_edit_properties(&self) -> bool {

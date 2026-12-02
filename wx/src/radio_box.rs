@@ -175,6 +175,11 @@ impl RadioBox {
         unsafe { sys::wxRadioBox_GetCount(self.as_ptr()) as i32 }
     }
 
+    pub fn set_string(&self, item: i32, label: impl AsRef<str>) {
+        let label_wx = WxStr::new(label.as_ref());
+        unsafe { sys::wxRadioBox_SetString(self.as_ptr(), item as c_int, label_wx.as_ptr()) }
+    }
+
     pub fn is_empty(&self) -> bool {
         unsafe { sys::wxItemContainerImmutable_IsEmpty(self.as_ptr()) != 0 }
     }
@@ -190,11 +195,6 @@ impl RadioBox {
         } else {
             Some(ArrayString::from_raw(ptr))
         }
-    }
-
-    pub fn set_string(&self, n: u32, text: impl AsRef<str>) {
-        let text_wx = WxStr::new(text.as_ref());
-        unsafe { sys::wxItemContainerImmutable_SetString(self.as_ptr(), n as c_uint, text_wx.as_ptr()) }
     }
 
     pub fn select(&self, n: i32) {

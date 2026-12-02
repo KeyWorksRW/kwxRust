@@ -80,7 +80,7 @@ impl RibbonArtProvider {
     /// Deletes the native object.  Call this only when this handle owns it, i.e.
     /// for a value returned by a factory and not handed to wxWidgets; a
     /// wx-owned window or child is destroyed by wx.
-    pub fn delete(&self) {
+    pub unsafe fn delete(&self) {
         unsafe { sys::wxRibbonArtProvider_Delete(self.as_ptr()) }
     }
 
@@ -118,8 +118,8 @@ impl RibbonArtProvider {
         unsafe { sys::wxRibbonArtProvider_GetMetric(self.as_ptr(), id as c_int) as i32 }
     }
 
-    pub fn set_flags(&self, flags: i32) {
-        unsafe { sys::wxRibbonArtProvider_SetFlags(self.as_ptr(), flags as c_long) }
+    pub fn set_flags(&self, flags: c_long) {
+        unsafe { sys::wxRibbonArtProvider_SetFlags(self.as_ptr(), flags) }
     }
 
     pub fn set_metric(&self, id: i32, new_value: i32) {

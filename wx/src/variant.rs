@@ -64,9 +64,9 @@ impl Variant {
         unsafe { sys::wxVariant_GetReal(self.as_ptr()) as f64 }
     }
 
-    pub fn create_from_long(value: i32, name: impl AsRef<str>) -> Self {
+    pub fn create_from_long(value: c_long, name: impl AsRef<str>) -> Self {
         let name_wx = WxStr::new(name.as_ref());
-        let ptr = unsafe { sys::wxVariant_CreateFromLong(value as c_long, name_wx.as_ptr()) };
+        let ptr = unsafe { sys::wxVariant_CreateFromLong(value, name_wx.as_ptr()) };
         assert!(!ptr.is_null(), "wxVariant_CreateFromLong returned null");
         Self::from_raw(ptr)
     }
@@ -175,8 +175,8 @@ impl Variant {
         unsafe { sys::wxVariant_SetBool(self.as_ptr(), value as c_int) }
     }
 
-    pub fn set_long(&self, value: i32) {
-        unsafe { sys::wxVariant_SetLong(self.as_ptr(), value as c_long) }
+    pub fn set_long(&self, value: c_long) {
+        unsafe { sys::wxVariant_SetLong(self.as_ptr(), value) }
     }
 
     pub fn set_double(&self, value: f64) {
@@ -363,7 +363,7 @@ impl Variant {
     /// Deletes the native object.  Call this only when this handle owns it, i.e.
     /// for a value returned by a factory and not handed to wxWidgets; a
     /// wx-owned window or child is destroyed by wx.
-    pub fn delete(&self) {
+    pub unsafe fn delete(&self) {
         unsafe { sys::wxVariant_Delete(self.as_ptr()) }
     }
 

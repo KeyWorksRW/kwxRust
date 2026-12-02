@@ -155,28 +155,28 @@ impl RichTextCtrl {
         unsafe { sys::wxRichTextCtrl_GetSelectionRange(self.as_ptr(), start as *mut c_long, end as *mut c_long) }
     }
 
-    pub fn set_selection_range(&self, start: i32, end: i32) {
-        unsafe { sys::wxRichTextCtrl_SetSelectionRange(self.as_ptr(), start as c_long, end as c_long) }
+    pub fn set_selection_range(&self, start: c_long, end: c_long) {
+        unsafe { sys::wxRichTextCtrl_SetSelectionRange(self.as_ptr(), start, end) }
     }
 
     pub fn get_internal_selection_range(&self, start: *mut i64, end: *mut i64) {
         unsafe { sys::wxRichTextCtrl_GetInternalSelectionRange(self.as_ptr(), start as *mut c_long, end as *mut c_long) }
     }
 
-    pub fn set_internal_selection_range(&self, start: i32, end: i32) {
-        unsafe { sys::wxRichTextCtrl_SetInternalSelectionRange(self.as_ptr(), start as c_long, end as c_long) }
+    pub fn set_internal_selection_range(&self, start: c_long, end: c_long) {
+        unsafe { sys::wxRichTextCtrl_SetInternalSelectionRange(self.as_ptr(), start, end) }
     }
 
-    pub fn select_word(&self, position: i32) -> bool {
-        unsafe { sys::wxRichTextCtrl_SelectWord(self.as_ptr(), position as c_long) != 0 }
+    pub fn select_word(&self, position: c_long) -> bool {
+        unsafe { sys::wxRichTextCtrl_SelectWord(self.as_ptr(), position) != 0 }
     }
 
     pub fn get_delayed_layout_threshold(&self) -> i64 {
         unsafe { sys::wxRichTextCtrl_GetDelayedLayoutThreshold(self.as_ptr()) as i64 }
     }
 
-    pub fn set_delayed_layout_threshold(&self, threshold: i32) {
-        unsafe { sys::wxRichTextCtrl_SetDelayedLayoutThreshold(self.as_ptr(), threshold as c_long) }
+    pub fn set_delayed_layout_threshold(&self, threshold: c_long) {
+        unsafe { sys::wxRichTextCtrl_SetDelayedLayoutThreshold(self.as_ptr(), threshold) }
     }
 
     pub fn get_full_layout_required(&self) -> bool {
@@ -191,8 +191,8 @@ impl RichTextCtrl {
         unsafe { sys::wxRichTextCtrl_GetFullLayoutSavedPosition(self.as_ptr()) as i64 }
     }
 
-    pub fn set_full_layout_saved_position(&self, position: i32) {
-        unsafe { sys::wxRichTextCtrl_SetFullLayoutSavedPosition(self.as_ptr(), position as c_long) }
+    pub fn set_full_layout_saved_position(&self, position: c_long) {
+        unsafe { sys::wxRichTextCtrl_SetFullLayoutSavedPosition(self.as_ptr(), position) }
     }
 
     pub fn get_caret_at_line_start(&self) -> bool {
@@ -314,20 +314,20 @@ impl RichTextCtrl {
         unsafe { sys::wxRichTextCtrl_WriteImageBlock(self.as_ptr(), image_block.as_ptr(), text_attr.as_ptr()) != 0 }
     }
 
-    pub fn delete_range(&self, start: i32, end: i32) -> bool {
-        unsafe { sys::wxRichTextCtrl_DeleteRange(self.as_ptr(), start as c_long, end as c_long) != 0 }
+    pub fn delete_range(&self, start: c_long, end: c_long) -> bool {
+        unsafe { sys::wxRichTextCtrl_DeleteRange(self.as_ptr(), start, end) != 0 }
     }
 
-    pub fn set_style_ex(&self, start: i32, end: i32, style: &impl WxRichTextAttr, flags: i32) -> bool {
-        unsafe { sys::wxRichTextCtrl_SetStyleEx(self.as_ptr(), start as c_long, end as c_long, style.as_ptr(), flags as c_int) != 0 }
+    pub fn set_style_ex(&self, start: c_long, end: c_long, style: &impl WxRichTextAttr, flags: i32) -> bool {
+        unsafe { sys::wxRichTextCtrl_SetStyleEx(self.as_ptr(), start, end, style.as_ptr(), flags as c_int) != 0 }
     }
 
-    pub fn get_uncombined_style(&self, position: i32, style: &impl WxRichTextAttr) -> bool {
-        unsafe { sys::wxRichTextCtrl_GetUncombinedStyle(self.as_ptr(), position as c_long, style.as_ptr()) != 0 }
+    pub fn get_uncombined_style(&self, position: c_long, style: &impl WxRichTextAttr) -> bool {
+        unsafe { sys::wxRichTextCtrl_GetUncombinedStyle(self.as_ptr(), position, style.as_ptr()) != 0 }
     }
 
-    pub fn get_style_for_range(&self, start: i32, end: i32, style: &impl WxRichTextAttr) -> bool {
-        unsafe { sys::wxRichTextCtrl_GetStyleForRange(self.as_ptr(), start as c_long, end as c_long, style.as_ptr()) != 0 }
+    pub fn get_style_for_range(&self, start: c_long, end: c_long, style: &impl WxRichTextAttr) -> bool {
+        unsafe { sys::wxRichTextCtrl_GetStyleForRange(self.as_ptr(), start, end, style.as_ptr()) != 0 }
     }
 
     pub fn begin_style(&self, style: &impl WxRichTextAttr) -> bool {
@@ -369,31 +369,31 @@ impl RichTextCtrl {
         unsafe { sys::wxRichTextCtrl_EndListStyle(self.as_ptr()) != 0 }
     }
 
-    pub fn set_list_style(&self, start: i32, end: i32, def_name: impl AsRef<str>, flags: i32, start_from: i32, specified_level: i32) -> bool {
+    pub fn set_list_style(&self, start: c_long, end: c_long, def_name: impl AsRef<str>, flags: i32, start_from: i32, specified_level: i32) -> bool {
         let def_name_wx = WxStr::new(def_name.as_ref());
-        unsafe { sys::wxRichTextCtrl_SetListStyle(self.as_ptr(), start as c_long, end as c_long, def_name_wx.as_ptr(), flags as c_int, start_from as c_int, specified_level as c_int) != 0 }
+        unsafe { sys::wxRichTextCtrl_SetListStyle(self.as_ptr(), start, end, def_name_wx.as_ptr(), flags as c_int, start_from as c_int, specified_level as c_int) != 0 }
     }
 
-    pub fn clear_list_style(&self, start: i32, end: i32, flags: i32) -> bool {
-        unsafe { sys::wxRichTextCtrl_ClearListStyle(self.as_ptr(), start as c_long, end as c_long, flags as c_int) != 0 }
+    pub fn clear_list_style(&self, start: c_long, end: c_long, flags: i32) -> bool {
+        unsafe { sys::wxRichTextCtrl_ClearListStyle(self.as_ptr(), start, end, flags as c_int) != 0 }
     }
 
-    pub fn number_list(&self, start: i32, end: i32, def_name: impl AsRef<str>, flags: i32, start_from: i32, specified_level: i32) -> bool {
+    pub fn number_list(&self, start: c_long, end: c_long, def_name: impl AsRef<str>, flags: i32, start_from: i32, specified_level: i32) -> bool {
         let def_name_wx = WxStr::new(def_name.as_ref());
-        unsafe { sys::wxRichTextCtrl_NumberList(self.as_ptr(), start as c_long, end as c_long, def_name_wx.as_ptr(), flags as c_int, start_from as c_int, specified_level as c_int) != 0 }
+        unsafe { sys::wxRichTextCtrl_NumberList(self.as_ptr(), start, end, def_name_wx.as_ptr(), flags as c_int, start_from as c_int, specified_level as c_int) != 0 }
     }
 
-    pub fn promote_list(&self, promote_by: i32, start: i32, end: i32, def_name: impl AsRef<str>, flags: i32, specified_level: i32) -> bool {
+    pub fn promote_list(&self, promote_by: i32, start: c_long, end: c_long, def_name: impl AsRef<str>, flags: i32, specified_level: i32) -> bool {
         let def_name_wx = WxStr::new(def_name.as_ref());
-        unsafe { sys::wxRichTextCtrl_PromoteList(self.as_ptr(), promote_by as c_int, start as c_long, end as c_long, def_name_wx.as_ptr(), flags as c_int, specified_level as c_int) != 0 }
+        unsafe { sys::wxRichTextCtrl_PromoteList(self.as_ptr(), promote_by as c_int, start, end, def_name_wx.as_ptr(), flags as c_int, specified_level as c_int) != 0 }
     }
 
     pub fn apply_style(&self, def: &impl WxRichTextStyleDefinition) -> bool {
         unsafe { sys::wxRichTextCtrl_ApplyStyle(self.as_ptr(), def.as_ptr()) != 0 }
     }
 
-    pub fn move_caret(&self, position: i32, show_at_line_start: bool) -> bool {
-        unsafe { sys::wxRichTextCtrl_MoveCaret(self.as_ptr(), position as c_long, show_at_line_start as c_int) != 0 }
+    pub fn move_caret(&self, position: c_long, show_at_line_start: bool) -> bool {
+        unsafe { sys::wxRichTextCtrl_MoveCaret(self.as_ptr(), position, show_at_line_start as c_int) != 0 }
     }
 
     pub fn move_right(&self, no_positions: i32, flags: i32) -> bool {
@@ -517,8 +517,8 @@ impl RichTextCtrl {
         unsafe { sys::wxRichTextCtrl_GetSelectionAnchor(self.as_ptr()) as i64 }
     }
 
-    pub fn set_selection_anchor(&self, anchor: i32) {
-        unsafe { sys::wxRichTextCtrl_SetSelectionAnchor(self.as_ptr(), anchor as c_long) }
+    pub fn set_selection_anchor(&self, anchor: c_long) {
+        unsafe { sys::wxRichTextCtrl_SetSelectionAnchor(self.as_ptr(), anchor) }
     }
 
     pub fn get_selection_anchor_object(&self) -> Option<RichTextObject> {
@@ -546,12 +546,12 @@ impl RichTextCtrl {
         unsafe { sys::wxRichTextCtrl_HitTest(self.as_ptr(), point.x as c_int, point.y as c_int, position as *mut c_long) as i32 }
     }
 
-    pub fn set_caret_position(&self, position: i32, show_at_line_start: bool) {
-        unsafe { sys::wxRichTextCtrl_SetCaretPosition(self.as_ptr(), position as c_long, show_at_line_start as c_int) }
+    pub fn set_caret_position(&self, position: c_long, show_at_line_start: bool) {
+        unsafe { sys::wxRichTextCtrl_SetCaretPosition(self.as_ptr(), position, show_at_line_start as c_int) }
     }
 
-    pub fn get_adjusted_caret_position(&self, caret_position: i32) -> i64 {
-        unsafe { sys::wxRichTextCtrl_GetAdjustedCaretPosition(self.as_ptr(), caret_position as c_long) as i64 }
+    pub fn get_adjusted_caret_position(&self, caret_position: c_long) -> i64 {
+        unsafe { sys::wxRichTextCtrl_GetAdjustedCaretPosition(self.as_ptr(), caret_position) as i64 }
     }
 
     pub fn get_caret_position(&self) -> i64 {
@@ -566,8 +566,8 @@ impl RichTextCtrl {
         unsafe { sys::wxRichTextCtrl_FindNextWordPosition(self.as_ptr(), direction as c_int) as i64 }
     }
 
-    pub fn is_position_visible(&self, position: i32) -> bool {
-        unsafe { sys::wxRichTextCtrl_IsPositionVisible(self.as_ptr(), position as c_long) != 0 }
+    pub fn is_position_visible(&self, position: c_long) -> bool {
+        unsafe { sys::wxRichTextCtrl_IsPositionVisible(self.as_ptr(), position) != 0 }
     }
 
     pub fn get_first_visible_position(&self) -> i64 {
@@ -706,8 +706,8 @@ impl RichTextCtrl {
         unsafe { sys::wxRichTextCtrl_GetCaretPositionForDefaultStyle(self.as_ptr()) as i64 }
     }
 
-    pub fn set_caret_position_for_default_style(&self, pos: i32) {
-        unsafe { sys::wxRichTextCtrl_SetCaretPositionForDefaultStyle(self.as_ptr(), pos as c_long) }
+    pub fn set_caret_position_for_default_style(&self, pos: c_long) {
+        unsafe { sys::wxRichTextCtrl_SetCaretPositionForDefaultStyle(self.as_ptr(), pos) }
     }
 
     pub fn is_default_style_showing(&self) -> bool {
@@ -738,20 +738,20 @@ impl RichTextCtrl {
         unsafe { sys::wxRichTextCtrl_RequestDelayedImageProcessing(self.as_ptr()) }
     }
 
-    pub fn get_visible_line_for_caret_position(&self, caret_position: i32) -> *mut c_void {
-        unsafe { sys::wxRichTextCtrl_GetVisibleLineForCaretPosition(self.as_ptr(), caret_position as c_long) }
+    pub fn get_visible_line_for_caret_position(&self, caret_position: c_long) -> *mut c_void {
+        unsafe { sys::wxRichTextCtrl_GetVisibleLineForCaretPosition(self.as_ptr(), caret_position) }
     }
 
-    pub fn move_caret_back(&self, old_position: i32) {
-        unsafe { sys::wxRichTextCtrl_MoveCaretBack(self.as_ptr(), old_position as c_long) }
+    pub fn move_caret_back(&self, old_position: c_long) {
+        unsafe { sys::wxRichTextCtrl_MoveCaretBack(self.as_ptr(), old_position) }
     }
 
-    pub fn move_caret_forward(&self, old_position: i32) {
-        unsafe { sys::wxRichTextCtrl_MoveCaretForward(self.as_ptr(), old_position as c_long) }
+    pub fn move_caret_forward(&self, old_position: c_long) {
+        unsafe { sys::wxRichTextCtrl_MoveCaretForward(self.as_ptr(), old_position) }
     }
 
-    pub fn position_to_coords(&self, pos: i32) -> Option<crate::point::Point> {
-        let ptr = unsafe { sys::wxRichTextCtrl_PositionToCoords(self.as_ptr(), pos as c_long) };
+    pub fn position_to_coords(&self, pos: c_long) -> Option<crate::point::Point> {
+        let ptr = unsafe { sys::wxRichTextCtrl_PositionToCoords(self.as_ptr(), pos) };
         if ptr.is_null() {
             None
         } else {
@@ -792,8 +792,8 @@ impl RichTextCtrl {
         unsafe { sys::wxRichTextCtrl_DeleteSelectedContent(self.as_ptr(), new_pos as *mut c_long) != 0 }
     }
 
-    pub fn extend_selection(&self, old_position: i32, new_position: i32, flags: i32) -> bool {
-        unsafe { sys::wxRichTextCtrl_ExtendSelection(self.as_ptr(), old_position as c_long, new_position as c_long, flags as c_int) != 0 }
+    pub fn extend_selection(&self, old_position: c_long, new_position: c_long, flags: i32) -> bool {
+        unsafe { sys::wxRichTextCtrl_ExtendSelection(self.as_ptr(), old_position, new_position, flags as c_int) != 0 }
     }
 
     pub fn keyboard_navigate(&self, key_code: i32, flags: i32) -> bool {
@@ -873,16 +873,16 @@ impl RichTextCtrl {
         unsafe { sys::wxRichTextCtrl_SetValue(self.as_ptr(), value_wx.as_ptr()) }
     }
 
-    pub fn get_range(&self, from: i32, to_pos: i32) -> String {
-        take_string(unsafe { sys::wxRichTextCtrl_GetRange(self.as_ptr(), from as c_long, to_pos as c_long) })
+    pub fn get_range(&self, from: c_long, to_pos: c_long) -> String {
+        take_string(unsafe { sys::wxRichTextCtrl_GetRange(self.as_ptr(), from, to_pos) })
     }
 
-    pub fn get_line_length(&self, line_no: i32) -> i32 {
-        unsafe { sys::wxRichTextCtrl_GetLineLength(self.as_ptr(), line_no as c_long) as i32 }
+    pub fn get_line_length(&self, line_no: c_long) -> i32 {
+        unsafe { sys::wxRichTextCtrl_GetLineLength(self.as_ptr(), line_no) as i32 }
     }
 
-    pub fn get_line_text(&self, line_no: i32) -> String {
-        take_string(unsafe { sys::wxRichTextCtrl_GetLineText(self.as_ptr(), line_no as c_long) })
+    pub fn get_line_text(&self, line_no: c_long) -> String {
+        take_string(unsafe { sys::wxRichTextCtrl_GetLineText(self.as_ptr(), line_no) })
     }
 
     pub fn get_number_of_lines(&self) -> i32 {
@@ -913,8 +913,8 @@ impl RichTextCtrl {
         unsafe { sys::wxRichTextCtrl_GetSelection(self.as_ptr(), from as *mut c_long, to as *mut c_long) }
     }
 
-    pub fn set_selection(&self, from: i32, to_pos: i32) {
-        unsafe { sys::wxRichTextCtrl_SetSelection(self.as_ptr(), from as c_long, to_pos as c_long) }
+    pub fn set_selection(&self, from: c_long, to_pos: c_long) {
+        unsafe { sys::wxRichTextCtrl_SetSelection(self.as_ptr(), from, to_pos) }
     }
 
     pub fn select_all(&self) {
@@ -937,8 +937,8 @@ impl RichTextCtrl {
         unsafe { sys::wxRichTextCtrl_GetLastPosition(self.as_ptr()) as i64 }
     }
 
-    pub fn set_insertion_point(&self, pos: i32) {
-        unsafe { sys::wxRichTextCtrl_SetInsertionPoint(self.as_ptr(), pos as c_long) }
+    pub fn set_insertion_point(&self, pos: c_long) {
+        unsafe { sys::wxRichTextCtrl_SetInsertionPoint(self.as_ptr(), pos) }
     }
 
     pub fn set_insertion_point_end(&self) {
@@ -959,13 +959,13 @@ impl RichTextCtrl {
         unsafe { sys::wxRichTextCtrl_Clear(self.as_ptr()) }
     }
 
-    pub fn replace(&self, from: i32, to_pos: i32, value: impl AsRef<str>) {
+    pub fn replace(&self, from: c_long, to_pos: c_long, value: impl AsRef<str>) {
         let value_wx = WxStr::new(value.as_ref());
-        unsafe { sys::wxRichTextCtrl_Replace(self.as_ptr(), from as c_long, to_pos as c_long, value_wx.as_ptr()) }
+        unsafe { sys::wxRichTextCtrl_Replace(self.as_ptr(), from, to_pos, value_wx.as_ptr()) }
     }
 
-    pub fn remove(&self, from: i32, to_pos: i32) {
-        unsafe { sys::wxRichTextCtrl_Remove(self.as_ptr(), from as c_long, to_pos as c_long) }
+    pub fn remove(&self, from: c_long, to_pos: c_long) {
+        unsafe { sys::wxRichTextCtrl_Remove(self.as_ptr(), from, to_pos) }
     }
 
     pub fn load_file(&self, file: impl AsRef<str>, type_: i32) -> bool {
@@ -1035,12 +1035,12 @@ impl RichTextCtrl {
         unsafe { sys::wxRichTextCtrl_CanDeleteSelection(self.as_ptr()) != 0 }
     }
 
-    pub fn set_style(&self, start: i32, end: i32, style: &impl WxTextAttr) -> bool {
-        unsafe { sys::wxRichTextCtrl_SetStyle(self.as_ptr(), start as c_long, end as c_long, style.as_ptr()) != 0 }
+    pub fn set_style(&self, start: c_long, end: c_long, style: &impl WxTextAttr) -> bool {
+        unsafe { sys::wxRichTextCtrl_SetStyle(self.as_ptr(), start, end, style.as_ptr()) != 0 }
     }
 
-    pub fn get_style(&self, position: i32, style: &impl WxRichTextAttr) -> bool {
-        unsafe { sys::wxRichTextCtrl_GetStyle(self.as_ptr(), position as c_long, style.as_ptr()) != 0 }
+    pub fn get_style(&self, position: c_long, style: &impl WxRichTextAttr) -> bool {
+        unsafe { sys::wxRichTextCtrl_GetStyle(self.as_ptr(), position, style.as_ptr()) != 0 }
     }
 
     pub fn set_default_style(&self, style: &impl WxTextAttr) -> bool {
@@ -1060,20 +1060,20 @@ impl RichTextCtrl {
         unsafe { sys::wxRichTextCtrl_SetFont(self.as_ptr(), font.as_ptr()) != 0 }
     }
 
-    pub fn set_font_style(&self, start: i32, end: i32, font: &impl WxFont) -> bool {
-        unsafe { sys::wxRichTextCtrl_SetFontStyle(self.as_ptr(), start as c_long, end as c_long, font.as_ptr()) != 0 }
+    pub fn set_font_style(&self, start: c_long, end: c_long, font: &impl WxFont) -> bool {
+        unsafe { sys::wxRichTextCtrl_SetFontStyle(self.as_ptr(), start, end, font.as_ptr()) != 0 }
     }
 
-    pub fn xy_to_position(&self, x: i32, y: i32) -> i64 {
-        unsafe { sys::wxRichTextCtrl_XYToPosition(self.as_ptr(), x as c_long, y as c_long) as i64 }
+    pub fn xy_to_position(&self, x: c_long, y: c_long) -> i64 {
+        unsafe { sys::wxRichTextCtrl_XYToPosition(self.as_ptr(), x, y) as i64 }
     }
 
-    pub fn position_to_xy(&self, pos: i32, x: *mut c_long, y: *mut c_long) -> bool {
-        unsafe { sys::wxRichTextCtrl_PositionToXY(self.as_ptr(), pos as c_long, x, y) != 0 }
+    pub fn position_to_xy(&self, pos: c_long, x: *mut c_long, y: *mut c_long) -> bool {
+        unsafe { sys::wxRichTextCtrl_PositionToXY(self.as_ptr(), pos, x, y) != 0 }
     }
 
-    pub fn show_position(&self, position: i32) {
-        unsafe { sys::wxRichTextCtrl_ShowPosition(self.as_ptr(), position as c_long) }
+    pub fn show_position(&self, position: c_long) {
+        unsafe { sys::wxRichTextCtrl_ShowPosition(self.as_ptr(), position) }
     }
 
     pub fn set_read_only(&self, read_only: bool) {
@@ -1092,8 +1092,8 @@ impl RichTextCtrl {
         unsafe { sys::wxRichTextCtrl_ForceDelayedLayout(self.as_ptr()) }
     }
 
-    pub fn scroll_into_view(&self, position: i32, key_code: i32) {
-        unsafe { sys::wxRichTextCtrl_ScrollIntoView(self.as_ptr(), position as c_long, key_code as c_int) }
+    pub fn scroll_into_view(&self, position: c_long, key_code: i32) {
+        unsafe { sys::wxRichTextCtrl_ScrollIntoView(self.as_ptr(), position, key_code as c_int) }
     }
 
     pub fn begin_bold(&self) {
@@ -1248,7 +1248,7 @@ impl RichTextCtrl {
     /// Deletes the native object.  Call this only when this handle owns it, i.e.
     /// for a value returned by a factory and not handed to wxWidgets; a
     /// wx-owned window or child is destroyed by wx.
-    pub fn delete(&self) {
+    pub unsafe fn delete(&self) {
         unsafe { sys::kwxRichTextCtrl_Delete(self.as_ptr()) }
     }
 
@@ -1292,8 +1292,8 @@ impl RichTextCtrl {
         unsafe { sys::kwxRichTextCtrl_GetCallbackObject(self.as_ptr()) }
     }
 
-    pub fn set_lock_id(&self, id: i32) {
-        unsafe { sys::kwxRichTextCtrl_SetLockId(self.as_ptr(), id as c_long) }
+    pub fn set_lock_id(&self, id: c_long) {
+        unsafe { sys::kwxRichTextCtrl_SetLockId(self.as_ptr(), id) }
     }
 
     pub fn get_lock_id(&self) -> i64 {
@@ -1372,6 +1372,10 @@ impl RichTextCtrl {
 
     pub fn auto_complete_completer(&self, completer: &impl WxTextCompleterSimple) -> bool {
         unsafe { sys::wxTextEntry_AutoCompleteCompleter(self.as_ptr(), completer.as_ptr()) != 0 }
+    }
+
+    pub fn set_completer(&self, completer: &impl WxTextCompleterSimple) {
+        unsafe { sys::wxTextEntry_SetCompleter(self.as_ptr(), completer.as_ptr()) }
     }
 
 }

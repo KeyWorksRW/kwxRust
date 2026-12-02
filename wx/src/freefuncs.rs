@@ -23,8 +23,10 @@ use crate::font::Font;
 use crate::generic_drag_image::GenericDragImage;
 use crate::icon::Icon;
 use crate::locale::Locale;
+use crate::object::Object;
 use crate::palette::Palette;
 use crate::pen::Pen;
+use crate::validator::Validator;
 use crate::window::Window;
 
 #[inline]
@@ -433,8 +435,8 @@ pub fn wxShutdown(flags: i32) -> bool {
 }
 
 #[inline]
-pub fn wxKill(pid: i32, sig: i32, rc: *mut i32, flags: i32) -> i32 {
-    unsafe { sys::wxKill(pid as c_long, sig as c_int, rc as *mut c_int, flags as c_int) as i32 }
+pub fn wxKill(pid: c_long, sig: i32, rc: *mut i32, flags: i32) -> i32 {
+    unsafe { sys::wxKill(pid, sig as c_int, rc as *mut c_int, flags as c_int) as i32 }
 }
 
 #[inline]
@@ -618,8 +620,8 @@ pub fn wxIsStockLabel(id: i32, label: impl AsRef<str>) -> bool {
 }
 
 #[inline]
-pub fn wxGetStockLabel(id: i32, flags: i32) -> String {
-    take_string(unsafe { sys::wxGetStockLabel(id as c_int, flags as c_long) })
+pub fn wxGetStockLabel(id: i32, flags: c_long) -> String {
+    take_string(unsafe { sys::wxGetStockLabel(id as c_int, flags) })
 }
 
 #[inline]
@@ -734,6 +736,17 @@ pub fn wxCheckDynamicCast(obj: &impl WxObject, class_info: &impl WxClassInfo) ->
 #[inline]
 pub fn wxCheckCast(obj: &impl WxObject, class_info: &impl WxClassInfo) -> *mut c_void {
     unsafe { sys::wxCheckCast(obj.as_ptr(), class_info.as_ptr()) }
+}
+
+#[inline]
+pub fn wxDynamicCast(obj: &impl WxObject, class_name: impl AsRef<str>) -> Option<Object> {
+    let class_name_c = std::ffi::CString::new(class_name.as_ref()).unwrap_or_else(|_| std::ffi::CString::new("").unwrap());
+    let ptr = unsafe { sys::wxDynamicCast(obj.as_ptr(), class_name_c.as_ptr()) };
+    if ptr.is_null() {
+        None
+    } else {
+        Some(Object::from_raw(ptr))
+    }
 }
 
 #[inline]
@@ -909,10 +922,10 @@ pub fn wxCreateFileTipProvider(filename: impl AsRef<str>, current_tip: i32) -> *
 }
 
 #[inline]
-pub fn wxDirSelector(message: impl AsRef<str>, default_path: impl AsRef<str>, style: i32, x: i32, y: i32, parent: &impl WxWindow) -> String {
+pub fn wxDirSelector(message: impl AsRef<str>, default_path: impl AsRef<str>, style: c_long, x: i32, y: i32, parent: &impl WxWindow) -> String {
     let message_wx = WxStr::new(message.as_ref());
     let default_path_wx = WxStr::new(default_path.as_ref());
-    take_string(unsafe { sys::wxDirSelector(message_wx.as_ptr(), default_path_wx.as_ptr(), style as c_long, x as c_int, y as c_int, parent.as_ptr()) })
+    take_string(unsafe { sys::wxDirSelector(message_wx.as_ptr(), default_path_wx.as_ptr(), style, x as c_int, y as c_int, parent.as_ptr()) })
 }
 
 #[inline]
@@ -1055,13 +1068,23 @@ pub fn wxIslower(character: i32) -> bool {
 }
 
 #[inline]
-pub fn wxMakeFloatingPointValidator(value: *mut f64, style: i32) -> *mut c_void {
-    unsafe { sys::wxMakeFloatingPointValidator(value as *mut c_double, style as c_int) }
+pub fn wxMakeFloatingPointValidator(value: *mut f64, style: i32) -> Option<Validator> {
+    let ptr = unsafe { sys::wxMakeFloatingPointValidator(value as *mut c_double, style as c_int) };
+    if ptr.is_null() {
+        None
+    } else {
+        Some(Validator::from_raw(ptr))
+    }
 }
 
 #[inline]
-pub fn wxMakeFloatingPointValidatorWithPrecision(precision: i32, value: *mut f64, style: i32) -> *mut c_void {
-    unsafe { sys::wxMakeFloatingPointValidatorWithPrecision(precision as c_int, value as *mut c_double, style as c_int) }
+pub fn wxMakeFloatingPointValidatorWithPrecision(precision: i32, value: *mut f64, style: i32) -> Option<Validator> {
+    let ptr = unsafe { sys::wxMakeFloatingPointValidatorWithPrecision(precision as c_int, value as *mut c_double, style as c_int) };
+    if ptr.is_null() {
+        None
+    } else {
+        Some(Validator::from_raw(ptr))
+    }
 }
 
 #[inline]
@@ -1102,6 +1125,26 @@ pub fn wxFloatingPointValidator_GetMax(validator: *mut c_void) -> f64 {
 #[inline]
 pub fn wxFloatingPointValidator_SetRange(validator: *mut c_void, min: f64, max: f64) {
     unsafe { sys::wxFloatingPointValidator_SetRange(validator, min as c_double, max as c_double) }
+}
+
+#[inline]
+pub fn wxFloatingPointValidatorFloat_Create(value: *mut c_void, style: i32) -> Option<Validator> {
+    let ptr = unsafe { sys::wxFloatingPointValidatorFloat_Create(value, style as c_int) };
+    if ptr.is_null() {
+        None
+    } else {
+        Some(Validator::from_raw(ptr))
+    }
+}
+
+#[inline]
+pub fn wxFloatingPointValidatorFloat_SetPrecision(validator: *mut c_void, precision: i32) {
+    unsafe { sys::wxFloatingPointValidatorFloat_SetPrecision(validator, precision as c_int) }
+}
+
+#[inline]
+pub fn wxFloatingPointValidatorFloat_SetFactor(validator: *mut c_void, factor: f64) {
+    unsafe { sys::wxFloatingPointValidatorFloat_SetFactor(validator, factor as c_double) }
 }
 
 #[inline]
@@ -1323,8 +1366,8 @@ pub fn wxDragIconWithCursor(icon: &impl WxIcon, cursor: &impl WxCursor) -> Optio
 }
 
 #[inline]
-pub fn wxDragListItem(list_ctrl: &impl WxListCtrl, id: i32) -> Option<DragImage> {
-    let ptr = unsafe { sys::wxDragListItem(list_ctrl.as_ptr(), id as c_long) };
+pub fn wxDragListItem(list_ctrl: &impl WxListCtrl, id: c_long) -> Option<DragImage> {
+    let ptr = unsafe { sys::wxDragListItem(list_ctrl.as_ptr(), id) };
     if ptr.is_null() {
         None
     } else {
@@ -1385,8 +1428,8 @@ pub fn wxGenericDragIconWithCursor(icon: &impl WxIcon, cursor: &impl WxCursor) -
 }
 
 #[inline]
-pub fn wxGenericDragListItem(list_ctrl: &impl WxListCtrl, id: i32) -> Option<GenericDragImage> {
-    let ptr = unsafe { sys::wxGenericDragListItem(list_ctrl.as_ptr(), id as c_long) };
+pub fn wxGenericDragListItem(list_ctrl: &impl WxListCtrl, id: c_long) -> Option<GenericDragImage> {
+    let ptr = unsafe { sys::wxGenericDragListItem(list_ctrl.as_ptr(), id) };
     if ptr.is_null() {
         None
     } else {
@@ -1453,11 +1496,11 @@ pub fn wxGetFontFromUser(parent: &impl WxWindow, font_init: &impl WxFont, font: 
 }
 
 #[inline]
-pub fn wxGetNumberFromUser(message: impl AsRef<str>, prompt: impl AsRef<str>, caption: impl AsRef<str>, value: i32, min: i32, max: i32, parent: &impl WxWindow, x: i32, y: i32) -> i64 {
+pub fn wxGetNumberFromUser(message: impl AsRef<str>, prompt: impl AsRef<str>, caption: impl AsRef<str>, value: c_long, min: c_long, max: c_long, parent: &impl WxWindow, x: i32, y: i32) -> i64 {
     let message_wx = WxStr::new(message.as_ref());
     let prompt_wx = WxStr::new(prompt.as_ref());
     let caption_wx = WxStr::new(caption.as_ref());
-    unsafe { sys::wxGetNumberFromUser(message_wx.as_ptr(), prompt_wx.as_ptr(), caption_wx.as_ptr(), value as c_long, min as c_long, max as c_long, parent.as_ptr(), x as c_int, y as c_int) as i64 }
+    unsafe { sys::wxGetNumberFromUser(message_wx.as_ptr(), prompt_wx.as_ptr(), caption_wx.as_ptr(), value, min, max, parent.as_ptr(), x as c_int, y as c_int) as i64 }
 }
 
 #[inline]

@@ -46,6 +46,10 @@ impl WxWindow for NativeWindow {}
 impl WxEvtHandler for NativeWindow {}
 impl WxNativeWindow for NativeWindow {}
 
+use crate::support::Rect;
+use crate::support::Size;
+use crate::support::WxStr;
+
 impl NativeWindow {
     pub fn new(parent: &impl WxWindow, handle: *mut c_void) -> Self {
         let ptr = unsafe { sys::wxNativeWindow_Create(parent.as_ptr(), -1, handle) };
@@ -71,15 +75,44 @@ impl NativeWindow {
         Self::from_raw(ptr)
     }
 
+    pub fn create_with_split_button(p_object: *mut c_void, parent: &impl WxWindow, id: i32, text: impl AsRef<str>, size: Size) -> Self {
+        let text_wx = WxStr::new(text.as_ref());
+        let ptr = unsafe { sys::kwxNativeWindow_CreateWithSplitButton(p_object, parent.as_ptr(), id as c_int, text_wx.as_ptr(), size.width as c_int, size.height as c_int) };
+        assert!(!ptr.is_null(), "kwxNativeWindow_CreateWithSplitButton returned null");
+        Self::from_raw(ptr)
+    }
+
+    pub fn make_native_handle(parent: &impl WxWindow, class_name: impl AsRef<str>, caption: impl AsRef<str>, rect: Rect, style: i32, id: i32) -> *mut c_void {
+        let class_name_wx = WxStr::new(class_name.as_ref());
+        let caption_wx = WxStr::new(caption.as_ref());
+        unsafe { sys::kwxNativeWindow_MakeNativeHandle(parent.as_ptr(), class_name_wx.as_ptr(), caption_wx.as_ptr(), rect.x as c_int, rect.y as c_int, rect.width as c_int, rect.height as c_int, style as c_int, id as c_int) }
+    }
+
+    pub fn destroy_native_handle(handle: *mut c_void) {
+        unsafe { sys::kwxNativeWindow_DestroyNativeHandle(handle) }
+    }
+
     /// Deletes the native object.  Call this only when this handle owns it, i.e.
     /// for a value returned by a factory and not handed to wxWidgets; a
     /// wx-owned window or child is destroyed by wx.
-    pub fn delete(&self) {
+    pub unsafe fn delete(&self) {
         unsafe { sys::kwxNativeWindow_Delete(self.as_ptr()) }
     }
 
     pub fn set_on_msw_notify(&self, p_function: *mut c_void) {
         unsafe { sys::kwxNativeWindow_SetOnMSWNotify(self.as_ptr(), p_function) }
+    }
+
+    pub fn get_notify_code(&self, l_param: *mut c_void) -> i32 {
+        unsafe { sys::kwxNativeWindow_GetNotifyCode(self.as_ptr(), l_param) as i32 }
+    }
+
+    pub fn get_notify_button_rect(&self, l_param: *mut c_void, x: *mut i32, y: *mut i32, width: *mut i32, height: *mut i32) {
+        unsafe { sys::kwxNativeWindow_GetNotifyButtonRect(self.as_ptr(), l_param, x as *mut c_int, y as *mut c_int, width as *mut c_int, height as *mut c_int) }
+    }
+
+    pub fn set_notify_result(&self, result: *mut c_void, value: usize) {
+        unsafe { sys::kwxNativeWindow_SetNotifyResult(self.as_ptr(), result, value as usize) }
     }
 
 }

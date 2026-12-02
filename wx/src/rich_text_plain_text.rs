@@ -66,7 +66,7 @@ impl RichTextPlainText {
     /// Deletes the native object.  Call this only when this handle owns it, i.e.
     /// for a value returned by a factory and not handed to wxWidgets; a
     /// wx-owned window or child is destroyed by wx.
-    pub fn delete(&self) {
+    pub unsafe fn delete(&self) {
         unsafe { sys::wxRichTextPlainText_Delete(self.as_ptr()) }
     }
 
@@ -79,8 +79,8 @@ impl RichTextPlainText {
         unsafe { sys::wxRichTextPlainText_SetText(self.as_ptr(), text_wx.as_ptr()) }
     }
 
-    pub fn get_first_line_break_position(&self, pos: i32) -> i64 {
-        unsafe { sys::wxRichTextPlainText_GetFirstLineBreakPosition(self.as_ptr(), pos as c_long) as i64 }
+    pub fn get_first_line_break_position(&self, pos: c_long) -> i64 {
+        unsafe { sys::wxRichTextPlainText_GetFirstLineBreakPosition(self.as_ptr(), pos) as i64 }
     }
 
 }

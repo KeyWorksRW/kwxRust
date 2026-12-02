@@ -157,6 +157,14 @@ impl ControlWithItems {
         unsafe { sys::wxItemContainer_AppendItems(self.as_ptr(), count as c_int, items) as i32 }
     }
 
+    pub fn append_items_with_data(&self, count: i32, items: *mut c_void, data: *mut c_void) -> i32 {
+        unsafe { sys::wxItemContainer_AppendItemsWithData(self.as_ptr(), count as c_int, items, data) as i32 }
+    }
+
+    pub fn append_items_with_client_object(&self, count: i32, items: *mut c_void, client_objects: *mut c_void) -> i32 {
+        unsafe { sys::wxItemContainer_AppendItemsWithClientObject(self.as_ptr(), count as c_int, items, client_objects) as i32 }
+    }
+
     pub fn insert(&self, item: impl AsRef<str>, pos: u32) -> i32 {
         let item_wx = WxStr::new(item.as_ref());
         unsafe { sys::wxItemContainer_Insert(self.as_ptr(), item_wx.as_ptr(), pos as c_uint) as i32 }
@@ -166,8 +174,16 @@ impl ControlWithItems {
         unsafe { sys::wxItemContainer_InsertItems(self.as_ptr(), count as c_int, items, pos as c_uint) as i32 }
     }
 
+    pub fn insert_strings(&self, count: i32, items: *mut c_void, pos: u32) {
+        unsafe { sys::wxItemContainer_InsertStrings(self.as_ptr(), count as c_int, items, pos as c_uint) }
+    }
+
     pub fn set(&self, count: i32, items: *mut c_void) {
         unsafe { sys::wxItemContainer_Set(self.as_ptr(), count as c_int, items) }
+    }
+
+    pub fn set_strings(&self, count: i32, items: *mut c_void) {
+        unsafe { sys::wxItemContainer_SetStrings(self.as_ptr(), count as c_int, items) }
     }
 
     pub fn clear(&self) {

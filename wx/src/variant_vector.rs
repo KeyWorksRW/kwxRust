@@ -61,7 +61,7 @@ impl VariantVector {
     /// Deletes the native object.  Call this only when this handle owns it, i.e.
     /// for a value returned by a factory and not handed to wxWidgets; a
     /// wx-owned window or child is destroyed by wx.
-    pub fn delete(&self) {
+    pub unsafe fn delete(&self) {
         unsafe { sys::wxVariantVector_Delete(self.as_ptr()) }
     }
 
@@ -74,8 +74,8 @@ impl VariantVector {
         unsafe { sys::wxVariantVector_AddString(vec, value_wx.as_ptr()) }
     }
 
-    pub fn add_long(vec: *mut c_void, value: i32) {
-        unsafe { sys::wxVariantVector_AddLong(vec, value as c_long) }
+    pub fn add_long(vec: *mut c_void, value: c_long) {
+        unsafe { sys::wxVariantVector_AddLong(vec, value) }
     }
 
     pub fn add_bool(vec: *mut c_void, value: bool) {

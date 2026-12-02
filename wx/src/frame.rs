@@ -194,8 +194,8 @@ impl Frame {
         }
     }
 
-    pub fn create_tool_bar(&self, style: i32, id: i32) -> Option<ToolBar> {
-        let ptr = unsafe { sys::wxFrame_CreateToolBar(self.as_ptr(), style as c_long, id as c_int) };
+    pub fn create_tool_bar(&self, style: c_long, id: i32) -> Option<ToolBar> {
+        let ptr = unsafe { sys::wxFrame_CreateToolBar(self.as_ptr(), style, id as c_int) };
         if ptr.is_null() {
             None
         } else {
@@ -295,9 +295,9 @@ impl Frame {
 
     /// Alternative constructor wrapping `kwxFrame_Create`; takes every
     /// declared parameter.  `new`/`new_full` wrap the wxWidgets-own constructor.
-    pub fn new_with_state(parent: &impl WxWindow, id: i32, title: impl AsRef<str>, x: i32, y: i32, width: i32, height: i32, style: i32) -> Self {
+    pub fn new_with_state(parent: &impl WxWindow, id: i32, title: impl AsRef<str>, x: i32, y: i32, width: i32, height: i32, style: c_long) -> Self {
         let title_wx = WxStr::new(title.as_ref());
-        let ptr = unsafe { sys::kwxFrame_Create(parent.as_ptr(), id as c_int, title_wx.as_ptr(), x as c_int, y as c_int, width as c_int, height as c_int, style as c_long) };
+        let ptr = unsafe { sys::kwxFrame_Create(parent.as_ptr(), id as c_int, title_wx.as_ptr(), x as c_int, y as c_int, width as c_int, height as c_int, style) };
         assert!(!ptr.is_null(), "kwxFrame_Create returned null");
         Self::from_raw(ptr)
     }
@@ -305,7 +305,7 @@ impl Frame {
     /// Deletes the native object.  Call this only when this handle owns it, i.e.
     /// for a value returned by a factory and not handed to wxWidgets; a
     /// wx-owned window or child is destroyed by wx.
-    pub fn delete(&self) {
+    pub unsafe fn delete(&self) {
         unsafe { sys::kwxFrame_Delete(self.as_ptr()) }
     }
 

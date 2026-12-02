@@ -144,14 +144,11 @@ impl Menu {
         unsafe { sys::wxMenu_SendEvent(self.as_ptr(), itemid as c_int, checked as c_int) != 0 }
     }
 
-    pub fn new(title: impl AsRef<str>, style: i32) -> Option<Menu> {
+    pub fn new_wx(title: impl AsRef<str>, style: i32) -> Self {
         let title_wx = WxStr::new(title.as_ref());
         let ptr = unsafe { sys::wxMenu_New(title_wx.as_ptr(), style as c_int) };
-        if ptr.is_null() {
-            None
-        } else {
-            Some(Menu::from_raw(ptr))
-        }
+        assert!(!ptr.is_null(), "wxMenu_New returned null");
+        Self::from_raw(ptr)
     }
 
     pub fn append(&self, id: i32, text: impl AsRef<str>, help: impl AsRef<str>, is_checkable: bool) {
@@ -190,11 +187,16 @@ impl Menu {
         unsafe { sys::wxMenu_Check(self.as_ptr(), id as c_int, check as c_int) }
     }
 
-    /// Alternative constructor wrapping `wxMenu_Create`; takes every
-    /// declared parameter.  `new`/`new_full` wrap the wxWidgets-own constructor.
-    pub fn new_with_state(title: impl AsRef<str>, style: i32) -> Self {
+    pub fn new(title: impl AsRef<str>) -> Self {
         let title_wx = WxStr::new(title.as_ref());
-        let ptr = unsafe { sys::wxMenu_Create(title_wx.as_ptr(), style as c_long) };
+        let ptr = unsafe { sys::wxMenu_Create(title_wx.as_ptr(), 0) };
+        assert!(!ptr.is_null(), "wxMenu_Create returned null");
+        Self::from_raw(ptr)
+    }
+
+    pub fn new_full(title: impl AsRef<str>, style: c_long) -> Self {
+        let title_wx = WxStr::new(title.as_ref());
+        let ptr = unsafe { sys::wxMenu_Create(title_wx.as_ptr(), style) };
         assert!(!ptr.is_null(), "wxMenu_Create returned null");
         Self::from_raw(ptr)
     }

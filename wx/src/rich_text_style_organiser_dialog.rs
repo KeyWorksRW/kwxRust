@@ -64,9 +64,9 @@ impl RichTextStyleOrganiserDialog {
         Self::from_raw(ptr)
     }
 
-    pub fn new_full(flags: i32, sheet: &impl WxRichTextStyleSheet, ctrl: &impl WxRichTextCtrl, parent: &impl WxWindow, id: i32, caption: impl AsRef<str>, rect: Rect, style: i32) -> Self {
+    pub fn new_full(flags: i32, sheet: &impl WxRichTextStyleSheet, ctrl: &impl WxRichTextCtrl, parent: &impl WxWindow, id: i32, caption: impl AsRef<str>, rect: Rect, style: c_long) -> Self {
         let caption_wx = WxStr::new(caption.as_ref());
-        let ptr = unsafe { sys::wxRichTextStyleOrganiserDialog_Create(flags as c_int, sheet.as_ptr(), ctrl.as_ptr(), parent.as_ptr(), id as c_int, caption_wx.as_ptr(), rect.x as c_int, rect.y as c_int, rect.width as c_int, rect.height as c_int, style as c_long) };
+        let ptr = unsafe { sys::wxRichTextStyleOrganiserDialog_Create(flags as c_int, sheet.as_ptr(), ctrl.as_ptr(), parent.as_ptr(), id as c_int, caption_wx.as_ptr(), rect.x as c_int, rect.y as c_int, rect.width as c_int, rect.height as c_int, style) };
         assert!(!ptr.is_null(), "wxRichTextStyleOrganiserDialog_Create returned null");
         Self::from_raw(ptr)
     }
@@ -74,7 +74,7 @@ impl RichTextStyleOrganiserDialog {
     /// Deletes the native object.  Call this only when this handle owns it, i.e.
     /// for a value returned by a factory and not handed to wxWidgets; a
     /// wx-owned window or child is destroyed by wx.
-    pub fn delete(&self) {
+    pub unsafe fn delete(&self) {
         unsafe { sys::wxRichTextStyleOrganiserDialog_Delete(self.as_ptr()) }
     }
 

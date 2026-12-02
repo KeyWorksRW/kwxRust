@@ -53,12 +53,12 @@ impl IntProperty {
     /// Deletes the native object.  Call this only when this handle owns it, i.e.
     /// for a value returned by a factory and not handed to wxWidgets; a
     /// wx-owned window or child is destroyed by wx.
-    pub fn delete(&self) {
+    pub unsafe fn delete(&self) {
         unsafe { sys::wxIntProperty_Delete(self.as_ptr()) }
     }
 
-    pub fn add_spin_step_value(&self, step_scale: i32) -> Option<Variant> {
-        let ptr = unsafe { sys::wxIntProperty_AddSpinStepValue(self.as_ptr(), step_scale as c_long) };
+    pub fn add_spin_step_value(&self, step_scale: c_long) -> Option<Variant> {
+        let ptr = unsafe { sys::wxIntProperty_AddSpinStepValue(self.as_ptr(), step_scale) };
         if ptr.is_null() {
             None
         } else {

@@ -72,8 +72,8 @@ impl RibbonMSWFlatArtProvider {
         unsafe { sys::wxRibbonMSWFlatArtProvider_DrawPageBackground(self.as_ptr(), dc.as_ptr(), wnd.as_ptr(), rect.x as c_int, rect.y as c_int, rect.width as c_int, rect.height as c_int) }
     }
 
-    pub fn draw_scroll_button(&self, dc: &impl WxDC, wnd: &impl WxWindow, rect: Rect, style: i32) {
-        unsafe { sys::wxRibbonMSWFlatArtProvider_DrawScrollButton(self.as_ptr(), dc.as_ptr(), wnd.as_ptr(), rect.x as c_int, rect.y as c_int, rect.width as c_int, rect.height as c_int, style as c_long) }
+    pub fn draw_scroll_button(&self, dc: &impl WxDC, wnd: &impl WxWindow, rect: Rect, style: c_long) {
+        unsafe { sys::wxRibbonMSWFlatArtProvider_DrawScrollButton(self.as_ptr(), dc.as_ptr(), wnd.as_ptr(), rect.x as c_int, rect.y as c_int, rect.width as c_int, rect.height as c_int, style) }
     }
 
     pub fn draw_panel_background(&self, dc: &impl WxDC, wnd: &impl WxRibbonPanel, rect: Rect) {
@@ -96,17 +96,17 @@ impl RibbonMSWFlatArtProvider {
         unsafe { sys::wxRibbonMSWFlatArtProvider_DrawButtonBarBackground(self.as_ptr(), dc.as_ptr(), wnd.as_ptr(), rect.x as c_int, rect.y as c_int, rect.width as c_int, rect.height as c_int) }
     }
 
-    pub fn draw_button_bar_button(&self, dc: &impl WxDC, wnd: &impl WxWindow, rect: Rect, kind: i32, state: i32, label: impl AsRef<str>, bitmap_large: &impl WxBitmap, bitmap_small: &impl WxBitmap) {
+    pub fn draw_button_bar_button(&self, dc: &impl WxDC, wnd: &impl WxWindow, rect: Rect, kind: i32, state: c_long, label: impl AsRef<str>, bitmap_large: &impl WxBitmap, bitmap_small: &impl WxBitmap) {
         let label_wx = WxStr::new(label.as_ref());
-        unsafe { sys::wxRibbonMSWFlatArtProvider_DrawButtonBarButton(self.as_ptr(), dc.as_ptr(), wnd.as_ptr(), rect.x as c_int, rect.y as c_int, rect.width as c_int, rect.height as c_int, kind as c_int, state as c_long, label_wx.as_ptr(), bitmap_large.as_ptr(), bitmap_small.as_ptr()) }
+        unsafe { sys::wxRibbonMSWFlatArtProvider_DrawButtonBarButton(self.as_ptr(), dc.as_ptr(), wnd.as_ptr(), rect.x as c_int, rect.y as c_int, rect.width as c_int, rect.height as c_int, kind as c_int, state, label_wx.as_ptr(), bitmap_large.as_ptr(), bitmap_small.as_ptr()) }
     }
 
     pub fn draw_tool_bar_background(&self, dc: &impl WxDC, wnd: &impl WxWindow, rect: Rect) {
         unsafe { sys::wxRibbonMSWFlatArtProvider_DrawToolBarBackground(self.as_ptr(), dc.as_ptr(), wnd.as_ptr(), rect.x as c_int, rect.y as c_int, rect.width as c_int, rect.height as c_int) }
     }
 
-    pub fn draw_tool(&self, dc: &impl WxDC, wnd: &impl WxWindow, rect: Rect, bitmap: &impl WxBitmap, kind: i32, state: i32) {
-        unsafe { sys::wxRibbonMSWFlatArtProvider_DrawTool(self.as_ptr(), dc.as_ptr(), wnd.as_ptr(), rect.x as c_int, rect.y as c_int, rect.width as c_int, rect.height as c_int, bitmap.as_ptr(), kind as c_int, state as c_long) }
+    pub fn draw_tool(&self, dc: &impl WxDC, wnd: &impl WxWindow, rect: Rect, bitmap: &impl WxBitmap, kind: i32, state: c_long) {
+        unsafe { sys::wxRibbonMSWFlatArtProvider_DrawTool(self.as_ptr(), dc.as_ptr(), wnd.as_ptr(), rect.x as c_int, rect.y as c_int, rect.width as c_int, rect.height as c_int, bitmap.as_ptr(), kind as c_int, state) }
     }
 
     pub fn draw_toggle_button(&self, dc: &impl WxDC, wnd: &impl WxRibbonBar, rect: Rect, mode: i32) {

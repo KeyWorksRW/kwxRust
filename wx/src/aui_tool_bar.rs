@@ -68,25 +68,25 @@ impl AuiToolBar {
         Self::from_raw(ptr)
     }
 
-    pub fn new_full(parent: &impl WxWindow, id: i32, point: Point, size: Size, style: i32) -> Self {
-        let ptr = unsafe { sys::wxAuiToolBar_Create(parent.as_ptr(), id as c_int, point.x as c_int, point.y as c_int, size.width as c_int, size.height as c_int, style as c_long) };
+    pub fn new_full(parent: &impl WxWindow, id: i32, point: Point, size: Size, style: c_long) -> Self {
+        let ptr = unsafe { sys::wxAuiToolBar_Create(parent.as_ptr(), id as c_int, point.x as c_int, point.y as c_int, size.width as c_int, size.height as c_int, style) };
         assert!(!ptr.is_null(), "wxAuiToolBar_Create returned null");
         Self::from_raw(ptr)
     }
 
-    pub fn create_from_default(&self, parent: &impl WxWindow, id: i32, point: Point, size: Size, style: i32) -> bool {
-        unsafe { sys::wxAuiToolBar_CreateFromDefault(self.as_ptr(), parent.as_ptr(), id as c_int, point.x as c_int, point.y as c_int, size.width as c_int, size.height as c_int, style as c_long) != 0 }
+    pub fn create_from_default(&self, parent: &impl WxWindow, id: i32, point: Point, size: Size, style: c_long) -> bool {
+        unsafe { sys::wxAuiToolBar_CreateFromDefault(self.as_ptr(), parent.as_ptr(), id as c_int, point.x as c_int, point.y as c_int, size.width as c_int, size.height as c_int, style) != 0 }
     }
 
     /// Deletes the native object.  Call this only when this handle owns it, i.e.
     /// for a value returned by a factory and not handed to wxWidgets; a
     /// wx-owned window or child is destroyed by wx.
-    pub fn delete(&self) {
+    pub unsafe fn delete(&self) {
         unsafe { sys::wxAuiToolBar_Delete(self.as_ptr()) }
     }
 
-    pub fn set_window_style_flag(&self, style: i32) {
-        unsafe { sys::wxAuiToolBar_SetWindowStyleFlag(self.as_ptr(), style as c_long) }
+    pub fn set_window_style_flag(&self, style: c_long) {
+        unsafe { sys::wxAuiToolBar_SetWindowStyleFlag(self.as_ptr(), style) }
     }
 
     pub fn get_window_style_flag(&self) -> i64 {

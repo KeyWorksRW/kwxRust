@@ -59,6 +59,12 @@ impl GenericValidator {
         Self::from_raw(ptr)
     }
 
+    pub fn create_bool_pointer(value: *mut c_void) -> Self {
+        let ptr = unsafe { sys::wxGenericValidator_CreateBoolPointer(value) };
+        assert!(!ptr.is_null(), "wxGenericValidator_CreateBoolPointer returned null");
+        Self::from_raw(ptr)
+    }
+
     pub fn create_string(value: *mut c_void) -> Self {
         let ptr = unsafe { sys::wxGenericValidator_CreateString(value) };
         assert!(!ptr.is_null(), "wxGenericValidator_CreateString returned null");
@@ -110,7 +116,7 @@ impl GenericValidator {
     /// Deletes the native object.  Call this only when this handle owns it, i.e.
     /// for a value returned by a factory and not handed to wxWidgets; a
     /// wx-owned window or child is destroyed by wx.
-    pub fn delete(&self) {
+    pub unsafe fn delete(&self) {
         unsafe { sys::wxGenericValidator_Delete(self.as_ptr()) }
     }
 

@@ -68,7 +68,7 @@ impl RichTextParagraph {
     /// Deletes the native object.  Call this only when this handle owns it, i.e.
     /// for a value returned by a factory and not handed to wxWidgets; a
     /// wx-owned window or child is destroyed by wx.
-    pub fn delete(&self) {
+    pub unsafe fn delete(&self) {
         unsafe { sys::wxRichTextParagraph_Delete(self.as_ptr()) }
     }
 
@@ -84,8 +84,8 @@ impl RichTextParagraph {
         unsafe { sys::wxRichTextParagraph_ClearUnusedLines(self.as_ptr(), line_count as c_int) != 0 }
     }
 
-    pub fn find_object_at_position(&self, position: i32) -> Option<RichTextObject> {
-        let ptr = unsafe { sys::wxRichTextParagraph_FindObjectAtPosition(self.as_ptr(), position as c_long) };
+    pub fn find_object_at_position(&self, position: c_long) -> Option<RichTextObject> {
+        let ptr = unsafe { sys::wxRichTextParagraph_FindObjectAtPosition(self.as_ptr(), position) };
         if ptr.is_null() {
             None
         } else {
@@ -106,8 +106,8 @@ impl RichTextParagraph {
         }
     }
 
-    pub fn get_first_line_break_position(&self, pos: i32) -> i64 {
-        unsafe { sys::wxRichTextParagraph_GetFirstLineBreakPosition(self.as_ptr(), pos as c_long) as i64 }
+    pub fn get_first_line_break_position(&self, pos: c_long) -> i64 {
+        unsafe { sys::wxRichTextParagraph_GetFirstLineBreakPosition(self.as_ptr(), pos) as i64 }
     }
 
     pub fn get_impacted_by_floating_objects(&self) -> i32 {
@@ -118,9 +118,9 @@ impl RichTextParagraph {
         unsafe { sys::wxRichTextParagraph_SetImpactedByFloatingObjects(self.as_ptr(), impacted as c_int) }
     }
 
-    pub fn insert_text(&self, pos: i32, text: impl AsRef<str>) -> bool {
+    pub fn insert_text(&self, pos: c_long, text: impl AsRef<str>) -> bool {
         let text_wx = WxStr::new(text.as_ref());
-        unsafe { sys::wxRichTextParagraph_InsertText(self.as_ptr(), pos as c_long, text_wx.as_ptr()) != 0 }
+        unsafe { sys::wxRichTextParagraph_InsertText(self.as_ptr(), pos, text_wx.as_ptr()) != 0 }
     }
 
     pub fn clear_default_tabs() {

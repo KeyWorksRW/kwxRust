@@ -47,13 +47,10 @@ use crate::support::Rect;
 use crate::support::WxStr;
 
 impl TaskBarButton {
-    pub fn new(parent: &impl WxWindow) -> Option<TaskBarButton> {
+    pub fn new_wx(parent: &impl WxWindow) -> Self {
         let ptr = unsafe { sys::wxTaskBarButton_New(parent.as_ptr()) };
-        if ptr.is_null() {
-            None
-        } else {
-            Some(TaskBarButton::from_raw(ptr))
-        }
+        assert!(!ptr.is_null(), "wxTaskBarButton_New returned null");
+        Self::from_raw(ptr)
     }
 
     pub fn append_thumb_bar_button(&self, button: *mut c_void) -> bool {
@@ -109,7 +106,7 @@ impl TaskBarButton {
     /// Deletes the native object.  Call this only when this handle owns it, i.e.
     /// for a value returned by a factory and not handed to wxWidgets; a
     /// wx-owned window or child is destroyed by wx.
-    pub fn delete(&self) {
+    pub unsafe fn delete(&self) {
         unsafe { sys::wxTaskBarButton_Delete(self.as_ptr()) }
     }
 

@@ -58,16 +58,16 @@ use crate::support::Rect;
 use crate::support::WxStr;
 
 impl RichTextFormattingDialog {
-    pub fn new(flags: i32, parent: &impl WxWindow, title: impl AsRef<str>) -> Self {
+    pub fn new(flags: c_long, parent: &impl WxWindow, title: impl AsRef<str>) -> Self {
         let title_wx = WxStr::new(title.as_ref());
-        let ptr = unsafe { sys::wxRichTextFormattingDialog_Create(flags as c_long, parent.as_ptr(), title_wx.as_ptr(), -1, Rect::default().x as c_int, Rect::default().y as c_int, Rect::default().width as c_int, Rect::default().height as c_int, 0) };
+        let ptr = unsafe { sys::wxRichTextFormattingDialog_Create(flags, parent.as_ptr(), title_wx.as_ptr(), -1, Rect::default().x as c_int, Rect::default().y as c_int, Rect::default().width as c_int, Rect::default().height as c_int, 0) };
         assert!(!ptr.is_null(), "wxRichTextFormattingDialog_Create returned null");
         Self::from_raw(ptr)
     }
 
-    pub fn new_full(flags: i32, parent: &impl WxWindow, title: impl AsRef<str>, id: i32, rect: Rect, style: i32) -> Self {
+    pub fn new_full(flags: c_long, parent: &impl WxWindow, title: impl AsRef<str>, id: i32, rect: Rect, style: c_long) -> Self {
         let title_wx = WxStr::new(title.as_ref());
-        let ptr = unsafe { sys::wxRichTextFormattingDialog_Create(flags as c_long, parent.as_ptr(), title_wx.as_ptr(), id as c_int, rect.x as c_int, rect.y as c_int, rect.width as c_int, rect.height as c_int, style as c_long) };
+        let ptr = unsafe { sys::wxRichTextFormattingDialog_Create(flags, parent.as_ptr(), title_wx.as_ptr(), id as c_int, rect.x as c_int, rect.y as c_int, rect.width as c_int, rect.height as c_int, style) };
         assert!(!ptr.is_null(), "wxRichTextFormattingDialog_Create returned null");
         Self::from_raw(ptr)
     }
@@ -75,12 +75,12 @@ impl RichTextFormattingDialog {
     /// Deletes the native object.  Call this only when this handle owns it, i.e.
     /// for a value returned by a factory and not handed to wxWidgets; a
     /// wx-owned window or child is destroyed by wx.
-    pub fn delete(&self) {
+    pub unsafe fn delete(&self) {
         unsafe { sys::wxRichTextFormattingDialog_Delete(self.as_ptr()) }
     }
 
-    pub fn get_style(&self, ctrl: &impl WxRichTextCtrl, start: i32, end: i32) -> bool {
-        unsafe { sys::wxRichTextFormattingDialog_GetStyle(self.as_ptr(), ctrl.as_ptr(), start as c_long, end as c_long) != 0 }
+    pub fn get_style(&self, ctrl: &impl WxRichTextCtrl, start: c_long, end: c_long) -> bool {
+        unsafe { sys::wxRichTextFormattingDialog_GetStyle(self.as_ptr(), ctrl.as_ptr(), start, end) != 0 }
     }
 
     pub fn set_style(&self, style: &impl WxRichTextAttr, update: bool) -> bool {
@@ -113,8 +113,8 @@ impl RichTextFormattingDialog {
         unsafe { sys::wxRichTextFormattingDialog_UpdateDisplay(self.as_ptr()) != 0 }
     }
 
-    pub fn apply_style(&self, ctrl: &impl WxRichTextCtrl, start: i32, end: i32, flags: i32) -> bool {
-        unsafe { sys::wxRichTextFormattingDialog_ApplyStyle(self.as_ptr(), ctrl.as_ptr(), start as c_long, end as c_long, flags as c_int) != 0 }
+    pub fn apply_style(&self, ctrl: &impl WxRichTextCtrl, start: c_long, end: c_long, flags: i32) -> bool {
+        unsafe { sys::wxRichTextFormattingDialog_ApplyStyle(self.as_ptr(), ctrl.as_ptr(), start, end, flags as c_int) != 0 }
     }
 
     pub fn apply_style_to_ctrl(&self, ctrl: &impl WxRichTextCtrl, flags: i32) -> bool {

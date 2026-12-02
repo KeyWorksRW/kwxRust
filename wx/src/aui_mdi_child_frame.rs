@@ -120,8 +120,8 @@ impl AuiMDIChildFrame {
         }
     }
 
-    pub fn create_tool_bar(&self, style: i32, id: i32) -> Option<ToolBar> {
-        let ptr = unsafe { sys::wxAuiMDIChildFrame_CreateToolBar(self.as_ptr(), style as c_long, id as c_int) };
+    pub fn create_tool_bar(&self, style: c_long, id: i32) -> Option<ToolBar> {
+        let ptr = unsafe { sys::wxAuiMDIChildFrame_CreateToolBar(self.as_ptr(), style, id as c_int) };
         if ptr.is_null() {
             None
         } else {

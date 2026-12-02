@@ -69,12 +69,16 @@ impl Command {
     /// Deletes the native object.  Call this only when this handle owns it, i.e.
     /// for a value returned by a factory and not handed to wxWidgets; a
     /// wx-owned window or child is destroyed by wx.
-    pub fn delete(&self) {
+    pub unsafe fn delete(&self) {
         unsafe { sys::kwxCommand_Delete(self.as_ptr()) }
     }
 
     pub fn get_name(&self) -> String {
         take_string(unsafe { sys::kwxCommand_GetName(self.as_ptr()) })
+    }
+
+    pub fn set_do_result(&self, result: bool) {
+        unsafe { sys::kwxCommand_SetDoResult(self.as_ptr(), result as c_int) }
     }
 
 }

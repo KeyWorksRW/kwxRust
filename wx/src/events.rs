@@ -1938,6 +1938,11 @@ pub fn EVT_UPDATE_UI() -> i32 {
 }
 
 #[inline]
+pub fn EVT_UPDATE_UI_RANGE() -> i32 {
+    unsafe { sys::exp_wxEVT_UPDATE_UI_RANGE() as i32 }
+}
+
+#[inline]
 pub fn EVT_USER_FIRST() -> i32 {
     unsafe { sys::exp_wxEVT_USER_FIRST() as i32 }
 }
@@ -2465,6 +2470,7 @@ mod drift {
         assert!(EVT_TREE_STATE_IMAGE_CLICK() >= 10000, "EVT_TREE_STATE_IMAGE_CLICK is not a wx event type");
         assert!(EVT_TWO_FINGER_TAP() >= 10000, "EVT_TWO_FINGER_TAP is not a wx event type");
         assert!(EVT_UPDATE_UI() >= 10000, "EVT_UPDATE_UI is not a wx event type");
+        assert!(EVT_UPDATE_UI_RANGE() >= 10000, "EVT_UPDATE_UI_RANGE is not a wx event type");
         assert!(EVT_USER_FIRST() >= 10000, "EVT_USER_FIRST is not a wx event type");
         assert!(EVT_VLBOX() >= 10000, "EVT_VLBOX is not a wx event type");
         assert!(EVT_WEBREQUEST_DATA() >= 10000, "EVT_WEBREQUEST_DATA is not a wx event type");

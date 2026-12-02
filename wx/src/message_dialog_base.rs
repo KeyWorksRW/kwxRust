@@ -84,8 +84,8 @@ impl MessageDialogBase {
         take_string(unsafe { sys::wxMessageDialogBase_GetExtendedMessage(self.as_ptr()) })
     }
 
-    pub fn set_message_dialog_style(&self, style: i32) {
-        unsafe { sys::wxMessageDialogBase_SetMessageDialogStyle(self.as_ptr(), style as c_long) }
+    pub fn set_message_dialog_style(&self, style: c_long) {
+        unsafe { sys::wxMessageDialogBase_SetMessageDialogStyle(self.as_ptr(), style) }
     }
 
     pub fn get_message_dialog_style(&self) -> i64 {

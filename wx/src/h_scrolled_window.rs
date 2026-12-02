@@ -52,9 +52,9 @@ use crate::support::WxStr;
 use crate::window::Window;
 
 impl HScrolledWindow {
-    pub fn create(&self, parent: &impl WxWindow, id: i32, x: i32, y: i32, width: i32, height: i32, style: i32, name: impl AsRef<str>) -> bool {
+    pub fn create(&self, parent: &impl WxWindow, id: i32, x: i32, y: i32, width: i32, height: i32, style: c_long, name: impl AsRef<str>) -> bool {
         let name_wx = WxStr::new(name.as_ref());
-        unsafe { sys::wxHScrolledWindow_Create(self.as_ptr(), parent.as_ptr(), id as c_int, x as c_int, y as c_int, width as c_int, height as c_int, style as c_long, name_wx.as_ptr()) != 0 }
+        unsafe { sys::wxHScrolledWindow_Create(self.as_ptr(), parent.as_ptr(), id as c_int, x as c_int, y as c_int, width as c_int, height as c_int, style, name_wx.as_ptr()) != 0 }
     }
 
     pub fn get_column_count(&self) -> usize {
@@ -97,8 +97,8 @@ impl HScrolledWindow {
         unsafe { sys::wxHScrolledWindow_SetColumnCount(self.as_ptr(), column_count) }
     }
 
-    pub fn create_with_hooks(p_object: *mut c_void, parent: &impl WxWindow, id: i32, rect: Rect, style: i32) -> Self {
-        let ptr = unsafe { sys::wxHScrolledWindow_CreateWithHooks(p_object, parent.as_ptr(), id as c_int, rect.x as c_int, rect.y as c_int, rect.width as c_int, rect.height as c_int, style as c_long) };
+    pub fn create_with_hooks(p_object: *mut c_void, parent: &impl WxWindow, id: i32, rect: Rect, style: c_long) -> Self {
+        let ptr = unsafe { sys::wxHScrolledWindow_CreateWithHooks(p_object, parent.as_ptr(), id as c_int, rect.x as c_int, rect.y as c_int, rect.width as c_int, rect.height as c_int, style) };
         assert!(!ptr.is_null(), "wxHScrolledWindow_CreateWithHooks returned null");
         Self::from_raw(ptr)
     }

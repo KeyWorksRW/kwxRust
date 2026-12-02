@@ -77,10 +77,10 @@ impl DirPickerCtrl {
         Self::from_raw(ptr)
     }
 
-    pub fn new_full(parent: &impl WxWindow, id: i32, x: i32, y: i32, width: i32, height: i32, path: impl AsRef<str>, message: impl AsRef<str>, style: i32) -> Self {
+    pub fn new_full(parent: &impl WxWindow, id: i32, x: i32, y: i32, width: i32, height: i32, path: impl AsRef<str>, message: impl AsRef<str>, style: c_long) -> Self {
         let path_wx = WxStr::new(path.as_ref());
         let message_wx = WxStr::new(message.as_ref());
-        let ptr = unsafe { sys::wxDirPickerCtrl_Create(parent.as_ptr(), id as c_int, x as c_int, y as c_int, width as c_int, height as c_int, path_wx.as_ptr(), message_wx.as_ptr(), style as c_long) };
+        let ptr = unsafe { sys::wxDirPickerCtrl_Create(parent.as_ptr(), id as c_int, x as c_int, y as c_int, width as c_int, height as c_int, path_wx.as_ptr(), message_wx.as_ptr(), style) };
         assert!(!ptr.is_null(), "wxDirPickerCtrl_Create returned null");
         Self::from_raw(ptr)
     }

@@ -79,8 +79,8 @@ impl BestHelpController {
         unsafe { sys::wxBestHelpController_DisplaySection2(self.as_ptr(), section_wx.as_ptr()) != 0 }
     }
 
-    pub fn display_block(&self, block_no: i32) -> bool {
-        unsafe { sys::wxBestHelpController_DisplayBlock(self.as_ptr(), block_no as c_long) != 0 }
+    pub fn display_block(&self, block_no: c_long) -> bool {
+        unsafe { sys::wxBestHelpController_DisplayBlock(self.as_ptr(), block_no) != 0 }
     }
 
     pub fn display_context_popup(&self, context_id: i32) -> bool {

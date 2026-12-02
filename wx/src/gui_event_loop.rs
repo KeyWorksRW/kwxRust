@@ -59,7 +59,7 @@ impl GUIEventLoop {
     /// Deletes the native object.  Call this only when this handle owns it, i.e.
     /// for a value returned by a factory and not handed to wxWidgets; a
     /// wx-owned window or child is destroyed by wx.
-    pub fn delete(&self) {
+    pub unsafe fn delete(&self) {
         unsafe { sys::wxGUIEventLoop_Delete(self.as_ptr()) }
     }
 
@@ -124,8 +124,8 @@ impl GUIEventLoop {
         unsafe { sys::wxGUIEventLoop_Yield(self.as_ptr(), only_if_needed as c_int) != 0 }
     }
 
-    pub fn yield_for(&self, events_to_process: i32) -> bool {
-        unsafe { sys::wxGUIEventLoop_YieldFor(self.as_ptr(), events_to_process as c_long) != 0 }
+    pub fn yield_for(&self, events_to_process: c_long) -> bool {
+        unsafe { sys::wxGUIEventLoop_YieldFor(self.as_ptr(), events_to_process) != 0 }
     }
 
     pub fn is_yielding(&self) -> bool {

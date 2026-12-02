@@ -98,7 +98,7 @@ impl TimeSpan {
     /// Deletes the native object.  Call this only when this handle owns it, i.e.
     /// for a value returned by a factory and not handed to wxWidgets; a
     /// wx-owned window or child is destroyed by wx.
-    pub fn delete(&self) {
+    pub unsafe fn delete(&self) {
         unsafe { sys::wxTimeSpan_Delete(self.as_ptr()) }
     }
 
@@ -204,8 +204,8 @@ impl TimeSpan {
         }
     }
 
-    pub fn days(days: i32) -> Option<TimeSpan> {
-        let ptr = unsafe { sys::wxTimeSpan_Days(days as c_long) };
+    pub fn days(days: c_long) -> Option<TimeSpan> {
+        let ptr = unsafe { sys::wxTimeSpan_Days(days) };
         if ptr.is_null() {
             None
         } else {
@@ -222,8 +222,8 @@ impl TimeSpan {
         }
     }
 
-    pub fn hours(hours: i32) -> Option<TimeSpan> {
-        let ptr = unsafe { sys::wxTimeSpan_Hours(hours as c_long) };
+    pub fn hours(hours: c_long) -> Option<TimeSpan> {
+        let ptr = unsafe { sys::wxTimeSpan_Hours(hours) };
         if ptr.is_null() {
             None
         } else {
@@ -249,8 +249,8 @@ impl TimeSpan {
         }
     }
 
-    pub fn minutes(minutes: i32) -> Option<TimeSpan> {
-        let ptr = unsafe { sys::wxTimeSpan_Minutes(minutes as c_long) };
+    pub fn minutes(minutes: c_long) -> Option<TimeSpan> {
+        let ptr = unsafe { sys::wxTimeSpan_Minutes(minutes) };
         if ptr.is_null() {
             None
         } else {
@@ -276,8 +276,8 @@ impl TimeSpan {
         }
     }
 
-    pub fn weeks(weeks: i32) -> Option<TimeSpan> {
-        let ptr = unsafe { sys::wxTimeSpan_Weeks(weeks as c_long) };
+    pub fn weeks(weeks: c_long) -> Option<TimeSpan> {
+        let ptr = unsafe { sys::wxTimeSpan_Weeks(weeks) };
         if ptr.is_null() {
             None
         } else {

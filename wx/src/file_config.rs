@@ -62,12 +62,12 @@ impl FileConfig {
         Self::from_raw(ptr)
     }
 
-    pub fn create_for(app_name: impl AsRef<str>, vendor_name: impl AsRef<str>, local_filename: impl AsRef<str>, global_filename: impl AsRef<str>, style: i32) -> Self {
+    pub fn create_for(app_name: impl AsRef<str>, vendor_name: impl AsRef<str>, local_filename: impl AsRef<str>, global_filename: impl AsRef<str>, style: c_long) -> Self {
         let app_name_wx = WxStr::new(app_name.as_ref());
         let vendor_name_wx = WxStr::new(vendor_name.as_ref());
         let local_filename_wx = WxStr::new(local_filename.as_ref());
         let global_filename_wx = WxStr::new(global_filename.as_ref());
-        let ptr = unsafe { sys::wxFileConfig_CreateFor(app_name_wx.as_ptr(), vendor_name_wx.as_ptr(), local_filename_wx.as_ptr(), global_filename_wx.as_ptr(), style as c_long) };
+        let ptr = unsafe { sys::wxFileConfig_CreateFor(app_name_wx.as_ptr(), vendor_name_wx.as_ptr(), local_filename_wx.as_ptr(), global_filename_wx.as_ptr(), style) };
         assert!(!ptr.is_null(), "wxFileConfig_CreateFor returned null");
         Self::from_raw(ptr)
     }

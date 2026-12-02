@@ -81,8 +81,8 @@ impl ListCtrl {
         }
     }
 
-    pub fn refresh_items(&self, from: i32, to_pos: i32) {
-        unsafe { sys::wxListCtrl_RefreshItems(self.as_ptr(), from as c_long, to_pos as c_long) }
+    pub fn refresh_items(&self, from: c_long, to_pos: c_long) {
+        unsafe { sys::wxListCtrl_RefreshItems(self.as_ptr(), from, to_pos) }
     }
 
     pub fn sort_items2(&self, closure: &impl WxClosure) -> bool {
@@ -97,20 +97,20 @@ impl ListCtrl {
         unsafe { sys::wxListCtrl_GetColumnIndexFromOrder(self.as_ptr(), order as c_int) as i32 }
     }
 
-    pub fn set_item_column_image(&self, item: i32, column: i32, image: i32) -> bool {
-        unsafe { sys::wxListCtrl_SetItemColumnImage(self.as_ptr(), item as c_long, column as c_long, image as c_int) != 0 }
+    pub fn set_item_column_image(&self, item: c_long, column: c_long, image: i32) -> bool {
+        unsafe { sys::wxListCtrl_SetItemColumnImage(self.as_ptr(), item, column, image as c_int) != 0 }
     }
 
-    pub fn set_item_ptr_data(&self, item: i32, data: usize) -> bool {
-        unsafe { sys::wxListCtrl_SetItemPtrData(self.as_ptr(), item as c_long, data as usize) != 0 }
+    pub fn set_item_ptr_data(&self, item: c_long, data: usize) -> bool {
+        unsafe { sys::wxListCtrl_SetItemPtrData(self.as_ptr(), item, data as usize) != 0 }
     }
 
-    pub fn get_item_ptr_data(&self, item: i32) -> usize {
-        unsafe { sys::wxListCtrl_GetItemPtrData(self.as_ptr(), item as c_long) as usize }
+    pub fn get_item_ptr_data(&self, item: c_long) -> usize {
+        unsafe { sys::wxListCtrl_GetItemPtrData(self.as_ptr(), item) as usize }
     }
 
-    pub fn get_item_text_colour(&self, item: i32) -> Option<Colour> {
-        let ptr = unsafe { sys::wxListCtrl_GetItemTextColour(self.as_ptr(), item as c_long) };
+    pub fn get_item_text_colour(&self, item: c_long) -> Option<Colour> {
+        let ptr = unsafe { sys::wxListCtrl_GetItemTextColour(self.as_ptr(), item) };
         if ptr.is_null() {
             None
         } else {
@@ -118,12 +118,12 @@ impl ListCtrl {
         }
     }
 
-    pub fn set_item_text_colour(&self, item: i32, col: &impl WxColour) {
-        unsafe { sys::wxListCtrl_SetItemTextColour(self.as_ptr(), item as c_long, col.as_ptr()) }
+    pub fn set_item_text_colour(&self, item: c_long, col: &impl WxColour) {
+        unsafe { sys::wxListCtrl_SetItemTextColour(self.as_ptr(), item, col.as_ptr()) }
     }
 
-    pub fn get_item_background_colour(&self, item: i32) -> Option<Colour> {
-        let ptr = unsafe { sys::wxListCtrl_GetItemBackgroundColour(self.as_ptr(), item as c_long) };
+    pub fn get_item_background_colour(&self, item: c_long) -> Option<Colour> {
+        let ptr = unsafe { sys::wxListCtrl_GetItemBackgroundColour(self.as_ptr(), item) };
         if ptr.is_null() {
             None
         } else {
@@ -131,12 +131,12 @@ impl ListCtrl {
         }
     }
 
-    pub fn set_item_background_colour(&self, item: i32, col: &impl WxColour) {
-        unsafe { sys::wxListCtrl_SetItemBackgroundColour(self.as_ptr(), item as c_long, col.as_ptr()) }
+    pub fn set_item_background_colour(&self, item: c_long, col: &impl WxColour) {
+        unsafe { sys::wxListCtrl_SetItemBackgroundColour(self.as_ptr(), item, col.as_ptr()) }
     }
 
-    pub fn set_item_font(&self, item: i32, font: &impl WxFont) {
-        unsafe { sys::wxListCtrl_SetItemFont(self.as_ptr(), item as c_long, font.as_ptr()) }
+    pub fn set_item_font(&self, item: c_long, font: &impl WxFont) {
+        unsafe { sys::wxListCtrl_SetItemFont(self.as_ptr(), item, font.as_ptr()) }
     }
 
     pub fn append_column(&self, heading: impl AsRef<str>, format: i32, width: i32) -> i32 {
@@ -202,12 +202,12 @@ impl ListCtrl {
         }
     }
 
-    pub fn on_get_item_text(&self, item: i32, column: i32) -> String {
-        take_cstring(unsafe { sys::wxListCtrl_OnGetItemText(self.as_ptr(), item as c_long, column as c_long) })
+    pub fn on_get_item_text(&self, item: c_long, column: c_long) -> String {
+        take_cstring(unsafe { sys::wxListCtrl_OnGetItemText(self.as_ptr(), item, column) })
     }
 
-    pub fn on_get_item_attr(&self, item: i32) -> Option<ItemAttr> {
-        let ptr = unsafe { sys::wxListCtrl_OnGetItemAttr(self.as_ptr(), item as c_long) };
+    pub fn on_get_item_attr(&self, item: c_long) -> Option<ItemAttr> {
+        let ptr = unsafe { sys::wxListCtrl_OnGetItemAttr(self.as_ptr(), item) };
         if ptr.is_null() {
             None
         } else {
@@ -215,12 +215,12 @@ impl ListCtrl {
         }
     }
 
-    pub fn on_get_item_is_checked(&self, item: i32) -> bool {
-        unsafe { sys::wxListCtrl_OnGetItemIsChecked(self.as_ptr(), item as c_long) != 0 }
+    pub fn on_get_item_is_checked(&self, item: c_long) -> bool {
+        unsafe { sys::wxListCtrl_OnGetItemIsChecked(self.as_ptr(), item) != 0 }
     }
 
-    pub fn on_get_item_column_image(&self, item: i32, column: i32) -> i32 {
-        unsafe { sys::wxListCtrl_OnGetItemColumnImage(self.as_ptr(), item as c_long, column as c_long) as i32 }
+    pub fn on_get_item_column_image(&self, item: c_long, column: c_long) -> i32 {
+        unsafe { sys::wxListCtrl_OnGetItemColumnImage(self.as_ptr(), item, column) as i32 }
     }
 
     pub fn set_normal_images(&self, images: &impl WxBitmapBundleArray) {
@@ -342,8 +342,8 @@ impl ListCtrl {
         unsafe { sys::wxListCtrl_GetItemData(self.as_ptr(), item as c_int) as i32 }
     }
 
-    pub fn get_item_font(&self, item: i32) -> Option<Font> {
-        let ptr = unsafe { sys::wxListCtrl_GetItemFont(self.as_ptr(), item as c_long) };
+    pub fn get_item_font(&self, item: c_long) -> Option<Font> {
+        let ptr = unsafe { sys::wxListCtrl_GetItemFont(self.as_ptr(), item) };
         if ptr.is_null() {
             None
         } else {
@@ -437,8 +437,8 @@ impl ListCtrl {
         unsafe { sys::wxListCtrl_IsVirtual(self.as_ptr()) != 0 }
     }
 
-    pub fn refresh_item(&self, item: i32) {
-        unsafe { sys::wxListCtrl_RefreshItem(self.as_ptr(), item as c_long) }
+    pub fn refresh_item(&self, item: c_long) {
+        unsafe { sys::wxListCtrl_RefreshItem(self.as_ptr(), item) }
     }
 
     pub fn scroll_list(&self, dx: i32, dy: i32) -> bool {
@@ -511,8 +511,8 @@ impl ListCtrl {
         unsafe { sys::wxListCtrl_SortItems(self.as_ptr(), compare_func, obj) != 0 }
     }
 
-    pub fn get_sub_item_rect(&self, item: i32, sub_item: i32, x: *mut i32, y: *mut i32, width: *mut i32, height: *mut i32, code: i32) -> bool {
-        unsafe { sys::wxListCtrl_GetSubItemRect(self.as_ptr(), item as c_long, sub_item as c_long, x as *mut c_int, y as *mut c_int, width as *mut c_int, height as *mut c_int, code as c_int) != 0 }
+    pub fn get_sub_item_rect(&self, item: c_long, sub_item: c_long, x: *mut i32, y: *mut i32, width: *mut i32, height: *mut i32, code: i32) -> bool {
+        unsafe { sys::wxListCtrl_GetSubItemRect(self.as_ptr(), item, sub_item, x as *mut c_int, y as *mut c_int, width as *mut c_int, height as *mut c_int, code as c_int) != 0 }
     }
 
     pub fn get_view_rect(&self, x: *mut i32, y: *mut i32, width: *mut i32, height: *mut i32) {
@@ -527,12 +527,12 @@ impl ListCtrl {
         unsafe { sys::wxListCtrl_EnableCheckBoxes(self.as_ptr(), enable as c_int) != 0 }
     }
 
-    pub fn is_item_checked(&self, item: i32) -> bool {
-        unsafe { sys::wxListCtrl_IsItemChecked(self.as_ptr(), item as c_long) != 0 }
+    pub fn is_item_checked(&self, item: c_long) -> bool {
+        unsafe { sys::wxListCtrl_IsItemChecked(self.as_ptr(), item) != 0 }
     }
 
-    pub fn check_item(&self, item: i32, check: bool) {
-        unsafe { sys::wxListCtrl_CheckItem(self.as_ptr(), item as c_long, check as c_int) }
+    pub fn check_item(&self, item: c_long, check: bool) {
+        unsafe { sys::wxListCtrl_CheckItem(self.as_ptr(), item, check as c_int) }
     }
 
     pub fn show_sort_indicator(&self, col: i32, ascending: bool) {
@@ -547,12 +547,12 @@ impl ListCtrl {
         unsafe { sys::wxListCtrl_IsAscendingSortIndicator(self.as_ptr()) != 0 }
     }
 
-    pub fn is_visible(&self, item: i32) -> bool {
-        unsafe { sys::wxListCtrl_IsVisible(self.as_ptr(), item as c_long) != 0 }
+    pub fn is_visible(&self, item: c_long) -> bool {
+        unsafe { sys::wxListCtrl_IsVisible(self.as_ptr(), item) != 0 }
     }
 
-    pub fn set_item_count(&self, count: i32) {
-        unsafe { sys::wxListCtrl_SetItemCount(self.as_ptr(), count as c_long) }
+    pub fn set_item_count(&self, count: c_long) {
+        unsafe { sys::wxListCtrl_SetItemCount(self.as_ptr(), count) }
     }
 
     pub fn set_header_attr(&self, attr: &impl WxItemAttr) -> bool {
@@ -561,8 +561,8 @@ impl ListCtrl {
 
     /// Alternative constructor wrapping `kwxListCtrl_Create`; takes every
     /// declared parameter.  `new`/`new_full` wrap the wxWidgets-own constructor.
-    pub fn new_with_state(p_object: *mut c_void, parent: &impl WxWindow, id: i32, rect: Rect, style: i32) -> Self {
-        let ptr = unsafe { sys::kwxListCtrl_Create(p_object, parent.as_ptr(), id as c_int, rect.x as c_int, rect.y as c_int, rect.width as c_int, rect.height as c_int, style as c_long) };
+    pub fn new_with_state(p_object: *mut c_void, parent: &impl WxWindow, id: i32, rect: Rect, style: c_long) -> Self {
+        let ptr = unsafe { sys::kwxListCtrl_Create(p_object, parent.as_ptr(), id as c_int, rect.x as c_int, rect.y as c_int, rect.width as c_int, rect.height as c_int, style) };
         assert!(!ptr.is_null(), "kwxListCtrl_Create returned null");
         Self::from_raw(ptr)
     }
@@ -570,7 +570,7 @@ impl ListCtrl {
     /// Deletes the native object.  Call this only when this handle owns it, i.e.
     /// for a value returned by a factory and not handed to wxWidgets; a
     /// wx-owned window or child is destroyed by wx.
-    pub fn delete(&self) {
+    pub unsafe fn delete(&self) {
         unsafe { sys::kwxListCtrl_Delete(self.as_ptr()) }
     }
 

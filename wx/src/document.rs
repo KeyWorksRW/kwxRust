@@ -229,9 +229,9 @@ impl Document {
         unsafe { sys::wxDocument_SetOnSaveObjectWithData(self.as_ptr(), p_function, data) }
     }
 
-    pub fn on_create_base(&self, path: impl AsRef<str>, flags: i32) -> bool {
+    pub fn on_create_base(&self, path: impl AsRef<str>, flags: c_long) -> bool {
         let path_wx = WxStr::new(path.as_ref());
-        unsafe { sys::wxDocument_OnCreateBase(self.as_ptr(), path_wx.as_ptr(), flags as c_long) != 0 }
+        unsafe { sys::wxDocument_OnCreateBase(self.as_ptr(), path_wx.as_ptr(), flags) != 0 }
     }
 
     pub fn on_open_document_base(&self, filename: impl AsRef<str>) -> bool {
@@ -253,9 +253,9 @@ impl Document {
         Self::from_raw(ptr)
     }
 
-    pub fn on_create(&self, path: impl AsRef<str>, flags: i32) -> bool {
+    pub fn on_create(&self, path: impl AsRef<str>, flags: c_long) -> bool {
         let path_wx = WxStr::new(path.as_ref());
-        unsafe { sys::wxDocument_OnCreate(self.as_ptr(), path_wx.as_ptr(), flags as c_long) != 0 }
+        unsafe { sys::wxDocument_OnCreate(self.as_ptr(), path_wx.as_ptr(), flags) != 0 }
     }
 
     pub fn on_open_document(&self, filename: impl AsRef<str>) -> bool {
@@ -290,7 +290,7 @@ impl Document {
     /// Deletes the native object.  Call this only when this handle owns it, i.e.
     /// for a value returned by a factory and not handed to wxWidgets; a
     /// wx-owned window or child is destroyed by wx.
-    pub fn delete(&self) {
+    pub unsafe fn delete(&self) {
         unsafe { sys::kwxDocument_Delete(self.as_ptr()) }
     }
 

@@ -76,9 +76,9 @@ impl Wizard {
         Self::from_raw(ptr)
     }
 
-    pub fn new_full(parent: &impl WxWindow, id: i32, text: impl AsRef<str>, bitmap: &impl WxBitmap, rect: Rect, style: i32) -> Self {
+    pub fn new_full(parent: &impl WxWindow, id: i32, text: impl AsRef<str>, bitmap: &impl WxBitmap, rect: Rect, style: c_long) -> Self {
         let text_wx = WxStr::new(text.as_ref());
-        let ptr = unsafe { sys::wxWizard_Create(parent.as_ptr(), id as c_int, text_wx.as_ptr(), bitmap.as_ptr(), rect.x as c_int, rect.y as c_int, rect.width as c_int, rect.height as c_int, style as c_long) };
+        let ptr = unsafe { sys::wxWizard_Create(parent.as_ptr(), id as c_int, text_wx.as_ptr(), bitmap.as_ptr(), rect.x as c_int, rect.y as c_int, rect.width as c_int, rect.height as c_int, style) };
         assert!(!ptr.is_null(), "wxWizard_Create returned null");
         Self::from_raw(ptr)
     }
@@ -144,9 +144,9 @@ impl Wizard {
         Self::from_raw(ptr)
     }
 
-    pub fn create2(&self, parent: &impl WxWindow, id: i32, text: impl AsRef<str>, bitmap: &impl WxBitmapBundle, point: Point, style: i32) -> bool {
+    pub fn create2(&self, parent: &impl WxWindow, id: i32, text: impl AsRef<str>, bitmap: &impl WxBitmapBundle, point: Point, style: c_long) -> bool {
         let text_wx = WxStr::new(text.as_ref());
-        unsafe { sys::wxWizard_Create2(self.as_ptr(), parent.as_ptr(), id as c_int, text_wx.as_ptr(), bitmap.as_ptr(), point.x as c_int, point.y as c_int, style as c_long) != 0 }
+        unsafe { sys::wxWizard_Create2(self.as_ptr(), parent.as_ptr(), id as c_int, text_wx.as_ptr(), bitmap.as_ptr(), point.x as c_int, point.y as c_int, style) != 0 }
     }
 
     pub fn set_bitmap(&self, bitmap: &impl WxBitmapBundle) {

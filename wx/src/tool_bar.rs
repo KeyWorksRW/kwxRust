@@ -107,16 +107,22 @@ impl ToolBar {
         unsafe { sys::wxToolBar_OnLeftClick(self.as_ptr(), toolid as c_int, toggle_down as c_int) != 0 }
     }
 
-    pub fn on_right_click(&self, toolid: i32, x: i32, y: i32) {
-        unsafe { sys::wxToolBar_OnRightClick(self.as_ptr(), toolid as c_int, x as c_long, y as c_long) }
+    pub fn on_right_click(&self, toolid: i32, x: c_long, y: c_long) {
+        unsafe { sys::wxToolBar_OnRightClick(self.as_ptr(), toolid as c_int, x, y) }
     }
 
     pub fn on_mouse_enter(&self, toolid: i32) {
         unsafe { sys::wxToolBar_OnMouseEnter(self.as_ptr(), toolid as c_int) }
     }
 
-    pub fn add_control(&self, ctrl: &impl WxControl) -> bool {
-        unsafe { sys::wxToolBar_AddControl(self.as_ptr(), ctrl.as_ptr()) != 0 }
+    pub fn add_control(&self, ctrl: &impl WxControl, label: impl AsRef<str>) -> Option<ToolBarToolBase> {
+        let label_wx = WxStr::new(label.as_ref());
+        let ptr = unsafe { sys::wxToolBar_AddControl(self.as_ptr(), ctrl.as_ptr(), label_wx.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(ToolBarToolBase::from_raw(ptr))
+        }
     }
 
     pub fn add_separator(&self) -> Option<ToolBarToolBase> {
@@ -140,6 +146,18 @@ impl ToolBar {
         }
     }
 
+    pub fn add_tool_bundle(&self, toolid: i32, label: impl AsRef<str>, bitmap: &impl WxBitmapBundle, bmp_disabled: &impl WxBitmapBundle, kind: i32, short_help: impl AsRef<str>, long_help: impl AsRef<str>, data: &impl WxObject) -> Option<ToolBarToolBase> {
+        let label_wx = WxStr::new(label.as_ref());
+        let short_help_wx = WxStr::new(short_help.as_ref());
+        let long_help_wx = WxStr::new(long_help.as_ref());
+        let ptr = unsafe { sys::wxToolBar_AddToolBundle(self.as_ptr(), toolid as c_int, label_wx.as_ptr(), bitmap.as_ptr(), bmp_disabled.as_ptr(), kind as c_int, short_help_wx.as_ptr(), long_help_wx.as_ptr(), data.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(ToolBarToolBase::from_raw(ptr))
+        }
+    }
+
     pub fn new(parent: &impl WxWindow) -> Self {
         let ptr = unsafe { sys::wxToolBar_Create(parent.as_ptr(), -1, Rect::default().x as c_int, Rect::default().y as c_int, Rect::default().width as c_int, Rect::default().height as c_int, 0) };
         assert!(!ptr.is_null(), "wxToolBar_Create returned null");
@@ -155,12 +173,16 @@ impl ToolBar {
     /// Deletes the native object.  Call this only when this handle owns it, i.e.
     /// for a value returned by a factory and not handed to wxWidgets; a
     /// wx-owned window or child is destroyed by wx.
-    pub fn delete(&self) {
+    pub unsafe fn delete(&self) {
         unsafe { sys::wxToolBar_Delete(self.as_ptr()) }
     }
 
     pub fn delete_tool(&self, id: i32) -> bool {
         unsafe { sys::wxToolBar_DeleteTool(self.as_ptr(), id as c_int) != 0 }
+    }
+
+    pub fn delete_detached_tool(&self, tool: &impl WxToolBarToolBase) {
+        unsafe { sys::wxToolBar_DeleteDetachedTool(self.as_ptr(), tool.as_ptr()) }
     }
 
     pub fn delete_tool_by_pos(&self, pos: i32) -> bool {
@@ -241,6 +263,15 @@ impl ToolBar {
 
     pub fn remove_tool(&self, id: i32) -> Option<ToolBarToolBase> {
         let ptr = unsafe { sys::wxToolBar_RemoveTool(self.as_ptr(), id as c_int) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(ToolBarToolBase::from_raw(ptr))
+        }
+    }
+
+    pub fn add_detached_tool(&self, tool: &impl WxToolBarToolBase) -> Option<ToolBarToolBase> {
+        let ptr = unsafe { sys::wxToolBar_AddDetachedTool(self.as_ptr(), tool.as_ptr()) };
         if ptr.is_null() {
             None
         } else {

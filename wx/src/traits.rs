@@ -25,6 +25,7 @@ pub trait WxAuiDeserializer: WxAuiBookDeserializer {}
 pub trait WxAuiOrphanedPage: WxObject {}
 pub trait WxAuiSerializer: WxAuiBookSerializer {}
 pub trait WxClient: WxClientBase {}
+pub trait WxClientData: WxObject {}
 pub trait WxCmdLineDesc: WxObject {}
 pub trait WxComboCtrl: WxControl {}
 pub trait WxCommand: WxObject {}
@@ -87,12 +88,14 @@ pub trait WxTimer: WxEvtHandler {}
 pub trait WxTreeCtrlComboPopup: WxObject {}
 pub trait WxTreeItemData: WxObject {}
 pub trait WxVListBox: WxVScrolledCanvas {}
+pub trait WxVListBoxComboPopup: WxVListBox {}
 pub trait WxValidator: WxEvtHandler {}
 pub trait WxVarHScrollHelper: WxObject {}
 pub trait WxVarVScrollHelper: WxObject {}
 pub trait WxVariantData: WxObject {}
 pub trait WxView: WxEvtHandler {}
 pub trait WxWebViewHistory: WxObject {}
+pub trait WxWindow: WxEvtHandler {}
 pub trait WxWizardPage: WxPanel {}
 pub trait WxWizardPageSimple: WxWizardPage {}
 pub trait WxAboutDialogInfo: WxObject {}
@@ -184,6 +187,7 @@ pub trait WxBitmapBundle: WxObject {}
 pub trait WxBitmapBundleArray: WxObject {}
 pub trait WxBitmapBundleBuilder: WxObject {}
 pub trait WxBitmapBundleImpl: WxRefCounter {}
+pub trait WxBitmapBundleImplCallbacks: WxObject {}
 pub trait WxBitmapButton: WxButton {}
 pub trait WxBitmapComboBox: WxComboBox {}
 pub trait WxBitmapDataObject: WxDataObjectSimple {}
@@ -222,7 +226,6 @@ pub trait WxChoicebook: WxBookCtrlBase {}
 pub trait WxClassInfo: WxObject {}
 pub trait WxClientBase: WxObject {}
 pub trait WxClientDC: WxWindowDC {}
-pub trait WxClientData: WxObject {}
 pub trait WxClientDataContainer: WxObject {}
 pub trait WxClipboard: WxObject {}
 pub trait WxClipboardLocker: WxObject {}
@@ -514,6 +517,7 @@ pub trait WxHTTP: WxProtocol {}
 pub trait WxHVScrolledWindow: WxPanel {}
 pub trait WxHashMap: WxObject {}
 pub trait WxHeaderButtonParams: WxObject {}
+pub trait WxHeaderColumn: WxObject {}
 pub trait WxHeaderColumnSimple: WxObject {}
 pub trait WxHeaderCtrl: WxControl {}
 pub trait WxHeaderCtrlEvent: WxNotifyEvent {}
@@ -568,6 +572,7 @@ pub trait WxInputSink: WxObject {}
 pub trait WxInputSinkEvent: WxObject {}
 pub trait WxInputStream: WxStreamBase {}
 pub trait WxIntProperty: WxPGProperty {}
+pub trait WxIntegerValidator: WxValidator {}
 pub trait WxInternetFSHandler: WxFileSystemHandler {}
 pub trait WxItemAttr: WxObject {}
 pub trait WxItemContainer: WxObject {}
@@ -989,7 +994,6 @@ pub trait WxWebViewHandlerResponse: WxObject {}
 pub trait WxWebViewHistoryItem: WxObject {}
 pub trait WxWebViewIE: WxWebView {}
 pub trait WxWebViewWindowFeatures: WxObject {}
-pub trait WxWindow: WxEvtHandler {}
 pub trait WxWindowAccessible: WxAccessible {}
 pub trait WxWindowCreateEvent: WxCommandEvent {}
 pub trait WxWindowDC: WxDC {}

@@ -69,8 +69,8 @@ impl TextEntry {
         take_string(unsafe { sys::wxTextEntry_GetValue(self_.as_ptr()) })
     }
 
-    pub fn get_range(&self, self_: &impl WxTextEntry, from: i32, to: i32) -> String {
-        take_string(unsafe { sys::wxTextEntry_GetRange(self_.as_ptr(), from as c_long, to as c_long) })
+    pub fn get_range(&self, self_: &impl WxTextEntry, from: c_long, to: c_long) -> String {
+        take_string(unsafe { sys::wxTextEntry_GetRange(self_.as_ptr(), from, to) })
     }
 
     pub fn is_empty(&self, self_: &impl WxTextEntry) -> bool {
@@ -87,13 +87,13 @@ impl TextEntry {
         unsafe { sys::wxTextEntry_AppendText(self_.as_ptr(), text_wx.as_ptr()) }
     }
 
-    pub fn replace(&self, self_: &impl WxTextEntry, from: i32, to: i32, value: impl AsRef<str>) {
+    pub fn replace(&self, self_: &impl WxTextEntry, from: c_long, to: c_long, value: impl AsRef<str>) {
         let value_wx = WxStr::new(value.as_ref());
-        unsafe { sys::wxTextEntry_Replace(self_.as_ptr(), from as c_long, to as c_long, value_wx.as_ptr()) }
+        unsafe { sys::wxTextEntry_Replace(self_.as_ptr(), from, to, value_wx.as_ptr()) }
     }
 
-    pub fn remove(&self, self_: &impl WxTextEntry, from: i32, to: i32) {
-        unsafe { sys::wxTextEntry_Remove(self_.as_ptr(), from as c_long, to as c_long) }
+    pub fn remove(&self, self_: &impl WxTextEntry, from: c_long, to: c_long) {
+        unsafe { sys::wxTextEntry_Remove(self_.as_ptr(), from, to) }
     }
 
     pub fn clear(&self, self_: &impl WxTextEntry) {
@@ -144,8 +144,8 @@ impl TextEntry {
         unsafe { sys::wxTextEntry_CanRedo(self_.as_ptr()) != 0 }
     }
 
-    pub fn set_insertion_point(&self, self_: &impl WxTextEntry, pos: i32) {
-        unsafe { sys::wxTextEntry_SetInsertionPoint(self_.as_ptr(), pos as c_long) }
+    pub fn set_insertion_point(&self, self_: &impl WxTextEntry, pos: c_long) {
+        unsafe { sys::wxTextEntry_SetInsertionPoint(self_.as_ptr(), pos) }
     }
 
     pub fn set_insertion_point_end(&self, self_: &impl WxTextEntry) {
@@ -160,8 +160,8 @@ impl TextEntry {
         unsafe { sys::wxTextEntry_GetLastPosition(self_.as_ptr()) as i64 }
     }
 
-    pub fn set_selection(&self, self_: &impl WxTextEntry, from: i32, to: i32) {
-        unsafe { sys::wxTextEntry_SetSelection(self_.as_ptr(), from as c_long, to as c_long) }
+    pub fn set_selection(&self, self_: &impl WxTextEntry, from: c_long, to: c_long) {
+        unsafe { sys::wxTextEntry_SetSelection(self_.as_ptr(), from, to) }
     }
 
     pub fn select_all(&self, self_: &impl WxTextEntry) {
@@ -235,6 +235,10 @@ impl TextEntry {
 
     pub fn auto_complete_completer(&self, self_: &impl WxTextEntry, completer: &impl WxTextCompleterSimple) -> bool {
         unsafe { sys::wxTextEntry_AutoCompleteCompleter(self_.as_ptr(), completer.as_ptr()) != 0 }
+    }
+
+    pub fn set_completer(&self, self_: &impl WxTextEntry, completer: &impl WxTextCompleterSimple) {
+        unsafe { sys::wxTextEntry_SetCompleter(self_.as_ptr(), completer.as_ptr()) }
     }
 
 }

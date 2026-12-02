@@ -83,8 +83,8 @@ impl RibbonAUIArtProvider {
         unsafe { sys::wxRibbonAUIArtProvider_SetFont(self.as_ptr(), id as c_int, font.as_ptr()) }
     }
 
-    pub fn get_scroll_button_minimum_size(&self, dc: &impl WxObject, wnd: &impl WxWindow, style: i32) -> Option<crate::size::Size> {
-        let ptr = unsafe { sys::wxRibbonAUIArtProvider_GetScrollButtonMinimumSize(self.as_ptr(), dc.as_ptr(), wnd.as_ptr(), style as c_long) };
+    pub fn get_scroll_button_minimum_size(&self, dc: &impl WxObject, wnd: &impl WxWindow, style: c_long) -> Option<crate::size::Size> {
+        let ptr = unsafe { sys::wxRibbonAUIArtProvider_GetScrollButtonMinimumSize(self.as_ptr(), dc.as_ptr(), wnd.as_ptr(), style) };
         if ptr.is_null() {
             None
         } else {
@@ -92,8 +92,8 @@ impl RibbonAUIArtProvider {
         }
     }
 
-    pub fn draw_scroll_button(&self, dc: &impl WxDC, wnd: &impl WxWindow, rect: Rect, style: i32) {
-        unsafe { sys::wxRibbonAUIArtProvider_DrawScrollButton(self.as_ptr(), dc.as_ptr(), wnd.as_ptr(), rect.x as c_int, rect.y as c_int, rect.width as c_int, rect.height as c_int, style as c_long) }
+    pub fn draw_scroll_button(&self, dc: &impl WxDC, wnd: &impl WxWindow, rect: Rect, style: c_long) {
+        unsafe { sys::wxRibbonAUIArtProvider_DrawScrollButton(self.as_ptr(), dc.as_ptr(), wnd.as_ptr(), rect.x as c_int, rect.y as c_int, rect.width as c_int, rect.height as c_int, style) }
     }
 
     pub fn get_panel_size(&self, dc: &impl WxObject, wnd: &impl WxRibbonPanel, size: Size, client_offset: &impl WxPoint) -> Option<crate::size::Size> {
@@ -168,9 +168,9 @@ impl RibbonAUIArtProvider {
         unsafe { sys::wxRibbonAUIArtProvider_DrawButtonBarBackground(self.as_ptr(), dc.as_ptr(), wnd.as_ptr(), rect.x as c_int, rect.y as c_int, rect.width as c_int, rect.height as c_int) }
     }
 
-    pub fn draw_button_bar_button(&self, dc: &impl WxDC, wnd: &impl WxWindow, rect: Rect, kind: i32, state: i32, label: impl AsRef<str>, bitmap_large: &impl WxBitmap, bitmap_small: &impl WxBitmap) {
+    pub fn draw_button_bar_button(&self, dc: &impl WxDC, wnd: &impl WxWindow, rect: Rect, kind: i32, state: c_long, label: impl AsRef<str>, bitmap_large: &impl WxBitmap, bitmap_small: &impl WxBitmap) {
         let label_wx = WxStr::new(label.as_ref());
-        unsafe { sys::wxRibbonAUIArtProvider_DrawButtonBarButton(self.as_ptr(), dc.as_ptr(), wnd.as_ptr(), rect.x as c_int, rect.y as c_int, rect.width as c_int, rect.height as c_int, kind as c_int, state as c_long, label_wx.as_ptr(), bitmap_large.as_ptr(), bitmap_small.as_ptr()) }
+        unsafe { sys::wxRibbonAUIArtProvider_DrawButtonBarButton(self.as_ptr(), dc.as_ptr(), wnd.as_ptr(), rect.x as c_int, rect.y as c_int, rect.width as c_int, rect.height as c_int, kind as c_int, state, label_wx.as_ptr(), bitmap_large.as_ptr(), bitmap_small.as_ptr()) }
     }
 
     pub fn draw_tool_bar_background(&self, dc: &impl WxDC, wnd: &impl WxWindow, rect: Rect) {
@@ -181,8 +181,8 @@ impl RibbonAUIArtProvider {
         unsafe { sys::wxRibbonAUIArtProvider_DrawToolGroupBackground(self.as_ptr(), dc.as_ptr(), wnd.as_ptr(), rect.x as c_int, rect.y as c_int, rect.width as c_int, rect.height as c_int) }
     }
 
-    pub fn draw_tool(&self, dc: &impl WxDC, wnd: &impl WxWindow, rect: Rect, bitmap: &impl WxBitmap, kind: i32, state: i32) {
-        unsafe { sys::wxRibbonAUIArtProvider_DrawTool(self.as_ptr(), dc.as_ptr(), wnd.as_ptr(), rect.x as c_int, rect.y as c_int, rect.width as c_int, rect.height as c_int, bitmap.as_ptr(), kind as c_int, state as c_long) }
+    pub fn draw_tool(&self, dc: &impl WxDC, wnd: &impl WxWindow, rect: Rect, bitmap: &impl WxBitmap, kind: i32, state: c_long) {
+        unsafe { sys::wxRibbonAUIArtProvider_DrawTool(self.as_ptr(), dc.as_ptr(), wnd.as_ptr(), rect.x as c_int, rect.y as c_int, rect.width as c_int, rect.height as c_int, bitmap.as_ptr(), kind as c_int, state) }
     }
 
 }

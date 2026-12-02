@@ -63,7 +63,7 @@ impl BitmapBundle {
     /// Deletes the native object.  Call this only when this handle owns it, i.e.
     /// for a value returned by a factory and not handed to wxWidgets; a
     /// wx-owned window or child is destroyed by wx.
-    pub fn delete(&self) {
+    pub unsafe fn delete(&self) {
         unsafe { sys::wxBitmapBundle_Delete(self.as_ptr()) }
     }
 
@@ -197,6 +197,15 @@ impl BitmapBundle {
 
     pub fn make_disabled(&self) -> Option<BitmapBundle> {
         let ptr = unsafe { sys::wxBitmapBundle_MakeDisabled(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(BitmapBundle::from_raw(ptr))
+        }
+    }
+
+    pub fn from_impl_factory(callbacks: *mut c_void, user_data: *mut c_void) -> Option<BitmapBundle> {
+        let ptr = unsafe { sys::wxBitmapBundle_FromImplFactory(callbacks, user_data) };
         if ptr.is_null() {
             None
         } else {

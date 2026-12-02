@@ -72,8 +72,8 @@ impl SpinCtrl {
         unsafe { sys::wxSpinCtrl_SetMax(self.as_ptr(), max_val as c_int) }
     }
 
-    pub fn set_selection(&self, from: i32, to: i32) {
-        unsafe { sys::wxSpinCtrl_SetSelection(self.as_ptr(), from as c_long, to as c_long) }
+    pub fn set_selection(&self, from: c_long, to: c_long) {
+        unsafe { sys::wxSpinCtrl_SetSelection(self.as_ptr(), from, to) }
     }
 
     pub fn get_text_value(&self) -> String {
@@ -87,9 +87,9 @@ impl SpinCtrl {
         Self::from_raw(ptr)
     }
 
-    pub fn new_full(parent: &impl WxWindow, id: i32, text: impl AsRef<str>, rect: Rect, style: i32, min_val: i32, max_val: i32, init: i32) -> Self {
+    pub fn new_full(parent: &impl WxWindow, id: i32, text: impl AsRef<str>, rect: Rect, style: c_long, min_val: i32, max_val: i32, init: i32) -> Self {
         let text_wx = WxStr::new(text.as_ref());
-        let ptr = unsafe { sys::wxSpinCtrl_Create(parent.as_ptr(), id as c_int, text_wx.as_ptr(), rect.x as c_int, rect.y as c_int, rect.width as c_int, rect.height as c_int, style as c_long, min_val as c_int, max_val as c_int, init as c_int) };
+        let ptr = unsafe { sys::wxSpinCtrl_Create(parent.as_ptr(), id as c_int, text_wx.as_ptr(), rect.x as c_int, rect.y as c_int, rect.width as c_int, rect.height as c_int, style, min_val as c_int, max_val as c_int, init as c_int) };
         assert!(!ptr.is_null(), "wxSpinCtrl_Create returned null");
         Self::from_raw(ptr)
     }

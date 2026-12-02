@@ -50,14 +50,14 @@ use crate::mouse_event::MouseEvent;
 use crate::support::take_string;
 
 impl TextUrlEvent {
-    pub fn new(winid: i32, evt_mouse: &impl WxMouseEvent, start: i32, end: i32) -> Self {
-        let ptr = unsafe { sys::wxTextUrlEvent_Create(winid as c_int, evt_mouse.as_ptr(), start as c_long, end as c_long) };
+    pub fn new(winid: i32, evt_mouse: &impl WxMouseEvent, start: c_long, end: c_long) -> Self {
+        let ptr = unsafe { sys::wxTextUrlEvent_Create(winid as c_int, evt_mouse.as_ptr(), start, end) };
         assert!(!ptr.is_null(), "wxTextUrlEvent_Create returned null");
         Self::from_raw(ptr)
     }
 
-    pub fn new_full(winid: i32, evt_mouse: &impl WxMouseEvent, start: i32, end: i32) -> Self {
-        let ptr = unsafe { sys::wxTextUrlEvent_Create(winid as c_int, evt_mouse.as_ptr(), start as c_long, end as c_long) };
+    pub fn new_full(winid: i32, evt_mouse: &impl WxMouseEvent, start: c_long, end: c_long) -> Self {
+        let ptr = unsafe { sys::wxTextUrlEvent_Create(winid as c_int, evt_mouse.as_ptr(), start, end) };
         assert!(!ptr.is_null(), "wxTextUrlEvent_Create returned null");
         Self::from_raw(ptr)
     }
@@ -65,7 +65,7 @@ impl TextUrlEvent {
     /// Deletes the native object.  Call this only when this handle owns it, i.e.
     /// for a value returned by a factory and not handed to wxWidgets; a
     /// wx-owned window or child is destroyed by wx.
-    pub fn delete(&self) {
+    pub unsafe fn delete(&self) {
         unsafe { sys::wxTextUrlEvent_Delete(self.as_ptr()) }
     }
 

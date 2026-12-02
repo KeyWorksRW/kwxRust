@@ -102,8 +102,8 @@ impl Process {
         unsafe { sys::wxProcess_IsInputOpened(self.as_ptr()) != 0 }
     }
 
-    pub fn set_pid(&self, pid: i32) {
-        unsafe { sys::wxProcess_SetPid(self.as_ptr(), pid as c_long) }
+    pub fn set_pid(&self, pid: c_long) {
+        unsafe { sys::wxProcess_SetPid(self.as_ptr(), pid) }
     }
 
     pub fn close_output(&self) {
@@ -125,7 +125,7 @@ impl Process {
     /// Deletes the native object.  Call this only when this handle owns it, i.e.
     /// for a value returned by a factory and not handed to wxWidgets; a
     /// wx-owned window or child is destroyed by wx.
-    pub fn delete(&self) {
+    pub unsafe fn delete(&self) {
         unsafe { sys::wxProcess_Delete(self.as_ptr()) }
     }
 

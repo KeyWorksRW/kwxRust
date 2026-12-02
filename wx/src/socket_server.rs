@@ -74,12 +74,12 @@ impl SocketServer {
     /// Deletes the native object.  Call this only when this handle owns it, i.e.
     /// for a value returned by a factory and not handed to wxWidgets; a
     /// wx-owned window or child is destroyed by wx.
-    pub fn delete(&self) {
+    pub unsafe fn delete(&self) {
         unsafe { sys::wxSocketServer_Delete(self.as_ptr()) }
     }
 
-    pub fn wait_for_accept(&self, seconds: i32, millisecond: i32) -> bool {
-        unsafe { sys::wxSocketServer_WaitForAccept(self.as_ptr(), seconds as c_long, millisecond as c_long) != 0 }
+    pub fn wait_for_accept(&self, seconds: c_long, millisecond: c_long) -> bool {
+        unsafe { sys::wxSocketServer_WaitForAccept(self.as_ptr(), seconds, millisecond) != 0 }
     }
 
 }

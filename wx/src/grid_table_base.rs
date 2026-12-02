@@ -132,8 +132,8 @@ impl GridTableBase {
         unsafe { sys::wxGridTableBase_GetValueAsBool(self.as_ptr(), row as c_int, col as c_int) != 0 }
     }
 
-    pub fn set_value_as_long(&self, row: i32, col: i32, value: i32) {
-        unsafe { sys::wxGridTableBase_SetValueAsLong(self.as_ptr(), row as c_int, col as c_int, value as c_long) }
+    pub fn set_value_as_long(&self, row: i32, col: i32, value: c_long) {
+        unsafe { sys::wxGridTableBase_SetValueAsLong(self.as_ptr(), row as c_int, col as c_int, value) }
     }
 
     pub fn set_value_as_double(&self, row: i32, col: i32, value: f64) {

@@ -111,7 +111,7 @@ impl DocManager {
     /// Deletes the native object.  Call this only when this handle owns it, i.e.
     /// for a value returned by a factory and not handed to wxWidgets; a
     /// wx-owned window or child is destroyed by wx.
-    pub fn delete(&self) {
+    pub unsafe fn delete(&self) {
         unsafe { sys::wxDocManager_Delete(self.as_ptr()) }
     }
 
@@ -131,9 +131,9 @@ impl DocManager {
         unsafe { sys::wxDocManager_CloseDocuments(self.as_ptr(), force as c_int) != 0 }
     }
 
-    pub fn create_document(&self, path: impl AsRef<str>, flags: i32) -> Option<Document> {
+    pub fn create_document(&self, path: impl AsRef<str>, flags: c_long) -> Option<Document> {
         let path_wx = WxStr::new(path.as_ref());
-        let ptr = unsafe { sys::wxDocManager_CreateDocument(self.as_ptr(), path_wx.as_ptr(), flags as c_long) };
+        let ptr = unsafe { sys::wxDocManager_CreateDocument(self.as_ptr(), path_wx.as_ptr(), flags) };
         if ptr.is_null() {
             None
         } else {

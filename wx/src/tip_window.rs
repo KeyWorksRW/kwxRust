@@ -53,14 +53,11 @@ use crate::support::Rect;
 use crate::support::WxStr;
 
 impl TipWindow {
-    pub fn new(parent: &impl WxWindow, text: impl AsRef<str>, max_length: i32, rect_bound: &impl WxRect) -> Option<TipWindow> {
+    pub fn new_wx(parent: &impl WxWindow, text: impl AsRef<str>, max_length: i32, rect_bound: Option<&dyn WxRect>) -> Self {
         let text_wx = WxStr::new(text.as_ref());
-        let ptr = unsafe { sys::wxTipWindow_New(parent.as_ptr(), text_wx.as_ptr(), max_length as c_int, rect_bound.as_ptr()) };
-        if ptr.is_null() {
-            None
-        } else {
-            Some(TipWindow::from_raw(ptr))
-        }
+        let ptr = unsafe { sys::wxTipWindow_New(parent.as_ptr(), text_wx.as_ptr(), max_length as c_int, rect_bound.map_or(std::ptr::null_mut(), |handle| handle.as_ptr())) };
+        assert!(!ptr.is_null(), "wxTipWindow_New returned null");
+        Self::from_raw(ptr)
     }
 
     pub fn can_dismiss(&self) -> bool {
@@ -71,9 +68,14 @@ impl TipWindow {
         unsafe { sys::wxTipWindow_Close(self.as_ptr()) }
     }
 
-    /// Alternative constructor wrapping `wxTipWindow_Create`; takes every
-    /// declared parameter.  `new`/`new_full` wrap the wxWidgets-own constructor.
-    pub fn new_with_state(parent: &impl WxWindow, text: impl AsRef<str>, max_length: i32) -> Self {
+    pub fn new(parent: &impl WxWindow, text: impl AsRef<str>, max_length: i32) -> Self {
+        let text_wx = WxStr::new(text.as_ref());
+        let ptr = unsafe { sys::wxTipWindow_Create(parent.as_ptr(), text_wx.as_ptr(), max_length as c_int) };
+        assert!(!ptr.is_null(), "wxTipWindow_Create returned null");
+        Self::from_raw(ptr)
+    }
+
+    pub fn new_full(parent: &impl WxWindow, text: impl AsRef<str>, max_length: i32) -> Self {
         let text_wx = WxStr::new(text.as_ref());
         let ptr = unsafe { sys::wxTipWindow_Create(parent.as_ptr(), text_wx.as_ptr(), max_length as c_int) };
         assert!(!ptr.is_null(), "wxTipWindow_Create returned null");

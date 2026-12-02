@@ -69,10 +69,10 @@ impl GenericDirCtrl {
         Self::from_raw(ptr)
     }
 
-    pub fn new_full(parent: &impl WxWindow, id: i32, dir: impl AsRef<str>, x: i32, y: i32, width: i32, height: i32, style: i32, filter: impl AsRef<str>, default_filter: i32) -> Self {
+    pub fn new_full(parent: &impl WxWindow, id: i32, dir: impl AsRef<str>, x: i32, y: i32, width: i32, height: i32, style: c_long, filter: impl AsRef<str>, default_filter: i32) -> Self {
         let dir_wx = WxStr::new(dir.as_ref());
         let filter_wx = WxStr::new(filter.as_ref());
-        let ptr = unsafe { sys::wxGenericDirCtrl_Create(parent.as_ptr(), id as c_int, dir_wx.as_ptr(), x as c_int, y as c_int, width as c_int, height as c_int, style as c_long, filter_wx.as_ptr(), default_filter as c_int) };
+        let ptr = unsafe { sys::wxGenericDirCtrl_Create(parent.as_ptr(), id as c_int, dir_wx.as_ptr(), x as c_int, y as c_int, width as c_int, height as c_int, style, filter_wx.as_ptr(), default_filter as c_int) };
         assert!(!ptr.is_null(), "wxGenericDirCtrl_Create returned null");
         Self::from_raw(ptr)
     }
@@ -148,6 +148,10 @@ impl GenericDirCtrl {
     pub fn set_path(&self, path: impl AsRef<str>) {
         let path_wx = WxStr::new(path.as_ref());
         unsafe { sys::wxGenericDirCtrl_SetPath(self.as_ptr(), path_wx.as_ptr()) }
+    }
+
+    pub fn set_flags(&self, flags: c_long) {
+        unsafe { sys::wxGenericDirCtrl_SetFlags(self.as_ptr(), flags) }
     }
 
     pub fn show_hidden(&self, show: bool) {

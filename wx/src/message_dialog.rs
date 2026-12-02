@@ -87,8 +87,8 @@ impl MessageDialog {
         unsafe { sys::wxMessageDialog_HasCustomLabels(self.as_ptr()) != 0 }
     }
 
-    pub fn set_message_dialog_style(&self, style: i32) {
-        unsafe { sys::wxMessageDialog_SetMessageDialogStyle(self.as_ptr(), style as c_long) }
+    pub fn set_message_dialog_style(&self, style: c_long) {
+        unsafe { sys::wxMessageDialog_SetMessageDialogStyle(self.as_ptr(), style) }
     }
 
     pub fn get_message_font() -> Option<Font> {
@@ -119,7 +119,7 @@ impl MessageDialog {
     /// Deletes the native object.  Call this only when this handle owns it, i.e.
     /// for a value returned by a factory and not handed to wxWidgets; a
     /// wx-owned window or child is destroyed by wx.
-    pub fn delete(&self) {
+    pub unsafe fn delete(&self) {
         unsafe { sys::wxMessageDialog_Delete(self.as_ptr()) }
     }
 

@@ -66,9 +66,9 @@ impl ComboCtrl {
         Self::from_raw(ptr)
     }
 
-    pub fn new_full(parent: &impl WxWindow, id: i32, value: impl AsRef<str>, x: i32, y: i32, width: i32, height: i32, style: i32) -> Self {
+    pub fn new_full(parent: &impl WxWindow, id: i32, value: impl AsRef<str>, x: i32, y: i32, width: i32, height: i32, style: c_long) -> Self {
         let value_wx = WxStr::new(value.as_ref());
-        let ptr = unsafe { sys::wxComboCtrl_Create(parent.as_ptr(), id as c_int, value_wx.as_ptr(), x as c_int, y as c_int, width as c_int, height as c_int, style as c_long) };
+        let ptr = unsafe { sys::wxComboCtrl_Create(parent.as_ptr(), id as c_int, value_wx.as_ptr(), x as c_int, y as c_int, width as c_int, height as c_int, style) };
         assert!(!ptr.is_null(), "wxComboCtrl_Create returned null");
         Self::from_raw(ptr)
     }
@@ -220,13 +220,13 @@ impl ComboCtrl {
         unsafe { sys::wxComboCtrl_PrepareBackground(self.as_ptr(), dc.as_ptr(), rect.x as c_int, rect.y as c_int, rect.width as c_int, rect.height as c_int, flags as c_int) }
     }
 
-    pub fn remove(&self, from: i32, to_pos: i32) {
-        unsafe { sys::wxComboCtrl_Remove(self.as_ptr(), from as c_long, to_pos as c_long) }
+    pub fn remove(&self, from: c_long, to_pos: c_long) {
+        unsafe { sys::wxComboCtrl_Remove(self.as_ptr(), from, to_pos) }
     }
 
-    pub fn replace(&self, from: i32, to_pos: i32, value: impl AsRef<str>) {
+    pub fn replace(&self, from: c_long, to_pos: c_long, value: impl AsRef<str>) {
         let value_wx = WxStr::new(value.as_ref());
-        unsafe { sys::wxComboCtrl_Replace(self.as_ptr(), from as c_long, to_pos as c_long, value_wx.as_ptr()) }
+        unsafe { sys::wxComboCtrl_Replace(self.as_ptr(), from, to_pos, value_wx.as_ptr()) }
     }
 
     pub fn select_all(&self) {
@@ -250,8 +250,8 @@ impl ComboCtrl {
         unsafe { sys::wxComboCtrl_SetHint(self.as_ptr(), hint_wx.as_ptr()) != 0 }
     }
 
-    pub fn set_insertion_point(&self, pos: i32) {
-        unsafe { sys::wxComboCtrl_SetInsertionPoint(self.as_ptr(), pos as c_long) }
+    pub fn set_insertion_point(&self, pos: c_long) {
+        unsafe { sys::wxComboCtrl_SetInsertionPoint(self.as_ptr(), pos) }
     }
 
     pub fn set_insertion_point_end(&self) {
@@ -286,8 +286,8 @@ impl ComboCtrl {
         unsafe { sys::wxComboCtrl_SetPopupMinWidth(self.as_ptr(), width as c_int) }
     }
 
-    pub fn set_selection(&self, from: i32, to_pos: i32) {
-        unsafe { sys::wxComboCtrl_SetSelection(self.as_ptr(), from as c_long, to_pos as c_long) }
+    pub fn set_selection(&self, from: c_long, to_pos: c_long) {
+        unsafe { sys::wxComboCtrl_SetSelection(self.as_ptr(), from, to_pos) }
     }
 
     pub fn set_text(&self, value: impl AsRef<str>) {
@@ -356,16 +356,16 @@ impl ComboCtrl {
         Self::from_raw(ptr)
     }
 
-    pub fn create_with(p_object: *mut c_void, parent: &impl WxWindow, id: i32, value: impl AsRef<str>, rect: Rect, style: i32) -> Self {
+    pub fn create_with(p_object: *mut c_void, parent: &impl WxWindow, id: i32, value: impl AsRef<str>, rect: Rect, style: c_long) -> Self {
         let value_wx = WxStr::new(value.as_ref());
-        let ptr = unsafe { sys::kwxComboCtrl_CreateWith(p_object, parent.as_ptr(), id as c_int, value_wx.as_ptr(), rect.x as c_int, rect.y as c_int, rect.width as c_int, rect.height as c_int, style as c_long) };
+        let ptr = unsafe { sys::kwxComboCtrl_CreateWith(p_object, parent.as_ptr(), id as c_int, value_wx.as_ptr(), rect.x as c_int, rect.y as c_int, rect.width as c_int, rect.height as c_int, style) };
         assert!(!ptr.is_null(), "kwxComboCtrl_CreateWith returned null");
         Self::from_raw(ptr)
     }
 
-    pub fn create(&self, parent: &impl WxWindow, id: i32, value: impl AsRef<str>, rect: Rect, style: i32) -> bool {
+    pub fn create(&self, parent: &impl WxWindow, id: i32, value: impl AsRef<str>, rect: Rect, style: c_long) -> bool {
         let value_wx = WxStr::new(value.as_ref());
-        unsafe { sys::kwxComboCtrl_Create(self.as_ptr(), parent.as_ptr(), id as c_int, value_wx.as_ptr(), rect.x as c_int, rect.y as c_int, rect.width as c_int, rect.height as c_int, style as c_long) != 0 }
+        unsafe { sys::kwxComboCtrl_Create(self.as_ptr(), parent.as_ptr(), id as c_int, value_wx.as_ptr(), rect.x as c_int, rect.y as c_int, rect.width as c_int, rect.height as c_int, style) != 0 }
     }
 
     pub fn set_on_button_click(&self, p_function: *mut c_void) {
@@ -397,8 +397,8 @@ impl ComboCtrl {
         unsafe { sys::wxTextEntry_ChangeValue(self.as_ptr(), value_wx.as_ptr()) }
     }
 
-    pub fn get_range(&self, from: i32, to: i32) -> String {
-        take_string(unsafe { sys::wxTextEntry_GetRange(self.as_ptr(), from as c_long, to as c_long) })
+    pub fn get_range(&self, from: c_long, to: c_long) -> String {
+        take_string(unsafe { sys::wxTextEntry_GetRange(self.as_ptr(), from, to) })
     }
 
     pub fn is_empty(&self) -> bool {
@@ -493,6 +493,10 @@ impl ComboCtrl {
 
     pub fn auto_complete_completer(&self, completer: &impl WxTextCompleterSimple) -> bool {
         unsafe { sys::wxTextEntry_AutoCompleteCompleter(self.as_ptr(), completer.as_ptr()) != 0 }
+    }
+
+    pub fn set_completer(&self, completer: &impl WxTextCompleterSimple) {
+        unsafe { sys::wxTextEntry_SetCompleter(self.as_ptr(), completer.as_ptr()) }
     }
 
 }

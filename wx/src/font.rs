@@ -287,7 +287,7 @@ impl Font {
     /// Deletes the native object.  Call this only when this handle owns it, i.e.
     /// for a value returned by a factory and not handed to wxWidgets; a
     /// wx-owned window or child is destroyed by wx.
-    pub fn delete(&self) {
+    pub unsafe fn delete(&self) {
         unsafe { sys::wxFont_Delete(self.as_ptr()) }
     }
 
@@ -370,6 +370,13 @@ impl Font {
 
     pub fn set_weight(&self, weight: i32) {
         unsafe { sys::wxFont_SetWeight(self.as_ptr(), weight as c_int) }
+    }
+
+    pub fn new_wx(native_font_desc: impl AsRef<str>) -> Self {
+        let native_font_desc_wx = WxStr::new(native_font_desc.as_ref());
+        let ptr = unsafe { sys::wxFont_New(native_font_desc_wx.as_ptr()) };
+        assert!(!ptr.is_null(), "wxFont_New returned null");
+        Self::from_raw(ptr)
     }
 
 }

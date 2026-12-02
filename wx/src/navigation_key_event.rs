@@ -84,8 +84,8 @@ impl NavigationKeyEvent {
         unsafe { sys::wxNavigationKeyEvent_IsFromTab(self.as_ptr()) != 0 }
     }
 
-    pub fn set_flags(&self, flags: i32) {
-        unsafe { sys::wxNavigationKeyEvent_SetFlags(self.as_ptr(), flags as c_long) }
+    pub fn set_flags(&self, flags: c_long) {
+        unsafe { sys::wxNavigationKeyEvent_SetFlags(self.as_ptr(), flags) }
     }
 
     pub fn set_from_tab(&self, b_is: bool) {

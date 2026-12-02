@@ -73,7 +73,7 @@ impl ThreadEvent {
     /// Deletes the native object.  Call this only when this handle owns it, i.e.
     /// for a value returned by a factory and not handed to wxWidgets; a
     /// wx-owned window or child is destroyed by wx.
-    pub fn delete(&self) {
+    pub unsafe fn delete(&self) {
         unsafe { sys::wxThreadEvent_Delete(self.as_ptr()) }
     }
 
@@ -98,8 +98,8 @@ impl ThreadEvent {
         unsafe { sys::wxThreadEvent_GetExtraLong(self.as_ptr()) as i64 }
     }
 
-    pub fn set_extra_long(&self, value: i32) {
-        unsafe { sys::wxThreadEvent_SetExtraLong(self.as_ptr(), value as c_long) }
+    pub fn set_extra_long(&self, value: c_long) {
+        unsafe { sys::wxThreadEvent_SetExtraLong(self.as_ptr(), value) }
     }
 
 }

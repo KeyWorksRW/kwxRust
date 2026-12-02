@@ -10,6 +10,3 @@ publish = false
 [lib]
 name = "kwxffi_sys"
 path = "src/lib.rs"
-
-[build-dependencies]
-cc = "1"

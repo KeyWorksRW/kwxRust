@@ -87,24 +87,24 @@ impl NumValidator {
         unsafe { sys::wxNumValidator_GetValue(self.as_ptr()) as i64 }
     }
 
-    pub fn is_in_range(&self, value: i32) -> bool {
-        unsafe { sys::wxNumValidator_IsInRange(self.as_ptr(), value as c_long) != 0 }
+    pub fn is_in_range(&self, value: c_long) -> bool {
+        unsafe { sys::wxNumValidator_IsInRange(self.as_ptr(), value) != 0 }
     }
 
     pub fn is_in_range_double(&self, value: f64) -> bool {
         unsafe { sys::wxNumValidator_IsInRangeDouble(self.as_ptr(), value as c_double) != 0 }
     }
 
-    pub fn set_max(&self, max_value: i32) {
-        unsafe { sys::wxNumValidator_SetMax(self.as_ptr(), max_value as c_long) }
+    pub fn set_max(&self, max_value: c_long) {
+        unsafe { sys::wxNumValidator_SetMax(self.as_ptr(), max_value) }
     }
 
     pub fn set_max_double(&self, max_value: f64) {
         unsafe { sys::wxNumValidator_SetMaxDouble(self.as_ptr(), max_value as c_double) }
     }
 
-    pub fn set_min(&self, min_value: i32) {
-        unsafe { sys::wxNumValidator_SetMin(self.as_ptr(), min_value as c_long) }
+    pub fn set_min(&self, min_value: c_long) {
+        unsafe { sys::wxNumValidator_SetMin(self.as_ptr(), min_value) }
     }
 
     pub fn set_min_double(&self, min_value: f64) {
@@ -115,8 +115,8 @@ impl NumValidator {
         unsafe { sys::wxNumValidator_SetPrecision(self.as_ptr(), precision as c_int) }
     }
 
-    pub fn set_range(&self, min_value: i32, max_value: i32) {
-        unsafe { sys::wxNumValidator_SetRange(self.as_ptr(), min_value as c_long, max_value as c_long) }
+    pub fn set_range(&self, min_value: c_long, max_value: c_long) {
+        unsafe { sys::wxNumValidator_SetRange(self.as_ptr(), min_value, max_value) }
     }
 
     pub fn set_range_double(&self, min_value: f64, max_value: f64) {
@@ -127,8 +127,8 @@ impl NumValidator {
         unsafe { sys::wxNumValidator_SetStyle(self.as_ptr(), style as c_int) }
     }
 
-    pub fn set_value(&self, value: i32) {
-        unsafe { sys::wxNumValidator_SetValue(self.as_ptr(), value as c_long) }
+    pub fn set_value(&self, value: c_long) {
+        unsafe { sys::wxNumValidator_SetValue(self.as_ptr(), value) }
     }
 
     pub fn set_value_double(&self, value: f64) {
@@ -138,7 +138,7 @@ impl NumValidator {
     /// Deletes the native object.  Call this only when this handle owns it, i.e.
     /// for a value returned by a factory and not handed to wxWidgets; a
     /// wx-owned window or child is destroyed by wx.
-    pub fn delete(&self) {
+    pub unsafe fn delete(&self) {
         unsafe { sys::wxNumValidator_Delete(self.as_ptr()) }
     }
 

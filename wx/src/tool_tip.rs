@@ -74,20 +74,20 @@ impl ToolTip {
         unsafe { sys::wxToolTip_GetWindow(self.as_ptr()) }
     }
 
-    pub fn set_auto_pop(milliseconds: i32) {
-        unsafe { sys::wxToolTip_SetAutoPop(milliseconds as c_long) }
+    pub fn set_auto_pop(milliseconds: c_long) {
+        unsafe { sys::wxToolTip_SetAutoPop(milliseconds) }
     }
 
-    pub fn set_delay(milliseconds: i32) {
-        unsafe { sys::wxToolTip_SetDelay(milliseconds as c_long) }
+    pub fn set_delay(milliseconds: c_long) {
+        unsafe { sys::wxToolTip_SetDelay(milliseconds) }
     }
 
     pub fn set_max_width(width: i32) {
         unsafe { sys::wxToolTip_SetMaxWidth(width as c_int) }
     }
 
-    pub fn set_reshow(milliseconds: i32) {
-        unsafe { sys::wxToolTip_SetReshow(milliseconds as c_long) }
+    pub fn set_reshow(milliseconds: c_long) {
+        unsafe { sys::wxToolTip_SetReshow(milliseconds) }
     }
 
     pub fn set_tip(&self, tip: impl AsRef<str>) {

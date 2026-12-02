@@ -65,9 +65,14 @@ impl ToolBarBase {
         }
     }
 
-    pub fn add_control(&self, control: *mut c_void, label: impl AsRef<str>) -> *mut c_void {
+    pub fn add_control(&self, control: &impl WxControl, label: impl AsRef<str>) -> Option<ToolBarToolBase> {
         let label_wx = WxStr::new(label.as_ref());
-        unsafe { sys::wxToolBarBase_AddControl(self.as_ptr(), control, label_wx.as_ptr()) }
+        let ptr = unsafe { sys::wxToolBarBase_AddControl(self.as_ptr(), control.as_ptr(), label_wx.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(ToolBarToolBase::from_raw(ptr))
+        }
     }
 
     pub fn add_radio_tool(&self, toolid: i32, label: impl AsRef<str>, bitmap: &impl WxBitmapBundle, bmp_disabled: &impl WxBitmapBundle, short_help: impl AsRef<str>, long_help: impl AsRef<str>, client_data: *mut c_void) -> Option<ToolBarToolBase> {
@@ -332,8 +337,8 @@ impl ToolBarBase {
         unsafe { sys::wxToolBarBase_OnMouseEnter(self.as_ptr(), toolid as c_int) }
     }
 
-    pub fn on_right_click(&self, toolid: i32, x: i32, y: i32) {
-        unsafe { sys::wxToolBarBase_OnRightClick(self.as_ptr(), toolid as c_int, x as c_long, y as c_long) }
+    pub fn on_right_click(&self, toolid: i32, x: c_long, y: c_long) {
+        unsafe { sys::wxToolBarBase_OnRightClick(self.as_ptr(), toolid as c_int, x, y) }
     }
 
     pub fn set_toggle(&self, toolid: i32, toggle: bool) {

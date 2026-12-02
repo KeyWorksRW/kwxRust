@@ -65,16 +65,16 @@ impl DatePickerCtrlGeneric {
         Self::from_raw(ptr)
     }
 
-    pub fn new_full(parent: &impl WxWindow, id: i32, date: &impl WxDateTime, point: Point, size: Size, style: i32, validator: &impl WxValidator, name: impl AsRef<str>) -> Self {
+    pub fn new_full(parent: &impl WxWindow, id: i32, date: &impl WxDateTime, point: Point, size: Size, style: c_long, validator: &impl WxValidator, name: impl AsRef<str>) -> Self {
         let name_wx = WxStr::new(name.as_ref());
-        let ptr = unsafe { sys::wxDatePickerCtrlGeneric_Create(parent.as_ptr(), id as c_int, date.as_ptr(), point.x as c_int, point.y as c_int, size.width as c_int, size.height as c_int, style as c_long, validator.as_ptr(), name_wx.as_ptr()) };
+        let ptr = unsafe { sys::wxDatePickerCtrlGeneric_Create(parent.as_ptr(), id as c_int, date.as_ptr(), point.x as c_int, point.y as c_int, size.width as c_int, size.height as c_int, style, validator.as_ptr(), name_wx.as_ptr()) };
         assert!(!ptr.is_null(), "wxDatePickerCtrlGeneric_Create returned null");
         Self::from_raw(ptr)
     }
 
-    pub fn create_on_existing(&self, parent: &impl WxWindow, id: i32, date: &impl WxDateTime, point: Point, size: Size, style: i32, validator: &impl WxValidator, name: impl AsRef<str>) -> bool {
+    pub fn create_on_existing(&self, parent: &impl WxWindow, id: i32, date: &impl WxDateTime, point: Point, size: Size, style: c_long, validator: &impl WxValidator, name: impl AsRef<str>) -> bool {
         let name_wx = WxStr::new(name.as_ref());
-        unsafe { sys::wxDatePickerCtrlGeneric_CreateOnExisting(self.as_ptr(), parent.as_ptr(), id as c_int, date.as_ptr(), point.x as c_int, point.y as c_int, size.width as c_int, size.height as c_int, style as c_long, validator.as_ptr(), name_wx.as_ptr()) != 0 }
+        unsafe { sys::wxDatePickerCtrlGeneric_CreateOnExisting(self.as_ptr(), parent.as_ptr(), id as c_int, date.as_ptr(), point.x as c_int, point.y as c_int, size.width as c_int, size.height as c_int, style, validator.as_ptr(), name_wx.as_ptr()) != 0 }
     }
 
     pub fn set_value(&self, date: &impl WxDateTime) {
@@ -118,7 +118,7 @@ impl DatePickerCtrlGeneric {
     /// Deletes the native object.  Call this only when this handle owns it, i.e.
     /// for a value returned by a factory and not handed to wxWidgets; a
     /// wx-owned window or child is destroyed by wx.
-    pub fn delete(&self) {
+    pub unsafe fn delete(&self) {
         unsafe { sys::wxDatePickerCtrlGeneric_Delete(self.as_ptr()) }
     }
 

@@ -48,6 +48,7 @@ impl WxWindow for OwnerDrawnComboBox {}
 impl WxEvtHandler for OwnerDrawnComboBox {}
 impl WxOwnerDrawnComboBox for OwnerDrawnComboBox {}
 
+use crate::array_string::ArrayString;
 use crate::client_data::ClientData;
 use crate::support::Rect;
 use crate::support::WxStr;
@@ -64,6 +65,11 @@ impl OwnerDrawnComboBox {
         unsafe { sys::wxOwnerDrawnComboBox_AppendWithClientData(self.as_ptr(), item_wx.as_ptr(), client_data) as i32 }
     }
 
+    pub fn append_with_client_object(&self, item: impl AsRef<str>, client_object: &impl WxClientData) -> i32 {
+        let item_wx = WxStr::new(item.as_ref());
+        unsafe { sys::wxOwnerDrawnComboBox_AppendWithClientObject(self.as_ptr(), item_wx.as_ptr(), client_object.as_ptr()) as i32 }
+    }
+
     pub fn clear(&self) {
         unsafe { sys::wxOwnerDrawnComboBox_Clear(self.as_ptr()) }
     }
@@ -75,21 +81,21 @@ impl OwnerDrawnComboBox {
         Self::from_raw(ptr)
     }
 
-    pub fn new_full(parent: &impl WxWindow, id: i32, value: impl AsRef<str>, x: i32, y: i32, width: i32, height: i32, style: i32) -> Self {
+    pub fn new_full(parent: &impl WxWindow, id: i32, value: impl AsRef<str>, x: i32, y: i32, width: i32, height: i32, style: c_long) -> Self {
         let value_wx = WxStr::new(value.as_ref());
-        let ptr = unsafe { sys::wxOwnerDrawnComboBox_Create(parent.as_ptr(), id as c_int, value_wx.as_ptr(), x as c_int, y as c_int, width as c_int, height as c_int, style as c_long) };
+        let ptr = unsafe { sys::wxOwnerDrawnComboBox_Create(parent.as_ptr(), id as c_int, value_wx.as_ptr(), x as c_int, y as c_int, width as c_int, height as c_int, style) };
         assert!(!ptr.is_null(), "wxOwnerDrawnComboBox_Create returned null");
         Self::from_raw(ptr)
     }
 
-    pub fn create_with_choices(parent: &impl WxWindow, id: i32, value: impl AsRef<str>, x: i32, y: i32, width: i32, height: i32, count: i32, choices: *mut c_void, style: i32) -> Self {
+    pub fn create_with_choices(parent: &impl WxWindow, id: i32, value: impl AsRef<str>, x: i32, y: i32, width: i32, height: i32, count: i32, choices: *mut c_void, style: c_long) -> Self {
         let value_wx = WxStr::new(value.as_ref());
-        let ptr = unsafe { sys::wxOwnerDrawnComboBox_CreateWithChoices(parent.as_ptr(), id as c_int, value_wx.as_ptr(), x as c_int, y as c_int, width as c_int, height as c_int, count as c_int, choices, style as c_long) };
+        let ptr = unsafe { sys::wxOwnerDrawnComboBox_CreateWithChoices(parent.as_ptr(), id as c_int, value_wx.as_ptr(), x as c_int, y as c_int, width as c_int, height as c_int, count as c_int, choices, style) };
         assert!(!ptr.is_null(), "wxOwnerDrawnComboBox_CreateWithChoices returned null");
         Self::from_raw(ptr)
     }
 
-    pub fn delete(&self, index: u32) {
+    pub fn delete_wx(&self, index: u32) {
         unsafe { sys::wxOwnerDrawnComboBox_Delete(self.as_ptr(), index as c_uint) }
     }
 
@@ -100,6 +106,15 @@ impl OwnerDrawnComboBox {
 
     pub fn get_client_data(&self, index: u32) -> Option<ClientData> {
         let ptr = unsafe { sys::wxOwnerDrawnComboBox_GetClientData(self.as_ptr(), index as c_uint) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(ClientData::from_raw(ptr))
+        }
+    }
+
+    pub fn get_client_object(&self, index: u32) -> Option<ClientData> {
+        let ptr = unsafe { sys::wxOwnerDrawnComboBox_GetClientObject(self.as_ptr(), index as c_uint) };
         if ptr.is_null() {
             None
         } else {
@@ -121,6 +136,10 @@ impl OwnerDrawnComboBox {
 
     pub fn get_string_selection(&self) -> String {
         take_string(unsafe { sys::wxOwnerDrawnComboBox_GetStringSelection(self.as_ptr()) })
+    }
+
+    pub fn has_client_object_data(&self) -> bool {
+        unsafe { sys::wxOwnerDrawnComboBox_HasClientObjectData(self.as_ptr()) != 0 }
     }
 
     pub fn insert(&self, item: impl AsRef<str>, pos: u32) -> i32 {
@@ -145,6 +164,10 @@ impl OwnerDrawnComboBox {
         unsafe { sys::wxOwnerDrawnComboBox_SetClientData(self.as_ptr(), index as c_uint, data) }
     }
 
+    pub fn set_client_object(&self, index: u32, data: &impl WxClientData) {
+        unsafe { sys::wxOwnerDrawnComboBox_SetClientObject(self.as_ptr(), index as c_uint, data.as_ptr()) }
+    }
+
     pub fn set_selection(&self, index: i32) {
         unsafe { sys::wxOwnerDrawnComboBox_SetSelection(self.as_ptr(), index as c_int) }
     }
@@ -157,6 +180,10 @@ impl OwnerDrawnComboBox {
     pub fn set_string_selection(&self, str: impl AsRef<str>) {
         let str_wx = WxStr::new(str.as_ref());
         unsafe { sys::wxOwnerDrawnComboBox_SetStringSelection(self.as_ptr(), str_wx.as_ptr()) }
+    }
+
+    pub fn set_popup_control(&self, popup: &impl WxVListBoxComboPopup) {
+        unsafe { sys::wxOwnerDrawnComboBox_SetPopupControl(self.as_ptr(), popup.as_ptr()) }
     }
 
     pub fn get_widest_item(&self) -> i32 {
@@ -177,16 +204,16 @@ impl OwnerDrawnComboBox {
         Self::from_raw(ptr)
     }
 
-    pub fn create_with(p_object: *mut c_void, parent: &impl WxWindow, id: i32, value: impl AsRef<str>, rect: Rect, style: i32) -> Self {
+    pub fn create_with(p_object: *mut c_void, parent: &impl WxWindow, id: i32, value: impl AsRef<str>, rect: Rect, style: c_long) -> Self {
         let value_wx = WxStr::new(value.as_ref());
-        let ptr = unsafe { sys::kwxOwnerDrawnComboBox_CreateWith(p_object, parent.as_ptr(), id as c_int, value_wx.as_ptr(), rect.x as c_int, rect.y as c_int, rect.width as c_int, rect.height as c_int, style as c_long) };
+        let ptr = unsafe { sys::kwxOwnerDrawnComboBox_CreateWith(p_object, parent.as_ptr(), id as c_int, value_wx.as_ptr(), rect.x as c_int, rect.y as c_int, rect.width as c_int, rect.height as c_int, style) };
         assert!(!ptr.is_null(), "kwxOwnerDrawnComboBox_CreateWith returned null");
         Self::from_raw(ptr)
     }
 
-    pub fn create(&self, parent: &impl WxWindow, id: i32, value: impl AsRef<str>, rect: Rect, style: i32) -> bool {
+    pub fn create(&self, parent: &impl WxWindow, id: i32, value: impl AsRef<str>, rect: Rect, style: c_long) -> bool {
         let value_wx = WxStr::new(value.as_ref());
-        unsafe { sys::kwxOwnerDrawnComboBox_Create(self.as_ptr(), parent.as_ptr(), id as c_int, value_wx.as_ptr(), rect.x as c_int, rect.y as c_int, rect.width as c_int, rect.height as c_int, style as c_long) != 0 }
+        unsafe { sys::kwxOwnerDrawnComboBox_Create(self.as_ptr(), parent.as_ptr(), id as c_int, value_wx.as_ptr(), rect.x as c_int, rect.y as c_int, rect.width as c_int, rect.height as c_int, style) != 0 }
     }
 
     pub fn set_on_draw_item(&self, p_function: *mut c_void) {
@@ -203,6 +230,97 @@ impl OwnerDrawnComboBox {
 
     pub fn set_on_measure_item_width(&self, p_function: *mut c_void) {
         unsafe { sys::kwxOwnerDrawnComboBox_SetOnMeasureItemWidth(self.as_ptr(), p_function) }
+    }
+
+    pub fn set_on_draw_item_with_data(&self, p_function: *mut c_void, data: *mut c_void) {
+        unsafe { sys::kwxOwnerDrawnComboBox_SetOnDrawItemWithData(self.as_ptr(), p_function, data) }
+    }
+
+    pub fn set_on_draw_background_with_data(&self, p_function: *mut c_void, data: *mut c_void) {
+        unsafe { sys::kwxOwnerDrawnComboBox_SetOnDrawBackgroundWithData(self.as_ptr(), p_function, data) }
+    }
+
+    pub fn get_pending_item(&self) -> i32 {
+        unsafe { sys::kwxOwnerDrawnComboBox_GetPendingItem(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_pending_flags(&self) -> i32 {
+        unsafe { sys::kwxOwnerDrawnComboBox_GetPendingFlags(self.as_ptr()) as i32 }
+    }
+
+    pub fn call_base_on_draw_background(&self, dc: &impl WxDC, rect: Rect) {
+        unsafe { sys::kwxOwnerDrawnComboBox_CallBaseOnDrawBackground(self.as_ptr(), dc.as_ptr(), rect.x as c_int, rect.y as c_int, rect.width as c_int, rect.height as c_int) }
+    }
+
+    pub fn append_string(&self, item: impl AsRef<str>) {
+        let item_wx = WxStr::new(item.as_ref());
+        unsafe { sys::wxItemContainer_AppendString(self.as_ptr(), item_wx.as_ptr()) }
+    }
+
+    pub fn detach_client_object(&self, n: u32) -> Option<ClientData> {
+        let ptr = unsafe { sys::wxItemContainer_DetachClientObject(self.as_ptr(), n as c_uint) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(ClientData::from_raw(ptr))
+        }
+    }
+
+    pub fn get_client_data_type(&self) -> i32 {
+        unsafe { sys::wxItemContainer_GetClientDataType(self.as_ptr()) as i32 }
+    }
+
+    pub fn has_client_untyped_data(&self) -> bool {
+        unsafe { sys::wxItemContainer_HasClientUntypedData(self.as_ptr()) != 0 }
+    }
+
+    pub fn get_strings(&self) -> Option<ArrayString> {
+        let ptr = unsafe { sys::wxItemContainer_GetStrings(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(ArrayString::from_raw(ptr))
+        }
+    }
+
+    pub fn is_empty(&self) -> bool {
+        unsafe { sys::wxItemContainer_IsEmpty(self.as_ptr()) != 0 }
+    }
+
+    pub fn select(&self, n: i32) {
+        unsafe { sys::wxItemContainer_Select(self.as_ptr(), n as c_int) }
+    }
+
+    pub fn append_items(&self, count: i32, items: *mut c_void) -> i32 {
+        unsafe { sys::wxItemContainer_AppendItems(self.as_ptr(), count as c_int, items) as i32 }
+    }
+
+    pub fn append_items_with_data(&self, count: i32, items: *mut c_void, data: *mut c_void) -> i32 {
+        unsafe { sys::wxItemContainer_AppendItemsWithData(self.as_ptr(), count as c_int, items, data) as i32 }
+    }
+
+    pub fn append_items_with_client_object(&self, count: i32, items: *mut c_void, client_objects: *mut c_void) -> i32 {
+        unsafe { sys::wxItemContainer_AppendItemsWithClientObject(self.as_ptr(), count as c_int, items, client_objects) as i32 }
+    }
+
+    pub fn insert_items(&self, count: i32, items: *mut c_void, pos: u32) -> i32 {
+        unsafe { sys::wxItemContainer_InsertItems(self.as_ptr(), count as c_int, items, pos as c_uint) as i32 }
+    }
+
+    pub fn insert_strings(&self, count: i32, items: *mut c_void, pos: u32) {
+        unsafe { sys::wxItemContainer_InsertStrings(self.as_ptr(), count as c_int, items, pos as c_uint) }
+    }
+
+    pub fn set(&self, count: i32, items: *mut c_void) {
+        unsafe { sys::wxItemContainer_Set(self.as_ptr(), count as c_int, items) }
+    }
+
+    pub fn set_strings(&self, count: i32, items: *mut c_void) {
+        unsafe { sys::wxItemContainer_SetStrings(self.as_ptr(), count as c_int, items) }
+    }
+
+    pub fn has_client_data(&self) -> bool {
+        unsafe { sys::wxItemContainer_HasClientData(self.as_ptr()) != 0 }
     }
 
 }

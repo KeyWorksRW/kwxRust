@@ -99,8 +99,8 @@ impl Panel {
 
     /// Alternative constructor wrapping `kwxPanel_Create`; takes every
     /// declared parameter.  `new`/`new_full` wrap the wxWidgets-own constructor.
-    pub fn new_with_state(p_object: *mut c_void, parent: &impl WxWindow, id: i32, rect: Rect, style: i32) -> Self {
-        let ptr = unsafe { sys::kwxPanel_Create(p_object, parent.as_ptr(), id as c_int, rect.x as c_int, rect.y as c_int, rect.width as c_int, rect.height as c_int, style as c_long) };
+    pub fn new_with_state(p_object: *mut c_void, parent: &impl WxWindow, id: i32, rect: Rect, style: c_long) -> Self {
+        let ptr = unsafe { sys::kwxPanel_Create(p_object, parent.as_ptr(), id as c_int, rect.x as c_int, rect.y as c_int, rect.width as c_int, rect.height as c_int, style) };
         assert!(!ptr.is_null(), "kwxPanel_Create returned null");
         Self::from_raw(ptr)
     }
@@ -108,7 +108,7 @@ impl Panel {
     /// Deletes the native object.  Call this only when this handle owns it, i.e.
     /// for a value returned by a factory and not handed to wxWidgets; a
     /// wx-owned window or child is destroyed by wx.
-    pub fn delete(&self) {
+    pub unsafe fn delete(&self) {
         unsafe { sys::kwxPanel_Delete(self.as_ptr()) }
     }
 

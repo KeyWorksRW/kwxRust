@@ -58,9 +58,9 @@ impl GenericAnimationCtrl {
         unsafe { sys::wxGenericAnimationCtrl_Init(self.as_ptr()) }
     }
 
-    pub fn create(&self, parent: &impl WxWindow, id: i32, anim: &impl WxAnimation, point: Point, size: Size, style: i32, name: impl AsRef<str>) -> bool {
+    pub fn create(&self, parent: &impl WxWindow, id: i32, anim: &impl WxAnimation, point: Point, size: Size, style: c_long, name: impl AsRef<str>) -> bool {
         let name_wx = WxStr::new(name.as_ref());
-        unsafe { sys::wxGenericAnimationCtrl_Create(self.as_ptr(), parent.as_ptr(), id as c_int, anim.as_ptr(), point.x as c_int, point.y as c_int, size.width as c_int, size.height as c_int, style as c_long, name_wx.as_ptr()) != 0 }
+        unsafe { sys::wxGenericAnimationCtrl_Create(self.as_ptr(), parent.as_ptr(), id as c_int, anim.as_ptr(), point.x as c_int, point.y as c_int, size.width as c_int, size.height as c_int, style, name_wx.as_ptr()) != 0 }
     }
 
     pub fn load_file(&self, filename: impl AsRef<str>, type_: i32) -> bool {
@@ -139,9 +139,9 @@ impl GenericAnimationCtrl {
         }
     }
 
-    pub fn create_with_animation(parent: &impl WxWindow, id: i32, anim: &impl WxAnimation, point: Point, size: Size, style: i32, name: impl AsRef<str>) -> Self {
+    pub fn create_with_animation(parent: &impl WxWindow, id: i32, anim: &impl WxAnimation, point: Point, size: Size, style: c_long, name: impl AsRef<str>) -> Self {
         let name_wx = WxStr::new(name.as_ref());
-        let ptr = unsafe { sys::wxGenericAnimationCtrl_CreateWithAnimation(parent.as_ptr(), id as c_int, anim.as_ptr(), point.x as c_int, point.y as c_int, size.width as c_int, size.height as c_int, style as c_long, name_wx.as_ptr()) };
+        let ptr = unsafe { sys::wxGenericAnimationCtrl_CreateWithAnimation(parent.as_ptr(), id as c_int, anim.as_ptr(), point.x as c_int, point.y as c_int, size.width as c_int, size.height as c_int, style, name_wx.as_ptr()) };
         assert!(!ptr.is_null(), "wxGenericAnimationCtrl_CreateWithAnimation returned null");
         Self::from_raw(ptr)
     }

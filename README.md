@@ -80,7 +80,7 @@ cargo run -p minimal
 | `crates/kwxrust-sys` | Raw `extern "C"` bindings; `unsafe` throughout |
 | `crates/kwxrust` | Safe wrappers and the `prelude` module |
 | `samples/minimal` | Port of the wxWidgets `minimal` sample |
-| `src/kwxApp.cpp` | C++ shim implementing the `kwxApp_*` application API |
+| `wx/src/app_host.rs` | `kwxgen`-generated `kwxApp_*` wrappers over the kwxFFI bridge (`kwxFFI/include/kwxapp_host.h`) |
 | `wx/` | `kwxgen`-generated bindings (not built yet) |
 | `CMakeLists.txt`, `CMakePresets.json` | Builds kwxFFI and wxWidgets static libraries |
 

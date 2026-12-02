@@ -66,8 +66,8 @@ impl SpinCtrlDouble {
         unsafe { sys::wxSpinCtrlDouble_SetFocusIgnoringChildren(self.as_ptr()) }
     }
 
-    pub fn set_selection(&self, from: i32, to: i32) {
-        unsafe { sys::wxSpinCtrlDouble_SetSelection(self.as_ptr(), from as c_long, to as c_long) }
+    pub fn set_selection(&self, from: c_long, to: c_long) {
+        unsafe { sys::wxSpinCtrlDouble_SetSelection(self.as_ptr(), from, to) }
     }
 
     pub fn get_base(&self) -> i32 {

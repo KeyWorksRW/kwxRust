@@ -81,8 +81,8 @@ impl NativeContainerWindow {
         unsafe { sys::wxNativeContainerWindow_Restore(self.as_ptr()) }
     }
 
-    pub fn show_full_screen(&self, show: bool, style: i32) -> bool {
-        unsafe { sys::wxNativeContainerWindow_ShowFullScreen(self.as_ptr(), show as c_int, style as c_long) != 0 }
+    pub fn show_full_screen(&self, show: bool, style: c_long) -> bool {
+        unsafe { sys::wxNativeContainerWindow_ShowFullScreen(self.as_ptr(), show as c_int, style) != 0 }
     }
 
     pub fn is_full_screen(&self) -> bool {

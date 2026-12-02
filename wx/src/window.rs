@@ -135,8 +135,8 @@ impl Window {
         unsafe { sys::wxWindow_CentreOnParent(self.as_ptr(), dir as c_int) }
     }
 
-    pub fn find_window_by_id(winid: i32, parent: *mut c_void) -> Option<Window> {
-        let ptr = unsafe { sys::wxWindow_FindWindowById(winid as c_long, parent) };
+    pub fn find_window_by_id(winid: c_long, parent: *mut c_void) -> Option<Window> {
+        let ptr = unsafe { sys::wxWindow_FindWindowById(winid, parent) };
         if ptr.is_null() {
             None
         } else {
@@ -364,8 +364,8 @@ impl Window {
         unsafe { sys::wxWindow_IsShownOnScreen(self.as_ptr()) != 0 }
     }
 
-    pub fn set_window_style(&self, style: i32) {
-        unsafe { sys::wxWindow_SetWindowStyle(self.as_ptr(), style as c_long) }
+    pub fn set_window_style(&self, style: c_long) {
+        unsafe { sys::wxWindow_SetWindowStyle(self.as_ptr(), style) }
     }
 
     pub fn get_window_style(&self) -> i64 {
@@ -647,8 +647,8 @@ impl Window {
         unsafe { sys::wxWindow_HitTest(self.as_ptr(), point.x as c_int, point.y as c_int) as i32 }
     }
 
-    pub fn get_border(&self, flags: i32) -> i32 {
-        unsafe { sys::wxWindow_GetBorder(self.as_ptr(), flags as c_long) as i32 }
+    pub fn get_border(&self, flags: c_long) -> i32 {
+        unsafe { sys::wxWindow_GetBorder(self.as_ptr(), flags) as i32 }
     }
 
     pub fn has_multiple_pages(&self) -> bool {
@@ -1447,6 +1447,10 @@ impl Window {
         unsafe { sys::wxWindow_ScrollWindowRect(self.as_ptr(), dx as c_int, dy as c_int, rect.x as c_int, rect.y as c_int, rect.width as c_int, rect.height as c_int) }
     }
 
+    pub fn set_on_do_get_best_client_size(&self, p_function: *mut c_void) {
+        unsafe { sys::wxWindow_SetOnDoGetBestClientSize(self.as_ptr(), p_function) }
+    }
+
     pub fn set_accelerator_table(&self, accel: &impl WxAcceleratorTable) {
         unsafe { sys::wxWindow_SetAcceleratorTable(self.as_ptr(), accel.as_ptr()) }
     }
@@ -1487,8 +1491,8 @@ impl Window {
         unsafe { sys::wxWindow_SetDropTarget(self.as_ptr(), drop_target.as_ptr()) }
     }
 
-    pub fn set_extra_style(&self, ex_style: i32) {
-        unsafe { sys::wxWindow_SetExtraStyle(self.as_ptr(), ex_style as c_long) }
+    pub fn set_extra_style(&self, ex_style: c_long) {
+        unsafe { sys::wxWindow_SetExtraStyle(self.as_ptr(), ex_style) }
     }
 
     pub fn set_focus(&self) {
@@ -1558,8 +1562,8 @@ impl Window {
         unsafe { sys::wxWindow_SetValidator(self.as_ptr(), validator.as_ptr()) }
     }
 
-    pub fn set_window_style_flag(&self, style: i32) {
-        unsafe { sys::wxWindow_SetWindowStyleFlag(self.as_ptr(), style as c_long) }
+    pub fn set_window_style_flag(&self, style: c_long) {
+        unsafe { sys::wxWindow_SetWindowStyleFlag(self.as_ptr(), style) }
     }
 
     pub fn show(&self) -> bool {
@@ -1582,8 +1586,8 @@ impl Window {
         unsafe { sys::wxWindow_Update(self.as_ptr()) }
     }
 
-    pub fn update_window_ui(&self, flags: i32) {
-        unsafe { sys::wxWindow_UpdateWindowUI(self.as_ptr(), flags as c_long) }
+    pub fn update_window_ui(&self, flags: c_long) {
+        unsafe { sys::wxWindow_UpdateWindowUI(self.as_ptr(), flags) }
     }
 
     pub fn validate(&self) -> bool {
@@ -1596,6 +1600,21 @@ impl Window {
 
     pub fn warp_pointer(&self, point: Point) {
         unsafe { sys::wxWindow_WarpPointer(self.as_ptr(), point.x as c_int, point.y as c_int) }
+    }
+
+    /// Alternative constructor wrapping `kwxWindow_Create`; takes every
+    /// declared parameter.  `new`/`new_full` wrap the wxWidgets-own constructor.
+    pub fn new_with_state(p_object: *mut c_void, parent: &impl WxWindow, id: i32, rect: Rect, style: c_long) -> Self {
+        let ptr = unsafe { sys::kwxWindow_Create(p_object, parent.as_ptr(), id as c_int, rect.x as c_int, rect.y as c_int, rect.width as c_int, rect.height as c_int, style) };
+        assert!(!ptr.is_null(), "kwxWindow_Create returned null");
+        Self::from_raw(ptr)
+    }
+
+    /// Deletes the native object.  Call this only when this handle owns it, i.e.
+    /// for a value returned by a factory and not handed to wxWidgets; a
+    /// wx-owned window or child is destroyed by wx.
+    pub unsafe fn delete(&self) {
+        unsafe { sys::kwxWindow_Delete(self.as_ptr()) }
     }
 
 }

@@ -131,8 +131,8 @@ impl UpdateUIEvent {
         unsafe { sys::wxUpdateUIEvent_ResetUpdateTime() }
     }
 
-    pub fn set_update_interval(update_interval: i32) {
-        unsafe { sys::wxUpdateUIEvent_SetUpdateInterval(update_interval as c_long) }
+    pub fn set_update_interval(update_interval: c_long) {
+        unsafe { sys::wxUpdateUIEvent_SetUpdateInterval(update_interval) }
     }
 
 }
