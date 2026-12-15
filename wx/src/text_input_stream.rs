@@ -92,16 +92,16 @@ impl TextInputStream {
         unsafe { sys::wxTextInputStream_SetStringSeparators(self.as_ptr(), separators_wx.as_ptr()) }
     }
 
-    pub fn read16(&self, base: i32) -> i32 {
-        unsafe { sys::wxTextInputStream_Read16(self.as_ptr(), base as c_int) as i32 }
+    pub fn read16(&self, base: i32) -> u16 {
+        unsafe { sys::wxTextInputStream_Read16(self.as_ptr(), base as c_int) as u16 }
     }
 
-    pub fn read16s(&self, base: i32) -> i32 {
-        unsafe { sys::wxTextInputStream_Read16S(self.as_ptr(), base as c_int) as i32 }
+    pub fn read16s(&self, base: i32) -> i16 {
+        unsafe { sys::wxTextInputStream_Read16S(self.as_ptr(), base as c_int) as i16 }
     }
 
-    pub fn read32(&self, base: i32) -> i32 {
-        unsafe { sys::wxTextInputStream_Read32(self.as_ptr(), base as c_int) as i32 }
+    pub fn read32(&self, base: i32) -> u32 {
+        unsafe { sys::wxTextInputStream_Read32(self.as_ptr(), base as c_int) as u32 }
     }
 
     pub fn read32s(&self, base: i32) -> i32 {
@@ -120,8 +120,8 @@ impl TextInputStream {
         unsafe { sys::wxTextInputStream_Read8(self.as_ptr(), base as c_int) as u8 }
     }
 
-    pub fn read8s(&self, base: i32) -> i32 {
-        unsafe { sys::wxTextInputStream_Read8S(self.as_ptr(), base as c_int) as i32 }
+    pub fn read8s(&self, base: i32) -> i8 {
+        unsafe { sys::wxTextInputStream_Read8S(self.as_ptr(), base as c_int) as i8 }
     }
 
     pub fn read_double(&self) -> f64 {

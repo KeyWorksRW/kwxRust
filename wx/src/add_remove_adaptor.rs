@@ -110,6 +110,10 @@ impl AddRemoveAdaptor {
         unsafe { sys::kwxAddRemoveAdaptor_SetOnRemove(self.as_ptr(), p_function) }
     }
 
+    pub fn set_hook_result(&self, result: *mut c_void) {
+        unsafe { sys::kwxAddRemoveAdaptor_SetHookResult(self.as_ptr(), result) }
+    }
+
     pub fn set_items_ctrl(&self, ctrl: &impl WxWindow) {
         unsafe { sys::kwxAddRemoveAdaptor_SetItemsCtrl(self.as_ptr(), ctrl.as_ptr()) }
     }

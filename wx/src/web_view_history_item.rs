@@ -71,5 +71,12 @@ impl WebViewHistoryItem {
         take_string(unsafe { sys::wxWebViewHistoryItem_GetTitle(self.as_ptr()) })
     }
 
+    /// Deletes the native object.  Call this only when this handle owns it, i.e.
+    /// for a value returned by a factory and not handed to wxWidgets; a
+    /// wx-owned window or child is destroyed by wx.
+    pub unsafe fn delete(&self) {
+        unsafe { sys::wxWebViewHistoryItem_Delete(self.as_ptr()) }
+    }
+
 }
 

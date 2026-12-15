@@ -53,6 +53,28 @@ use crate::support::WxStr;
 use crate::support::take_string;
 
 impl MessageDialogBase {
+    pub fn create_default() -> Self {
+        let ptr = unsafe { sys::wxMessageDialogBase_CreateDefault() };
+        assert!(!ptr.is_null(), "wxMessageDialogBase_CreateDefault returned null");
+        Self::from_raw(ptr)
+    }
+
+    pub fn new(parent: &impl WxWindow, message: impl AsRef<str>, caption: impl AsRef<str>) -> Self {
+        let message_wx = WxStr::new(message.as_ref());
+        let caption_wx = WxStr::new(caption.as_ref());
+        let ptr = unsafe { sys::wxMessageDialogBase_Create(parent.as_ptr(), message_wx.as_ptr(), caption_wx.as_ptr(), 0) };
+        assert!(!ptr.is_null(), "wxMessageDialogBase_Create returned null");
+        Self::from_raw(ptr)
+    }
+
+    pub fn new_full(parent: &impl WxWindow, message: impl AsRef<str>, caption: impl AsRef<str>, style: c_long) -> Self {
+        let message_wx = WxStr::new(message.as_ref());
+        let caption_wx = WxStr::new(caption.as_ref());
+        let ptr = unsafe { sys::wxMessageDialogBase_Create(parent.as_ptr(), message_wx.as_ptr(), caption_wx.as_ptr(), style) };
+        assert!(!ptr.is_null(), "wxMessageDialogBase_Create returned null");
+        Self::from_raw(ptr)
+    }
+
     pub fn get_caption(&self) -> String {
         take_string(unsafe { sys::wxMessageDialogBase_GetCaption(self.as_ptr()) })
     }

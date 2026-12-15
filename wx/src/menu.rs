@@ -340,10 +340,6 @@ impl Menu {
         unsafe { sys::wxMenu_PrependSub(self.as_ptr(), id as c_int, text_wx.as_ptr(), submenu.as_ptr(), help_wx.as_ptr()) }
     }
 
-    pub fn remove_by_id(&self, id: i32, item: &impl WxMenuItem) {
-        unsafe { sys::wxMenu_RemoveById(self.as_ptr(), id as c_int, item.as_ptr()) }
-    }
-
     pub fn remove_by_item(&self, item: *mut c_void) {
         unsafe { sys::wxMenu_RemoveByItem(self.as_ptr(), item) }
     }

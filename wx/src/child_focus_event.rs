@@ -50,6 +50,12 @@ use crate::event::Event;
 use crate::window::Window;
 
 impl ChildFocusEvent {
+    pub fn create_default(win: &impl WxWindow) -> Self {
+        let ptr = unsafe { sys::wxChildFocusEvent_CreateDefault(win.as_ptr()) };
+        assert!(!ptr.is_null(), "wxChildFocusEvent_CreateDefault returned null");
+        Self::from_raw(ptr)
+    }
+
     pub fn get_window(&self) -> Option<Window> {
         let ptr = unsafe { sys::wxChildFocusEvent_GetWindow(self.as_ptr()) };
         if ptr.is_null() {

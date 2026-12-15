@@ -526,8 +526,8 @@ impl FileName {
         unsafe { sys::wxFileName_GetSizeForPath(file_wx.as_ptr()) as i64 }
     }
 
-    pub fn get_volume_string(drive: i32, flags: i32) -> String {
-        take_cstring(unsafe { sys::wxFileName_GetVolumeString(drive as c_int, flags as c_int) })
+    pub fn get_volume_string(drive: c_char, flags: i32) -> String {
+        take_cstring(unsafe { sys::wxFileName_GetVolumeString(drive as c_char, flags as c_int) })
     }
 
     pub fn set_cwd(cwd_path: impl AsRef<str>) -> bool {

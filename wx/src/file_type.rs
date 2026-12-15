@@ -62,8 +62,10 @@ impl FileType {
         unsafe { sys::wxFileType_Delete(self.as_ptr()) }
     }
 
-    pub fn expand_command(&self, command: *mut c_void, params: *mut c_void) -> String {
-        take_string(unsafe { sys::wxFileType_ExpandCommand(self.as_ptr(), command, params) })
+    pub fn expand_command(&self, command: *mut c_void, filename: impl AsRef<str>, mime_type: impl AsRef<str>) -> String {
+        let filename_wx = WxStr::new(filename.as_ref());
+        let mime_type_wx = WxStr::new(mime_type.as_ref());
+        take_string(unsafe { sys::wxFileType_ExpandCommand(self.as_ptr(), command, filename_wx.as_ptr(), mime_type_wx.as_ptr()) })
     }
 
     pub fn get_description(&self) -> String {
@@ -86,12 +88,16 @@ impl FileType {
         unsafe { sys::wxFileType_GetMimeTypes(self.as_ptr(), list.as_ptr()) as i32 }
     }
 
-    pub fn get_open_command(&self, buffer: *mut c_void, params: *mut c_void) -> i32 {
-        unsafe { sys::wxFileType_GetOpenCommand(self.as_ptr(), buffer, params) as i32 }
+    pub fn get_open_command(&self, filename: impl AsRef<str>, mime_type: impl AsRef<str>) -> String {
+        let filename_wx = WxStr::new(filename.as_ref());
+        let mime_type_wx = WxStr::new(mime_type.as_ref());
+        take_string(unsafe { sys::wxFileType_GetOpenCommand(self.as_ptr(), filename_wx.as_ptr(), mime_type_wx.as_ptr()) })
     }
 
-    pub fn get_print_command(&self, buffer: *mut c_void, params: *mut c_void) -> i32 {
-        unsafe { sys::wxFileType_GetPrintCommand(self.as_ptr(), buffer, params) as i32 }
+    pub fn get_print_command(&self, filename: impl AsRef<str>, mime_type: impl AsRef<str>) -> String {
+        let filename_wx = WxStr::new(filename.as_ref());
+        let mime_type_wx = WxStr::new(mime_type.as_ref());
+        take_string(unsafe { sys::wxFileType_GetPrintCommand(self.as_ptr(), filename_wx.as_ptr(), mime_type_wx.as_ptr()) })
     }
 
     pub fn set_command(&self, cmd: impl AsRef<str>, verb: impl AsRef<str>, overwriteprompt: bool) -> bool {

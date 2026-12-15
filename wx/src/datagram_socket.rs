@@ -58,8 +58,8 @@ impl DatagramSocket {
         Self::from_raw(ptr)
     }
 
-    pub fn recv_from(&self, addr: &impl WxSockAddress, buf: *mut c_void, n_bytes: i32) -> Option<DatagramSocket> {
-        let ptr = unsafe { sys::wxDatagramSocket_RecvFrom(self.as_ptr(), addr.as_ptr(), buf, n_bytes as c_int) };
+    pub fn recv_from(&self, addr: &impl WxSockAddress, buf: *mut c_void, n_bytes: u32) -> Option<DatagramSocket> {
+        let ptr = unsafe { sys::wxDatagramSocket_RecvFrom(self.as_ptr(), addr.as_ptr(), buf, n_bytes as u32) };
         if ptr.is_null() {
             None
         } else {
@@ -67,8 +67,8 @@ impl DatagramSocket {
         }
     }
 
-    pub fn send_to(&self, addr: &impl WxSockAddress, buf: *mut c_void, n_bytes: i32) -> Option<DatagramSocket> {
-        let ptr = unsafe { sys::wxDatagramSocket_SendTo(self.as_ptr(), addr.as_ptr(), buf, n_bytes as c_int) };
+    pub fn send_to(&self, addr: &impl WxSockAddress, buf: *mut c_void, n_bytes: u32) -> Option<DatagramSocket> {
+        let ptr = unsafe { sys::wxDatagramSocket_SendTo(self.as_ptr(), addr.as_ptr(), buf, n_bytes as u32) };
         if ptr.is_null() {
             None
         } else {

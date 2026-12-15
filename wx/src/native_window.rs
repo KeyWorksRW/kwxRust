@@ -115,5 +115,9 @@ impl NativeWindow {
         unsafe { sys::kwxNativeWindow_SetNotifyResult(self.as_ptr(), result, value as usize) }
     }
 
+    pub fn set_hook_result(&self, result: *mut c_void) {
+        unsafe { sys::kwxNativeWindow_SetHookResult(self.as_ptr(), result) }
+    }
+
 }
 

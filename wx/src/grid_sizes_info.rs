@@ -44,6 +44,18 @@ impl WxObject for GridSizesInfo {
 
 impl WxGridSizesInfo for GridSizesInfo {}
 impl GridSizesInfo {
+    pub fn new(def_size: i32, all_sizes: &impl WxArrayInt) -> Self {
+        let ptr = unsafe { sys::wxGridSizesInfo_Create(def_size as c_int, all_sizes.as_ptr()) };
+        assert!(!ptr.is_null(), "wxGridSizesInfo_Create returned null");
+        Self::from_raw(ptr)
+    }
+
+    pub fn new_full(def_size: i32, all_sizes: &impl WxArrayInt) -> Self {
+        let ptr = unsafe { sys::wxGridSizesInfo_Create(def_size as c_int, all_sizes.as_ptr()) };
+        assert!(!ptr.is_null(), "wxGridSizesInfo_Create returned null");
+        Self::from_raw(ptr)
+    }
+
     pub fn create_default() -> Self {
         let ptr = unsafe { sys::wxGridSizesInfo_CreateDefault() };
         assert!(!ptr.is_null(), "wxGridSizesInfo_CreateDefault returned null");

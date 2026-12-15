@@ -1007,8 +1007,8 @@ impl Window {
         unsafe { sys::wxWindow_Close(self.as_ptr(), force as c_int) != 0 }
     }
 
-    pub fn convert_dialog_to_pixels(&self) -> Option<crate::point::Point> {
-        let ptr = unsafe { sys::wxWindow_ConvertDialogToPixels(self.as_ptr()) };
+    pub fn convert_dialog_to_pixels(&self, x: i32, y: i32) -> Option<crate::point::Point> {
+        let ptr = unsafe { sys::wxWindow_ConvertDialogToPixels(self.as_ptr(), x as c_int, y as c_int) };
         if ptr.is_null() {
             None
         } else {
@@ -1016,8 +1016,8 @@ impl Window {
         }
     }
 
-    pub fn convert_pixels_to_dialog(&self) -> Option<crate::point::Point> {
-        let ptr = unsafe { sys::wxWindow_ConvertPixelsToDialog(self.as_ptr()) };
+    pub fn convert_pixels_to_dialog(&self, x: i32, y: i32) -> Option<crate::point::Point> {
+        let ptr = unsafe { sys::wxWindow_ConvertPixelsToDialog(self.as_ptr(), x as c_int, y as c_int) };
         if ptr.is_null() {
             None
         } else {

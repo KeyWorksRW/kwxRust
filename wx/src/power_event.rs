@@ -46,6 +46,18 @@ impl WxEvent for PowerEvent {}
 impl WxPowerEvent for PowerEvent {}
 
 impl PowerEvent {
+    pub fn new(evt_type: i32) -> Self {
+        let ptr = unsafe { sys::wxPowerEvent_Create(evt_type as c_int) };
+        assert!(!ptr.is_null(), "wxPowerEvent_Create returned null");
+        Self::from_raw(ptr)
+    }
+
+    pub fn new_full(evt_type: i32) -> Self {
+        let ptr = unsafe { sys::wxPowerEvent_Create(evt_type as c_int) };
+        assert!(!ptr.is_null(), "wxPowerEvent_Create returned null");
+        Self::from_raw(ptr)
+    }
+
     pub fn veto(&self) {
         unsafe { sys::wxPowerEvent_Veto(self.as_ptr()) }
     }

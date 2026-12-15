@@ -56,13 +56,41 @@ use crate::support::take_string;
 use crate::window::Window;
 
 impl FileDialogBase {
-    pub fn create(&self, parent: &impl WxWindow, message: impl AsRef<str>, default_dir: impl AsRef<str>, default_file: impl AsRef<str>, wild_card: impl AsRef<str>, style: c_long, point: Point, size: Size, name: impl AsRef<str>) -> bool {
+    pub fn create_default() -> Self {
+        let ptr = unsafe { sys::wxFileDialogBase_CreateDefault() };
+        assert!(!ptr.is_null(), "wxFileDialogBase_CreateDefault returned null");
+        Self::from_raw(ptr)
+    }
+
+    pub fn new(parent: &impl WxWindow, message: impl AsRef<str>, default_dir: impl AsRef<str>, default_file: impl AsRef<str>, wild_card: impl AsRef<str>, point: Point, size: Size, name: impl AsRef<str>) -> Self {
         let message_wx = WxStr::new(message.as_ref());
         let default_dir_wx = WxStr::new(default_dir.as_ref());
         let default_file_wx = WxStr::new(default_file.as_ref());
         let wild_card_wx = WxStr::new(wild_card.as_ref());
         let name_wx = WxStr::new(name.as_ref());
-        unsafe { sys::wxFileDialogBase_Create(self.as_ptr(), parent.as_ptr(), message_wx.as_ptr(), default_dir_wx.as_ptr(), default_file_wx.as_ptr(), wild_card_wx.as_ptr(), style, point.x as c_int, point.y as c_int, size.width as c_int, size.height as c_int, name_wx.as_ptr()) != 0 }
+        let ptr = unsafe { sys::wxFileDialogBase_Create(parent.as_ptr(), message_wx.as_ptr(), default_dir_wx.as_ptr(), default_file_wx.as_ptr(), wild_card_wx.as_ptr(), 0, point.x as c_int, point.y as c_int, size.width as c_int, size.height as c_int, name_wx.as_ptr()) };
+        assert!(!ptr.is_null(), "wxFileDialogBase_Create returned null");
+        Self::from_raw(ptr)
+    }
+
+    pub fn new_full(parent: &impl WxWindow, message: impl AsRef<str>, default_dir: impl AsRef<str>, default_file: impl AsRef<str>, wild_card: impl AsRef<str>, style: c_long, point: Point, size: Size, name: impl AsRef<str>) -> Self {
+        let message_wx = WxStr::new(message.as_ref());
+        let default_dir_wx = WxStr::new(default_dir.as_ref());
+        let default_file_wx = WxStr::new(default_file.as_ref());
+        let wild_card_wx = WxStr::new(wild_card.as_ref());
+        let name_wx = WxStr::new(name.as_ref());
+        let ptr = unsafe { sys::wxFileDialogBase_Create(parent.as_ptr(), message_wx.as_ptr(), default_dir_wx.as_ptr(), default_file_wx.as_ptr(), wild_card_wx.as_ptr(), style, point.x as c_int, point.y as c_int, size.width as c_int, size.height as c_int, name_wx.as_ptr()) };
+        assert!(!ptr.is_null(), "wxFileDialogBase_Create returned null");
+        Self::from_raw(ptr)
+    }
+
+    pub fn create_on_existing(&self, parent: &impl WxWindow, message: impl AsRef<str>, default_dir: impl AsRef<str>, default_file: impl AsRef<str>, wild_card: impl AsRef<str>, style: c_long, point: Point, size: Size, name: impl AsRef<str>) -> bool {
+        let message_wx = WxStr::new(message.as_ref());
+        let default_dir_wx = WxStr::new(default_dir.as_ref());
+        let default_file_wx = WxStr::new(default_file.as_ref());
+        let wild_card_wx = WxStr::new(wild_card.as_ref());
+        let name_wx = WxStr::new(name.as_ref());
+        unsafe { sys::wxFileDialogBase_CreateOnExisting(self.as_ptr(), parent.as_ptr(), message_wx.as_ptr(), default_dir_wx.as_ptr(), default_file_wx.as_ptr(), wild_card_wx.as_ptr(), style, point.x as c_int, point.y as c_int, size.width as c_int, size.height as c_int, name_wx.as_ptr()) != 0 }
     }
 
     pub fn has_fd_flag(&self, flag: i32) -> bool {

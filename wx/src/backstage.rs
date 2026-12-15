@@ -51,8 +51,26 @@ use crate::colour::Colour;
 use crate::support::WxStr;
 
 impl Backstage {
-    pub fn create(&self, parent: &impl WxWindow, id: i32) -> bool {
-        unsafe { sys::wxBackstage_Create(self.as_ptr(), parent.as_ptr(), id as c_int) != 0 }
+    pub fn create_default() -> Self {
+        let ptr = unsafe { sys::wxBackstage_CreateDefault() };
+        assert!(!ptr.is_null(), "wxBackstage_CreateDefault returned null");
+        Self::from_raw(ptr)
+    }
+
+    pub fn new(parent: &impl WxWindow) -> Self {
+        let ptr = unsafe { sys::wxBackstage_Create(parent.as_ptr(), -1) };
+        assert!(!ptr.is_null(), "wxBackstage_Create returned null");
+        Self::from_raw(ptr)
+    }
+
+    pub fn new_full(parent: &impl WxWindow, id: i32) -> Self {
+        let ptr = unsafe { sys::wxBackstage_Create(parent.as_ptr(), id as c_int) };
+        assert!(!ptr.is_null(), "wxBackstage_Create returned null");
+        Self::from_raw(ptr)
+    }
+
+    pub fn create_on_existing(&self, parent: &impl WxWindow, id: i32) -> bool {
+        unsafe { sys::wxBackstage_CreateOnExisting(self.as_ptr(), parent.as_ptr(), id as c_int) != 0 }
     }
 
     pub fn add_button(&self, id: i32, label: impl AsRef<str>, icon: &impl WxBitmapBundle) -> bool {

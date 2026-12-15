@@ -49,8 +49,20 @@ impl WxEvtHandler for StyledTextCtrlMiniMap {}
 impl WxStyledTextCtrlMiniMap for StyledTextCtrlMiniMap {}
 
 impl StyledTextCtrlMiniMap {
-    pub fn create(&self, parent: &impl WxWindow, edit: &impl WxStyledTextCtrl) -> bool {
-        unsafe { sys::wxStyledTextCtrlMiniMap_Create(self.as_ptr(), parent.as_ptr(), edit.as_ptr()) != 0 }
+    pub fn new(parent: &impl WxWindow, edit: &impl WxStyledTextCtrl) -> Self {
+        let ptr = unsafe { sys::wxStyledTextCtrlMiniMap_Create(parent.as_ptr(), edit.as_ptr()) };
+        assert!(!ptr.is_null(), "wxStyledTextCtrlMiniMap_Create returned null");
+        Self::from_raw(ptr)
+    }
+
+    pub fn new_full(parent: &impl WxWindow, edit: &impl WxStyledTextCtrl) -> Self {
+        let ptr = unsafe { sys::wxStyledTextCtrlMiniMap_Create(parent.as_ptr(), edit.as_ptr()) };
+        assert!(!ptr.is_null(), "wxStyledTextCtrlMiniMap_Create returned null");
+        Self::from_raw(ptr)
+    }
+
+    pub fn create_on_existing(&self, parent: &impl WxWindow, edit: &impl WxStyledTextCtrl) -> bool {
+        unsafe { sys::wxStyledTextCtrlMiniMap_CreateOnExisting(self.as_ptr(), parent.as_ptr(), edit.as_ptr()) != 0 }
     }
 
     pub fn set_edit(&self, edit: &impl WxStyledTextCtrl) {

@@ -62,6 +62,12 @@ impl Sound {
         Self::from_raw(ptr)
     }
 
+    pub fn create_from_data(size: usize, data: *mut c_void) -> Self {
+        let ptr = unsafe { sys::wxSound_CreateFromData(size, data) };
+        assert!(!ptr.is_null(), "wxSound_CreateFromData returned null");
+        Self::from_raw(ptr)
+    }
+
     /// Deletes the native object.  Call this only when this handle owns it, i.e.
     /// for a value returned by a factory and not handed to wxWidgets; a
     /// wx-owned window or child is destroyed by wx.

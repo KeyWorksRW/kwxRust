@@ -53,14 +53,14 @@ impl TreeItemId {
         }
     }
 
-    pub fn create_from_value(value: i32) -> Self {
-        let ptr = unsafe { sys::wxTreeItemId_CreateFromValue(value as c_int) };
+    pub fn create_from_value(value: isize) -> Self {
+        let ptr = unsafe { sys::wxTreeItemId_CreateFromValue(value as isize) };
         assert!(!ptr.is_null(), "wxTreeItemId_CreateFromValue returned null");
         Self::from_raw(ptr)
     }
 
-    pub fn get_value(&self) -> i32 {
-        unsafe { sys::wxTreeItemId_GetValue(self.as_ptr()) as i32 }
+    pub fn get_value(&self) -> isize {
+        unsafe { sys::wxTreeItemId_GetValue(self.as_ptr()) as isize }
     }
 
     pub fn new() -> Self {

@@ -70,6 +70,13 @@ impl PrintPageRange {
         unsafe { sys::wxPrintPageRange_GetNumberOfPages(self.as_ptr()) as i32 }
     }
 
+    /// Deletes the native object.  Call this only when this handle owns it, i.e.
+    /// for a value returned by a factory and not handed to wxWidgets; a
+    /// wx-owned window or child is destroyed by wx.
+    pub unsafe fn delete(&self) {
+        unsafe { sys::wxPrintPageRange_Delete(self.as_ptr()) }
+    }
+
     pub fn get_from_page(&self) -> i32 {
         unsafe { sys::wxPrintPageRange_GetFromPage(self.as_ptr()) as i32 }
     }

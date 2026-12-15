@@ -66,9 +66,8 @@ impl SecretStore {
         unsafe { sys::wxSecretStore_IsOk(self.as_ptr()) != 0 }
     }
 
-    pub fn is_ok_with_error(&self, error_message: impl AsRef<str>) -> bool {
-        let error_message_wx = WxStr::new(error_message.as_ref());
-        unsafe { sys::wxSecretStore_IsOkWithError(self.as_ptr(), error_message_wx.as_ptr()) != 0 }
+    pub fn is_ok_with_error(&self, error_message: &impl WxString) -> bool {
+        unsafe { sys::wxSecretStore_IsOkWithError(self.as_ptr(), error_message.as_ptr()) != 0 }
     }
 
     pub fn save(&self, service: impl AsRef<str>, username: impl AsRef<str>, password: &impl WxSecretValue) -> bool {
@@ -77,10 +76,9 @@ impl SecretStore {
         unsafe { sys::wxSecretStore_Save(self.as_ptr(), service_wx.as_ptr(), username_wx.as_ptr(), password.as_ptr()) != 0 }
     }
 
-    pub fn load(&self, service: impl AsRef<str>, username: impl AsRef<str>, password: &impl WxSecretValue) -> bool {
+    pub fn load(&self, service: impl AsRef<str>, username: &impl WxString, password: &impl WxSecretValue) -> bool {
         let service_wx = WxStr::new(service.as_ref());
-        let username_wx = WxStr::new(username.as_ref());
-        unsafe { sys::wxSecretStore_Load(self.as_ptr(), service_wx.as_ptr(), username_wx.as_ptr(), password.as_ptr()) != 0 }
+        unsafe { sys::wxSecretStore_Load(self.as_ptr(), service_wx.as_ptr(), username.as_ptr(), password.as_ptr()) != 0 }
     }
 
     pub fn delete_secret(&self, service: impl AsRef<str>) -> bool {

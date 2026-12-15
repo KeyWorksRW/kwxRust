@@ -51,6 +51,12 @@ use crate::support::Rect;
 use crate::support::WxStr;
 
 impl RibbonMSWFlatArtProvider {
+    pub fn create_default() -> Self {
+        let ptr = unsafe { sys::wxRibbonMSWFlatArtProvider_CreateDefault() };
+        assert!(!ptr.is_null(), "wxRibbonMSWFlatArtProvider_CreateDefault returned null");
+        Self::from_raw(ptr)
+    }
+
     pub fn clone(&self) -> Option<RibbonArtProvider> {
         let ptr = unsafe { sys::wxRibbonMSWFlatArtProvider_Clone(self.as_ptr()) };
         if ptr.is_null() {

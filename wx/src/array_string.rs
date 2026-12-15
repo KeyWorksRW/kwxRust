@@ -67,8 +67,8 @@ impl ArrayString {
         Self::from_raw(ptr)
     }
 
-    pub fn create_from_array(arg: i32) -> Self {
-        let ptr = unsafe { sys::wxArrayString_CreateFromArray(arg as c_int) };
+    pub fn create_from_array(count: i32, strings: *mut c_void) -> Self {
+        let ptr = unsafe { sys::wxArrayString_CreateFromArray(count as c_int, strings) };
         assert!(!ptr.is_null(), "wxArrayString_CreateFromArray returned null");
         Self::from_raw(ptr)
     }

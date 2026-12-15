@@ -117,8 +117,8 @@ impl Thread {
         unsafe { sys::wxThread_TestDestroy(self.as_ptr()) != 0 }
     }
 
-    pub fn get_id(&self) -> i32 {
-        unsafe { sys::wxThread_GetId(self.as_ptr()) as i32 }
+    pub fn get_id(&self) -> u32 {
+        unsafe { sys::wxThread_GetId(self.as_ptr()) as u32 }
     }
 
     pub fn set_priority(&self, priority: i32) {
@@ -135,6 +135,15 @@ impl Thread {
 
     pub fn set_on_exit(&self, p_function: *mut c_void) {
         unsafe { sys::wxThread_SetOnExit(self.as_ptr(), p_function) }
+    }
+
+    pub fn set_hook_result(&self, result: *mut c_void) {
+        unsafe { sys::wxThread_SetHookResult(self.as_ptr(), result) }
+    }
+
+    pub fn set_name(&self, name: impl AsRef<str>) -> bool {
+        let name_wx = WxStr::new(name.as_ref());
+        unsafe { sys::wxThread_SetName(self.as_ptr(), name_wx.as_ptr()) != 0 }
     }
 
     pub fn get_kind(&self) -> i32 {

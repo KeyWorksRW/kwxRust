@@ -68,8 +68,8 @@ impl IPV4address {
         unsafe { sys::wxIPV4address_Delete(self.as_ptr()) }
     }
 
-    pub fn hostname_addr(&self, address: i32) -> bool {
-        unsafe { sys::wxIPV4address_HostnameAddr(self.as_ptr(), address as c_int) != 0 }
+    pub fn hostname_addr(&self, address: u32) -> bool {
+        unsafe { sys::wxIPV4address_HostnameAddr(self.as_ptr(), address as u32) != 0 }
     }
 
     pub fn broadcast_address(&self) -> bool {
@@ -85,12 +85,12 @@ impl IPV4address {
         unsafe { sys::wxIPV4address_HostnameSet(self.as_ptr(), hostname_wx.as_ptr()) != 0 }
     }
 
-    pub fn service(&self) -> i32 {
-        unsafe { sys::wxIPV4address_Service(self.as_ptr()) as i32 }
+    pub fn service(&self) -> u16 {
+        unsafe { sys::wxIPV4address_Service(self.as_ptr()) as u16 }
     }
 
-    pub fn service_set_port(&self, service: i32) -> bool {
-        unsafe { sys::wxIPV4address_ServiceSetPort(self.as_ptr(), service as c_int) != 0 }
+    pub fn service_set_port(&self, service: u16) -> bool {
+        unsafe { sys::wxIPV4address_ServiceSetPort(self.as_ptr(), service as u16) != 0 }
     }
 
     pub fn ip_address(&self) -> String {

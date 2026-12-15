@@ -90,5 +90,12 @@ impl SelectionStore {
         unsafe { sys::wxSelectionStore_GetSelectedCount(self.as_ptr()) as u32 }
     }
 
+    /// Deletes the native object.  Call this only when this handle owns it, i.e.
+    /// for a value returned by a factory and not handed to wxWidgets; a
+    /// wx-owned window or child is destroyed by wx.
+    pub unsafe fn delete(&self) {
+        unsafe { sys::wxSelectionStore_Delete(self.as_ptr()) }
+    }
+
 }
 

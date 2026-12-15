@@ -52,10 +52,32 @@ use crate::support::WxStr;
 use crate::support::take_string;
 
 impl BackstageButton {
-    pub fn create(&self, parent: &impl WxWindow, id: i32, label: impl AsRef<str>, icon: &impl WxBitmapBundle, style: i32, description: impl AsRef<str>) -> bool {
+    pub fn new(parent: &impl WxWindow, label: impl AsRef<str>, icon: &impl WxBitmapBundle, description: impl AsRef<str>) -> Self {
         let label_wx = WxStr::new(label.as_ref());
         let description_wx = WxStr::new(description.as_ref());
-        unsafe { sys::wxBackstageButton_Create(self.as_ptr(), parent.as_ptr(), id as c_int, label_wx.as_ptr(), icon.as_ptr(), style as c_int, description_wx.as_ptr()) != 0 }
+        let ptr = unsafe { sys::wxBackstageButton_Create(parent.as_ptr(), -1, label_wx.as_ptr(), icon.as_ptr(), 0, description_wx.as_ptr()) };
+        assert!(!ptr.is_null(), "wxBackstageButton_Create returned null");
+        Self::from_raw(ptr)
+    }
+
+    pub fn new_full(parent: &impl WxWindow, id: i32, label: impl AsRef<str>, icon: &impl WxBitmapBundle, style: i32, description: impl AsRef<str>) -> Self {
+        let label_wx = WxStr::new(label.as_ref());
+        let description_wx = WxStr::new(description.as_ref());
+        let ptr = unsafe { sys::wxBackstageButton_Create(parent.as_ptr(), id as c_int, label_wx.as_ptr(), icon.as_ptr(), style as c_int, description_wx.as_ptr()) };
+        assert!(!ptr.is_null(), "wxBackstageButton_Create returned null");
+        Self::from_raw(ptr)
+    }
+
+    pub fn create_default() -> Self {
+        let ptr = unsafe { sys::wxBackstageButton_CreateDefault() };
+        assert!(!ptr.is_null(), "wxBackstageButton_CreateDefault returned null");
+        Self::from_raw(ptr)
+    }
+
+    pub fn create_on_existing(&self, parent: &impl WxWindow, id: i32, label: impl AsRef<str>, icon: &impl WxBitmapBundle, style: i32, description: impl AsRef<str>) -> bool {
+        let label_wx = WxStr::new(label.as_ref());
+        let description_wx = WxStr::new(description.as_ref());
+        unsafe { sys::wxBackstageButton_CreateOnExisting(self.as_ptr(), parent.as_ptr(), id as c_int, label_wx.as_ptr(), icon.as_ptr(), style as c_int, description_wx.as_ptr()) != 0 }
     }
 
     pub fn set_description(&self, description: impl AsRef<str>) {

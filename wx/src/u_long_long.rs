@@ -64,18 +64,18 @@ impl ULongLong {
         Self::from_raw(ptr)
     }
 
-    pub fn create2(hi: i32, lo: i32) -> Self {
-        let ptr = unsafe { sys::wxULongLong_Create2(hi as c_int, lo as c_int) };
+    pub fn create2(hi: u32, lo: u32) -> Self {
+        let ptr = unsafe { sys::wxULongLong_Create2(hi as u32, lo as u32) };
         assert!(!ptr.is_null(), "wxULongLong_Create2 returned null");
         Self::from_raw(ptr)
     }
 
-    pub fn get_hi(&self) -> i32 {
-        unsafe { sys::wxULongLong_GetHi(self.as_ptr()) as i32 }
+    pub fn get_hi(&self) -> u32 {
+        unsafe { sys::wxULongLong_GetHi(self.as_ptr()) as u32 }
     }
 
-    pub fn get_lo(&self) -> i32 {
-        unsafe { sys::wxULongLong_GetLo(self.as_ptr()) as i32 }
+    pub fn get_lo(&self) -> u32 {
+        unsafe { sys::wxULongLong_GetLo(self.as_ptr()) as u32 }
     }
 
     pub fn get_value(&self) -> *mut c_void {

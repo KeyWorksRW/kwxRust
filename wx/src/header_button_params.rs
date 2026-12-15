@@ -43,3 +43,107 @@ impl WxObject for HeaderButtonParams {
 }
 
 impl WxHeaderButtonParams for HeaderButtonParams {}
+use crate::bitmap::Bitmap;
+use crate::colour::Colour;
+use crate::font::Font;
+use crate::support::WxStr;
+use crate::support::take_string;
+
+impl HeaderButtonParams {
+    pub fn create_default() -> Self {
+        let ptr = unsafe { sys::wxHeaderButtonParams_CreateDefault() };
+        assert!(!ptr.is_null(), "wxHeaderButtonParams_CreateDefault returned null");
+        Self::from_raw(ptr)
+    }
+
+    /// Deletes the native object.  Call this only when this handle owns it, i.e.
+    /// for a value returned by a factory and not handed to wxWidgets; a
+    /// wx-owned window or child is destroyed by wx.
+    pub unsafe fn delete(&self) {
+        unsafe { sys::wxHeaderButtonParams_Delete(self.as_ptr()) }
+    }
+
+    pub fn set_label_text(&self, text: impl AsRef<str>) {
+        let text_wx = WxStr::new(text.as_ref());
+        unsafe { sys::wxHeaderButtonParams_SetLabelText(self.as_ptr(), text_wx.as_ptr()) }
+    }
+
+    pub fn get_label_text(&self) -> String {
+        take_string(unsafe { sys::wxHeaderButtonParams_GetLabelText(self.as_ptr()) })
+    }
+
+    pub fn set_label_bitmap(&self, bitmap: &impl WxBitmap) {
+        unsafe { sys::wxHeaderButtonParams_SetLabelBitmap(self.as_ptr(), bitmap.as_ptr()) }
+    }
+
+    pub fn get_label_bitmap(&self) -> Option<Bitmap> {
+        let ptr = unsafe { sys::wxHeaderButtonParams_GetLabelBitmap(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Bitmap::from_raw(ptr))
+        }
+    }
+
+    pub fn set_label_alignment(&self, alignment: i32) {
+        unsafe { sys::wxHeaderButtonParams_SetLabelAlignment(self.as_ptr(), alignment as c_int) }
+    }
+
+    pub fn get_label_alignment(&self) -> i32 {
+        unsafe { sys::wxHeaderButtonParams_GetLabelAlignment(self.as_ptr()) as i32 }
+    }
+
+    pub fn set_label_font(&self, font: &impl WxFont) {
+        unsafe { sys::wxHeaderButtonParams_SetLabelFont(self.as_ptr(), font.as_ptr()) }
+    }
+
+    pub fn get_label_font(&self) -> Option<Font> {
+        let ptr = unsafe { sys::wxHeaderButtonParams_GetLabelFont(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Font::from_raw(ptr))
+        }
+    }
+
+    pub fn set_label_colour(&self, colour: &impl WxColour) {
+        unsafe { sys::wxHeaderButtonParams_SetLabelColour(self.as_ptr(), colour.as_ptr()) }
+    }
+
+    pub fn get_label_colour(&self) -> Option<Colour> {
+        let ptr = unsafe { sys::wxHeaderButtonParams_GetLabelColour(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Colour::from_raw(ptr))
+        }
+    }
+
+    pub fn set_arrow_colour(&self, colour: &impl WxColour) {
+        unsafe { sys::wxHeaderButtonParams_SetArrowColour(self.as_ptr(), colour.as_ptr()) }
+    }
+
+    pub fn get_arrow_colour(&self) -> Option<Colour> {
+        let ptr = unsafe { sys::wxHeaderButtonParams_GetArrowColour(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Colour::from_raw(ptr))
+        }
+    }
+
+    pub fn set_selection_colour(&self, colour: &impl WxColour) {
+        unsafe { sys::wxHeaderButtonParams_SetSelectionColour(self.as_ptr(), colour.as_ptr()) }
+    }
+
+    pub fn get_selection_colour(&self) -> Option<Colour> {
+        let ptr = unsafe { sys::wxHeaderButtonParams_GetSelectionColour(self.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(Colour::from_raw(ptr))
+        }
+    }
+
+}
+

@@ -303,6 +303,13 @@ impl Platform {
         unsafe { sys::wxPlatform_ClearPlatforms() }
     }
 
+    /// Deletes the native object.  Call this only when this handle owns it, i.e.
+    /// for a value returned by a factory and not handed to wxWidgets; a
+    /// wx-owned window or child is destroyed by wx.
+    pub unsafe fn delete(&self) {
+        unsafe { sys::wxPlatform_Delete(self.as_ptr()) }
+    }
+
     pub fn if_not_int(platform: i32, value: i32) -> Option<Platform> {
         let ptr = unsafe { sys::wxPlatform_IfNotInt(platform as c_int, value as c_int) };
         if ptr.is_null() {

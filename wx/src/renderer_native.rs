@@ -60,6 +60,10 @@ impl RendererNative {
         unsafe { sys::wxRendererNative_DrawHeaderButton(self.as_ptr(), win.as_ptr(), dc.as_ptr(), rect.x as c_int, rect.y as c_int, rect.width as c_int, rect.height as c_int, flags as c_int, sort_arrow as c_int, params.as_ptr()) as i32 }
     }
 
+    pub fn draw_header_button_contents(&self, win: &impl WxWindow, dc: &impl WxDC, rect: Rect, flags: i32, sort_arrow: i32, params: &impl WxHeaderButtonParams) -> i32 {
+        unsafe { sys::wxRendererNative_DrawHeaderButtonContents(self.as_ptr(), win.as_ptr(), dc.as_ptr(), rect.x as c_int, rect.y as c_int, rect.width as c_int, rect.height as c_int, flags as c_int, sort_arrow as c_int, params.as_ptr()) as i32 }
+    }
+
     pub fn get_header_button_height(&self, win: &impl WxWindow) -> i32 {
         unsafe { sys::wxRendererNative_GetHeaderButtonHeight(self.as_ptr(), win.as_ptr()) as i32 }
     }
@@ -217,6 +221,10 @@ impl RendererNative {
         let ptr = unsafe { sys::kwxRendererNative_Create(p_object) };
         assert!(!ptr.is_null(), "kwxRendererNative_Create returned null");
         Self::from_raw(ptr)
+    }
+
+    pub fn set_hook_result(&self, result: *mut c_void) {
+        unsafe { sys::kwxRendererNative_SetHookResult(self.as_ptr(), result) }
     }
 
 }

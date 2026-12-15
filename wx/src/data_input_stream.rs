@@ -47,8 +47,8 @@ use crate::long_long::LongLong;
 use crate::support::take_string;
 
 impl DataInputStream {
-    pub fn read16(&self) -> i32 {
-        unsafe { sys::wxDataInputStream_Read16(self.as_ptr()) as i32 }
+    pub fn read16(&self) -> u16 {
+        unsafe { sys::wxDataInputStream_Read16(self.as_ptr()) as u16 }
     }
 
     pub fn read_double(&self) -> f64 {
@@ -75,8 +75,8 @@ impl DataInputStream {
         unsafe { sys::wxDataInputStream_Read16Buffer(self.as_ptr(), buffer, size) }
     }
 
-    pub fn read32(&self) -> i32 {
-        unsafe { sys::wxDataInputStream_Read32(self.as_ptr()) as i32 }
+    pub fn read32(&self) -> u32 {
+        unsafe { sys::wxDataInputStream_Read32(self.as_ptr()) as u32 }
     }
 
     pub fn read32buffer(&self, buffer: *mut c_void, size: usize) {

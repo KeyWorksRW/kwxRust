@@ -46,6 +46,12 @@ impl WxSingleInstanceChecker for SingleInstanceChecker {}
 use crate::support::WxStr;
 
 impl SingleInstanceChecker {
+    pub fn create(&self, name: impl AsRef<str>, path: impl AsRef<str>) -> bool {
+        let name_wx = WxStr::new(name.as_ref());
+        let path_wx = WxStr::new(path.as_ref());
+        unsafe { sys::wxSingleInstanceChecker_Create(self.as_ptr(), name_wx.as_ptr(), path_wx.as_ptr()) != 0 }
+    }
+
     pub fn create_default() -> Self {
         let ptr = unsafe { sys::wxSingleInstanceChecker_CreateDefault() };
         assert!(!ptr.is_null(), "wxSingleInstanceChecker_CreateDefault returned null");

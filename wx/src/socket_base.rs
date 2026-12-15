@@ -111,8 +111,8 @@ impl SocketBase {
         unsafe { sys::wxSocketBase_IsOk(self.as_ptr()) != 0 }
     }
 
-    pub fn last_count(&self) -> i32 {
-        unsafe { sys::wxSocketBase_LastCount(self.as_ptr()) as i32 }
+    pub fn last_count(&self) -> u32 {
+        unsafe { sys::wxSocketBase_LastCount(self.as_ptr()) as u32 }
     }
 
     pub fn last_error(&self) -> i32 {
@@ -123,8 +123,8 @@ impl SocketBase {
         unsafe { sys::wxSocketBase_Notify(self.as_ptr(), notify as c_int) }
     }
 
-    pub fn peek(&self, buffer: *mut c_void, nbytes: i32) -> Option<SocketBase> {
-        let ptr = unsafe { sys::wxSocketBase_Peek(self.as_ptr(), buffer, nbytes as c_int) };
+    pub fn peek(&self, buffer: *mut c_void, nbytes: u32) -> Option<SocketBase> {
+        let ptr = unsafe { sys::wxSocketBase_Peek(self.as_ptr(), buffer, nbytes as u32) };
         if ptr.is_null() {
             None
         } else {
@@ -132,8 +132,8 @@ impl SocketBase {
         }
     }
 
-    pub fn read(&self, buffer: *mut c_void, nbytes: i32) -> Option<SocketBase> {
-        let ptr = unsafe { sys::wxSocketBase_Read(self.as_ptr(), buffer, nbytes as c_int) };
+    pub fn read(&self, buffer: *mut c_void, nbytes: u32) -> Option<SocketBase> {
+        let ptr = unsafe { sys::wxSocketBase_Read(self.as_ptr(), buffer, nbytes as u32) };
         if ptr.is_null() {
             None
         } else {
@@ -141,8 +141,8 @@ impl SocketBase {
         }
     }
 
-    pub fn read_msg(&self, buffer: *mut c_void, nbytes: i32) -> Option<SocketBase> {
-        let ptr = unsafe { sys::wxSocketBase_ReadMsg(self.as_ptr(), buffer, nbytes as c_int) };
+    pub fn read_msg(&self, buffer: *mut c_void, nbytes: u32) -> Option<SocketBase> {
+        let ptr = unsafe { sys::wxSocketBase_ReadMsg(self.as_ptr(), buffer, nbytes as u32) };
         if ptr.is_null() {
             None
         } else {
@@ -182,8 +182,8 @@ impl SocketBase {
         unsafe { sys::wxSocketBase_SetTimeout(self.as_ptr(), seconds as c_int) }
     }
 
-    pub fn unread(&self, buffer: *mut c_void, nbytes: i32) -> Option<SocketBase> {
-        let ptr = unsafe { sys::wxSocketBase_Unread(self.as_ptr(), buffer, nbytes as c_int) };
+    pub fn unread(&self, buffer: *mut c_void, nbytes: u32) -> Option<SocketBase> {
+        let ptr = unsafe { sys::wxSocketBase_Unread(self.as_ptr(), buffer, nbytes as u32) };
         if ptr.is_null() {
             None
         } else {
@@ -207,8 +207,8 @@ impl SocketBase {
         unsafe { sys::wxSocketBase_WaitForWrite(self.as_ptr(), seconds, millisecond) != 0 }
     }
 
-    pub fn write(&self, buffer: *mut c_void, nbytes: i32) -> Option<SocketBase> {
-        let ptr = unsafe { sys::wxSocketBase_Write(self.as_ptr(), buffer, nbytes as c_int) };
+    pub fn write(&self, buffer: *mut c_void, nbytes: u32) -> Option<SocketBase> {
+        let ptr = unsafe { sys::wxSocketBase_Write(self.as_ptr(), buffer, nbytes as u32) };
         if ptr.is_null() {
             None
         } else {
@@ -216,8 +216,8 @@ impl SocketBase {
         }
     }
 
-    pub fn write_msg(&self, buffer: *mut c_void, nbytes: i32) -> Option<SocketBase> {
-        let ptr = unsafe { sys::wxSocketBase_WriteMsg(self.as_ptr(), buffer, nbytes as c_int) };
+    pub fn write_msg(&self, buffer: *mut c_void, nbytes: u32) -> Option<SocketBase> {
+        let ptr = unsafe { sys::wxSocketBase_WriteMsg(self.as_ptr(), buffer, nbytes as u32) };
         if ptr.is_null() {
             None
         } else {
@@ -233,24 +233,24 @@ impl SocketBase {
         unsafe { sys::wxSocketBase_IsClosed(self.as_ptr()) != 0 }
     }
 
-    pub fn last_read_count(&self) -> i32 {
-        unsafe { sys::wxSocketBase_LastReadCount(self.as_ptr()) as i32 }
+    pub fn last_read_count(&self) -> u32 {
+        unsafe { sys::wxSocketBase_LastReadCount(self.as_ptr()) as u32 }
     }
 
-    pub fn last_write_count(&self) -> i32 {
-        unsafe { sys::wxSocketBase_LastWriteCount(self.as_ptr()) as i32 }
+    pub fn last_write_count(&self) -> u32 {
+        unsafe { sys::wxSocketBase_LastWriteCount(self.as_ptr()) as u32 }
     }
 
-    pub fn get_last_io_size(&self) -> i32 {
-        unsafe { sys::wxSocketBase_GetLastIOSize(self.as_ptr()) as i32 }
+    pub fn get_last_io_size(&self) -> u32 {
+        unsafe { sys::wxSocketBase_GetLastIOSize(self.as_ptr()) as u32 }
     }
 
-    pub fn get_last_io_read_size(&self) -> i32 {
-        unsafe { sys::wxSocketBase_GetLastIOReadSize(self.as_ptr()) as i32 }
+    pub fn get_last_io_read_size(&self) -> u32 {
+        unsafe { sys::wxSocketBase_GetLastIOReadSize(self.as_ptr()) as u32 }
     }
 
-    pub fn get_last_io_write_size(&self) -> i32 {
-        unsafe { sys::wxSocketBase_GetLastIOWriteSize(self.as_ptr()) as i32 }
+    pub fn get_last_io_write_size(&self) -> u32 {
+        unsafe { sys::wxSocketBase_GetLastIOWriteSize(self.as_ptr()) as u32 }
     }
 
     pub fn shutdown_output(&self) {

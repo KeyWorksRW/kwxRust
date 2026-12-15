@@ -434,5 +434,12 @@ impl InfoDC {
         unsafe { sys::wxInfoDC_SetDeviceLocalOrigin(self.as_ptr(), x as c_int, y as c_int) }
     }
 
+    /// Deletes the native object.  Call this only when this handle owns it, i.e.
+    /// for a value returned by a factory and not handed to wxWidgets; a
+    /// wx-owned window or child is destroyed by wx.
+    pub unsafe fn delete(&self) {
+        unsafe { sys::wxInfoDC_Delete(self.as_ptr()) }
+    }
+
 }
 

@@ -51,6 +51,12 @@ use crate::support::WxStr;
 use crate::window::Window;
 
 impl BestHelpController {
+    pub fn create_default(parent_window: &impl WxWindow, style: i32) -> Self {
+        let ptr = unsafe { sys::wxBestHelpController_CreateDefault(parent_window.as_ptr(), style as c_int) };
+        assert!(!ptr.is_null(), "wxBestHelpController_CreateDefault returned null");
+        Self::from_raw(ptr)
+    }
+
     pub fn initialize(&self, file: impl AsRef<str>) -> bool {
         let file_wx = WxStr::new(file.as_ref());
         unsafe { sys::wxBestHelpController_Initialize(self.as_ptr(), file_wx.as_ptr()) != 0 }

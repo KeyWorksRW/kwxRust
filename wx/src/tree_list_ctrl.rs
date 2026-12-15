@@ -178,6 +178,14 @@ impl TreeListCtrl {
         unsafe { sys::wxTreeListCtrl_SetItemImage(self.as_ptr(), item.as_ptr(), closed as c_int, opened as c_int) }
     }
 
+    pub fn set_image_list(&self, image_list: &impl WxImageList) {
+        unsafe { sys::wxTreeListCtrl_SetImageList(self.as_ptr(), image_list.as_ptr()) }
+    }
+
+    pub fn assign_image_list(&self, image_list: &impl WxImageList) {
+        unsafe { sys::wxTreeListCtrl_AssignImageList(self.as_ptr(), image_list.as_ptr()) }
+    }
+
     pub fn expand(&self, item: &impl WxTreeListItem) {
         unsafe { sys::wxTreeListCtrl_Expand(self.as_ptr(), item.as_ptr()) }
     }
@@ -192,6 +200,10 @@ impl TreeListCtrl {
 
     pub fn get_selection(&self, result: &impl WxTreeListItem) {
         unsafe { sys::wxTreeListCtrl_GetSelection(self.as_ptr(), result.as_ptr()) }
+    }
+
+    pub fn get_selections(&self, selections: &impl WxTreeListItems) -> u32 {
+        unsafe { sys::wxTreeListCtrl_GetSelections(self.as_ptr(), selections.as_ptr()) as u32 }
     }
 
     pub fn select(&self, item: &impl WxTreeListItem) {

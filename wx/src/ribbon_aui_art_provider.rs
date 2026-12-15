@@ -53,6 +53,12 @@ use crate::support::Size;
 use crate::support::WxStr;
 
 impl RibbonAUIArtProvider {
+    pub fn create_default() -> Self {
+        let ptr = unsafe { sys::wxRibbonAUIArtProvider_CreateDefault() };
+        assert!(!ptr.is_null(), "wxRibbonAUIArtProvider_CreateDefault returned null");
+        Self::from_raw(ptr)
+    }
+
     pub fn clone(&self) -> Option<RibbonArtProvider> {
         let ptr = unsafe { sys::wxRibbonAUIArtProvider_Clone(self.as_ptr()) };
         if ptr.is_null() {

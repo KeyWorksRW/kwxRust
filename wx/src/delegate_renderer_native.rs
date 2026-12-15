@@ -51,6 +51,12 @@ use crate::support::Size;
 use crate::support::WxStr;
 
 impl DelegateRendererNative {
+    pub fn create_default() -> Self {
+        let ptr = unsafe { sys::wxDelegateRendererNative_CreateDefault() };
+        assert!(!ptr.is_null(), "wxDelegateRendererNative_CreateDefault returned null");
+        Self::from_raw(ptr)
+    }
+
     pub fn draw_header_button(&self, win: &impl WxWindow, dc: &impl WxDC, rect: Rect, flags: i32, sort_arrow: i32, params: &impl WxHeaderButtonParams) -> i32 {
         unsafe { sys::wxDelegateRendererNative_DrawHeaderButton(self.as_ptr(), win.as_ptr(), dc.as_ptr(), rect.x as c_int, rect.y as c_int, rect.width as c_int, rect.height as c_int, flags as c_int, sort_arrow as c_int, params.as_ptr()) as i32 }
     }

@@ -175,9 +175,9 @@ impl HtmlHelpController {
         unsafe { sys::wxHtmlHelpController_Initialize(self.as_ptr(), file_wx.as_ptr()) != 0 }
     }
 
-    pub fn keyword_search(&self, keyword: impl AsRef<str>) -> bool {
+    pub fn keyword_search(&self, keyword: impl AsRef<str>, mode: i32) -> bool {
         let keyword_wx = WxStr::new(keyword.as_ref());
-        unsafe { sys::wxHtmlHelpController_KeywordSearch(self.as_ptr(), keyword_wx.as_ptr()) != 0 }
+        unsafe { sys::wxHtmlHelpController_KeywordSearch(self.as_ptr(), keyword_wx.as_ptr(), mode as c_int) != 0 }
     }
 
     pub fn load_file(&self, file: impl AsRef<str>) -> bool {

@@ -53,6 +53,7 @@ use crate::ribbon_gallery_item::RibbonGalleryItem;
 use crate::support::Rect;
 use crate::support::WxStr;
 use crate::support::take_cstring;
+use crate::support::take_string;
 
 impl RibbonGallery {
     pub fn get_key_tip(&self) -> String {
@@ -81,6 +82,25 @@ impl RibbonGallery {
 
     pub fn activate_focused_item(&self, dropdown: bool) {
         unsafe { sys::wxRibbonGallery_ActivateFocusedItem(self.as_ptr(), dropdown as c_int) }
+    }
+
+    pub fn append_with_label(&self, bitmap: &impl WxBitmap, id: i32, label: impl AsRef<str>) -> Option<RibbonGalleryItem> {
+        let label_wx = WxStr::new(label.as_ref());
+        let ptr = unsafe { sys::wxRibbonGallery_AppendWithLabel(self.as_ptr(), bitmap.as_ptr(), id as c_int, label_wx.as_ptr()) };
+        if ptr.is_null() {
+            None
+        } else {
+            Some(RibbonGalleryItem::from_raw(ptr))
+        }
+    }
+
+    pub fn get_item_label(&self, item: &impl WxRibbonGalleryItem) -> String {
+        take_string(unsafe { sys::wxRibbonGallery_GetItemLabel(self.as_ptr(), item.as_ptr()) })
+    }
+
+    pub fn set_item_label(&self, item: &impl WxRibbonGalleryItem, label: impl AsRef<str>) {
+        let label_wx = WxStr::new(label.as_ref());
+        unsafe { sys::wxRibbonGallery_SetItemLabel(self.as_ptr(), item.as_ptr(), label_wx.as_ptr()) }
     }
 
     pub fn new(parent: &impl WxWindow) -> Self {

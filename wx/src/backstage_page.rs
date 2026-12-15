@@ -48,3 +48,18 @@ impl WxWindow for BackstagePage {}
 impl WxEvtHandler for BackstagePage {}
 impl WxBackstagePage for BackstagePage {}
 
+impl BackstagePage {
+    pub fn new(parent: &impl WxWindow) -> Self {
+        let ptr = unsafe { sys::wxBackstagePage_Create(parent.as_ptr()) };
+        assert!(!ptr.is_null(), "wxBackstagePage_Create returned null");
+        Self::from_raw(ptr)
+    }
+
+    pub fn new_full(parent: &impl WxWindow) -> Self {
+        let ptr = unsafe { sys::wxBackstagePage_Create(parent.as_ptr()) };
+        assert!(!ptr.is_null(), "wxBackstagePage_Create returned null");
+        Self::from_raw(ptr)
+    }
+
+}
+

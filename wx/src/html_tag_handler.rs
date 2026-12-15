@@ -74,6 +74,10 @@ impl HtmlTagHandler {
         unsafe { sys::kwxHtmlTagHandler_Delete(self.as_ptr()) }
     }
 
+    pub fn set_hook_result(&self, result: *mut c_void) {
+        unsafe { sys::kwxHtmlTagHandler_SetHookResult(self.as_ptr(), result) }
+    }
+
     pub fn set_supported_tags(&self, tags: impl AsRef<str>) {
         let tags_wx = WxStr::new(tags.as_ref());
         unsafe { sys::kwxHtmlTagHandler_SetSupportedTags(self.as_ptr(), tags_wx.as_ptr()) }

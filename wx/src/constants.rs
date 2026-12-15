@@ -121,6 +121,11 @@ pub fn RIBBON_BAR_DEFAULT_STYLE() -> i32 {
 }
 
 #[inline]
+pub fn RIBBON_BAR_EXPANDED() -> i32 {
+    unsafe { sys::expRIBBON_BAR_EXPANDED() as i32 }
+}
+
+#[inline]
 pub fn RIBBON_BAR_FLOW_HORIZONTAL() -> i32 {
     unsafe { sys::expRIBBON_BAR_FLOW_HORIZONTAL() as i32 }
 }
@@ -133,6 +138,16 @@ pub fn RIBBON_BAR_FLOW_VERTICAL() -> i32 {
 #[inline]
 pub fn RIBBON_BAR_FOLDBAR_STYLE() -> i32 {
     unsafe { sys::expRIBBON_BAR_FOLDBAR_STYLE() as i32 }
+}
+
+#[inline]
+pub fn RIBBON_BAR_MINIMIZED() -> i32 {
+    unsafe { sys::expRIBBON_BAR_MINIMIZED() as i32 }
+}
+
+#[inline]
+pub fn RIBBON_BAR_PINNED() -> i32 {
+    unsafe { sys::expRIBBON_BAR_PINNED() as i32 }
 }
 
 #[inline]
@@ -1643,6 +1658,41 @@ pub fn App_Appearance_System() -> i32 {
 #[inline]
 pub fn BACKINGSTORE() -> i32 {
     unsafe { sys::expwxBACKINGSTORE() as i32 }
+}
+
+#[inline]
+pub fn BACKSTAGE_BUTTON_CARD() -> i32 {
+    unsafe { sys::expwxBACKSTAGE_BUTTON_CARD() as i32 }
+}
+
+#[inline]
+pub fn BACKSTAGE_BUTTON_TILE() -> i32 {
+    unsafe { sys::expwxBACKSTAGE_BUTTON_TILE() as i32 }
+}
+
+#[inline]
+pub fn BACKSTAGE_BUTTON_WIDE() -> i32 {
+    unsafe { sys::expwxBACKSTAGE_BUTTON_WIDE() as i32 }
+}
+
+#[inline]
+pub fn BACKSTAGE_HEADING_SECTION() -> i32 {
+    unsafe { sys::expwxBACKSTAGE_HEADING_SECTION() as i32 }
+}
+
+#[inline]
+pub fn BACKSTAGE_HEADING_TITLE() -> i32 {
+    unsafe { sys::expwxBACKSTAGE_HEADING_TITLE() as i32 }
+}
+
+#[inline]
+pub fn BACKSTAGE_HIGHLIGHT_FLAT() -> i32 {
+    unsafe { sys::expwxBACKSTAGE_HIGHLIGHT_FLAT() as i32 }
+}
+
+#[inline]
+pub fn BACKSTAGE_HIGHLIGHT_GLOSSY() -> i32 {
+    unsafe { sys::expwxBACKSTAGE_HIGHLIGHT_GLOSSY() as i32 }
 }
 
 #[inline]
@@ -5378,6 +5428,16 @@ pub fn HELP() -> i32 {
 #[inline]
 pub fn HELP_NETSCAPE() -> i32 {
     unsafe { sys::expwxHELP_NETSCAPE() as i32 }
+}
+
+#[inline]
+pub fn HELP_SEARCH_ALL() -> i32 {
+    unsafe { sys::expwxHELP_SEARCH_ALL() as i32 }
+}
+
+#[inline]
+pub fn HELP_SEARCH_INDEX() -> i32 {
+    unsafe { sys::expwxHELP_SEARCH_INDEX() as i32 }
 }
 
 #[inline]
@@ -9546,6 +9606,46 @@ pub fn PEN_STOCK_WHITE() -> i32 {
 }
 
 #[inline]
+pub fn PGEditor_CheckBox() -> *mut c_void {
+    unsafe { sys::expwxPGEditor_CheckBox() }
+}
+
+#[inline]
+pub fn PGEditor_Choice() -> *mut c_void {
+    unsafe { sys::expwxPGEditor_Choice() }
+}
+
+#[inline]
+pub fn PGEditor_ChoiceAndButton() -> *mut c_void {
+    unsafe { sys::expwxPGEditor_ChoiceAndButton() }
+}
+
+#[inline]
+pub fn PGEditor_ComboBox() -> *mut c_void {
+    unsafe { sys::expwxPGEditor_ComboBox() }
+}
+
+#[inline]
+pub fn PGEditor_DatePickerCtrl() -> *mut c_void {
+    unsafe { sys::expwxPGEditor_DatePickerCtrl() }
+}
+
+#[inline]
+pub fn PGEditor_SpinCtrl() -> *mut c_void {
+    unsafe { sys::expwxPGEditor_SpinCtrl() }
+}
+
+#[inline]
+pub fn PGEditor_TextCtrl() -> *mut c_void {
+    unsafe { sys::expwxPGEditor_TextCtrl() }
+}
+
+#[inline]
+pub fn PGEditor_TextCtrlAndButton() -> *mut c_void {
+    unsafe { sys::expwxPGEditor_TextCtrlAndButton() }
+}
+
+#[inline]
 pub fn PG_ARRAY_DELIMITER() -> String {
     take_string(unsafe { sys::expwxPG_ARRAY_DELIMITER() })
 }
@@ -10963,6 +11063,16 @@ pub fn ROLE_SYSTEM_WHITESPACE() -> i32 {
 #[inline]
 pub fn ROLE_SYSTEM_WINDOW() -> i32 {
     unsafe { sys::expwxROLE_SYSTEM_WINDOW() as i32 }
+}
+
+#[inline]
+pub fn RendererVersion_Current_Age() -> i32 {
+    unsafe { sys::expwxRendererVersion_Current_Age() as i32 }
+}
+
+#[inline]
+pub fn RendererVersion_Current_Version() -> i32 {
+    unsafe { sys::expwxRendererVersion_Current_Version() as i32 }
 }
 
 #[inline]
@@ -14594,4 +14704,38 @@ pub fn YES_NO() -> i32 {
 pub fn ZIP_FORMAT_ZIP64() -> i32 {
     unsafe { sys::expwxZIP_FORMAT_ZIP64() as i32 }
 }
+
+pub const PGPropertyValuesFlags_DontRecurse: i32 = 0;
+
+pub const PGPropertyValuesFlags_KeepStructure: i32 = 16;
+
+pub const PGPropertyValuesFlags_Recurse: i32 = 32;
+
+pub const PGPropertyValuesFlags_IncAttributes: i32 = 64;
+
+pub const PGPropertyValuesFlags_RecurseStarts: i32 = 128;
+
+pub const PGPropertyValuesFlags_Force: i32 = 256;
+
+pub const PGPropertyValuesFlags_SortTopLevelOnly: i32 = 512;
+
+pub const PGKeyboardAction_Invalid: i32 = 0;
+
+pub const PGKeyboardAction_NextProperty: i32 = 1;
+
+pub const PGKeyboardAction_PrevProperty: i32 = 2;
+
+pub const PGKeyboardAction_ExpandProperty: i32 = 3;
+
+pub const PGKeyboardAction_CollapseProperty: i32 = 4;
+
+pub const PGKeyboardAction_CancelEdit: i32 = 5;
+
+pub const PGKeyboardAction_Edit: i32 = 6;
+
+pub const PGKeyboardAction_PressButton: i32 = 7;
+
+pub const Kind_General: i32 = 0;
+
+pub const Kind_Advanced: i32 = 1;
 

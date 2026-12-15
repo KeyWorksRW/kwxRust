@@ -80,6 +80,10 @@ impl GridTable {
         unsafe { sys::kwxGridTable_SendTableMessage(self.as_ptr(), id as c_int, val1 as c_int, val2 as c_int) }
     }
 
+    pub fn set_hook_result(&self, result: *mut c_void) {
+        unsafe { sys::kwxGridTable_SetHookResult(self.as_ptr(), result) }
+    }
+
     pub fn set_on_get_type_name(&self, p_function: *mut c_void) {
         unsafe { sys::kwxGridTable_SetOnGetTypeName(self.as_ptr(), p_function) }
     }

@@ -78,5 +78,12 @@ impl GBPosition {
         unsafe { sys::wxGBPosition_SetCol(self.as_ptr(), col as c_int) }
     }
 
+    /// Deletes the native object.  Call this only when this handle owns it, i.e.
+    /// for a value returned by a factory and not handed to wxWidgets; a
+    /// wx-owned window or child is destroyed by wx.
+    pub unsafe fn delete(&self) {
+        unsafe { sys::wxGBPosition_Delete(self.as_ptr()) }
+    }
+
 }
 

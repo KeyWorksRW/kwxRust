@@ -49,6 +49,24 @@ impl WxClipboardTextEvent for ClipboardTextEvent {}
 use crate::event::Event;
 
 impl ClipboardTextEvent {
+    pub fn create_default(type_: i32, winid: i32) -> Self {
+        let ptr = unsafe { sys::wxClipboardTextEvent_CreateDefault(type_ as c_int, winid as c_int) };
+        assert!(!ptr.is_null(), "wxClipboardTextEvent_CreateDefault returned null");
+        Self::from_raw(ptr)
+    }
+
+    pub fn new(event: &impl WxClipboardTextEvent) -> Self {
+        let ptr = unsafe { sys::wxClipboardTextEvent_Create(event.as_ptr()) };
+        assert!(!ptr.is_null(), "wxClipboardTextEvent_Create returned null");
+        Self::from_raw(ptr)
+    }
+
+    pub fn new_full(event: &impl WxClipboardTextEvent) -> Self {
+        let ptr = unsafe { sys::wxClipboardTextEvent_Create(event.as_ptr()) };
+        assert!(!ptr.is_null(), "wxClipboardTextEvent_Create returned null");
+        Self::from_raw(ptr)
+    }
+
     pub fn clone(&self) -> Option<Event> {
         let ptr = unsafe { sys::wxClipboardTextEvent_Clone(self.as_ptr()) };
         if ptr.is_null() {

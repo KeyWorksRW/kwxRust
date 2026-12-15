@@ -384,6 +384,10 @@ impl ComboCtrl {
         unsafe { sys::kwxComboCtrl_SetOnDoShowPopup(self.as_ptr(), p_function) }
     }
 
+    pub fn set_hook_result(&self, result: *mut c_void) {
+        unsafe { sys::kwxComboCtrl_SetHookResult(self.as_ptr(), result) }
+    }
+
     pub fn convert_to_upper_case(&self) {
         unsafe { sys::wxTextEntry_ConvertToUpperCase(self.as_ptr()) }
     }

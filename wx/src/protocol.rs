@@ -108,8 +108,8 @@ impl Protocol {
         unsafe { sys::wxProtocol_SetPassword(self.as_ptr(), password_wx.as_ptr()) }
     }
 
-    pub fn set_default_timeout(&self, seconds: i32) {
-        unsafe { sys::wxProtocol_SetDefaultTimeout(self.as_ptr(), seconds as c_int) }
+    pub fn set_default_timeout(&self, seconds: u32) {
+        unsafe { sys::wxProtocol_SetDefaultTimeout(self.as_ptr(), seconds as u32) }
     }
 
     pub fn log_request(&self, text: impl AsRef<str>) {

@@ -43,3 +43,37 @@ impl WxObject for RendererVersion {
 }
 
 impl WxRendererVersion for RendererVersion {}
+impl RendererVersion {
+    pub fn new(version_: i32, age_: i32) -> Self {
+        let ptr = unsafe { sys::wxRendererVersion_Create(version_ as c_int, age_ as c_int) };
+        assert!(!ptr.is_null(), "wxRendererVersion_Create returned null");
+        Self::from_raw(ptr)
+    }
+
+    pub fn new_full(version_: i32, age_: i32) -> Self {
+        let ptr = unsafe { sys::wxRendererVersion_Create(version_ as c_int, age_ as c_int) };
+        assert!(!ptr.is_null(), "wxRendererVersion_Create returned null");
+        Self::from_raw(ptr)
+    }
+
+    pub fn is_compatible(ver: &impl WxRendererVersion) -> bool {
+        unsafe { sys::wxRendererVersion_IsCompatible(ver.as_ptr()) != 0 }
+    }
+
+    /// Deletes the native object.  Call this only when this handle owns it, i.e.
+    /// for a value returned by a factory and not handed to wxWidgets; a
+    /// wx-owned window or child is destroyed by wx.
+    pub unsafe fn delete(&self) {
+        unsafe { sys::wxRendererVersion_Delete(self.as_ptr()) }
+    }
+
+    pub fn get_version(&self) -> i32 {
+        unsafe { sys::wxRendererVersion_GetVersion(self.as_ptr()) as i32 }
+    }
+
+    pub fn get_age(&self) -> i32 {
+        unsafe { sys::wxRendererVersion_GetAge(self.as_ptr()) as i32 }
+    }
+
+}
+

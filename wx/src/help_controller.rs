@@ -49,6 +49,31 @@ use crate::support::WxStr;
 use crate::window::Window;
 
 impl HelpController {
+    pub fn new(parent_window: &impl WxWindow) -> Self {
+        let ptr = unsafe { sys::wxHelpController_Create(parent_window.as_ptr()) };
+        assert!(!ptr.is_null(), "wxHelpController_Create returned null");
+        Self::from_raw(ptr)
+    }
+
+    pub fn new_full(parent_window: &impl WxWindow) -> Self {
+        let ptr = unsafe { sys::wxHelpController_Create(parent_window.as_ptr()) };
+        assert!(!ptr.is_null(), "wxHelpController_Create returned null");
+        Self::from_raw(ptr)
+    }
+
+    pub fn create_default() -> Self {
+        let ptr = unsafe { sys::wxHelpController_CreateDefault() };
+        assert!(!ptr.is_null(), "wxHelpController_CreateDefault returned null");
+        Self::from_raw(ptr)
+    }
+
+    /// Deletes the native object.  Call this only when this handle owns it, i.e.
+    /// for a value returned by a factory and not handed to wxWidgets; a
+    /// wx-owned window or child is destroyed by wx.
+    pub unsafe fn delete(&self) {
+        unsafe { sys::wxHelpController_Delete(self.as_ptr()) }
+    }
+
     pub fn initialize(&self, file: impl AsRef<str>) -> bool {
         let file_wx = WxStr::new(file.as_ref());
         unsafe { sys::wxHelpController_Initialize(self.as_ptr(), file_wx.as_ptr()) != 0 }

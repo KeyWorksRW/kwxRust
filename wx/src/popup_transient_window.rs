@@ -108,6 +108,10 @@ impl PopupTransientWindow {
         unsafe { sys::kwxPopupTransientWindow_Delete(self.as_ptr()) }
     }
 
+    pub fn set_hook_result(&self, result: *mut c_void) {
+        unsafe { sys::kwxPopupTransientWindow_SetHookResult(self.as_ptr(), result) }
+    }
+
     pub fn call_base_popup(&self, focus: &impl WxWindow) {
         unsafe { sys::kwxPopupTransientWindow_CallBasePopup(self.as_ptr(), focus.as_ptr()) }
     }

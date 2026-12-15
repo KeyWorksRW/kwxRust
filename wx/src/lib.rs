@@ -943,6 +943,7 @@ pub mod tree_list_ctrl;
 pub mod tree_list_event;
 pub mod tree_list_item;
 pub mod tree_list_item_comparator;
+pub mod tree_list_items;
 pub mod treebook;
 pub mod two_finger_tap_event;
 pub mod u_int_property;

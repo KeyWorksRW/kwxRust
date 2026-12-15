@@ -49,6 +49,24 @@ use crate::point2d_double::Point2DDouble;
 use crate::touch_sequence_id::TouchSequenceId;
 
 impl MultiTouchEvent {
+    pub fn create_default(winid: i32, type_: i32) -> Self {
+        let ptr = unsafe { sys::wxMultiTouchEvent_CreateDefault(winid as c_int, type_ as c_int) };
+        assert!(!ptr.is_null(), "wxMultiTouchEvent_CreateDefault returned null");
+        Self::from_raw(ptr)
+    }
+
+    pub fn new(event: &impl WxMultiTouchEvent) -> Self {
+        let ptr = unsafe { sys::wxMultiTouchEvent_Create(event.as_ptr()) };
+        assert!(!ptr.is_null(), "wxMultiTouchEvent_Create returned null");
+        Self::from_raw(ptr)
+    }
+
+    pub fn new_full(event: &impl WxMultiTouchEvent) -> Self {
+        let ptr = unsafe { sys::wxMultiTouchEvent_Create(event.as_ptr()) };
+        assert!(!ptr.is_null(), "wxMultiTouchEvent_Create returned null");
+        Self::from_raw(ptr)
+    }
+
     pub fn get_position(&self) -> Option<Point2DDouble> {
         let ptr = unsafe { sys::wxMultiTouchEvent_GetPosition(self.as_ptr()) };
         if ptr.is_null() {

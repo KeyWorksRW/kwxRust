@@ -54,13 +54,33 @@ use crate::support::Size;
 use crate::support::WxStr;
 
 impl GenericAnimationCtrl {
+    pub fn create_default() -> Self {
+        let ptr = unsafe { sys::wxGenericAnimationCtrl_CreateDefault() };
+        assert!(!ptr.is_null(), "wxGenericAnimationCtrl_CreateDefault returned null");
+        Self::from_raw(ptr)
+    }
+
+    pub fn new(parent: &impl WxWindow, anim: &impl WxAnimation, point: Point, size: Size, name: impl AsRef<str>) -> Self {
+        let name_wx = WxStr::new(name.as_ref());
+        let ptr = unsafe { sys::wxGenericAnimationCtrl_Create(parent.as_ptr(), -1, anim.as_ptr(), point.x as c_int, point.y as c_int, size.width as c_int, size.height as c_int, 0, name_wx.as_ptr()) };
+        assert!(!ptr.is_null(), "wxGenericAnimationCtrl_Create returned null");
+        Self::from_raw(ptr)
+    }
+
+    pub fn new_full(parent: &impl WxWindow, id: i32, anim: &impl WxAnimation, point: Point, size: Size, style: c_long, name: impl AsRef<str>) -> Self {
+        let name_wx = WxStr::new(name.as_ref());
+        let ptr = unsafe { sys::wxGenericAnimationCtrl_Create(parent.as_ptr(), id as c_int, anim.as_ptr(), point.x as c_int, point.y as c_int, size.width as c_int, size.height as c_int, style, name_wx.as_ptr()) };
+        assert!(!ptr.is_null(), "wxGenericAnimationCtrl_Create returned null");
+        Self::from_raw(ptr)
+    }
+
     pub fn init(&self) {
         unsafe { sys::wxGenericAnimationCtrl_Init(self.as_ptr()) }
     }
 
-    pub fn create(&self, parent: &impl WxWindow, id: i32, anim: &impl WxAnimation, point: Point, size: Size, style: c_long, name: impl AsRef<str>) -> bool {
+    pub fn create_on_existing(&self, parent: &impl WxWindow, id: i32, anim: &impl WxAnimation, point: Point, size: Size, style: c_long, name: impl AsRef<str>) -> bool {
         let name_wx = WxStr::new(name.as_ref());
-        unsafe { sys::wxGenericAnimationCtrl_Create(self.as_ptr(), parent.as_ptr(), id as c_int, anim.as_ptr(), point.x as c_int, point.y as c_int, size.width as c_int, size.height as c_int, style, name_wx.as_ptr()) != 0 }
+        unsafe { sys::wxGenericAnimationCtrl_CreateOnExisting(self.as_ptr(), parent.as_ptr(), id as c_int, anim.as_ptr(), point.x as c_int, point.y as c_int, size.width as c_int, size.height as c_int, style, name_wx.as_ptr()) != 0 }
     }
 
     pub fn load_file(&self, filename: impl AsRef<str>, type_: i32) -> bool {

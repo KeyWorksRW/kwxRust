@@ -54,10 +54,32 @@ use crate::support::WxStr;
 use crate::support::take_string;
 
 impl WebViewIE {
-    pub fn create(&self, parent: &impl WxWindow, id: i32, url: impl AsRef<str>, point: Point, size: Size, style: c_long, name: impl AsRef<str>) -> bool {
+    pub fn create_default() -> Self {
+        let ptr = unsafe { sys::wxWebViewIE_CreateDefault() };
+        assert!(!ptr.is_null(), "wxWebViewIE_CreateDefault returned null");
+        Self::from_raw(ptr)
+    }
+
+    pub fn new(parent: &impl WxWindow, url: impl AsRef<str>, point: Point, size: Size, name: impl AsRef<str>) -> Self {
         let url_wx = WxStr::new(url.as_ref());
         let name_wx = WxStr::new(name.as_ref());
-        unsafe { sys::wxWebViewIE_Create(self.as_ptr(), parent.as_ptr(), id as c_int, url_wx.as_ptr(), point.x as c_int, point.y as c_int, size.width as c_int, size.height as c_int, style, name_wx.as_ptr()) != 0 }
+        let ptr = unsafe { sys::wxWebViewIE_Create(parent.as_ptr(), -1, url_wx.as_ptr(), point.x as c_int, point.y as c_int, size.width as c_int, size.height as c_int, 0, name_wx.as_ptr()) };
+        assert!(!ptr.is_null(), "wxWebViewIE_Create returned null");
+        Self::from_raw(ptr)
+    }
+
+    pub fn new_full(parent: &impl WxWindow, id: i32, url: impl AsRef<str>, point: Point, size: Size, style: c_long, name: impl AsRef<str>) -> Self {
+        let url_wx = WxStr::new(url.as_ref());
+        let name_wx = WxStr::new(name.as_ref());
+        let ptr = unsafe { sys::wxWebViewIE_Create(parent.as_ptr(), id as c_int, url_wx.as_ptr(), point.x as c_int, point.y as c_int, size.width as c_int, size.height as c_int, style, name_wx.as_ptr()) };
+        assert!(!ptr.is_null(), "wxWebViewIE_Create returned null");
+        Self::from_raw(ptr)
+    }
+
+    pub fn create_on_existing(&self, parent: &impl WxWindow, id: i32, url: impl AsRef<str>, point: Point, size: Size, style: c_long, name: impl AsRef<str>) -> bool {
+        let url_wx = WxStr::new(url.as_ref());
+        let name_wx = WxStr::new(name.as_ref());
+        unsafe { sys::wxWebViewIE_CreateOnExisting(self.as_ptr(), parent.as_ptr(), id as c_int, url_wx.as_ptr(), point.x as c_int, point.y as c_int, size.width as c_int, size.height as c_int, style, name_wx.as_ptr()) != 0 }
     }
 
     pub fn load_url(&self, url: impl AsRef<str>) {

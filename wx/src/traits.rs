@@ -87,6 +87,7 @@ pub trait WxTextValidator: WxValidator {}
 pub trait WxTimer: WxEvtHandler {}
 pub trait WxTreeCtrlComboPopup: WxObject {}
 pub trait WxTreeItemData: WxObject {}
+pub trait WxTreeListItemComparator: WxObject {}
 pub trait WxVListBox: WxVScrolledCanvas {}
 pub trait WxVListBoxComboPopup: WxVListBox {}
 pub trait WxValidator: WxEvtHandler {}
@@ -954,7 +955,7 @@ pub trait WxTreeLayoutStored: WxTreeLayout {}
 pub trait WxTreeListCtrl: WxWindow {}
 pub trait WxTreeListEvent: WxNotifyEvent {}
 pub trait WxTreeListItem: WxObject {}
-pub trait WxTreeListItemComparator: WxObject {}
+pub trait WxTreeListItems: WxObject {}
 pub trait WxTreebook: WxBookCtrlBase {}
 pub trait WxTwoFingerTapEvent: WxGestureEvent {}
 pub trait WxUIActionSimulator: WxObject {}

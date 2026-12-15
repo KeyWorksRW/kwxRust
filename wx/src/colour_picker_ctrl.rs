@@ -54,9 +54,29 @@ use crate::support::Size;
 use crate::support::WxStr;
 
 impl ColourPickerCtrl {
-    pub fn create(&self, parent: &impl WxWindow, id: i32, col: &impl WxColour, point: Point, size: Size, style: c_long, validator: &impl WxValidator, name: impl AsRef<str>) -> bool {
+    pub fn create_default() -> Self {
+        let ptr = unsafe { sys::wxColourPickerCtrl_CreateDefault() };
+        assert!(!ptr.is_null(), "wxColourPickerCtrl_CreateDefault returned null");
+        Self::from_raw(ptr)
+    }
+
+    pub fn new(parent: &impl WxWindow, col: &impl WxColour, point: Point, size: Size, validator: &impl WxValidator, name: impl AsRef<str>) -> Self {
         let name_wx = WxStr::new(name.as_ref());
-        unsafe { sys::wxColourPickerCtrl_Create(self.as_ptr(), parent.as_ptr(), id as c_int, col.as_ptr(), point.x as c_int, point.y as c_int, size.width as c_int, size.height as c_int, style, validator.as_ptr(), name_wx.as_ptr()) != 0 }
+        let ptr = unsafe { sys::wxColourPickerCtrl_Create(parent.as_ptr(), -1, col.as_ptr(), point.x as c_int, point.y as c_int, size.width as c_int, size.height as c_int, 0, validator.as_ptr(), name_wx.as_ptr()) };
+        assert!(!ptr.is_null(), "wxColourPickerCtrl_Create returned null");
+        Self::from_raw(ptr)
+    }
+
+    pub fn new_full(parent: &impl WxWindow, id: i32, col: &impl WxColour, point: Point, size: Size, style: c_long, validator: &impl WxValidator, name: impl AsRef<str>) -> Self {
+        let name_wx = WxStr::new(name.as_ref());
+        let ptr = unsafe { sys::wxColourPickerCtrl_Create(parent.as_ptr(), id as c_int, col.as_ptr(), point.x as c_int, point.y as c_int, size.width as c_int, size.height as c_int, style, validator.as_ptr(), name_wx.as_ptr()) };
+        assert!(!ptr.is_null(), "wxColourPickerCtrl_Create returned null");
+        Self::from_raw(ptr)
+    }
+
+    pub fn create_on_existing(&self, parent: &impl WxWindow, id: i32, col: &impl WxColour, point: Point, size: Size, style: c_long, validator: &impl WxValidator, name: impl AsRef<str>) -> bool {
+        let name_wx = WxStr::new(name.as_ref());
+        unsafe { sys::wxColourPickerCtrl_CreateOnExisting(self.as_ptr(), parent.as_ptr(), id as c_int, col.as_ptr(), point.x as c_int, point.y as c_int, size.width as c_int, size.height as c_int, style, validator.as_ptr(), name_wx.as_ptr()) != 0 }
     }
 
     pub fn get_colour(&self) -> Option<Colour> {

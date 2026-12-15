@@ -76,8 +76,8 @@ impl Colour {
         take_string(unsafe { sys::wxColour_GetAsString(self.as_ptr(), flags) })
     }
 
-    pub fn make_disabled(r: *mut c_void, g: *mut c_void, b: *mut c_void, brightness: i32) {
-        unsafe { sys::wxColour_MakeDisabled(r, g, b, brightness as c_int) }
+    pub fn make_disabled(r: *mut c_void, g: *mut c_void, b: *mut c_void, brightness: u8) {
+        unsafe { sys::wxColour_MakeDisabled(r, g, b, brightness as u8) }
     }
 
     pub fn assign(&self, other: *mut c_void) {
@@ -165,32 +165,32 @@ impl Colour {
         }
     }
 
-    pub fn get_red(&self) -> i32 {
-        unsafe { sys::wxColour_GetRed(self.as_ptr()) as i32 }
+    pub fn get_red(&self) -> u32 {
+        unsafe { sys::wxColour_GetRed(self.as_ptr()) as u32 }
     }
 
-    pub fn get_green(&self) -> i32 {
-        unsafe { sys::wxColour_GetGreen(self.as_ptr()) as i32 }
+    pub fn get_green(&self) -> u32 {
+        unsafe { sys::wxColour_GetGreen(self.as_ptr()) as u32 }
     }
 
-    pub fn get_blue(&self) -> i32 {
-        unsafe { sys::wxColour_GetBlue(self.as_ptr()) as i32 }
+    pub fn get_blue(&self) -> u32 {
+        unsafe { sys::wxColour_GetBlue(self.as_ptr()) as u32 }
     }
 
-    pub fn get_alpha(&self) -> i32 {
-        unsafe { sys::wxColour_GetAlpha(self.as_ptr()) as i32 }
+    pub fn get_alpha(&self) -> u32 {
+        unsafe { sys::wxColour_GetAlpha(self.as_ptr()) as u32 }
     }
 
     pub fn get_luminance(&self) -> f64 {
         unsafe { sys::wxColour_GetLuminance(self.as_ptr()) as f64 }
     }
 
-    pub fn get_rgb(&self) -> i32 {
-        unsafe { sys::wxColour_GetRGB(self.as_ptr()) as i32 }
+    pub fn get_rgb(&self) -> u32 {
+        unsafe { sys::wxColour_GetRGB(self.as_ptr()) as u32 }
     }
 
-    pub fn get_rgba(&self) -> i32 {
-        unsafe { sys::wxColour_GetRGBA(self.as_ptr()) as i32 }
+    pub fn get_rgba(&self) -> u32 {
+        unsafe { sys::wxColour_GetRGBA(self.as_ptr()) as u32 }
     }
 
     pub fn is_opaque(&self) -> bool {

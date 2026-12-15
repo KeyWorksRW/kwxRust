@@ -50,6 +50,12 @@ use crate::support::WxStr;
 use crate::support::take_string;
 
 impl CHMHelpController {
+    pub fn create_default(parent_window: &impl WxWindow) -> Self {
+        let ptr = unsafe { sys::wxCHMHelpController_CreateDefault(parent_window.as_ptr()) };
+        assert!(!ptr.is_null(), "wxCHMHelpController_CreateDefault returned null");
+        Self::from_raw(ptr)
+    }
+
     pub fn initialize(&self, file: impl AsRef<str>) -> bool {
         let file_wx = WxStr::new(file.as_ref());
         unsafe { sys::wxCHMHelpController_Initialize(self.as_ptr(), file_wx.as_ptr()) != 0 }

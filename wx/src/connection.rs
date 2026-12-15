@@ -69,13 +69,10 @@ impl Connection {
         Self::from_raw(ptr)
     }
 
-    pub fn create_default(&self) -> Option<Connection> {
-        let ptr = unsafe { sys::kwxConnection_CreateDefault(self.as_ptr()) };
-        if ptr.is_null() {
-            None
-        } else {
-            Some(Connection::from_raw(ptr))
-        }
+    pub fn create_default() -> Self {
+        let ptr = unsafe { sys::kwxConnection_CreateDefault() };
+        assert!(!ptr.is_null(), "kwxConnection_CreateDefault returned null");
+        Self::from_raw(ptr)
     }
 
     /// Deletes the native object.  Call this only when this handle owns it, i.e.
@@ -130,6 +127,10 @@ impl Connection {
 
     pub fn set_on_stop_advise(&self, p_function: *mut c_void) {
         unsafe { sys::kwxConnection_SetOnStopAdvise(self.as_ptr(), p_function) }
+    }
+
+    pub fn set_hook_result(&self, result: *mut c_void) {
+        unsafe { sys::kwxConnection_SetHookResult(self.as_ptr(), result) }
     }
 
     pub fn start_advise(&self, item: impl AsRef<str>) -> bool {

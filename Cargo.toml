@@ -11,6 +11,7 @@ members = [
     "samples/menu",
     "samples/about",
     "samples/widgets",
+    "samples/uiaction",
     "samples/richtext",
     "samples/access",
     "samples/animate",
@@ -42,6 +43,31 @@ members = [
     "samples/validate",
     "samples/grid",
     "samples/notebook",
+    "samples/popup",
+    "samples/propgrid",
+    "samples/shaped",
+    "samples/image",
+    "samples/layout",
+    "samples/listctrl",
+    "samples/help",
+    "samples/helpview",
+    "samples/htmlhelp",
+    "samples/zip",
+    "samples/mdi",
+    "samples/sashtest",
+    "samples/mediaplayer",
+    "samples/ribbon",
+    "samples/scroll",
+    "samples/splitter",
+    "samples/secretstore",
+    "samples/sound",
+    "samples/splash",
+    "samples/statbar",
+    "samples/stc",
+    "samples/text",
+    "samples/thread",
+    "samples/treelist",
+    "samples/xrc",
 ]
 
 [workspace.package]
@@ -56,3 +82,12 @@ categories = ["gui", "api-bindings"]
 [workspace.dependencies]
 # Shared dependencies across crates
 libc = "0.2"
+
+# Keep debug builds compact. `debug = false` stops rustc emitting DWARF for the
+# Rust code; `strip = "debuginfo"` makes the linker drop the DWARF that the
+# statically linked wxWidgets debug archives (built by CMake with -g) would
+# otherwise embed in every sample binary. Incremental compilation is left at its
+# default (on) -- it caches query results, not debug info, so it is unaffected.
+[profile.dev]
+debug = false
+strip = "debuginfo"

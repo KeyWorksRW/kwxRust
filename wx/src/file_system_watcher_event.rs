@@ -49,6 +49,18 @@ use crate::file_name::FileName;
 use crate::support::take_string;
 
 impl FileSystemWatcherEvent {
+    pub fn create_default(change_type: i32, watchid: i32) -> Self {
+        let ptr = unsafe { sys::wxFileSystemWatcherEvent_CreateDefault(change_type as c_int, watchid as c_int) };
+        assert!(!ptr.is_null(), "wxFileSystemWatcherEvent_CreateDefault returned null");
+        Self::from_raw(ptr)
+    }
+
+    pub fn create2(change_type: i32, path: &impl WxFileName, new_path: &impl WxFileName, watchid: i32) -> Self {
+        let ptr = unsafe { sys::wxFileSystemWatcherEvent_Create2(change_type as c_int, path.as_ptr(), new_path.as_ptr(), watchid as c_int) };
+        assert!(!ptr.is_null(), "wxFileSystemWatcherEvent_Create2 returned null");
+        Self::from_raw(ptr)
+    }
+
     pub fn get_path(&self) -> Option<FileName> {
         let ptr = unsafe { sys::wxFileSystemWatcherEvent_GetPath(self.as_ptr()) };
         if ptr.is_null() {

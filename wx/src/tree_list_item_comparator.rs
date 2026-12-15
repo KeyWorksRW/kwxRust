@@ -55,5 +55,25 @@ impl TreeListItemComparator {
         unsafe { sys::wxTreeListItemComparator_Delete(self.as_ptr()) }
     }
 
+    pub fn new(p_object: *mut c_void) -> Self {
+        let ptr = unsafe { sys::kwxTreeListItemComparator_Create(p_object) };
+        assert!(!ptr.is_null(), "kwxTreeListItemComparator_Create returned null");
+        Self::from_raw(ptr)
+    }
+
+    pub fn new_full(p_object: *mut c_void) -> Self {
+        let ptr = unsafe { sys::kwxTreeListItemComparator_Create(p_object) };
+        assert!(!ptr.is_null(), "kwxTreeListItemComparator_Create returned null");
+        Self::from_raw(ptr)
+    }
+
+    pub fn set_on_compare(&self, p_function: *mut c_void) {
+        unsafe { sys::kwxTreeListItemComparator_SetOnCompare(self.as_ptr(), p_function) }
+    }
+
+    pub fn set_compare_result(&self, result: i32) {
+        unsafe { sys::kwxTreeListItemComparator_SetCompareResult(self.as_ptr(), result as c_int) }
+    }
+
 }
 

@@ -435,8 +435,8 @@ impl Sizer {
         unsafe { sys::wxSizer_ShowSizer(self.as_ptr(), sizer.as_ptr(), show as c_int, recursive as c_int) != 0 }
     }
 
-    pub fn show(&self, sizer: &impl WxSizer, index: i32, show: bool) -> bool {
-        unsafe { sys::wxSizer_Show(self.as_ptr(), sizer.as_ptr(), index as c_int, show as c_int) != 0 }
+    pub fn show(&self, index: i32, show: bool) -> bool {
+        unsafe { sys::wxSizer_Show(self.as_ptr(), index as c_int, show as c_int) != 0 }
     }
 
 }

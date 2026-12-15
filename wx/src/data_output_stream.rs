@@ -46,8 +46,8 @@ impl WxDataOutputStream for DataOutputStream {}
 use crate::support::WxStr;
 
 impl DataOutputStream {
-    pub fn write16(&self, i: i32) {
-        unsafe { sys::wxDataOutputStream_Write16(self.as_ptr(), i as c_int) }
+    pub fn write16(&self, i: u16) {
+        unsafe { sys::wxDataOutputStream_Write16(self.as_ptr(), i as u16) }
     }
 
     pub fn write_double(&self, d: f64) {

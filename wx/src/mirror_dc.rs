@@ -46,14 +46,14 @@ impl WxDC for MirrorDC {}
 impl WxMirrorDC for MirrorDC {}
 
 impl MirrorDC {
-    pub fn new(dc: &impl WxDC) -> Self {
-        let ptr = unsafe { sys::wxMirrorDC_Create(dc.as_ptr()) };
+    pub fn new(dc: &impl WxDC, mirror: bool) -> Self {
+        let ptr = unsafe { sys::wxMirrorDC_Create(dc.as_ptr(), mirror as c_int) };
         assert!(!ptr.is_null(), "wxMirrorDC_Create returned null");
         Self::from_raw(ptr)
     }
 
-    pub fn new_full(dc: &impl WxDC) -> Self {
-        let ptr = unsafe { sys::wxMirrorDC_Create(dc.as_ptr()) };
+    pub fn new_full(dc: &impl WxDC, mirror: bool) -> Self {
+        let ptr = unsafe { sys::wxMirrorDC_Create(dc.as_ptr(), mirror as c_int) };
         assert!(!ptr.is_null(), "wxMirrorDC_Create returned null");
         Self::from_raw(ptr)
     }

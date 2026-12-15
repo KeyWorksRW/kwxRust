@@ -68,20 +68,20 @@ impl UniChar {
         unsafe { sys::wxUniChar_GetAsChar(self.as_ptr(), c) != 0 }
     }
 
-    pub fn is_bmp(value: i32) -> bool {
-        unsafe { sys::wxUniChar_IsBMP(value as c_int) != 0 }
+    pub fn is_bmp(value: u32) -> bool {
+        unsafe { sys::wxUniChar_IsBMP(value as u32) != 0 }
     }
 
-    pub fn is_supplementary(value: i32) -> bool {
-        unsafe { sys::wxUniChar_IsSupplementary(value as c_int) != 0 }
+    pub fn is_supplementary(value: u32) -> bool {
+        unsafe { sys::wxUniChar_IsSupplementary(value as u32) != 0 }
     }
 
-    pub fn high_surrogate(value: i32) -> i32 {
-        unsafe { sys::wxUniChar_HighSurrogate(value as c_int) as i32 }
+    pub fn high_surrogate(value: u32) -> u16 {
+        unsafe { sys::wxUniChar_HighSurrogate(value as u32) as u16 }
     }
 
-    pub fn low_surrogate(value: i32) -> i32 {
-        unsafe { sys::wxUniChar_LowSurrogate(value as c_int) as i32 }
+    pub fn low_surrogate(value: u32) -> u16 {
+        unsafe { sys::wxUniChar_LowSurrogate(value as u32) as u16 }
     }
 
     pub fn is_bmp2(&self) -> bool {
@@ -92,12 +92,19 @@ impl UniChar {
         unsafe { sys::wxUniChar_IsSupplementary2(self.as_ptr()) != 0 }
     }
 
-    pub fn high_surrogate2(&self) -> i32 {
-        unsafe { sys::wxUniChar_HighSurrogate2(self.as_ptr()) as i32 }
+    pub fn high_surrogate2(&self) -> u16 {
+        unsafe { sys::wxUniChar_HighSurrogate2(self.as_ptr()) as u16 }
     }
 
-    pub fn low_surrogate2(&self) -> i32 {
-        unsafe { sys::wxUniChar_LowSurrogate2(self.as_ptr()) as i32 }
+    pub fn low_surrogate2(&self) -> u16 {
+        unsafe { sys::wxUniChar_LowSurrogate2(self.as_ptr()) as u16 }
+    }
+
+    /// Deletes the native object.  Call this only when this handle owns it, i.e.
+    /// for a value returned by a factory and not handed to wxWidgets; a
+    /// wx-owned window or child is destroyed by wx.
+    pub unsafe fn delete(&self) {
+        unsafe { sys::wxUniChar_Delete(self.as_ptr()) }
     }
 
 }

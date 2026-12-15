@@ -52,7 +52,7 @@ impl UIntProperty {
     pub fn new(label: impl AsRef<str>, name: impl AsRef<str>, value: u64) -> Self {
         let label_wx = WxStr::new(label.as_ref());
         let name_wx = WxStr::new(name.as_ref());
-        let ptr = unsafe { sys::wxUIntProperty_Create(label_wx.as_ptr(), name_wx.as_ptr(), value as c_ulong) };
+        let ptr = unsafe { sys::wxUIntProperty_Create(label_wx.as_ptr(), name_wx.as_ptr(), value as u64) };
         assert!(!ptr.is_null(), "wxUIntProperty_Create returned null");
         Self::from_raw(ptr)
     }
@@ -60,7 +60,7 @@ impl UIntProperty {
     pub fn new_full(label: impl AsRef<str>, name: impl AsRef<str>, value: u64) -> Self {
         let label_wx = WxStr::new(label.as_ref());
         let name_wx = WxStr::new(name.as_ref());
-        let ptr = unsafe { sys::wxUIntProperty_Create(label_wx.as_ptr(), name_wx.as_ptr(), value as c_ulong) };
+        let ptr = unsafe { sys::wxUIntProperty_Create(label_wx.as_ptr(), name_wx.as_ptr(), value as u64) };
         assert!(!ptr.is_null(), "wxUIntProperty_Create returned null");
         Self::from_raw(ptr)
     }

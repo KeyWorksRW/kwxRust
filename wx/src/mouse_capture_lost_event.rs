@@ -46,6 +46,24 @@ impl WxEvent for MouseCaptureLostEvent {}
 impl WxMouseCaptureLostEvent for MouseCaptureLostEvent {}
 
 impl MouseCaptureLostEvent {
+    pub fn create_default(winid: i32) -> Self {
+        let ptr = unsafe { sys::wxMouseCaptureLostEvent_CreateDefault(winid as c_int) };
+        assert!(!ptr.is_null(), "wxMouseCaptureLostEvent_CreateDefault returned null");
+        Self::from_raw(ptr)
+    }
+
+    pub fn new(event: &impl WxMouseCaptureLostEvent) -> Self {
+        let ptr = unsafe { sys::wxMouseCaptureLostEvent_Create(event.as_ptr()) };
+        assert!(!ptr.is_null(), "wxMouseCaptureLostEvent_Create returned null");
+        Self::from_raw(ptr)
+    }
+
+    pub fn new_full(event: &impl WxMouseCaptureLostEvent) -> Self {
+        let ptr = unsafe { sys::wxMouseCaptureLostEvent_Create(event.as_ptr()) };
+        assert!(!ptr.is_null(), "wxMouseCaptureLostEvent_Create returned null");
+        Self::from_raw(ptr)
+    }
+
     pub fn clone(&self) -> Option<Event> {
         let ptr = unsafe { sys::wxMouseCaptureLostEvent_Clone(self.as_ptr()) };
         if ptr.is_null() {

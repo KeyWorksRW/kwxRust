@@ -160,5 +160,9 @@ impl WizardPageSimple {
         unsafe { sys::kwxWizardPageSimple_SetOnTransferDataToWindowOut(self.as_ptr(), p_function) }
     }
 
+    pub fn set_hook_result(&self, result: *mut c_void) {
+        unsafe { sys::kwxWizardPageSimple_SetHookResult(self.as_ptr(), result) }
+    }
+
 }
 

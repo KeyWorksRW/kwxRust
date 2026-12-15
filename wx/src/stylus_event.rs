@@ -48,6 +48,24 @@ impl WxStylusEvent for StylusEvent {}
 use crate::support::Point;
 
 impl StylusEvent {
+    pub fn create_default(winid: i32, type_: i32) -> Self {
+        let ptr = unsafe { sys::wxStylusEvent_CreateDefault(winid as c_int, type_ as c_int) };
+        assert!(!ptr.is_null(), "wxStylusEvent_CreateDefault returned null");
+        Self::from_raw(ptr)
+    }
+
+    pub fn new(event: &impl WxStylusEvent) -> Self {
+        let ptr = unsafe { sys::wxStylusEvent_Create(event.as_ptr()) };
+        assert!(!ptr.is_null(), "wxStylusEvent_Create returned null");
+        Self::from_raw(ptr)
+    }
+
+    pub fn new_full(event: &impl WxStylusEvent) -> Self {
+        let ptr = unsafe { sys::wxStylusEvent_Create(event.as_ptr()) };
+        assert!(!ptr.is_null(), "wxStylusEvent_Create returned null");
+        Self::from_raw(ptr)
+    }
+
     pub fn get_pressure(&self) -> *mut c_void {
         unsafe { sys::wxStylusEvent_GetPressure(self.as_ptr()) }
     }

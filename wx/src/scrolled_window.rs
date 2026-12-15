@@ -235,6 +235,10 @@ impl ScrolledWindow {
         unsafe { sys::kwxScrolledWindow_SetOnShouldScrollToChildOnFocus(self.as_ptr(), p_function) }
     }
 
+    pub fn set_hook_result(&self, result: *mut c_void) {
+        unsafe { sys::kwxScrolledWindow_SetHookResult(self.as_ptr(), result) }
+    }
+
     pub fn set_on_scroll_window(&self, p_function: *mut c_void) {
         unsafe { sys::kwxScrolledWindow_SetOnScrollWindow(self.as_ptr(), p_function) }
     }

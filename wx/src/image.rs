@@ -70,8 +70,8 @@ impl Image {
         unsafe { sys::wxImage_CreateFromXPMData(self.as_ptr(), data) != 0 }
     }
 
-    pub fn get_alpha(&self, x: i32, y: i32) -> i32 {
-        unsafe { sys::wxImage_GetAlpha(self.as_ptr(), x as c_int, y as c_int) as i32 }
+    pub fn get_alpha(&self, x: i32, y: i32) -> u8 {
+        unsafe { sys::wxImage_GetAlpha(self.as_ptr(), x as c_int, y as c_int) as u8 }
     }
 
     pub fn clear(&self, value: i32) {

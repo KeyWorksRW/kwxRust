@@ -235,5 +235,9 @@ impl Dialog {
         unsafe { sys::kwxDialog_SetOnTransferDataToWindow(self.as_ptr(), p_function) }
     }
 
+    pub fn set_hook_result(&self, result: *mut c_void) {
+        unsafe { sys::kwxDialog_SetHookResult(self.as_ptr(), result) }
+    }
+
 }
 

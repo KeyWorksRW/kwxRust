@@ -232,6 +232,10 @@ impl OwnerDrawnComboBox {
         unsafe { sys::kwxOwnerDrawnComboBox_SetOnMeasureItemWidth(self.as_ptr(), p_function) }
     }
 
+    pub fn set_hook_result(&self, result: *mut c_void) {
+        unsafe { sys::kwxOwnerDrawnComboBox_SetHookResult(self.as_ptr(), result) }
+    }
+
     pub fn set_on_draw_item_with_data(&self, p_function: *mut c_void, data: *mut c_void) {
         unsafe { sys::kwxOwnerDrawnComboBox_SetOnDrawItemWithData(self.as_ptr(), p_function, data) }
     }

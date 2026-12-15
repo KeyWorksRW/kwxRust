@@ -48,6 +48,12 @@ impl WxPostScriptPrinter for PostScriptPrinter {}
 use crate::dc::DC;
 
 impl PostScriptPrinter {
+    pub fn create_default(data: &impl WxPrintDialogData) -> Self {
+        let ptr = unsafe { sys::wxPostScriptPrinter_CreateDefault(data.as_ptr()) };
+        assert!(!ptr.is_null(), "wxPostScriptPrinter_CreateDefault returned null");
+        Self::from_raw(ptr)
+    }
+
     pub fn print(&self, parent: &impl WxWindow, printout: &impl WxPrintout, prompt: bool) -> bool {
         unsafe { sys::wxPostScriptPrinter_Print(self.as_ptr(), parent.as_ptr(), printout.as_ptr(), prompt as c_int) != 0 }
     }

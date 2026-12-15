@@ -55,16 +55,16 @@ impl DateTime {
         unsafe { sys::wxDateTime_Delete(self.as_ptr()) }
     }
 
-    pub fn set_from_time_t(&self, ticks: i32) {
-        unsafe { sys::wxDateTime_SetFromTimeT(self.as_ptr(), ticks as c_int) }
+    pub fn set_from_time_t(&self, ticks: i64) {
+        unsafe { sys::wxDateTime_SetFromTimeT(self.as_ptr(), ticks as i64) }
     }
 
     pub fn set_from_jdn(&self, julian_day: f64) {
         unsafe { sys::wxDateTime_SetFromJDN(self.as_ptr(), julian_day as c_double) }
     }
 
-    pub fn create_from_time_t(ticks: i32) -> Self {
-        let ptr = unsafe { sys::wxDateTime_CreateFromTimeT(ticks as c_int) };
+    pub fn create_from_time_t(ticks: i64) -> Self {
+        let ptr = unsafe { sys::wxDateTime_CreateFromTimeT(ticks as i64) };
         assert!(!ptr.is_null(), "wxDateTime_CreateFromTimeT returned null");
         Self::from_raw(ptr)
     }
@@ -166,12 +166,12 @@ impl DateTime {
         unsafe { sys::wxDateTime_DiffAsDateSpan(self.as_ptr(), datetime.as_ptr(), ref_.as_ptr()) }
     }
 
-    pub fn set_from_dos(&self, dos_date_time: i32) {
-        unsafe { sys::wxDateTime_SetFromDOS(self.as_ptr(), dos_date_time as c_int) }
+    pub fn set_from_dos(&self, dos_date_time: u32) {
+        unsafe { sys::wxDateTime_SetFromDOS(self.as_ptr(), dos_date_time as u32) }
     }
 
-    pub fn get_as_dos(&self) -> i32 {
-        unsafe { sys::wxDateTime_GetAsDOS(self.as_ptr()) as i32 }
+    pub fn get_as_dos(&self) -> u32 {
+        unsafe { sys::wxDateTime_GetAsDOS(self.as_ptr()) as u32 }
     }
 
     pub fn add_date(&self, diff: *mut c_void, ref_: &impl WxDateTime) {
@@ -578,8 +578,8 @@ impl DateTime {
         unsafe { sys::wxDateTime_GetAmPmStrings(am_string_wx.as_ptr(), pm_string_wx.as_ptr()) }
     }
 
-    pub fn set_to_week_of_year(year: i32, num_week: i32, weekday: i32) -> Option<DateTime> {
-        let ptr = unsafe { sys::wxDateTime_SetToWeekOfYear(year as c_int, num_week as c_int, weekday as c_int) };
+    pub fn set_to_week_of_year(year: i32, num_week: u16, weekday: i32) -> Option<DateTime> {
+        let ptr = unsafe { sys::wxDateTime_SetToWeekOfYear(year as c_int, num_week as u16, weekday as c_int) };
         if ptr.is_null() {
             None
         } else {

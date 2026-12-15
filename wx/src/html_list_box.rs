@@ -193,5 +193,9 @@ impl HtmlListBox {
         unsafe { sys::kwxHtmlListBox_Delete(self.as_ptr()) }
     }
 
+    pub fn set_hook_result(&self, result: *mut c_void) {
+        unsafe { sys::kwxHtmlListBox_SetHookResult(self.as_ptr(), result) }
+    }
+
 }
 

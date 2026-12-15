@@ -74,8 +74,8 @@ impl IPaddress {
         unsafe { sys::wxIPaddress_LocalHost(self.as_ptr()) != 0 }
     }
 
-    pub fn service(&self) -> i32 {
-        unsafe { sys::wxIPaddress_Service(self.as_ptr()) as i32 }
+    pub fn service(&self) -> u16 {
+        unsafe { sys::wxIPaddress_Service(self.as_ptr()) as u16 }
     }
 
     pub fn service_set(&self, service: impl AsRef<str>) -> bool {
@@ -83,8 +83,8 @@ impl IPaddress {
         unsafe { sys::wxIPaddress_ServiceSet(self.as_ptr(), service_wx.as_ptr()) != 0 }
     }
 
-    pub fn service_set_port(&self, service: i32) -> bool {
-        unsafe { sys::wxIPaddress_ServiceSetPort(self.as_ptr(), service as c_int) != 0 }
+    pub fn service_set_port(&self, service: u16) -> bool {
+        unsafe { sys::wxIPaddress_ServiceSetPort(self.as_ptr(), service as u16) != 0 }
     }
 
     pub fn orig_hostname(&self) -> String {

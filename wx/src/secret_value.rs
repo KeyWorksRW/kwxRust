@@ -61,13 +61,22 @@ impl SecretValue {
         Self::from_raw(ptr)
     }
 
+    pub fn create_from_data(size: usize, data: *mut c_void) -> Self {
+        let ptr = unsafe { sys::wxSecretValue_CreateFromData(size, data) };
+        assert!(!ptr.is_null(), "wxSecretValue_CreateFromData returned null");
+        Self::from_raw(ptr)
+    }
+
+    pub fn copy_data(&self, data: *mut c_void) -> usize {
+        unsafe { sys::wxSecretValue_CopyData(self.as_ptr(), data) as usize }
+    }
+
     pub fn get_size(&self) -> usize {
         unsafe { sys::wxSecretValue_GetSize(self.as_ptr()) as usize }
     }
 
-    pub fn wipe_string(str: impl AsRef<str>) {
-        let str_wx = WxStr::new(str.as_ref());
-        unsafe { sys::wxSecretValue_WipeString(str_wx.as_ptr()) }
+    pub fn wipe_string(str: &impl WxString) {
+        unsafe { sys::wxSecretValue_WipeString(str.as_ptr()) }
     }
 
     pub fn create_default() -> Self {
@@ -89,6 +98,10 @@ impl SecretValue {
 
     pub fn get_as_string(&self) -> String {
         take_string(unsafe { sys::wxSecretValue_GetAsString(self.as_ptr()) })
+    }
+
+    pub fn is_equal(&self, other: &impl WxSecretValue) -> bool {
+        unsafe { sys::wxSecretValue_IsEqual(self.as_ptr(), other.as_ptr()) != 0 }
     }
 
     pub fn wipe(size: usize, data: *mut c_void) {

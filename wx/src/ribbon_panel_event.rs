@@ -62,5 +62,24 @@ impl RibbonPanelEvent {
         unsafe { sys::wxRibbonPanelEvent_SetPanel(self.as_ptr(), panel.as_ptr()) }
     }
 
+    pub fn new(command_type: i32, win_id: i32, panel: &impl WxRibbonPanel) -> Self {
+        let ptr = unsafe { sys::wxRibbonPanelEvent_Create(command_type as c_int, win_id as c_int, panel.as_ptr()) };
+        assert!(!ptr.is_null(), "wxRibbonPanelEvent_Create returned null");
+        Self::from_raw(ptr)
+    }
+
+    pub fn new_full(command_type: i32, win_id: i32, panel: &impl WxRibbonPanel) -> Self {
+        let ptr = unsafe { sys::wxRibbonPanelEvent_Create(command_type as c_int, win_id as c_int, panel.as_ptr()) };
+        assert!(!ptr.is_null(), "wxRibbonPanelEvent_Create returned null");
+        Self::from_raw(ptr)
+    }
+
+    /// Deletes the native object.  Call this only when this handle owns it, i.e.
+    /// for a value returned by a factory and not handed to wxWidgets; a
+    /// wx-owned window or child is destroyed by wx.
+    pub unsafe fn delete(&self) {
+        unsafe { sys::wxRibbonPanelEvent_Delete(self.as_ptr()) }
+    }
+
 }
 

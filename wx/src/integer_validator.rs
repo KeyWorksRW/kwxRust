@@ -47,20 +47,20 @@ impl WxEvtHandler for IntegerValidator {}
 impl WxIntegerValidator for IntegerValidator {}
 
 impl IntegerValidator {
-    pub fn new(min_value: i32, max_value: i32) -> Self {
-        let ptr = unsafe { sys::wxIntegerValidator_Create(min_value as c_int, max_value as c_int, 0) };
+    pub fn new(min_value: u32, max_value: u32) -> Self {
+        let ptr = unsafe { sys::wxIntegerValidator_Create(min_value as u32, max_value as u32, 0) };
         assert!(!ptr.is_null(), "wxIntegerValidator_Create returned null");
         Self::from_raw(ptr)
     }
 
-    pub fn new_full(min_value: i32, max_value: i32, style: i32) -> Self {
-        let ptr = unsafe { sys::wxIntegerValidator_Create(min_value as c_int, max_value as c_int, style as c_int) };
+    pub fn new_full(min_value: u32, max_value: u32, style: i32) -> Self {
+        let ptr = unsafe { sys::wxIntegerValidator_Create(min_value as u32, max_value as u32, style as c_int) };
         assert!(!ptr.is_null(), "wxIntegerValidator_Create returned null");
         Self::from_raw(ptr)
     }
 
-    pub fn create_with_value(value: *mut u32, min_value: i32, max_value: i32, style: i32) -> Self {
-        let ptr = unsafe { sys::wxIntegerValidator_CreateWithValue(value as *mut c_uint, min_value as c_int, max_value as c_int, style as c_int) };
+    pub fn create_with_value(value: *mut u32, min_value: u32, max_value: u32, style: i32) -> Self {
+        let ptr = unsafe { sys::wxIntegerValidator_CreateWithValue(value as *mut c_uint, min_value as u32, max_value as u32, style as c_int) };
         assert!(!ptr.is_null(), "wxIntegerValidator_CreateWithValue returned null");
         Self::from_raw(ptr)
     }
@@ -71,8 +71,8 @@ impl IntegerValidator {
         Self::from_raw(ptr)
     }
 
-    pub fn create_with_u_short(value: *mut c_void, min_value: i32, max_value: i32, style: i32) -> Self {
-        let ptr = unsafe { sys::wxIntegerValidator_CreateWithUShort(value, min_value as c_int, max_value as c_int, style as c_int) };
+    pub fn create_with_u_short(value: *mut c_void, min_value: u16, max_value: u16, style: i32) -> Self {
+        let ptr = unsafe { sys::wxIntegerValidator_CreateWithUShort(value, min_value as u16, max_value as u16, style as c_int) };
         assert!(!ptr.is_null(), "wxIntegerValidator_CreateWithUShort returned null");
         Self::from_raw(ptr)
     }
@@ -88,20 +88,20 @@ impl IntegerValidator {
         unsafe { sys::wxIntegerValidator_GetStyle(self.as_ptr()) as i32 }
     }
 
-    pub fn get_value(&self) -> i32 {
-        unsafe { sys::wxIntegerValidator_GetValue(self.as_ptr()) as i32 }
+    pub fn get_value(&self) -> u32 {
+        unsafe { sys::wxIntegerValidator_GetValue(self.as_ptr()) as u32 }
     }
 
-    pub fn set_range(&self, min_value: i32, max_value: i32) {
-        unsafe { sys::wxIntegerValidator_SetRange(self.as_ptr(), min_value as c_int, max_value as c_int) }
+    pub fn set_range(&self, min_value: u32, max_value: u32) {
+        unsafe { sys::wxIntegerValidator_SetRange(self.as_ptr(), min_value as u32, max_value as u32) }
     }
 
     pub fn set_style(&self, style: i32) {
         unsafe { sys::wxIntegerValidator_SetStyle(self.as_ptr(), style as c_int) }
     }
 
-    pub fn set_value(&self, value: i32) {
-        unsafe { sys::wxIntegerValidator_SetValue(self.as_ptr(), value as c_int) }
+    pub fn set_value(&self, value: u32) {
+        unsafe { sys::wxIntegerValidator_SetValue(self.as_ptr(), value as u32) }
     }
 
 }

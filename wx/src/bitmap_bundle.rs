@@ -204,8 +204,8 @@ impl BitmapBundle {
         }
     }
 
-    pub fn from_impl_factory(callbacks: *mut c_void, user_data: *mut c_void) -> Option<BitmapBundle> {
-        let ptr = unsafe { sys::wxBitmapBundle_FromImplFactory(callbacks, user_data) };
+    pub fn from_impl_factory(callbacks: &impl WxBitmapBundleImplCallbacks, user_data: *mut c_void) -> Option<BitmapBundle> {
+        let ptr = unsafe { sys::wxBitmapBundle_FromImplFactory(callbacks.as_ptr(), user_data) };
         if ptr.is_null() {
             None
         } else {

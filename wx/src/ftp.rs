@@ -77,9 +77,9 @@ impl FTP {
         unsafe { sys::wxFTP_Connect(self.as_ptr(), host_wx.as_ptr()) != 0 }
     }
 
-    pub fn connect_port(&self, host: impl AsRef<str>, port: i32) -> bool {
+    pub fn connect_port(&self, host: impl AsRef<str>, port: u16) -> bool {
         let host_wx = WxStr::new(host.as_ref());
-        unsafe { sys::wxFTP_ConnectPort(self.as_ptr(), host_wx.as_ptr(), port as c_int) != 0 }
+        unsafe { sys::wxFTP_ConnectPort(self.as_ptr(), host_wx.as_ptr(), port as u16) != 0 }
     }
 
     pub fn connect_addr(&self, address: &impl WxSockAddress, wait: bool) -> bool {

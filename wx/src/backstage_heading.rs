@@ -51,9 +51,29 @@ impl WxBackstageHeading for BackstageHeading {}
 use crate::support::WxStr;
 
 impl BackstageHeading {
-    pub fn create(&self, parent: &impl WxWindow, id: i32, label: impl AsRef<str>, style: i32) -> bool {
+    pub fn new(parent: &impl WxWindow, label: impl AsRef<str>) -> Self {
         let label_wx = WxStr::new(label.as_ref());
-        unsafe { sys::wxBackstageHeading_Create(self.as_ptr(), parent.as_ptr(), id as c_int, label_wx.as_ptr(), style as c_int) != 0 }
+        let ptr = unsafe { sys::wxBackstageHeading_Create(parent.as_ptr(), -1, label_wx.as_ptr(), 0) };
+        assert!(!ptr.is_null(), "wxBackstageHeading_Create returned null");
+        Self::from_raw(ptr)
+    }
+
+    pub fn new_full(parent: &impl WxWindow, id: i32, label: impl AsRef<str>, style: i32) -> Self {
+        let label_wx = WxStr::new(label.as_ref());
+        let ptr = unsafe { sys::wxBackstageHeading_Create(parent.as_ptr(), id as c_int, label_wx.as_ptr(), style as c_int) };
+        assert!(!ptr.is_null(), "wxBackstageHeading_Create returned null");
+        Self::from_raw(ptr)
+    }
+
+    pub fn create_default() -> Self {
+        let ptr = unsafe { sys::wxBackstageHeading_CreateDefault() };
+        assert!(!ptr.is_null(), "wxBackstageHeading_CreateDefault returned null");
+        Self::from_raw(ptr)
+    }
+
+    pub fn create_on_existing(&self, parent: &impl WxWindow, id: i32, label: impl AsRef<str>, style: i32) -> bool {
+        let label_wx = WxStr::new(label.as_ref());
+        unsafe { sys::wxBackstageHeading_CreateOnExisting(self.as_ptr(), parent.as_ptr(), id as c_int, label_wx.as_ptr(), style as c_int) != 0 }
     }
 
 }

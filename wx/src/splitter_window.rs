@@ -127,6 +127,10 @@ impl SplitterWindow {
         unsafe { sys::wxSplitterWindow_SetBorderSize(self.as_ptr(), width as c_int) }
     }
 
+    pub fn set_sash_size(&self, width: i32) {
+        unsafe { sys::wxSplitterWindow_SetSashSize(self.as_ptr(), width as c_int) }
+    }
+
     pub fn set_minimum_pane_size(&self, min: i32) {
         unsafe { sys::wxSplitterWindow_SetMinimumPaneSize(self.as_ptr(), min as c_int) }
     }

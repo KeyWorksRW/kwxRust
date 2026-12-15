@@ -84,5 +84,9 @@ impl AppTraits {
         unsafe { sys::kwxAppTraits_Delete(self.as_ptr()) }
     }
 
+    pub fn set_hook_result(&self, result: *mut c_void) {
+        unsafe { sys::kwxAppTraits_SetHookResult(self.as_ptr(), result) }
+    }
+
 }
 

@@ -50,12 +50,12 @@ impl KeyEvent {
         unsafe { sys::wxKeyEvent_AltDown(self.as_ptr()) != 0 }
     }
 
-    pub fn get_raw_key_code(&self) -> i32 {
-        unsafe { sys::wxKeyEvent_GetRawKeyCode(self.as_ptr()) as i32 }
+    pub fn get_raw_key_code(&self) -> u32 {
+        unsafe { sys::wxKeyEvent_GetRawKeyCode(self.as_ptr()) as u32 }
     }
 
-    pub fn get_raw_key_flags(&self) -> i32 {
-        unsafe { sys::wxKeyEvent_GetRawKeyFlags(self.as_ptr()) as i32 }
+    pub fn get_raw_key_flags(&self) -> u32 {
+        unsafe { sys::wxKeyEvent_GetRawKeyFlags(self.as_ptr()) as u32 }
     }
 
     pub fn get_unicode_char(&self) -> i32 {

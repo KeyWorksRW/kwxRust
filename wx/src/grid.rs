@@ -660,8 +660,8 @@ impl Grid {
         unsafe { sys::wxGrid_DisableDragRowSize(self.as_ptr()) }
     }
 
-    pub fn draw_all_grid_lines(&self, dc: &impl WxDC, reg: &impl WxRegion) {
-        unsafe { sys::wxGrid_DrawAllGridLines(self.as_ptr(), dc.as_ptr(), reg.as_ptr()) }
+    pub fn draw_all_grid_lines(&self) {
+        unsafe { sys::wxGrid_DrawAllGridLines(self.as_ptr()) }
     }
 
     pub fn draw_cell(&self, dc: &impl WxDC, row: i32, col: i32) {
@@ -684,8 +684,8 @@ impl Grid {
         unsafe { sys::wxGrid_DrawColLabels(self.as_ptr(), dc.as_ptr()) }
     }
 
-    pub fn draw_grid_space(&self, dc: &impl WxDC) {
-        unsafe { sys::wxGrid_DrawGridSpace(self.as_ptr(), dc.as_ptr()) }
+    pub fn draw_grid_space(&self, dc: &impl WxDC, grid_window: &impl WxWindow) {
+        unsafe { sys::wxGrid_DrawGridSpace(self.as_ptr(), dc.as_ptr(), grid_window.as_ptr()) }
     }
 
     pub fn draw_row_label(&self, dc: &impl WxDC, row: i32) {

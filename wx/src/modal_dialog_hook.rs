@@ -87,5 +87,9 @@ impl ModalDialogHook {
         Self::from_raw(ptr)
     }
 
+    pub fn set_hook_result(&self, result: *mut c_void) {
+        unsafe { sys::kwxModalDialogHook_SetHookResult(self.as_ptr(), result) }
+    }
+
 }
 

@@ -50,6 +50,18 @@ use crate::event::Event;
 use crate::menu_item::MenuItem;
 
 impl AcceleratorKeyEvent {
+    pub fn new(event: &impl WxKeyEvent, command: i32, menu_item: &impl WxMenuItem) -> Self {
+        let ptr = unsafe { sys::wxAcceleratorKeyEvent_Create(event.as_ptr(), command as c_int, menu_item.as_ptr()) };
+        assert!(!ptr.is_null(), "wxAcceleratorKeyEvent_Create returned null");
+        Self::from_raw(ptr)
+    }
+
+    pub fn new_full(event: &impl WxKeyEvent, command: i32, menu_item: &impl WxMenuItem) -> Self {
+        let ptr = unsafe { sys::wxAcceleratorKeyEvent_Create(event.as_ptr(), command as c_int, menu_item.as_ptr()) };
+        assert!(!ptr.is_null(), "wxAcceleratorKeyEvent_Create returned null");
+        Self::from_raw(ptr)
+    }
+
     pub fn get_command(&self) -> i32 {
         unsafe { sys::wxAcceleratorKeyEvent_GetCommand(self.as_ptr()) as i32 }
     }

@@ -54,6 +54,12 @@ use crate::combo_box::ComboBox;
 use crate::page_setup_dialog_data::PageSetupDialogData;
 
 impl GenericPageSetupDialog {
+    pub fn create_default(parent: &impl WxWindow, data: &impl WxPageSetupDialogData) -> Self {
+        let ptr = unsafe { sys::wxGenericPageSetupDialog_CreateDefault(parent.as_ptr(), data.as_ptr()) };
+        assert!(!ptr.is_null(), "wxGenericPageSetupDialog_CreateDefault returned null");
+        Self::from_raw(ptr)
+    }
+
     pub fn transfer_data_from_window(&self) -> bool {
         unsafe { sys::wxGenericPageSetupDialog_TransferDataFromWindow(self.as_ptr()) != 0 }
     }

@@ -7,13 +7,13 @@ lib/
 bin/
 build-shared/
 
-# Rust
 tests/
 samples/
 kwxSamples/
 
 /target/
 **/*.rs.bk
+*.log
 Cargo.lock
 
 # IDE

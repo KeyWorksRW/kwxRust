@@ -112,16 +112,16 @@ impl ZipEntry {
         unsafe { sys::wxZipEntry_GetFlags(self.as_ptr()) as i32 }
     }
 
-    pub fn get_crc(&self) -> i32 {
-        unsafe { sys::wxZipEntry_GetCrc(self.as_ptr()) as i32 }
+    pub fn get_crc(&self) -> u32 {
+        unsafe { sys::wxZipEntry_GetCrc(self.as_ptr()) as u32 }
     }
 
     pub fn get_system_made_by(&self) -> i32 {
         unsafe { sys::wxZipEntry_GetSystemMadeBy(self.as_ptr()) as i32 }
     }
 
-    pub fn get_external_attributes(&self) -> i32 {
-        unsafe { sys::wxZipEntry_GetExternalAttributes(self.as_ptr()) as i32 }
+    pub fn get_external_attributes(&self) -> u32 {
+        unsafe { sys::wxZipEntry_GetExternalAttributes(self.as_ptr()) as u32 }
     }
 
     pub fn get_mode(&self) -> i32 {
@@ -161,8 +161,8 @@ impl ZipEntry {
         unsafe { sys::wxZipEntry_SetComment(self.as_ptr(), comment_wx.as_ptr()) }
     }
 
-    pub fn set_external_attributes(&self, attributes: i32) {
-        unsafe { sys::wxZipEntry_SetExternalAttributes(self.as_ptr(), attributes as c_int) }
+    pub fn set_external_attributes(&self, attributes: u32) {
+        unsafe { sys::wxZipEntry_SetExternalAttributes(self.as_ptr(), attributes as u32) }
     }
 
     pub fn set_system_made_by(&self, system: i32) {

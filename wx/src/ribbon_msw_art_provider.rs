@@ -52,6 +52,12 @@ use crate::support::Size;
 use crate::support::WxStr;
 
 impl RibbonMSWArtProvider {
+    pub fn create_default(set_colour_scheme: bool) -> Self {
+        let ptr = unsafe { sys::wxRibbonMSWArtProvider_CreateDefault(set_colour_scheme as c_int) };
+        assert!(!ptr.is_null(), "wxRibbonMSWArtProvider_CreateDefault returned null");
+        Self::from_raw(ptr)
+    }
+
     pub fn clone(&self) -> Option<RibbonArtProvider> {
         let ptr = unsafe { sys::wxRibbonMSWArtProvider_Clone(self.as_ptr()) };
         if ptr.is_null() {

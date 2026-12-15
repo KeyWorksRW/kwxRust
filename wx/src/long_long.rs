@@ -64,8 +64,8 @@ impl LongLong {
         Self::from_raw(ptr)
     }
 
-    pub fn create2(hi: i32, lo: i32) -> Self {
-        let ptr = unsafe { sys::wxLongLong_Create2(hi as c_int, lo as c_int) };
+    pub fn create2(hi: i32, lo: u32) -> Self {
+        let ptr = unsafe { sys::wxLongLong_Create2(hi as c_int, lo as u32) };
         assert!(!ptr.is_null(), "wxLongLong_Create2 returned null");
         Self::from_raw(ptr)
     }
@@ -78,8 +78,8 @@ impl LongLong {
         unsafe { sys::wxLongLong_GetHi(self.as_ptr()) }
     }
 
-    pub fn get_lo(&self) -> i32 {
-        unsafe { sys::wxLongLong_GetLo(self.as_ptr()) as i32 }
+    pub fn get_lo(&self) -> u32 {
+        unsafe { sys::wxLongLong_GetLo(self.as_ptr()) as u32 }
     }
 
     pub fn abs(&self) -> i64 {

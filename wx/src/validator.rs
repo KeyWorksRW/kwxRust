@@ -124,5 +124,21 @@ impl Validator {
         Self::from_raw(ptr)
     }
 
+    pub fn set_clone_result(&self, object: *mut c_void) {
+        unsafe { sys::kwxValidator_SetCloneResult(self.as_ptr(), object) }
+    }
+
+    pub fn set_validate_result(&self, result: bool) {
+        unsafe { sys::kwxValidator_SetValidateResult(self.as_ptr(), result as c_int) }
+    }
+
+    pub fn set_transfer_from_window_result(&self, result: bool) {
+        unsafe { sys::kwxValidator_SetTransferFromWindowResult(self.as_ptr(), result as c_int) }
+    }
+
+    pub fn set_transfer_to_window_result(&self, result: bool) {
+        unsafe { sys::kwxValidator_SetTransferToWindowResult(self.as_ptr(), result as c_int) }
+    }
+
 }
 
