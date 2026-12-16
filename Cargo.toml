@@ -1,73 +1,16 @@
 # kwxRust - Rust bindings for wxWidgets via wxFFI
 #
-# This workspace contains:
-# - samples/minimal: Port of the wxWidgets minimal sample
+# The generated `wx/` crate and the sample ports under `samples/` are not
+# tracked repository members. The samples have their own cargo workspace in
+# `samples/Cargo.toml`; this root manifest intentionally declares no members.
 
 [workspace]
 resolver = "2"
-members = [
-    "samples/minimal",
-    "samples/preferences",
-    "samples/menu",
-    "samples/about",
-    "samples/widgets",
-    "samples/uiaction",
-    "samples/richtext",
-    "samples/access",
-    "samples/animate",
-    "samples/archive",
-    "samples/artprov",
-    "samples/aui",
-    "samples/calendar",
-    "samples/caret",
-    "samples/collpane",
-    "samples/combo",
-    "samples/config",
-    "samples/console",
-    "samples/dataview",
-    "samples/debugrpt",
-    "samples/dialogs",
-    "samples/display",
-    "samples/dnd",
-    "samples/dragimag",
-    "samples/drawing",
-    "samples/docview",
-    "samples/erase",
-    "samples/event",
-    "samples/font",
-    "samples/widget",
-    "samples/toolbar",
-    "samples/wizard",
-    "samples/wrapsizer",
-    "samples/vscroll",
-    "samples/validate",
-    "samples/grid",
-    "samples/notebook",
-    "samples/popup",
-    "samples/propgrid",
-    "samples/shaped",
-    "samples/image",
-    "samples/layout",
-    "samples/listctrl",
-    "samples/help",
-    "samples/helpview",
-    "samples/htmlhelp",
-    "samples/zip",
-    "samples/mdi",
-    "samples/sashtest",
-    "samples/mediaplayer",
-    "samples/ribbon",
-    "samples/scroll",
-    "samples/splitter",
-    "samples/secretstore",
-    "samples/sound",
-    "samples/splash",
-    "samples/statbar",
-    "samples/stc",
-    "samples/text",
-    "samples/thread",
-    "samples/treelist",
-    "samples/xrc",
+members = []
+exclude = [
+    "samples",
+    "tests",
+    "wx",
 ]
 
 [workspace.package]

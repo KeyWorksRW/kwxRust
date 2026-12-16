@@ -7,7 +7,7 @@ Rust language bindings for [wxWidgets](https://www.wxwidgets.org/) via [kwxFFI](
 **Do not use this Rust/wxWidgets interface in production.**
 
 - The kwxFFI ABI interface is **not stable** and can change without warning.
-- Very little testing has been done, and won't be until late Q2 of 2026.
+- Very little testing has been done, and won't be until Q1 of 2027.
 - API surface may change as idioms are refined.
 
 ## Overview
@@ -66,13 +66,6 @@ fn main() {
 }
 ```
 
-A complete, faithful port of the wxWidgets C++ `minimal` sample — menu bar, status bar, and About
-dialog — is in [`samples/minimal`](samples/minimal/src/main.rs). Run it with:
-
-```
-cargo run -p minimal
-```
-
 ## Crate Layout
 
 | Path | Purpose |
@@ -80,9 +73,11 @@ cargo run -p minimal
 | `crates/kwxrust-sys` | Raw `extern "C"` bindings; `unsafe` throughout |
 | `crates/kwxrust` | Safe wrappers and the `prelude` module |
 | `samples/minimal` | Port of the wxWidgets `minimal` sample |
+| `samples/Cargo.toml`, `samples/build.rs` | Release-only samples workspace and shared link/manifest build script |
+| `samples/build_sample.cmd` | Builds one sample (or all) in Release mode |
 | `wx/src/app_host.rs` | `kwxgen`-generated `kwxApp_*` wrappers over the kwxFFI bridge (`kwxFFI/include/kwxapp_host.h`) |
 | `wx/` | `kwxgen`-generated bindings (not built yet) |
-| `CMakeLists.txt`, `CMakePresets.json` | Builds kwxFFI and wxWidgets static libraries |
+| `CMakeLists.txt`, `CMakePresets.json` | Downloads/uses the prebuilt kwxFFI + wxWidgets bundle |
 
 ## Safe Wrapper Surface
 
@@ -166,30 +161,14 @@ The native libraries must be built **before** any `cargo` command; `crates/kwxru
 links against the CMake output and panics with instructions if it is missing.
 
 ```bash
-# 1. Build kwxFFI + wxWidgets static libraries
+# 1. Download/use the prebuilt kwxFFI + wxWidgets bundle
 cmake --preset ninja-clang
-cmake --build build --config Debug      # or: --config Release
-
-# 2. Build the Rust crates (debug configuration matches the libraries above)
-cargo build
-
-# 3. Run the minimal sample
-cargo run -p minimal
 ```
 
 Build outputs (git-ignored):
 
-- `lib/Debug`, `lib/Release` — `libkwxFFI.a` and the wxWidgets archives linked by `build.rs`
-- `bin/Debug`, `bin/Release` — CMake runtime output
-- `target/` — Rust artifacts
-
-Because `build.rs` selects libraries by `PROFILE`, build the CMake configuration that matches the
-cargo profile:
-
-| cargo command | CMake `--config` |
-| --- | --- |
-| `cargo build` | `Debug` |
-| `cargo build --release` | `Release` |
+- `build/_deps/kwxffi_prebuilt-src` — extracted prebuilt bundle
+- `target/` — root workspace artifacts (no members)
 
 ## License
 
